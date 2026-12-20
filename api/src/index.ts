@@ -14,6 +14,7 @@ import { env } from "cloudflare:workers";
 const TIERS = new Set([
 	"Bronze", "Silver", "Gold", "Amethyst", "Diamond", "Pink Diamond",
 	"Galaxy Opal", "Dark Matter", "100 OVR", "Invincible", "GOAT",
+	"Holiday", // Christmas Day bonus cards
 ]);
 const POSITIONS = new Set(["PG", "SG", "SF", "PF", "C"]);
 const CODE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; // no I, L, O, 0, 1

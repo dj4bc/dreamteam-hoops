@@ -416,6 +416,51 @@
     }
     .tier-goat .card-stats { background: rgba(60,35,0,0.22); }
 
+    /* Holiday tier (Christmas Day bonus card) */
+    .tier-holiday {
+      background:
+        radial-gradient(circle at 20% 15%, rgba(255,255,255,0.35) 0 2px, transparent 3px),
+        radial-gradient(circle at 75% 30%, rgba(255,255,255,0.3) 0 2px, transparent 3px),
+        radial-gradient(circle at 40% 70%, rgba(255,255,255,0.25) 0 2px, transparent 3px),
+        radial-gradient(circle at 85% 80%, rgba(255,255,255,0.3) 0 2px, transparent 3px),
+        linear-gradient(170deg, #ff4d4d 0%, #c8102e 38%, #0b6b3a 78%, #053d22 100%);
+      box-shadow: 0 16px 36px rgba(200,16,46,0.45), 0 0 0 2px #f2c14e;
+      color: #fff;
+    }
+    .holiday-bg { filter: none; opacity: 0.18; }
+    .tier-holiday .card-tier-badge { background: rgba(10,60,30,0.55); border-color: #f2c14e; color: #fff4c8; }
+    .tier-holiday .card-stats { background: rgba(20,40,20,0.3); }
+
+    /* Christmas Day theme */
+    body.xmas {
+      background:
+        radial-gradient(1200px 600px at 80% -10%, rgba(200,16,46,0.28), transparent 60%),
+        radial-gradient(900px 500px at 10% 10%, rgba(11,107,58,0.25), transparent 60%),
+        linear-gradient(180deg, #0a0f12 0%, #0d1714 100%);
+    }
+    body.xmas .logo span { color: #ff4d4d; }
+    .xmas-banner { display: none; }
+    body.xmas .xmas-banner {
+      display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap;
+      margin: 0 0 18px; padding: 10px 16px; text-align: center;
+      background: linear-gradient(90deg, #8b0d1f, #c8102e 30%, #0b6b3a 70%, #064a28);
+      border: 1px solid #f2c14e; font-family: 'Teko', sans-serif; font-size: 26px; letter-spacing: 1.5px; text-transform: uppercase;
+    }
+    .xmas-banner small { font-family: 'Barlow', sans-serif; font-size: 13px; letter-spacing: 0; text-transform: none; opacity: 0.9; }
+    .snow { position: fixed; inset: 0; pointer-events: none; z-index: 40; overflow: hidden; }
+    .snow span {
+      position: absolute; top: -20px; color: #fff; opacity: 0.85; user-select: none;
+      animation: snowfall linear infinite;
+    }
+    @keyframes snowfall {
+      0% { transform: translate(0, -20px) rotate(0deg); }
+      100% { transform: translate(40px, 105vh) rotate(360deg); }
+    }
+    @media (prefers-reduced-motion: reduce) { .snow { display: none; } }
+    .xmas-gift { display: flex; justify-content: center; margin: 10px 0 6px; }
+    .xmas-gift .player-card { pointer-events: none; }
+    .xmas-mt { text-align: center; font-family: 'Teko', sans-serif; font-size: 34px; color: var(--accent2); }
+
     /* Collection */
     .controls {
       display: flex; gap: 12px; flex-wrap: wrap; align-items: center;
@@ -776,6 +821,7 @@
       </div>
     </header>
 
+    <div class="xmas-banner">🎄 Merry Christmas! 🎅 <small id="xmasBannerText">Christmas Day bonus unlocked</small></div>
     <nav class="nav">
       <button class="active" data-view="packs">Pack Market</button>
       <button data-view="collection">My Collection <span class="count" id="navCount">0</span></button>
@@ -832,6 +878,7 @@
           <option value="all">All Tiers</option>
           <option value="GOAT">GOAT</option>
           <option value="Invincible">Invincible</option>
+          <option value="Holiday">Holiday 🎄</option>
           <option value="100 OVR">100 OVR</option>
           <option value="Dark Matter">Dark Matter</option>
           <option value="Galaxy Opal">Galaxy Opal</option>
@@ -1047,6 +1094,19 @@
 
   <div class="toast-wrap" id="toastWrap"></div>
 
+  <!-- Christmas modal -->
+  <div class="modal-back" id="xmasModal">
+    <div class="modal" style="max-width:420px; text-align:center;">
+      <h3>Merry <span style="color:#ff4d4d;">Christmas!</span> 🎄</h3>
+      <p id="xmasModalText">Thanks for playing on Christmas Day. Here's your present:</p>
+      <div class="xmas-gift" id="xmasGiftCard"></div>
+      <div class="xmas-mt" id="xmasGiftMt"></div>
+      <div class="modal-actions" style="justify-content:center;">
+        <button class="btn btn-primary" onclick="document.getElementById('xmasModal').classList.remove('open')">Ho Ho Ho! 🎁</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Nickname modal -->
   <div class="modal-back" id="nickModal">
     <div class="modal">
@@ -1102,9 +1162,11 @@
     "Dark Matter":  { color: "#8a4bff", class: "tier-dark",     min: 99, max: 99, value: 15000 },
     "100 OVR":      { color: "#ff4fd8", class: "tier-100",      min: 100, max: 100, value: 30000 },
     "Invincible":   { color: "#00f5ff", class: "tier-invincible", min: 101, max: 101, value: 60000 },
-    "GOAT":         { color: "#ff2d2d", class: "tier-goat",     min: 102, max: 102, value: 120000 }
+    "GOAT":         { color: "#ff2d2d", class: "tier-goat",     min: 102, max: 102, value: 120000 },
+    // Special: only from the Christmas Day bonus, never from packs
+    "Holiday":      { color: "#e3262f", class: "tier-holiday",  min: 101, max: 101, value: 50000 }
   };
-  const TIER_ORDER = ["GOAT","Invincible","100 OVR","Dark Matter","Galaxy Opal","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze"];
+  const TIER_ORDER = ["GOAT","Invincible","Holiday","100 OVR","Dark Matter","Galaxy Opal","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze"];
 
   // Player headshots (Basketball-Reference). Used for card art.
   const PLAYER_PHOTOS = {
@@ -1684,7 +1746,7 @@
     renderPacks();
     // hype toast for big pulls
     const best = pulls.slice().sort((a,b) => b.ovr - a.ovr)[0];
-    if (tierIndex(best.tier) <= 2) {
+    if (tierIndex(best.tier) <= tierIndex("100 OVR")) {
       toast(`BIG PULL! ${best.name} (${best.ovr} ${best.tier})`, "good");
     } else {
       toast(`Opened ${pack.name}. ${pulls.length} cards added.`, "good");
@@ -1727,7 +1789,8 @@
            <button class="card-mini-btn" onclick="quickSell('${c.uid}', 'collection')">Sell ${fmt(cardValue(c))}</button>
          </div>`
       : '';
-    const goatBg = c.tier === 'GOAT' ? `<div class="goat-bg">🐐</div>` : '';
+    const goatBg = c.tier === 'GOAT' ? `<div class="goat-bg">🐐</div>`
+      : c.tier === 'Holiday' ? `<div class="goat-bg holiday-bg">🎄</div>` : '';
     return `
       <div class="player-card ${t.class} ${anim}" style="${delay}">
         ${goatBg}
@@ -2629,6 +2692,81 @@
     if (view === 'play') renderGame();
   }
 
+  // -----------------------------
+  // CHRISTMAS DAY BONUS
+  // Log in on 25 December (by your device's date) to get a once-a-year
+  // present: bonus MT + a Holiday tier legend. Add ?xmaspreview to the URL
+  // to see the Christmas look any day (preview gives no rewards).
+  // -----------------------------
+  const XMAS_BONUS_MT = 25000;
+  const XMAS_LEGENDS = [
+    ["LeBron James", "LAL", "SF"], ["Stephen Curry", "GSW", "PG"], ["Kobe Bryant", "LAL", "SG"],
+    ["Michael Jordan", "CHI", "SG"], ["Shaquille O'Neal", "LAL", "C"], ["Magic Johnson", "LAL", "PG"],
+    ["Kevin Durant", "PHX", "SF"], ["Tim Duncan", "SAS", "PF"], ["Larry Bird", "BOS", "SF"],
+    ["Kareem Abdul-Jabbar", "LAL", "C"]
+  ];
+  function isChristmasDay(d = new Date()) { return d.getMonth() === 11 && d.getDate() === 25; }
+  const XMAS_PREVIEW = new URLSearchParams(location.search).has('xmaspreview');
+
+  function makeSnow() {
+    if (document.querySelector('.snow')) return;
+    const wrap = document.createElement('div');
+    wrap.className = 'snow';
+    const flakes = ['❄', '❅', '❆', '•'];
+    for (let i = 0; i < 45; i++) {
+      const f = document.createElement('span');
+      f.textContent = flakes[i % flakes.length];
+      f.style.left = (Math.random() * 100) + 'vw';
+      f.style.fontSize = (8 + Math.random() * 16) + 'px';
+      f.style.animationDuration = (7 + Math.random() * 10) + 's';
+      f.style.animationDelay = (-Math.random() * 15) + 's';
+      f.style.opacity = (0.4 + Math.random() * 0.5).toFixed(2);
+      wrap.appendChild(f);
+    }
+    document.body.appendChild(wrap);
+  }
+
+  function xmasInit() {
+    const today = isChristmasDay();
+    if (!today && !XMAS_PREVIEW) return;
+    document.body.classList.add('xmas');
+    makeSnow();
+
+    const year = new Date().getFullYear();
+    state.xmasClaimed = state.xmasClaimed || {};
+    let gift = null, mt = 0, preview = false;
+
+    if (today && !state.xmasClaimed[year]) {
+      // Prefer a legend they don't already have as a Holiday card
+      const owned = new Set(state.collection.filter(c => c.tier === 'Holiday').map(c => c.name));
+      const options = XMAS_LEGENDS.filter(l => !owned.has(l[0]));
+      const pick = (options.length ? options : XMAS_LEGENDS)[Math.floor(Math.random() * (options.length || XMAS_LEGENDS.length))];
+      gift = { uid: uid(), name: pick[0], team: pick[1], pos: pick[2], tier: "Holiday", ovr: 101 };
+      state.collection.push(gift);
+      mt = state.infiniteMT ? 0 : XMAS_BONUS_MT;
+      state.mt += mt;
+      state.xmasClaimed[year] = true;
+      saveState();
+      document.getElementById('xmasBannerText').textContent = "Your Christmas present is in your collection!";
+    } else if (today) {
+      document.getElementById('xmasBannerText').textContent = "You've opened your present. See you next Christmas!";
+      return;
+    } else {
+      // ?xmaspreview: show what the present looks like, without giving it
+      preview = true;
+      gift = { uid: "preview", name: "LeBron James", team: "LAL", pos: "SF", tier: "Holiday", ovr: 101 };
+      mt = XMAS_BONUS_MT;
+      document.getElementById('xmasBannerText').textContent = "Preview: this is what players see on 25 December";
+    }
+
+    document.getElementById('xmasModalText').textContent = preview
+      ? "PREVIEW: on Christmas Day every player gets this present (nothing is added now)."
+      : "Thanks for playing on Christmas Day. Here's your present:";
+    document.getElementById('xmasGiftCard').innerHTML = cardHTML(gift);
+    document.getElementById('xmasGiftMt').innerHTML = mt ? `+ <span class="coin">M</span> ${fmt(mt)} MT` : "";
+    document.getElementById('xmasModal').classList.add('open');
+  }
+
   function init() {
     loadState();
     // Only the creator's save (the one that got the old 10M grant) has infinite MT.
@@ -2654,6 +2792,8 @@
       starters.forEach(c => { state.lineup[c.pos] = c.uid; });
       saveState();
     }
+
+    xmasInit();
 
     renderPacks();
     renderTop();
