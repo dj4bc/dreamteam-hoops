@@ -1,0 +1,2393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyTEAM Hoops - Card Collection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Teko:wght@400;500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --bg2: #141821;
+      --bg3: #1c2230;
+      --panel: #171c27;
+      --panel2: #1f2635;
+      --line: #2a3347;
+      --text: #f2f4f8;
+      --muted: #9aa6bf;
+      --accent: #f5a623;
+      --accent2: #ffcc4d;
+      --good: #4cd97b;
+      --bad: #ff5c6b;
+      --bronze: #a86b3a;
+      --silver: #b9c3cf;
+      --gold: #f2c14e;
+      --amethyst: #a56bff;
+      --diamond: #4fd3ff;
+      --pink: #ff5fb8;
+      --galaxy: #7df9d6;
+      --dark: #4a1a6b;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: 'Barlow', sans-serif; min-height: 100%; }
+    body {
+      background:
+        radial-gradient(1200px 600px at 80% -10%, rgba(245,166,35,0.18), transparent 60%),
+        radial-gradient(900px 500px at 10% 10%, rgba(79,211,255,0.08), transparent 60%),
+        linear-gradient(180deg, #0a0c11 0%, #0f131c 100%);
+      overflow-x: hidden;
+    }
+    /* subtle court lines */
+    body::before {
+      content: '';
+      position: fixed;
+      top: -10vh; right: -10vw;
+      width: 55vw; height: 55vw;
+      border: 2px solid rgba(245,166,35,0.06);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    body::after {
+      content: '';
+      position: fixed;
+      bottom: -15vh; left: -10vw;
+      width: 40vw; height: 40vw;
+      border: 2px solid rgba(245,166,35,0.04);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .app { position: relative; z-index: 1; max-width: 1480px; margin: 0 auto; padding: 24px 24px 60px; }
+
+    /* Header */
+    header {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 24px; padding: 10px 0 22px; border-bottom: 1px solid var(--line);
+      margin-bottom: 22px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: baseline; gap: 14px; }
+    .brand .logo {
+      font-family: 'Teko', sans-serif;
+      font-size: 54px; font-weight: 700; line-height: 0.9;
+      letter-spacing: 1px; text-transform: uppercase;
+      color: #fff;
+    }
+    .brand .logo span { color: var(--accent); }
+    .brand .tag {
+      font-family: 'Teko', sans-serif;
+      font-size: 22px; letter-spacing: 3px; color: var(--muted);
+      text-transform: uppercase; margin-left: 4px;
+    }
+    .top-stats { display: flex; gap: 14px; align-items: stretch; flex-wrap: wrap; }
+    .stat-pill {
+      background: linear-gradient(180deg, #1e2535, #161b27);
+      border: 1px solid var(--line);
+      padding: 10px 18px 8px; min-width: 130px;
+      position: relative; overflow: hidden;
+    }
+    .stat-pill::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--accent), #ffdf80);
+    }
+    .stat-pill .label {
+      font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--muted); font-weight: 600;
+    }
+    .stat-pill .value {
+      font-family: 'Teko', sans-serif; font-size: 34px; line-height: 1;
+      margin-top: 4px; color: #fff; display: flex; align-items: center; gap: 8px;
+    }
+    .coin {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 22px; height: 22px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #ffe38a, #d18a00);
+      color: #5a3500; font-size: 12px; font-weight: 800; font-family: 'Barlow', sans-serif;
+      box-shadow: 0 0 0 2px rgba(255,211,90,0.25);
+      flex-shrink: 0;
+    }
+
+    /* Nav */
+    .nav {
+      display: flex; gap: 4px; margin-bottom: 22px; flex-wrap: wrap;
+      border-bottom: 1px solid var(--line);
+    }
+    .nav button {
+      font-family: 'Teko', sans-serif;
+      font-size: 22px; letter-spacing: 1.5px; text-transform: uppercase;
+      background: transparent; color: var(--muted); border: none;
+      padding: 12px 22px 10px; cursor: pointer; position: relative;
+      transition: color 0.2s;
+    }
+    .nav button:hover { color: #fff; }
+    .nav button.active { color: #fff; }
+    .nav button.active::after {
+      content: ''; position: absolute; bottom: -1px; left: 0; right: 0; height: 3px;
+      background: var(--accent);
+    }
+    .nav .count {
+      font-size: 14px; color: var(--accent); margin-left: 6px; vertical-align: middle;
+    }
+
+    /* Layout */
+    .view { display: none; }
+    .view.active { display: block; animation: fadeIn 0.25s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .section-head {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 16px; margin-bottom: 18px; flex-wrap: wrap;
+    }
+    .section-head h2 {
+      font-family: 'Teko', sans-serif; font-size: 40px; font-weight: 600;
+      margin: 0; line-height: 0.95; text-transform: uppercase; letter-spacing: 1px;
+    }
+    .section-head h2 span { color: var(--accent); }
+    .section-head p { margin: 6px 0 0; color: var(--muted); font-size: 14px; max-width: 700px; }
+
+    /* Buttons */
+    .btn {
+      font-family: 'Teko', sans-serif; font-size: 20px; letter-spacing: 1.5px;
+      text-transform: uppercase; border: none; padding: 12px 26px 10px;
+      cursor: pointer; transition: all 0.15s; display: inline-flex; align-items: center; gap: 10px;
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: linear-gradient(180deg, #ffc14a, #e89510);
+      color: #1a1200; box-shadow: 0 4px 18px rgba(245,166,35,0.25);
+    }
+    .btn-primary:hover { filter: brightness(1.07); transform: translateY(-1px); }
+    .btn-primary:active { transform: translateY(0); }
+    .btn-primary:disabled {
+      filter: grayscale(1) brightness(0.7); cursor: not-allowed; transform: none; box-shadow: none;
+    }
+    .btn-secondary {
+      background: #252c3d; color: #fff; border: 1px solid #3a455e;
+    }
+    .btn-secondary:hover { background: #2f3850; }
+    .btn-ghost {
+      background: transparent; color: var(--muted); border: 1px solid var(--line);
+      padding: 10px 18px 8px; font-size: 18px;
+    }
+    .btn-ghost:hover { color: #fff; border-color: #55607a; }
+
+    /* Pack store */
+    .packs-grid {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px;
+      margin-bottom: 28px;
+    }
+    .pack-card {
+      background: linear-gradient(180deg, #1e2535 0%, #141925 100%);
+      border: 1px solid var(--line);
+      padding: 22px 20px 18px; position: relative; overflow: hidden;
+      display: flex; flex-direction: column; min-height: 320px;
+      transition: transform 0.18s, border-color 0.18s;
+    }
+    .pack-card:hover { transform: translateY(-4px); border-color: #4a5672; }
+    .pack-card .glow {
+      position: absolute; top: -40px; right: -40px; width: 180px; height: 180px;
+      border-radius: 50%; filter: blur(10px); opacity: 0.6; pointer-events: none;
+    }
+    .pack-tier {
+      font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+      margin-bottom: 10px; display: flex; align-items: center; gap: 8px;
+    }
+    .pack-tier .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .pack-visual {
+      height: 130px; margin: 6px 0 16px; display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+    .pack-art {
+      width: 110px; height: 140px; border-radius: 6px; position: relative;
+      transform: rotate(-6deg);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+      display: flex; align-items: flex-end; justify-content: flex-start;
+      padding: 10px; overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .pack-art::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.25), transparent 45%, rgba(0,0,0,0.25));
+    }
+    .pack-art::after {
+      content: ''; position: absolute; top: 10px; right: 10px; width: 38px; height: 38px;
+      border: 2px solid rgba(255,255,255,0.35); border-radius: 50%;
+    }
+    .pack-art .pack-art-label {
+      font-family: 'Teko', sans-serif; font-size: 28px; line-height: 0.85;
+      text-transform: uppercase; color: rgba(255,255,255,0.95);
+      text-shadow: 0 2px 8px rgba(0,0,0,0.4); position: relative; z-index: 1;
+    }
+    .pack-art .pack-art-label small { display: block; font-size: 14px; letter-spacing: 2px; color: rgba(255,255,255,0.8); margin-bottom: 4px; }
+    .pack-name {
+      font-family: 'Teko', sans-serif; font-size: 32px; line-height: 1;
+      text-transform: uppercase; margin-bottom: 6px;
+    }
+    .pack-desc { color: var(--muted); font-size: 13px; line-height: 1.5; margin-bottom: 16px; flex: 1; }
+    .pack-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; }
+    .pack-price {
+      font-family: 'Teko', sans-serif; font-size: 28px; color: #fff;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .pack-price small { font-size: 16px; color: var(--muted); letter-spacing: 1px; margin-left: 2px; }
+    .pack-odds { font-size: 11px; color: var(--muted); margin-top: 10px; line-height: 1.6; border-top: 1px solid #242c3d; padding-top: 10px; }
+    .pack-odds span { color: #c9d4e8; }
+
+    /* Reveal area */
+    .reveal-stage {
+      background: linear-gradient(180deg, #151a25, #10141d);
+      border: 1px solid var(--line); padding: 28px; margin-bottom: 26px;
+      min-height: 180px; position: relative; overflow: hidden;
+    }
+    .reveal-stage .stage-top {
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 16px;
+      margin-bottom: 20px; flex-wrap: wrap;
+    }
+    .reveal-stage h3 {
+      font-family: 'Teko', sans-serif; font-size: 34px; margin: 0;
+      text-transform: uppercase; line-height: 0.95;
+    }
+    .reveal-stage h3 span { color: var(--accent); }
+    .reveal-cards {
+      display: flex; gap: 20px; flex-wrap: wrap; align-items: flex-start;
+      min-height: 320px;
+    }
+    .reveal-empty {
+      width: 100%; min-height: 280px; display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 10px; color: var(--muted);
+      border: 1px dashed #2f3950; background: rgba(0,0,0,0.15);
+    }
+    .reveal-empty .big {
+      font-family: 'Teko', sans-serif; font-size: 32px; color: #6f7d96;
+      text-transform: uppercase; letter-spacing: 1px;
+    }
+    .reveal-empty p { margin: 0; font-size: 14px; }
+
+    /* Player card */
+    .player-card {
+      width: 220px; min-height: 320px; border-radius: 10px; padding: 14px 14px 12px;
+      position: relative; overflow: hidden; color: #fff;
+      box-shadow: 0 16px 36px rgba(0,0,0,0.4);
+      transform: translateY(0) scale(1);
+      transition: transform 0.18s;
+      border: 1px solid rgba(255,255,255,0.25);
+      flex-shrink: 0;
+    }
+    .player-card:hover { transform: translateY(-6px) scale(1.02); }
+    .player-card.reveal-anim {
+      animation: cardReveal 0.55s cubic-bezier(.2,.9,.2,1) both;
+    }
+    @keyframes cardReveal {
+      0% { opacity: 0; transform: translateY(40px) scale(0.85) rotateY(25deg); filter: brightness(1.8); }
+      60% { opacity: 1; transform: translateY(-6px) scale(1.02) rotateY(0deg); filter: brightness(1.1); }
+      100% { opacity: 1; transform: translateY(0) scale(1) rotateY(0deg); filter: brightness(1); }
+    }
+    .player-card::before {
+      content: ''; position: absolute; inset: 0;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.0) 30%, rgba(0,0,0,0.25) 100%),
+        radial-gradient(ellipse 120% 60% at 50% 0%, rgba(255,255,255,0.25), transparent 60%);
+      pointer-events: none;
+    }
+    .player-card::after {
+      content: ''; position: absolute; top: -30%; left: -20%; width: 80%; height: 80%;
+      background: linear-gradient(135deg, rgba(255,255,255,0.18), transparent 60%);
+      transform: rotate(10deg); pointer-events: none;
+    }
+    .card-top {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      position: relative; z-index: 2; margin-bottom: 4px;
+    }
+    .card-ovr {
+      font-family: 'Teko', sans-serif; font-size: 56px; line-height: 0.8;
+      font-weight: 700; text-shadow: 0 3px 10px rgba(0,0,0,0.35);
+    }
+    .card-pos {
+      font-family: 'Teko', sans-serif; font-size: 26px; line-height: 1;
+      color: rgba(255,255,255,0.9); margin-top: 2px; letter-spacing: 1px;
+    }
+    .card-tier-badge {
+      font-size: 9px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase;
+      padding: 5px 8px; background: rgba(0,0,0,0.28);
+      border: 1px solid rgba(255,255,255,0.25); color: rgba(255,255,255,0.95);
+      backdrop-filter: blur(2px);
+    }
+    .card-art {
+      height: 128px; display: flex; align-items: flex-end; justify-content: center;
+      position: relative; z-index: 2; margin: 4px 0 6px;
+    }
+        .card-avatar {
+      width: 112px; height: 112px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, rgba(255,255,255,0.35), rgba(0,0,0,0.2));
+      border: 3px solid rgba(255,255,255,0.35);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Teko', sans-serif; font-size: 46px; color: rgba(255,255,255,0.95);
+      text-shadow: 0 3px 10px rgba(0,0,0,0.35);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.3);
+      user-select: none;
+      overflow: hidden;
+      position: relative;
+    }
+    .card-avatar img {
+      width: 100%; height: 100%; object-fit: cover; object-position: top center;
+      display: block; filter: saturate(0.95) contrast(1.02);
+    }
+    .card-avatar .initials-fallback { display: none; }
+    .card-avatar.no-photo .initials-fallback { display: block; }
+    .card-name {
+      font-family: 'Teko', sans-serif; font-size: 30px; line-height: 0.95;
+      text-transform: uppercase; text-align: center; position: relative; z-index: 2;
+      margin-top: 6px; text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+      letter-spacing: 0.5px;
+      min-height: 54px; display: flex; align-items: center; justify-content: center;
+    }
+    .card-team {
+      text-align: center; font-size: 11px; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; color: rgba(255,255,255,0.82);
+      position: relative; z-index: 2; margin-bottom: 10px;
+    }
+    .card-stats {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px 6px;
+      position: relative; z-index: 2;
+      background: rgba(0,0,0,0.22); padding: 8px 6px;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .card-stat { text-align: center; }
+    .card-stat .sv {
+      font-family: 'Teko', sans-serif; font-size: 22px; line-height: 1; color: #fff;
+    }
+    .card-stat .sl {
+      font-size: 9px; letter-spacing: 1px; color: rgba(255,255,255,0.72);
+      font-weight: 700; margin-top: 2px;
+    }
+    .card-actions {
+      margin-top: 10px; display: flex; gap: 8px; position: relative; z-index: 2;
+    }
+    .card-mini-btn {
+      flex: 1; font-family: 'Teko', sans-serif; font-size: 16px; letter-spacing: 1px;
+      text-transform: uppercase; padding: 7px 6px 5px; cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.28); background: rgba(0,0,0,0.2);
+      color: #fff;
+    }
+    .card-mini-btn:hover { background: rgba(255,255,255,0.12); }
+    .card-mini-btn.sold { background: rgba(0,0,0,0.35); color: #ffd28a; }
+
+    /* Tier colors */
+    .tier-bronze { background: linear-gradient(170deg, #9a5e34 0%, #6b3a1d 45%, #4a2714 100%); }
+    .tier-silver { background: linear-gradient(170deg, #aeb9c7 0%, #7e8a98 45%, #566170 100%); }
+    .tier-gold { background: linear-gradient(170deg, #e6b84a 0%, #b07a12 45%, #7a4f07 100%); }
+    .tier-amethyst { background: linear-gradient(170deg, #a06aff 0%, #6c35c9 45%, #3f1a78 100%); }
+    .tier-diamond { background: linear-gradient(170deg, #54d7ff 0%, #1f8fb8 45%, #0f4f74 100%); }
+    .tier-pink { background: linear-gradient(170deg, #ff6fc3 0%, #d13086 45%, #7a124a 100%); }
+    .tier-galaxy { background: linear-gradient(170deg, #6ff2c8 0%, #2aa89a 35%, #3a3f9e 70%, #1a1640 100%); }
+    .tier-dark { background: linear-gradient(170deg, #6a2a9e 0%, #3a125c 35%, #160a24 100%); box-shadow: 0 16px 36px rgba(74,26,107,0.5), 0 0 0 1px rgba(180,100,255,0.35); }
+    .tier-100 { background: linear-gradient(170deg, #ff7ae6 0%, #b1258a 35%, #4a0d3d 100%); box-shadow: 0 16px 36px rgba(177,37,138,0.5), 0 0 0 1px rgba(255,130,230,0.4); }
+    .tier-invincible { background: linear-gradient(170deg, #7ffcff 0%, #00a7b8 35%, #0a2f4a 100%); box-shadow: 0 16px 36px rgba(0,167,184,0.45), 0 0 0 1px rgba(130,255,255,0.45); }
+    .tier-goat { background: linear-gradient(170deg, #ff7a5c 0%, #d61f2c 30%, #7a0d1a 65%, #1b0a0d 100%); box-shadow: 0 16px 36px rgba(214,31,44,0.45), 0 0 0 1px rgba(255,120,120,0.45); }
+
+    /* Collection */
+    .controls {
+      display: flex; gap: 12px; flex-wrap: wrap; align-items: center;
+      margin-bottom: 18px;
+    }
+    .search-input, .filter-select {
+      background: #161c28; color: #fff; border: 1px solid var(--line);
+      padding: 12px 14px; font-size: 14px; font-family: 'Barlow', sans-serif;
+      outline: none; min-width: 180px;
+    }
+    .search-input { min-width: 260px; }
+    .search-input:focus, .filter-select:focus { border-color: #5a6a8a; }
+    .search-input::placeholder { color: #6f7d96; }
+    .collection-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 220px));
+      gap: 20px; align-items: start;
+    }
+    .collection-empty {
+      padding: 50px 24px; text-align: center; color: var(--muted);
+      border: 1px dashed #2f3950; background: rgba(0,0,0,0.15);
+    }
+    .collection-empty .big {
+      font-family: 'Teko', sans-serif; font-size: 36px; color: #7b879d;
+      text-transform: uppercase; margin-bottom: 6px;
+    }
+
+    /* Lineup */
+    .lineup-layout {
+      display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; align-items: start;
+    }
+    .court-panel {
+      background: linear-gradient(180deg, #182033, #121724);
+      border: 1px solid var(--line); padding: 24px; position: relative; overflow: hidden;
+    }
+    .court-panel::before {
+      content: ''; position: absolute; bottom: 0; left: 10%; right: 10%; top: 20%;
+      border: 2px solid rgba(245,166,35,0.1); border-bottom: none; border-radius: 220px 220px 0 0;
+      pointer-events: none;
+    }
+    .court-panel::after {
+      content: ''; position: absolute; bottom: 18%; left: 50%; transform: translateX(-50%);
+      width: 160px; height: 160px; border: 2px solid rgba(245,166,35,0.08); border-radius: 50%;
+      pointer-events: none;
+    }
+    .lineup-slots {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+      position: relative; z-index: 1; min-height: 420px; align-content: end;
+    }
+    .slot {
+      background: rgba(10, 14, 22, 0.55); border: 1px solid #33405a;
+      min-height: 170px; padding: 14px; display: flex; flex-direction: column;
+      justify-content: center; align-items: center; text-align: center; gap: 6px;
+      cursor: pointer; transition: all 0.15s; position: relative;
+    }
+    .slot:hover { border-color: var(--accent); background: rgba(245,166,35,0.06); }
+    .slot.filled { justify-content: flex-start; align-items: stretch; text-align: left; cursor: default; }
+    .slot-pos {
+      font-family: 'Teko', sans-serif; font-size: 28px; color: var(--accent);
+      letter-spacing: 2px; line-height: 1;
+    }
+    .slot.empty-label { color: #7b879d; font-size: 13px; }
+    .slot-player { display: flex; gap: 12px; align-items: center; margin-top: 8px; }
+    .slot-ovr {
+      font-family: 'Teko', sans-serif; font-size: 42px; line-height: 0.85;
+      min-width: 48px;
+    }
+    .slot-name { font-family: 'Teko', sans-serif; font-size: 24px; line-height: 0.95; text-transform: uppercase; }
+    .slot-meta { font-size: 11px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; margin-top: 4px; }
+    .slot-remove {
+      position: absolute; top: 8px; right: 8px;
+      background: transparent; border: 1px solid #44506a; color: #9aa6bf;
+      width: 26px; height: 26px; cursor: pointer; font-size: 14px; line-height: 1;
+    }
+    .slot-remove:hover { color: #fff; border-color: #ff6b7a; background: rgba(255,92,107,0.15); }
+    .slot:nth-child(1) { grid-column: 1; }
+    .slot:nth-child(2) { grid-column: 2; }
+    .slot:nth-child(3) { grid-column: 3; }
+    .slot:nth-child(4) { grid-column: 1 / 2; margin-left: 18%; }
+    .slot:nth-child(5) { grid-column: 3 / 4; margin-right: 18%; }
+
+    .lineup-side {
+      background: var(--panel); border: 1px solid var(--line); padding: 20px;
+    }
+    .lineup-side h3 {
+      font-family: 'Teko', sans-serif; font-size: 30px; margin: 0 0 6px;
+      text-transform: uppercase;
+    }
+    .lineup-side p { color: var(--muted); font-size: 13px; margin: 0 0 16px; line-height: 1.5; }
+    .lineup-overall {
+      display: flex; align-items: center; gap: 16px; padding: 16px;
+      background: #111622; border: 1px solid var(--line); margin-bottom: 18px;
+    }
+    .lineup-overall .num {
+      font-family: 'Teko', sans-serif; font-size: 64px; line-height: 0.85; color: var(--accent);
+    }
+    .lineup-overall .lbl { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 2px; font-weight: 700; }
+    .lineup-overall .sub { font-size: 13px; color: #cfd8ea; margin-top: 4px; }
+    .bench-list { display: flex; flex-direction: column; gap: 8px; max-height: 420px; overflow: auto; padding-right: 4px; }
+    .bench-item {
+      display: flex; align-items: center; gap: 12px; padding: 10px 10px;
+      background: #151b28; border: 1px solid #273044; cursor: pointer;
+    }
+    .bench-item:hover { border-color: #4f5d7a; background: #1a2232; }
+    .bench-ovr {
+      font-family: 'Teko', sans-serif; font-size: 30px; line-height: 0.85; width: 42px;
+      text-align: center;
+    }
+    .bench-name { font-family: 'Teko', sans-serif; font-size: 22px; line-height: 1; text-transform: uppercase; }
+    .bench-meta { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-top: 3px; }
+    .bench-add { margin-left: auto; color: var(--accent); font-family: 'Teko', sans-serif; font-size: 18px; letter-spacing: 1px; }
+    .bench-empty { color: var(--muted); font-size: 13px; padding: 16px; text-align: center; border: 1px dashed #2f3950; }
+
+    /* Toast */
+    .toast-wrap {
+      position: fixed; bottom: 24px; right: 24px; display: flex; flex-direction: column; gap: 10px;
+      z-index: 1000; pointer-events: none;
+    }
+    .toast {
+      background: #1f2738; color: #fff; border: 1px solid #3f4d69;
+      border-left: 4px solid var(--accent);
+      padding: 14px 18px; font-size: 14px; min-width: 260px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+      animation: toastIn 0.2s ease, toastOut 0.2s ease 2.6s forwards;
+      pointer-events: auto;
+    }
+    .toast.good { border-left-color: var(--good); }
+    .toast.bad { border-left-color: var(--bad); }
+    @keyframes toastIn { from { transform: translateY(10px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    @keyframes toastOut { from { transform: translateY(0); opacity: 1; } to { transform: translateY(10px); opacity: 0; } }
+
+    /* Footer note */
+    .footnote {
+      margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line);
+      color: #72809a; font-size: 12px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+
+    /* Play Game */
+    .game-layout { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 22px; align-items: start; }
+    .scoreboard {
+      background: linear-gradient(180deg, #1a2030, #111620);
+      border: 1px solid var(--line); padding: 22px; margin-bottom: 18px;
+    }
+    .scoreboard-top {
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      margin-bottom: 18px; flex-wrap: wrap;
+    }
+    .score-team { display: flex; align-items: center; gap: 14px; min-width: 180px; }
+    .score-team.away { justify-content: flex-end; text-align: right; }
+    .score-badge {
+      width: 52px; height: 52px; border-radius: 8px; background: #0d111a;
+      border: 1px solid #364159; display:flex; align-items:center; justify-content:center;
+      font-family:'Teko',sans-serif; font-size:24px; color: var(--accent);
+    }
+    .score-name { font-family:'Teko',sans-serif; font-size:30px; line-height:0.95; text-transform:uppercase; }
+    .score-sub { font-size:11px; color:var(--muted); letter-spacing:1.5px; text-transform:uppercase; margin-top:4px; }
+    .score-center { text-align:center; min-width: 220px; }
+    .score-nums {
+      font-family:'Teko',sans-serif; font-size:72px; line-height:0.85; letter-spacing:2px;
+      display:flex; align-items:center; justify-content:center; gap:16px;
+    }
+    .score-nums .vs { font-size:28px; color:#6f7d96; letter-spacing:1px; }
+    .game-clock { font-family:'Teko',sans-serif; font-size:28px; color:var(--accent); line-height:1; margin-top:6px; }
+    .game-clock span { color:#cfd8ea; font-size:18px; letter-spacing:1px; margin-left:8px; }
+    .quarter-pills { display:flex; gap:8px; justify-content:center; margin-top:10px; }
+    .q-pill {
+      padding: 6px 10px; font-size:11px; font-weight:700; letter-spacing:1px;
+      border:1px solid #344055; color:#7f8ca3; background:#121824; text-transform:uppercase;
+    }
+    .q-pill.active { color:#1a1200; background:var(--accent); border-color:var(--accent); }
+    .q-pill.done { color:#d7deea; background:#24304a; border-color:#445274; }
+    .game-controls { display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; }
+    .game-controls .btn { padding:10px 18px 8px; font-size:18px; }
+    .game-note { margin-top:12px; color:var(--muted); font-size:12px; line-height:1.5; }
+    .play-panel {
+      background: var(--panel); border:1px solid var(--line); padding:18px;
+    }
+    .play-panel h3 {
+      font-family:'Teko',sans-serif; font-size:30px; margin:0 0 10px; text-transform:uppercase;
+    }
+    .play-panel p { color:var(--muted); font-size:13px; margin:0 0 14px; line-height:1.5; }
+    .team-compare { display:grid; grid-template-columns: 1fr 1fr; gap:16px; margin-bottom:18px; }
+    .team-box { background:#121722; border:1px solid #2a3448; padding:14px; }
+    .team-box h4 {
+      margin:0 0 10px; font-family:'Teko',sans-serif; font-size:24px; text-transform:uppercase;
+      display:flex; justify-content:space-between; align-items:center; gap:10px;
+    }
+    .team-box h4 .ovr { color:var(--accent); font-size:28px; }
+    .mini-player {
+      display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid #222a3a;
+    }
+    .mini-player:last-child { border-bottom:none; padding-bottom:0; }
+    .mini-face {
+      width:38px; height:38px; border-radius:50%; background:#263047; border:1px solid #44516d;
+      overflow:hidden; display:flex; align-items:center; justify-content:center;
+      font-family:'Teko',sans-serif; font-size:16px; color:#dce5f7; flex-shrink:0;
+    }
+    .mini-face img { width:100%; height:100%; object-fit:cover; object-position:top center; display:block; }
+    .mini-pos { font-family:'Teko',sans-serif; font-size:18px; color:var(--accent); width:28px; flex-shrink:0; }
+    .mini-name { font-size:13px; font-weight:600; color:#eef2f8; line-height:1.2; }
+    .mini-meta { font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:0.8px; margin-top:2px; }
+    .mini-ovr { margin-left:auto; font-family:'Teko',sans-serif; font-size:24px; color:#fff; }
+    .pbp-log {
+      background:#0f141d; border:1px solid #2a3448; padding:12px; height: 420px; overflow:auto;
+      font-size:13px; line-height:1.5;
+    }
+    .pbp-item { padding:8px 6px; border-bottom:1px solid #1e2635; display:flex; gap:10px; }
+    .pbp-item:last-child { border-bottom:none; }
+    .pbp-time { color:var(--accent); font-weight:700; min-width:74px; flex-shrink:0; font-variant-numeric: tabular-nums; }
+    .pbp-text { color:#d8e0ef; }
+    .pbp-item.score .pbp-text { color:#fff; }
+    .pbp-item.big .pbp-text { color:#ffd37a; font-weight:600; }
+    .pbp-item.end .pbp-text { color:#7df0a3; font-weight:700; }
+    .game-result {
+      margin-top:14px; padding:14px 16px; background:#121a14; border:1px solid #2f5a3d;
+      display:none;
+    }
+    .game-result.loss { background:#1a1214; border-color:#6a3038; }
+    .game-result .result-title { font-family:'Teko',sans-serif; font-size:34px; line-height:1; text-transform:uppercase; }
+    .game-result .result-sub { color:#cfd8ea; font-size:13px; margin-top:6px; }
+
+    /* Box score */
+    .box-grid { display:grid; grid-template-columns: 1fr 1fr; gap:18px; }
+    .box-team { background:#121722; border:1px solid #2a3448; padding:14px; overflow:auto; }
+    .box-team h4 { margin:0 0 10px; font-family:'Teko',sans-serif; font-size:26px; text-transform:uppercase; display:flex; justify-content:space-between; gap:10px; }
+    .box-team h4 .tag { color:var(--accent); }
+    .box-table { width:100%; border-collapse:collapse; font-size:12px; min-width: 520px; }
+    .box-table th, .box-table td { padding:8px 6px; border-bottom:1px solid #222a3a; text-align:right; white-space:nowrap; }
+    .box-table th { color:#9aa6bf; font-size:10px; letter-spacing:1px; text-transform:uppercase; font-weight:700; }
+    .box-table th:first-child, .box-table td:first-child { text-align:left; }
+    .box-table td.name-cell { font-weight:600; color:#eef2f8; }
+    .box-table td.name-cell .pos { color:var(--accent); font-family:'Teko',sans-serif; font-size:18px; margin-right:8px; display:inline-block; width:24px; }
+    .box-table tr.totals td { color:#fff; font-weight:700; border-top:1px solid #3a465f; border-bottom:none; background:#161d2b; }
+    .box-table .pct { color:#cfd8ea; }
+    @media (max-width: 1100px) { .box-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 1100px) {
+      .game-layout { grid-template-columns: 1fr; }
+      .team-compare { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 700px) {
+      .score-nums { font-size:56px; }
+      .score-team { min-width: 0; }
+      .score-center { min-width: 0; width:100%; order:-1; }
+      .scoreboard-top { justify-content:center; }
+    }
+
+    /* Responsive */
+    @media (max-width: 1200px) {
+      .packs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .lineup-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 800px) {
+      .brand .logo { font-size: 44px; }
+      .packs-grid { grid-template-columns: 1fr; }
+      .lineup-slots { grid-template-columns: 1fr 1fr; min-height: auto; }
+      .slot:nth-child(4), .slot:nth-child(5) { grid-column: auto; margin: 0; }
+      .collection-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); justify-content: center; }
+      .player-card { width: 100%; max-width: 260px; }
+      .reveal-cards { justify-content: center; }
+    }
+    @media (max-width: 520px) {
+      .app { padding: 16px 14px 40px; }
+      .nav button { padding: 10px 12px 8px; font-size: 20px; }
+      .stat-pill { min-width: 110px; padding: 10px 12px 8px; }
+      .stat-pill .value { font-size: 28px; }
+      .lineup-slots { grid-template-columns: 1fr; }
+      .search-input { min-width: 100%; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <div class="logo">MY<span>TEAM</span> HOOPS</div>
+        <div class="tag">Card Collection</div>
+      </div>
+      <div class="top-stats">
+        <div class="stat-pill">
+          <div class="label">MT Balance</div>
+          <div class="value"><span class="coin">M</span><span id="mtBalance">0</span></div>
+        </div>
+        <div class="stat-pill">
+          <div class="label">Collection</div>
+          <div class="value"><span id="collectionCount">0</span></div>
+        </div>
+        <div class="stat-pill">
+          <div class="label">Lineup OVR</div>
+          <div class="value"><span id="topOvr">0</span></div>
+        </div>
+      </div>
+    </header>
+
+    <nav class="nav">
+      <button class="active" data-view="packs">Pack Market</button>
+      <button data-view="collection">My Collection <span class="count" id="navCount">0</span></button>
+      <button data-view="lineup">My Lineup</button>
+      <button data-view="play">Play Game</button>
+    </nav>
+    <!-- PACKS VIEW -->
+    <section class="view active" id="view-packs">
+      <div class="section-head">
+        <div>
+          <h2>Pack <span>Market</span></h2>
+          <p>Rip packs, pull players, and build your dream squad. Open packs to reveal cards and add them to your collection.</p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-secondary" id="btnDaily">Claim Daily 1,500 MT</button>
+        </div>
+      </div>
+
+      <div class="packs-grid" id="packsGrid"></div>
+
+      <div class="reveal-stage">
+        <div class="stage-top">
+          <div>
+            <h3>Latest <span>Pulls</span></h3>
+            <p style="color:var(--muted); margin:6px 0 0; font-size:13px;">Your most recent pack opening. Quick sell cards you don't want for MT.</p>
+          </div>
+          <button class="btn btn-ghost" id="btnClearReveal">Clear Board</button>
+        </div>
+        <div class="reveal-cards" id="revealCards">
+          <div class="reveal-empty">
+            <div class="big">No Packs Opened Yet</div>
+            <p>Grab a pack from the market to reveal your first pull.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLLECTION VIEW -->
+    <section class="view" id="view-collection">
+      <div class="section-head">
+        <div>
+          <h2>My <span>Collection</span></h2>
+          <p>Every card you own lives here. Filter by tier, search by name, and quick sell duplicates for MT.</p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-ghost" id="btnSellDupes">Quick Sell Duplicates</button>
+        </div>
+      </div>
+
+      <div class="controls">
+        <input class="search-input" id="searchInput" type="text" placeholder="Search player or team..." />
+        <select class="filter-select" id="filterTier">
+          <option value="all">All Tiers</option>
+          <option value="GOAT">GOAT</option>
+          <option value="Invincible">Invincible</option>
+          <option value="100 OVR">100 OVR</option>
+          <option value="Dark Matter">Dark Matter</option>
+          <option value="Galaxy Opal">Galaxy Opal</option>
+          <option value="Pink Diamond">Pink Diamond</option>
+          <option value="Diamond">Diamond</option>
+          <option value="Amethyst">Amethyst</option>
+          <option value="Gold">Gold</option>
+          <option value="Silver">Silver</option>
+          <option value="Bronze">Bronze</option>
+        </select>
+        <select class="filter-select" id="sortBy">
+          <option value="ovr-desc">Sort: OVR High to Low</option>
+          <option value="ovr-asc">Sort: OVR Low to High</option>
+          <option value="newest">Sort: Newest</option>
+          <option value="name">Sort: Name</option>
+        </select>
+      </div>
+
+      <div class="collection-grid" id="collectionGrid"></div>
+      <div class="collection-empty" id="collectionEmpty" style="display:none;">
+        <div class="big">Your Collection is Empty</div>
+        <p>Open some packs to start collecting players.</p>
+      </div>
+    </section>
+
+    <!-- LINEUP VIEW -->
+    <section class="view" id="view-lineup">
+      <div class="section-head">
+        <div>
+          <h2>My <span>Lineup</span></h2>
+          <p>Build your starting five. Click a slot to assign a player from your collection, or pick from the list on the right.</p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-secondary" id="btnGoPlay">Play vs AI</button>
+          <button class="btn btn-ghost" id="btnClearLineup">Clear Lineup</button>
+        </div>
+      </div>
+
+      <div class="lineup-layout">
+        <div class="court-panel">
+          <div class="lineup-slots" id="lineupSlots">
+            <div class="slot" data-pos="PG"><div class="slot-pos">PG</div><div class="empty-label">Point Guard</div></div>
+            <div class="slot" data-pos="SG"><div class="slot-pos">SG</div><div class="empty-label">Shooting Guard</div></div>
+            <div class="slot" data-pos="SF"><div class="slot-pos">SF</div><div class="empty-label">Small Forward</div></div>
+            <div class="slot" data-pos="PF"><div class="slot-pos">PF</div><div class="empty-label">Power Forward</div></div>
+            <div class="slot" data-pos="C"><div class="slot-pos">C</div><div class="empty-label">Center</div></div>
+          </div>
+        </div>
+        <div class="lineup-side">
+          <h3>Lineup Rating</h3>
+          <p>Your overall is the average of your starting five. Fill every slot to maximize it.</p>
+          <div class="lineup-overall">
+            <div class="num" id="lineupOvr">0</div>
+            <div>
+              <div class="lbl">Overall</div>
+              <div class="sub" id="lineupSummary">No players assigned yet.</div>
+            </div>
+          </div>
+          <h3 style="font-size:26px; margin-bottom:10px;">Available Players</h3>
+          <p style="margin-bottom:12px;">Click a player to add them to the next open slot.</p>
+          <div class="bench-list" id="benchList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLAY VIEW -->
+    <section class="view" id="view-play">
+      <div class="section-head">
+        <div>
+          <h2>Play <span>Game</span></h2>
+          <p>Take your lineup against an AI squad. 4 quarters, 5 minutes each. Win games to earn MT.</p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-secondary" id="btnNewOpponent">New Opponent</button>
+        </div>
+      </div>
+
+      <div class="scoreboard">
+        <div class="scoreboard-top">
+          <div class="score-team home">
+            <div class="score-badge">YOU</div>
+            <div>
+              <div class="score-name" id="homeName">My Squad</div>
+              <div class="score-sub" id="homeSub">OVR 0</div>
+            </div>
+          </div>
+          <div class="score-center">
+            <div class="score-nums">
+              <span id="homeScore">0</span>
+              <span class="vs">VS</span>
+              <span id="awayScore">0</span>
+            </div>
+            <div class="game-clock"><span id="clockTime">5:00</span><span id="quarterLabel">Q1</span></div>
+            <div class="quarter-pills" id="quarterPills">
+              <div class="q-pill active" data-q="1">Q1</div>
+              <div class="q-pill" data-q="2">Q2</div>
+              <div class="q-pill" data-q="3">Q3</div>
+              <div class="q-pill" data-q="4">Q4</div>
+            </div>
+          </div>
+          <div class="score-team away">
+            <div>
+              <div class="score-name" id="awayName">CPU Squad</div>
+              <div class="score-sub" id="awaySub">OVR 0</div>
+            </div>
+            <div class="score-badge">CPU</div>
+          </div>
+        </div>
+        <div class="game-controls">
+          <button class="btn btn-primary" id="btnStartGame">Start Game</button>
+          <button class="btn btn-secondary" id="btnSimQuarter">Sim Quarter</button>
+          <button class="btn btn-ghost" id="btnSimGame">Sim to End</button>
+        </div>
+        <div class="game-note" id="gameNote">Tip: set your full 5-player lineup first for the best chance to win. Each quarter is 5:00 (simulated play-by-play).</div>
+        <div class="game-result" id="gameResult">
+          <div class="result-title" id="resultTitle"></div>
+          <div class="result-sub" id="resultSub"></div>
+        </div>
+      </div>
+
+      <div class="game-layout">
+        <div class="play-panel">
+          <h3>Matchup</h3>
+          <p>Your starting five vs the AI team. The higher-rated team has an edge, but upsets happen.</p>
+          <div class="team-compare">
+            <div class="team-box">
+              <h4><span>Your Lineup</span><span class="ovr" id="homeOvrBox">0</span></h4>
+              <div id="homeLineupList"></div>
+            </div>
+            <div class="team-box">
+              <h4><span id="awayTeamLabel">AI Lineup</span><span class="ovr" id="awayOvrBox">0</span></h4>
+              <div id="awayLineupList"></div>
+            </div>
+          </div>
+        </div>
+        <div class="play-panel">
+          <h3>Play-by-Play</h3>
+          <p>Live game feed from the simulation.</p>
+          <div class="pbp-log" id="pbpLog">
+            <div class="pbp-item"><div class="pbp-time">Pregame</div><div class="pbp-text">Set your lineup and press Start Game.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="play-panel" id="boxScorePanel" style="margin-top:22px; display:none;">
+        <h3>Box <span style="color:var(--accent);">Score</span></h3>
+        <p>Player stats for the game. Shooting percentages are shown for field goals, 3-pointers, and free throws.</p>
+        <div id="boxScoreContent"></div>
+      </div>
+    </section>
+
+    <div class="footnote">
+      <div>MYTEAM HOOPS is a fan-made card collection demo. Not affiliated with 2K or the NBA.</div>
+      <div>Progress saves automatically in your browser.</div>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap"></div>
+  <script>
+  // -----------------------------
+  // DATA
+  // -----------------------------
+  const TIERS = {
+    "Bronze":       { color: "#a86b3a", class: "tier-bronze",   min: 68, max: 73, value: 50 },
+    "Silver":       { color: "#b9c3cf", class: "tier-silver",   min: 74, max: 79, value: 100 },
+    "Gold":         { color: "#f2c14e", class: "tier-gold",     min: 80, max: 84, value: 250 },
+    "Amethyst":     { color: "#a56bff", class: "tier-amethyst", min: 85, max: 89, value: 600 },
+    "Diamond":      { color: "#4fd3ff", class: "tier-diamond",  min: 90, max: 93, value: 1200 },
+    "Pink Diamond": { color: "#ff5fb8", class: "tier-pink",     min: 94, max: 96, value: 3000 },
+    "Galaxy Opal":  { color: "#7df9d6", class: "tier-galaxy",   min: 97, max: 98, value: 7500 },
+    "Dark Matter":  { color: "#8a4bff", class: "tier-dark",     min: 99, max: 99, value: 15000 },
+    "100 OVR":      { color: "#ff4fd8", class: "tier-100",      min: 100, max: 100, value: 30000 },
+    "Invincible":   { color: "#00f5ff", class: "tier-invincible", min: 101, max: 101, value: 60000 },
+    "GOAT":         { color: "#ff2d2d", class: "tier-goat",     min: 102, max: 102, value: 120000 }
+  };
+  const TIER_ORDER = ["GOAT","Invincible","100 OVR","Dark Matter","Galaxy Opal","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze"];
+
+  // Player headshots (Basketball-Reference). Used for card art.
+  const PLAYER_PHOTOS = {
+    "LeBron James": "https://www.basketball-reference.com/req/202106291/images/headshots/jamesle01.jpg",
+    "Michael Jordan": "https://www.basketball-reference.com/req/202106291/images/headshots/jordami01.jpg",
+    "Kobe Bryant": "https://www.basketball-reference.com/req/202106291/images/headshots/bryanko01.jpg",
+    "Stephen Curry": "https://www.basketball-reference.com/req/202106291/images/headshots/curryst01.jpg",
+    "Kareem Abdul-Jabbar": "https://www.basketball-reference.com/req/202106291/images/headshots/abdulka01.jpg",
+    "Shaquille O'Neal": "https://www.basketball-reference.com/req/202106291/images/headshots/onealsh01.jpg",
+    "Kevin Durant": "https://www.basketball-reference.com/req/202106291/images/headshots/duranke01.jpg",
+    "Giannis Antetokounmpo": "https://www.basketball-reference.com/req/202106291/images/headshots/antetgi01.jpg",
+    "Magic Johnson": "https://www.basketball-reference.com/req/202106291/images/headshots/johnsma02.jpg",
+    "Larry Bird": "https://www.basketball-reference.com/req/202106291/images/headshots/birdla01.jpg",
+    "Hakeem Olajuwon": "https://www.basketball-reference.com/req/202106291/images/headshots/olajuha01.jpg",
+    "Tim Duncan": "https://www.basketball-reference.com/req/202106291/images/headshots/duncati01.jpg",
+    "Nikola Jokic": "https://www.basketball-reference.com/req/202106291/images/headshots/jokicni01.jpg",
+    "Luka Doncic": "https://www.basketball-reference.com/req/202106291/images/headshots/doncilu01.jpg",
+    "Jayson Tatum": "https://www.basketball-reference.com/req/202106291/images/headshots/tatumja01.jpg",
+    "Joel Embiid": "https://www.basketball-reference.com/req/202106291/images/headshots/embiijo01.jpg",
+    "Anthony Edwards": "https://www.basketball-reference.com/req/202106291/images/headshots/edwaran01.jpg",
+    "Kawhi Leonard": "https://www.basketball-reference.com/req/202106291/images/headshots/leonaka01.jpg",
+    "Dwyane Wade": "https://www.basketball-reference.com/req/202106291/images/headshots/wadedw01.jpg",
+    "Allen Iverson": "https://www.basketball-reference.com/req/202106291/images/headshots/iversal01.jpg",
+    "Shai Gilgeous-Alexander": "https://www.basketball-reference.com/req/202106291/images/headshots/gilgesh01.jpg",
+    "Donovan Mitchell": "https://www.basketball-reference.com/req/202106291/images/headshots/mitchdo01.jpg",
+    "Anthony Davis": "https://www.basketball-reference.com/req/202106291/images/headshots/davisan02.jpg",
+    "Devin Booker": "https://www.basketball-reference.com/req/202106291/images/headshots/bookede01.jpg",
+    "Jaylen Brown": "https://www.basketball-reference.com/req/202106291/images/headshots/brownja02.jpg",
+    "Tyrese Haliburton": "https://www.basketball-reference.com/req/202106291/images/headshots/halibty01.jpg",
+    "Damian Lillard": "https://www.basketball-reference.com/req/202106291/images/headshots/lillada01.jpg",
+    "Paul George": "https://www.basketball-reference.com/req/202106291/images/headshots/georgpa01.jpg",
+    "Jimmy Butler": "https://www.basketball-reference.com/req/202106291/images/headshots/butleji01.jpg",
+    "Bam Adebayo": "https://www.basketball-reference.com/req/202106291/images/headshots/adebaba01.jpg",
+    "De'Aaron Fox": "https://www.basketball-reference.com/req/202106291/images/headshots/foxde01.jpg",
+    "Karl-Anthony Towns": "https://www.basketball-reference.com/req/202106291/images/headshots/townska01.jpg",
+    "Jalen Brunson": "https://www.basketball-reference.com/req/202106291/images/headshots/brunsja01.jpg",
+    "Trae Young": "https://www.basketball-reference.com/req/202106291/images/headshots/youngtr01.jpg",
+    "Ja Morant": "https://www.basketball-reference.com/req/202106291/images/headshots/moranja01.jpg",
+    "LaMelo Ball": "https://www.basketball-reference.com/req/202106291/images/headshots/ballla01.jpg",
+    "Zion Williamson": "https://www.basketball-reference.com/req/202106291/images/headshots/willizi01.jpg",
+    "Paolo Banchero": "https://www.basketball-reference.com/req/202106291/images/headshots/banchpa01.jpg",
+    "Chet Holmgren": "https://www.basketball-reference.com/req/202106291/images/headshots/holmgch01.jpg",
+    "Domantas Sabonis": "https://www.basketball-reference.com/req/202106291/images/headshots/sabondo01.jpg",
+    "Jamal Murray": "https://www.basketball-reference.com/req/202106291/images/headshots/murraja01.jpg",
+    "Desmond Bane": "https://www.basketball-reference.com/req/202106291/images/headshots/banede01.jpg",
+    "Tyler Herro": "https://www.basketball-reference.com/req/202106291/images/headshots/herroty01.jpg",
+    "Mikal Bridges": "https://www.basketball-reference.com/req/202106291/images/headshots/bridgmi01.jpg",
+    "Franz Wagner": "https://www.basketball-reference.com/req/202106291/images/headshots/wagnefr01.jpg",
+    "Jaren Jackson Jr.": "https://www.basketball-reference.com/req/202106291/images/headshots/jacksja02.jpg",
+    "Rudy Gobert": "https://www.basketball-reference.com/req/202106291/images/headshots/goberru01.jpg",
+    "DeMar DeRozan": "https://www.basketball-reference.com/req/202106291/images/headshots/derozde01.jpg",
+    "CJ McCollum": "https://www.basketball-reference.com/req/202106291/images/headshots/mccolcj01.jpg",
+    "Jrue Holiday": "https://www.basketball-reference.com/req/202106291/images/headshots/holidjr01.jpg",
+    "Kristaps Porzingis": "https://www.basketball-reference.com/req/202106291/images/headshots/porzikr01.jpg",
+    "Draymond Green": "https://www.basketball-reference.com/req/202106291/images/headshots/greendr01.jpg",
+    "Klay Thompson": "https://www.basketball-reference.com/req/202106291/images/headshots/thompkl01.jpg",
+    "Jarrett Allen": "https://www.basketball-reference.com/req/202106291/images/headshots/allenja01.jpg",
+    "OG Anunoby": "https://www.basketball-reference.com/req/202106291/images/headshots/anunoog01.jpg",
+    "Marcus Smart": "https://www.basketball-reference.com/req/202106291/images/headshots/smartma01.jpg",
+    "Herbert Jones": "https://www.basketball-reference.com/req/202106291/images/headshots/joneshe01.jpg",
+    "Brook Lopez": "https://www.basketball-reference.com/req/202106291/images/headshots/lopezbr01.jpg",
+    "Anfernee Simons": "https://www.basketball-reference.com/req/202106291/images/headshots/simonan01.jpg",
+    "Jonas Valanciunas": "https://www.basketball-reference.com/req/202106291/images/headshots/valanjo01.jpg",
+    "Bobby Portis": "https://www.basketball-reference.com/req/202106291/images/headshots/portibo01.jpg",
+    "Austin Reaves": "https://www.basketball-reference.com/req/202106291/images/headshots/reaveau01.jpg",
+    "Derrick White": "https://www.basketball-reference.com/req/202106291/images/headshots/whitede01.jpg",
+    "Malik Monk": "https://www.basketball-reference.com/req/202106291/images/headshots/monkma01.jpg",
+    "Caris LeVert": "https://www.basketball-reference.com/req/202106291/images/headshots/leverca01.jpg",
+    "Naz Reid": "https://www.basketball-reference.com/req/202106291/images/headshots/reidna01.jpg",
+    "Payton Pritchard": "https://www.basketball-reference.com/req/202106291/images/headshots/pritcpa01.jpg",
+    "Josh Hart": "https://www.basketball-reference.com/req/202106291/images/headshots/hartjo01.jpg",
+    "Donte DiVincenzo": "https://www.basketball-reference.com/req/202106291/images/headshots/divindo01.jpg",
+    "Kevon Looney": "https://www.basketball-reference.com/req/202106291/images/headshots/looneke01.jpg",
+    "Kyle Anderson": "https://www.basketball-reference.com/req/202106291/images/headshots/anderky01.jpg",
+    "Grayson Allen": "https://www.basketball-reference.com/req/202106291/images/headshots/allengr01.jpg",
+    "Al Horford": "https://www.basketball-reference.com/req/202106291/images/headshots/horfoal01.jpg",
+    "Jalen Wilson": "https://www.basketball-reference.com/req/202106291/images/headshots/wilsoja03.jpg",
+    "Gary Payton II": "https://www.basketball-reference.com/req/202106291/images/headshots/paytoga02.jpg",
+    "Jose Alvarado": "https://www.basketball-reference.com/req/202106291/images/headshots/alvarjo01.jpg",
+    "Max Strus": "https://www.basketball-reference.com/req/202106291/images/headshots/strusma01.jpg",
+    "Pat Connaughton": "https://www.basketball-reference.com/req/202106291/images/headshots/connapa01.jpg",
+    "Luke Kornet": "https://www.basketball-reference.com/req/202106291/images/headshots/kornelu01.jpg",
+    "Drew Eubanks": "https://www.basketball-reference.com/req/202106291/images/headshots/eubandr01.jpg",
+    "Trey Lyles": "https://www.basketball-reference.com/req/202106291/images/headshots/lylestr01.jpg",
+    "Jevon Carter": "https://www.basketball-reference.com/req/202106291/images/headshots/carteje01.jpg",
+    "Torrey Craig": "https://www.basketball-reference.com/req/202106291/images/headshots/craigto01.jpg",
+    "Thanasis Antetokounmpo": "https://www.basketball-reference.com/req/202106291/images/headshots/antetth01.jpg",
+    "Gabe Vincent": "https://www.basketball-reference.com/req/202106291/images/headshots/vincega01.jpg"
+  };
+
+  function playerPhoto(name) { return PLAYER_PHOTOS[name] || ""; }
+
+  // Player pool: [name, team, pos, tier, ovr]
+  const PLAYER_POOL = [
+    // GOAT
+    ["Michael Jordan", "CHI", "SG", "GOAT", 102],
+    ["LeBron James", "LAL", "SF", "GOAT", 102],
+    ["Kobe Bryant", "LAL", "SG", "GOAT", 102],
+    ["Stephen Curry", "GSW", "PG", "GOAT", 102],
+    ["Kareem Abdul-Jabbar", "LAL", "C", "GOAT", 102],
+    ["Shaquille O'Neal", "LAL", "C", "GOAT", 102],
+    ["Magic Johnson", "LAL", "PG", "GOAT", 102],
+    ["Larry Bird", "BOS", "SF", "GOAT", 102],
+    ["Tim Duncan", "SAS", "PF", "GOAT", 102],
+    ["Kevin Durant", "PHX", "SF", "GOAT", 102],
+    // Invincible
+    ["Michael Jordan", "CHI", "SG", "Invincible", 101],
+    ["LeBron James", "LAL", "SF", "Invincible", 101],
+    ["Kobe Bryant", "LAL", "SG", "Invincible", 101],
+    ["Stephen Curry", "GSW", "PG", "Invincible", 101],
+    ["Kareem Abdul-Jabbar", "LAL", "C", "Invincible", 101],
+    ["Shaquille O'Neal", "LAL", "C", "Invincible", 101],
+    ["Magic Johnson", "LAL", "PG", "Invincible", 101],
+    ["Larry Bird", "BOS", "SF", "Invincible", 101],
+    ["Tim Duncan", "SAS", "PF", "Invincible", 101],
+    ["Giannis Antetokounmpo", "MIL", "PF", "Invincible", 101],
+    // 100 OVR
+    ["Michael Jordan", "CHI", "SG", "100 OVR", 100],
+    ["LeBron James", "LAL", "SF", "100 OVR", 100],
+    ["Kobe Bryant", "LAL", "SG", "100 OVR", 100],
+    ["Stephen Curry", "GSW", "PG", "100 OVR", 100],
+    ["Kareem Abdul-Jabbar", "LAL", "C", "100 OVR", 100],
+    ["Shaquille O'Neal", "LAL", "C", "100 OVR", 100],
+    ["Kevin Durant", "PHX", "SF", "100 OVR", 100],
+    ["Giannis Antetokounmpo", "MIL", "PF", "100 OVR", 100],
+    ["Nikola Jokic", "DEN", "C", "100 OVR", 100],
+    ["Luka Doncic", "DAL", "PG", "100 OVR", 100],
+    // Dark Matter
+    ["LeBron James", "LAL", "SF", "Dark Matter", 99],
+    ["Michael Jordan", "CHI", "SG", "Dark Matter", 99],
+    ["Kobe Bryant", "LAL", "SG", "Dark Matter", 99],
+    ["Stephen Curry", "GSW", "PG", "Dark Matter", 99],
+    ["Kareem Abdul-Jabbar", "LAL", "C", "Dark Matter", 99],
+    // Galaxy Opal
+    ["Shaquille O'Neal", "LAL", "C", "Galaxy Opal", 98],
+    ["Kevin Durant", "PHX", "SF", "Galaxy Opal", 98],
+    ["Giannis Antetokounmpo", "MIL", "PF", "Galaxy Opal", 98],
+    ["Magic Johnson", "LAL", "PG", "Galaxy Opal", 97],
+    ["Larry Bird", "BOS", "SF", "Galaxy Opal", 97],
+    ["Hakeem Olajuwon", "HOU", "C", "Galaxy Opal", 97],
+    ["Tim Duncan", "SAS", "PF", "Galaxy Opal", 97],
+    // Pink Diamond
+    ["Nikola Jokic", "DEN", "C", "Pink Diamond", 96],
+    ["Luka Doncic", "DAL", "PG", "Pink Diamond", 96],
+    ["Jayson Tatum", "BOS", "SF", "Pink Diamond", 95],
+    ["Joel Embiid", "PHI", "C", "Pink Diamond", 95],
+    ["Anthony Edwards", "MIN", "SG", "Pink Diamond", 95],
+    ["Kawhi Leonard", "LAC", "SF", "Pink Diamond", 94],
+    ["Dwyane Wade", "MIA", "SG", "Pink Diamond", 94],
+    ["Allen Iverson", "PHI", "PG", "Pink Diamond", 94],
+    // Diamond
+    ["Shai Gilgeous-Alexander", "OKC", "PG", "Diamond", 93],
+    ["Donovan Mitchell", "CLE", "SG", "Diamond", 93],
+    ["Anthony Davis", "LAL", "PF", "Diamond", 92],
+    ["Devin Booker", "PHX", "SG", "Diamond", 92],
+    ["Jaylen Brown", "BOS", "SG", "Diamond", 92],
+    ["Tyrese Haliburton", "IND", "PG", "Diamond", 91],
+    ["Damian Lillard", "MIL", "PG", "Diamond", 91],
+    ["Paul George", "PHI", "SF", "Diamond", 91],
+    ["Jimmy Butler", "MIA", "SF", "Diamond", 90],
+    ["Bam Adebayo", "MIA", "C", "Diamond", 90],
+    ["De'Aaron Fox", "SAC", "PG", "Diamond", 90],
+    ["Karl-Anthony Towns", "NYK", "C", "Diamond", 90],
+    // Amethyst
+    ["Jalen Brunson", "NYK", "PG", "Amethyst", 89],
+    ["Trae Young", "ATL", "PG", "Amethyst", 89],
+    ["Ja Morant", "MEM", "PG", "Amethyst", 88],
+    ["LaMelo Ball", "CHA", "PG", "Amethyst", 88],
+    ["Zion Williamson", "NOP", "PF", "Amethyst", 88],
+    ["Paolo Banchero", "ORL", "PF", "Amethyst", 87],
+    ["Chet Holmgren", "OKC", "C", "Amethyst", 87],
+    ["Domantas Sabonis", "SAC", "C", "Amethyst", 87],
+    ["Jamal Murray", "DEN", "PG", "Amethyst", 86],
+    ["Desmond Bane", "MEM", "SG", "Amethyst", 86],
+    ["Tyler Herro", "MIA", "SG", "Amethyst", 86],
+    ["Mikal Bridges", "NYK", "SF", "Amethyst", 85],
+    ["Franz Wagner", "ORL", "SF", "Amethyst", 85],
+    ["Jaren Jackson Jr.", "MEM", "PF", "Amethyst", 85],
+    ["Rudy Gobert", "MIN", "C", "Amethyst", 85],
+    // Gold
+    ["DeMar DeRozan", "SAC", "SF", "Gold", 84],
+    ["CJ McCollum", "NOP", "SG", "Gold", 84],
+    ["Jrue Holiday", "BOS", "PG", "Gold", 83],
+    ["Kristaps Porzingis", "BOS", "C", "Gold", 83],
+    ["Draymond Green", "GSW", "PF", "Gold", 83],
+    ["Klay Thompson", "DAL", "SG", "Gold", 82],
+    ["Jarrett Allen", "CLE", "C", "Gold", 82],
+    ["OG Anunoby", "NYK", "SF", "Gold", 82],
+    ["Marcus Smart", "MEM", "PG", "Gold", 81],
+    ["Herbert Jones", "NOP", "SF", "Gold", 81],
+    ["Brook Lopez", "MIL", "C", "Gold", 81],
+    ["Anfernee Simons", "POR", "SG", "Gold", 80],
+    ["Jonas Valanciunas", "WAS", "C", "Gold", 80],
+    ["Bobby Portis", "MIL", "PF", "Gold", 80],
+    // Silver
+    ["Austin Reaves", "LAL", "SG", "Silver", 79],
+    ["Derrick White", "BOS", "SG", "Silver", 79],
+    ["Malik Monk", "SAC", "SG", "Silver", 78],
+    ["Caris LeVert", "CLE", "SF", "Silver", 78],
+    ["Naz Reid", "MIN", "C", "Silver", 77],
+    ["Payton Pritchard", "BOS", "PG", "Silver", 77],
+    ["Josh Hart", "NYK", "SF", "Silver", 76],
+    ["Donte DiVincenzo", "MIN", "SG", "Silver", 76],
+    ["Kevon Looney", "GSW", "C", "Silver", 75],
+    ["Kyle Anderson", "MIA", "PF", "Silver", 75],
+    ["Grayson Allen", "PHX", "SG", "Silver", 74],
+    ["Al Horford", "BOS", "C", "Silver", 74],
+    // Bronze
+    ["Jalen Wilson", "BKN", "SF", "Bronze", 73],
+    ["Gary Payton II", "GSW", "SG", "Bronze", 73],
+    ["Jose Alvarado", "NOP", "PG", "Bronze", 72],
+    ["Max Strus", "CLE", "SF", "Bronze", 72],
+    ["Pat Connaughton", "MIL", "SG", "Bronze", 71],
+    ["Luke Kornet", "BOS", "C", "Bronze", 71],
+    ["Drew Eubanks", "UTA", "C", "Bronze", 70],
+    ["Trey Lyles", "SAC", "PF", "Bronze", 70],
+    ["Jevon Carter", "CHI", "PG", "Bronze", 69],
+    ["Torrey Craig", "CHI", "SF", "Bronze", 69],
+    ["Thanasis Antetokounmpo", "MIL", "PF", "Bronze", 68],
+    ["Gabe Vincent", "LAL", "PG", "Bronze", 68]
+  ];
+
+  const PACKS = [
+    {
+      id: "welcome_starter",
+      name: "Starter Pack",
+      tier: "Guaranteed Legends",
+      color: "#f5a623",
+      artBg: "linear-gradient(160deg, #ffcf66, #c96a10)",
+      price: 0,
+      cards: 3,
+      desc: "A free starter pack with guaranteed legends: 96 OVR Stephen Curry, 90 OVR LeBron James, and 88 OVR Kobe Bryant. Claim once.",
+      odds: { "Stephen Curry": "96 OVR", "LeBron James": "90 OVR", "Kobe Bryant": "88 OVR" },
+      fixedCards: [
+        { name: "Stephen Curry", team: "GSW", pos: "PG", tier: "Pink Diamond", ovr: 96 },
+        { name: "LeBron James", team: "LAL", pos: "SF", tier: "Diamond", ovr: 90 },
+        { name: "Kobe Bryant", team: "LAL", pos: "SG", tier: "Amethyst", ovr: 88 }
+      ],
+      oneTime: true
+    },
+    {
+      id: "starter",
+      name: "Basic Pack",
+      tier: "Bronze & Up",
+      color: "#9aa6bf",
+      artBg: "linear-gradient(160deg, #7a8699, #3f4858)",
+      price: 750,
+      cards: 3,
+      desc: "A budget pack to get your collection going. Great for filling out your lineup.",
+      odds: { "Gold+": "5%", "Silver": "25%", "Bronze": "70%" },
+      weights: { "Bronze": 70, "Silver": 25, "Gold": 5 }
+    },
+    {
+      id: "allstar",
+      name: "All-Star Pack",
+      tier: "Silver & Up",
+      color: "#f2c14e",
+      artBg: "linear-gradient(160deg, #f0c45a, #9a5a10)",
+      price: 2500,
+      cards: 5,
+      desc: "A solid pack with a shot at Amethyst and Diamond players for your rotation.",
+      odds: { "Diamond+": "3%", "Amethyst": "12%", "Gold": "45%", "Silver": "40%" },
+      weights: { "Silver": 40, "Gold": 45, "Amethyst": 12, "Diamond": 3 }
+    },
+    {
+      id: "premium",
+      name: "Premium Pack",
+      tier: "Gold & Up",
+      color: "#a56bff",
+      artBg: "linear-gradient(160deg, #b07aff, #4a1f8a)",
+      price: 7500,
+      cards: 5,
+      desc: "Chase elite pulls. Guaranteed Gold or better with real Pink Diamond potential.",
+      odds: { "Pink Diamond+": "2%", "Diamond": "10%", "Amethyst": "28%", "Gold": "60%" },
+      weights: { "Gold": 60, "Amethyst": 28, "Diamond": 10, "Pink Diamond": 2 }
+    },
+    {
+      id: "legend",
+      name: "Legend Pack",
+      tier: "Diamond & Up",
+      color: "#7df9d6",
+      artBg: "linear-gradient(160deg, #7df9d6, #2d7fa8 45%, #3a1f6b)",
+      price: 15000,
+      cards: 5,
+      desc: "The big one. Diamond or better guaranteed with a chance at Galaxy Opal and Dark Matter legends.",
+      odds: { "Dark Matter": "1%", "Galaxy Opal": "4%", "Pink Diamond": "15%", "Diamond": "80%" },
+      weights: { "Diamond": 80, "Pink Diamond": 15, "Galaxy Opal": 4, "Dark Matter": 1 }
+    }
+  ];
+  // -----------------------------
+  // STATE
+  // -----------------------------
+  const STORAGE_KEY = "myteam_hoops_v1";
+  let state = {
+    mt: 10000,
+    collection: [], // { uid, name, team, pos, tier, ovr }
+    lineup: { PG: null, SG: null, SF: null, PF: null, C: null }, // stores uid
+    lastDaily: null,
+    nextId: 1,
+    claimedPacks: {},
+    record: { wins: 0, losses: 0, ties: 0 },
+    aiRecords: {} // teamName -> {wins,losses,ties}
+  };
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      const saved = JSON.parse(raw);
+      if (saved && typeof saved === 'object') {
+        state = { ...state, ...saved };
+        // basic sanity
+        if (!state.lineup) state.lineup = { PG: null, SG: null, SF: null, PF: null, C: null };
+        if (!Array.isArray(state.collection)) state.collection = [];
+        if (typeof state.mt !== 'number') state.mt = 10000;
+        if (typeof state.nextId !== 'number') state.nextId = 1;
+        if (!state.claimedPacks || typeof state.claimedPacks !== 'object') state.claimedPacks = {};
+        if (!state.record || typeof state.record !== 'object') state.record = { wins: 0, losses: 0, ties: 0 };
+        if (typeof state.record.wins !== 'number') state.record.wins = 0;
+        if (typeof state.record.losses !== 'number') state.record.losses = 0;
+        if (typeof state.record.ties !== 'number') state.record.ties = 0;
+        if (!state.aiRecords || typeof state.aiRecords !== 'object') state.aiRecords = {};
+      }
+    } catch (e) {
+      console.warn("Failed to load save:", e);
+    }
+  }
+
+  function saveState() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }
+
+  function uid() { return "c_" + (state.nextId++) + "_" + Math.random().toString(36).slice(2, 7); }
+
+  function fmt(n) { return Number(n).toLocaleString(); }
+
+  // -----------------------------
+  // UTIL
+  // -----------------------------
+  function pickWeighted(weights) {
+    const entries = Object.entries(weights);
+    const total = entries.reduce((s, [, w]) => s + w, 0);
+    let r = Math.random() * total;
+    for (const [tier, w] of entries) {
+      r -= w;
+      if (r <= 0) return tier;
+    }
+    return entries[entries.length - 1][0];
+  }
+
+  function playersByTier(tier) {
+    return PLAYER_POOL.filter(p => p[3] === tier);
+  }
+
+  function rollCard(pack) {
+    const tier = pickWeighted(pack.weights);
+    const pool = playersByTier(tier);
+    const base = pool[Math.floor(Math.random() * pool.length)];
+    // slight OVR variance within tier bounds for non-fixed special tiers
+    const t = TIERS[tier];
+    let ovr = base[4];
+    // keep fixed special tiers stable
+    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT"];
+    if (!fixedTiers.includes(tier)) {
+      const wiggle = Math.floor(Math.random() * 3) - 1; // -1,0,1
+      ovr = Math.min(t.max, Math.max(t.min, base[4] + wiggle));
+    } else {
+      ovr = t.max;
+    }
+    return {
+      uid: uid(),
+      name: base[0],
+      team: base[1],
+      pos: base[2],
+      tier: tier,
+      ovr: ovr
+    };
+  }
+
+  function cardValue(card) {
+    return TIERS[card.tier] ? TIERS[card.tier].value : 50;
+  }
+
+  function tierIndex(tier) { return TIER_ORDER.indexOf(tier); }
+
+  function initials(name) {
+    return name.split(/\s+/).filter(Boolean).slice(0,2).map(w => w[0]).join('').toUpperCase();
+  }
+
+  function esc(s) {
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function toast(msg, type) {
+    const wrap = document.getElementById('toastWrap');
+    const el = document.createElement('div');
+    el.className = 'toast ' + (type || '');
+    el.textContent = msg;
+    wrap.appendChild(el);
+    setTimeout(() => el.remove(), 2800);
+  }
+
+  // -----------------------------
+  // RENDER: TOP
+  // -----------------------------
+  function renderTop() {
+    document.getElementById('mtBalance').textContent = fmt(state.mt);
+    document.getElementById('collectionCount').textContent = fmt(state.collection.length);
+    document.getElementById('navCount').textContent = state.collection.length;
+    const ovr = calcLineupOvr();
+    document.getElementById('topOvr').textContent = ovr > 0 ? ovr : '—';
+    document.getElementById('lineupOvr').textContent = ovr > 0 ? ovr : '—';
+  }
+
+  function calcLineupOvr() {
+    const slots = ["PG","SG","SF","PF","C"];
+    const cards = slots.map(p => state.collection.find(c => c.uid === state.lineup[p])).filter(Boolean);
+    if (cards.length === 0) return 0;
+    return Math.round(cards.reduce((s,c) => s + c.ovr, 0) / cards.length);
+  }
+  // -----------------------------
+  // RENDER: PACKS
+  // -----------------------------
+  function renderPacks() {
+    const grid = document.getElementById('packsGrid');
+    grid.innerHTML = PACKS.map(p => {
+      const odds = Object.entries(p.odds).map(([k,v]) => `<span>${k}</span> ${v}`).join(' &nbsp;·&nbsp; ');
+      const claimed = !!(p.oneTime && state.claimedPacks && state.claimedPacks[p.id]);
+      const priceLabel = p.price === 0 ? `<span style="color:var(--accent2);">FREE</span>` : `<span class="coin">M</span>${fmt(p.price)} <small>MT</small>`;
+      const btnLabel = claimed ? 'Claimed' : (p.price === 0 ? 'Claim Pack' : 'Open Pack');
+      const disabled = claimed ? 'disabled' : '';
+      return `
+        <div class="pack-card" style="${claimed ? 'opacity:0.72;' : ''}">
+          <div class="glow" style="background:${p.color};"></div>
+          <div class="pack-tier"><span class="dot" style="background:${p.color}; box-shadow:0 0 10px ${p.color};"></span>${esc(p.tier)}</div>
+          <div class="pack-visual">
+            <div class="pack-art" style="background:${p.artBg};">
+              <div class="pack-art-label"><small>MyTeam</small>${esc(p.name.split(' ')[0])}</div>
+            </div>
+          </div>
+          <div class="pack-name">${esc(p.name)}</div>
+          <div class="pack-desc">${esc(p.desc)}</div>
+          <div class="pack-meta">
+            <div class="pack-price">${priceLabel}</div>
+            <button class="btn btn-primary" ${disabled} onclick="openPack('${p.id}')">${btnLabel}</button>
+          </div>
+          <div class="pack-odds"><span>${p.cards} cards</span> &nbsp;·&nbsp; ${odds}</div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  let lastPulls = [];
+
+  function openPack(packId) {
+    const pack = PACKS.find(p => p.id === packId);
+    if (!pack) return;
+    if (pack.oneTime && state.claimedPacks && state.claimedPacks[pack.id]) {
+      toast("You've already claimed this pack.", "bad");
+      return;
+    }
+    if (state.mt < pack.price) {
+      toast("Not enough MT for that pack.", "bad");
+      return;
+    }
+    state.mt -= pack.price;
+    const pulls = [];
+    if (Array.isArray(pack.fixedCards)) {
+      for (const fc of pack.fixedCards) {
+        pulls.push({ uid: uid(), name: fc.name, team: fc.team, pos: fc.pos, tier: fc.tier, ovr: fc.ovr });
+      }
+    } else {
+      for (let i = 0; i < pack.cards; i++) pulls.push(rollCard(pack));
+    }
+    state.collection.push(...pulls);
+    lastPulls = pulls;
+    if (pack.oneTime) {
+      if (!state.claimedPacks) state.claimedPacks = {};
+      state.claimedPacks[pack.id] = true;
+    }
+    saveState();
+    renderTop();
+    renderReveal(pulls);
+    renderCollection();
+    renderLineup();
+    renderPacks();
+    // hype toast for big pulls
+    const best = pulls.slice().sort((a,b) => b.ovr - a.ovr)[0];
+    if (tierIndex(best.tier) <= 2) {
+      toast(`BIG PULL! ${best.name} (${best.ovr} ${best.tier})`, "good");
+    } else {
+      toast(`Opened ${pack.name}. ${pulls.length} cards added.`, "good");
+    }
+  }
+
+  function renderReveal(pulls) {
+    const container = document.getElementById('revealCards');
+    if (!pulls || pulls.length === 0) {
+      container.innerHTML = `
+        <div class="reveal-empty">
+          <div class="big">No Packs Opened Yet</div>
+          <p>Grab a pack from the market to reveal your first pull.</p>
+        </div>`;
+      return;
+    }
+    container.innerHTML = pulls.map((c, i) => cardHTML(c, { animate: true, delay: i * 0.08, showSell: true, source: 'reveal' })).join('');
+  }
+
+  function clearReveal() {
+    lastPulls = [];
+    renderReveal([]);
+  }
+  // -----------------------------
+  // RENDER: CARD
+  // -----------------------------
+  function cardHTML(c, opts = {}) {
+    const t = TIERS[c.tier];
+    const delay = opts.delay ? `animation-delay:${opts.delay}s;` : '';
+    const anim = opts.animate ? 'reveal-anim' : '';
+    const sellLabel = `Quick Sell <span style="opacity:.8;margin-left:4px;">${fmt(cardValue(c))}</span>`;
+    const sellBtn = opts.showSell
+      ? `<div class="card-actions">
+           <button class="card-mini-btn" onclick="quickSell('${c.uid}', '${opts.source || 'collection'}')">${sellLabel}</button>
+         </div>`
+      : '';
+    const addBtn = opts.showAdd
+      ? `<div class="card-actions">
+           <button class="card-mini-btn" onclick="addToLineupAuto('${c.uid}')">Add to Lineup</button>
+           <button class="card-mini-btn" onclick="quickSell('${c.uid}', 'collection')">Sell ${fmt(cardValue(c))}</button>
+         </div>`
+      : '';
+    return `
+      <div class="player-card ${t.class} ${anim}" style="${delay}">
+        <div class="card-top">
+          <div>
+            <div class="card-ovr">${c.ovr}</div>
+            <div class="card-pos">${esc(c.pos)}</div>
+          </div>
+          <div class="card-tier-badge">${esc(c.tier)}</div>
+        </div>
+        <div class="card-art">
+          <div class="card-avatar">
+            ${playerPhoto(c.name) ? `<img src="${esc(playerPhoto(c.name))}" alt="${esc(c.name)}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="initials-fallback" style="display:none;">${esc(initials(c.name))}</span>` : `<span class="initials-fallback" style="display:block;">${esc(initials(c.name))}</span>`}
+          </div>
+        </div>
+        <div class="card-name">${esc(c.name)}</div>
+        <div class="card-team">${esc(c.team)}</div>
+        <div class="card-stats">
+          <div class="card-stat"><div class="sv">${statFor(c,'OFF')}</div><div class="sl">OFF</div></div>
+          <div class="card-stat"><div class="sv">${statFor(c,'DEF')}</div><div class="sl">DEF</div></div>
+          <div class="card-stat"><div class="sv">${statFor(c,'PLY')}</div><div class="sl">PLY</div></div>
+          <div class="card-stat"><div class="sv">${statFor(c,'ATH')}</div><div class="sl">ATH</div></div>
+          <div class="card-stat"><div class="sv">${statFor(c,'INS')}</div><div class="sl">INS</div></div>
+          <div class="card-stat"><div class="sv">${statFor(c,'REB')}</div><div class="sl">REB</div></div>
+        </div>
+        ${sellBtn}
+        ${addBtn}
+      </div>
+    `;
+  }
+
+  function statFor(card, key) {
+    // Deterministic pseudo-stats based on OVR, position, and name.
+    const seed = hashStr(card.name + card.pos + card.tier);
+    const base = card.ovr;
+    const mod = (n) => {
+      const v = (seed >> n) & 7; // 0-7
+      return Math.max(40, Math.min(99, base + v - 3 - posBias(card.pos, key)));
+    };
+    return mod(key.charCodeAt(0) % 13);
+  }
+
+  function posBias(pos, key) {
+    // small bias to make stats feel position-appropriate
+    const map = {
+      PG: { OFF: -2, DEF: 1, PLY: -3, ATH: -1, INS: 1, REB: 4 },
+      SG: { OFF: -2, DEF: 0, PLY: -1, ATH: -1, INS: 1, REB: 3 },
+      SF: { OFF: -1, DEF: 0, PLY: 0, ATH: -1, INS: 0, REB: 1 },
+      PF: { OFF: 0, DEF: -1, PLY: 2, ATH: 0, INS: -1, REB: -2 },
+      C:  { OFF: 1, DEF: -2, PLY: 4, ATH: 1, INS: -2, REB: -4 }
+    };
+    return (map[pos] && map[pos][key]) || 0;
+  }
+
+  function hashStr(s) {
+    let h = 2166136261;
+    for (let i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+  // -----------------------------
+  // COLLECTION
+  // -----------------------------
+  function renderCollection() {
+    const grid = document.getElementById('collectionGrid');
+    const empty = document.getElementById('collectionEmpty');
+    const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+    const tierFilter = document.getElementById('filterTier').value;
+    const sortBy = document.getElementById('sortBy').value;
+
+    let items = state.collection.slice();
+    if (q) {
+      items = items.filter(c => c.name.toLowerCase().includes(q) || c.team.toLowerCase().includes(q) || c.pos.toLowerCase().includes(q));
+    }
+    if (tierFilter !== 'all') {
+      items = items.filter(c => c.tier === tierFilter);
+    }
+
+    items.sort((a,b) => {
+      if (sortBy === 'ovr-asc') return a.ovr - b.ovr || a.name.localeCompare(b.name);
+      if (sortBy === 'name') return a.name.localeCompare(b.name);
+      if (sortBy === 'newest') return state.collection.indexOf(b) - state.collection.indexOf(a);
+      // ovr-desc default
+      return b.ovr - a.ovr || tierIndex(a.tier) - tierIndex(b.tier) || a.name.localeCompare(b.name);
+    });
+
+    if (items.length === 0) {
+      grid.innerHTML = '';
+      empty.style.display = 'block';
+      empty.querySelector('.big').textContent = state.collection.length === 0 ? 'Your Collection is Empty' : 'No Cards Match';
+      empty.querySelector('p').textContent = state.collection.length === 0
+        ? 'Open some packs to start collecting players.'
+        : 'Try a different search or filter.';
+      return;
+    }
+    empty.style.display = 'none';
+    grid.innerHTML = items.map(c => cardHTML(c, { showAdd: true })).join('');
+  }
+
+  function quickSell(uid, source) {
+    const idx = state.collection.findIndex(c => c.uid === uid);
+    if (idx === -1) return;
+    const card = state.collection[idx];
+    // remove from lineup if assigned
+    for (const pos of Object.keys(state.lineup)) {
+      if (state.lineup[pos] === uid) state.lineup[pos] = null;
+    }
+    const value = cardValue(card);
+    state.collection.splice(idx, 1);
+    state.mt += value;
+    saveState();
+    renderTop();
+    renderCollection();
+    renderLineup();
+    // update reveal board if needed
+    if (source === 'reveal') {
+      lastPulls = lastPulls.filter(c => c.uid !== uid);
+      renderReveal(lastPulls);
+    } else {
+      // also remove from lastPulls display to keep in sync
+      const had = lastPulls.some(c => c.uid === uid);
+      if (had) { lastPulls = lastPulls.filter(c => c.uid !== uid); renderReveal(lastPulls); }
+    }
+    toast(`Sold ${card.name} for ${fmt(value)} MT.`, "good");
+  }
+
+  function sellDuplicates() {
+    // Keep the highest-OVR copy of each player name; sell the rest.
+    const groups = {};
+    for (const c of state.collection) {
+      if (!groups[c.name]) groups[c.name] = [];
+      groups[c.name].push(c);
+    }
+    const toSell = new Set();
+    for (const name of Object.keys(groups)) {
+      const group = groups[name].slice().sort((a,b) => b.ovr - a.ovr || tierIndex(a.tier) - tierIndex(b.tier));
+      // keep first (best)
+      for (let i = 1; i < group.length; i++) toSell.add(group[i].uid);
+    }
+    if (toSell.size === 0) {
+      toast("No duplicates to sell.", "bad");
+      return;
+    }
+    let gained = 0;
+    const kept = [];
+    for (const c of state.collection) {
+      if (toSell.has(c.uid)) {
+        // unassign from lineup
+        for (const pos of Object.keys(state.lineup)) {
+          if (state.lineup[pos] === c.uid) state.lineup[pos] = null;
+        }
+        gained += cardValue(c);
+      } else {
+        kept.push(c);
+      }
+    }
+    state.collection = kept;
+    state.mt += gained;
+    saveState();
+    lastPulls = lastPulls.filter(c => !toSell.has(c.uid));
+    renderReveal(lastPulls);
+    renderTop();
+    renderCollection();
+    renderLineup();
+    toast(`Sold ${toSell.size} duplicate(s) for ${fmt(gained)} MT.`, "good");
+  }
+  // -----------------------------
+  // LINEUP
+  // -----------------------------
+  const POSITIONS = ["PG","SG","SF","PF","C"];
+
+  function renderLineup() {
+    // slots
+    const container = document.getElementById('lineupSlots');
+    container.innerHTML = POSITIONS.map(pos => {
+      const uid = state.lineup[pos];
+      const card = uid ? state.collection.find(c => c.uid === uid) : null;
+      if (!card) {
+        return `
+          <div class="slot" data-pos="${pos}" onclick="promptAssign('${pos}')">
+            <div class="slot-pos">${pos}</div>
+            <div class="empty-label">${posLabel(pos)}</div>
+            <div class="empty-label" style="font-size:11px; color:#59657d;">Click to assign</div>
+          </div>`;
+      }
+      const t = TIERS[card.tier];
+      return `
+        <div class="slot filled" data-pos="${pos}">
+          <button class="slot-remove" title="Remove" onclick="removeFromLineup('${pos}', event)">✕</button>
+          <div class="slot-pos">${pos}</div>
+          <div class="slot-player">
+            <div class="slot-ovr" style="color:${t.color};">${card.ovr}</div>
+            <div>
+              <div class="slot-name">${esc(card.name)}</div>
+              <div class="slot-meta">${esc(card.tier)} · ${esc(card.team)} · ${esc(card.pos)}</div>
+            </div>
+          </div>
+        </div>`;
+    }).join('');
+
+    // summary
+    const ovr = calcLineupOvr();
+    const filled = POSITIONS.filter(p => state.lineup[p]).length;
+    document.getElementById('lineupOvr').textContent = ovr > 0 ? ovr : '—';
+    document.getElementById('lineupSummary').textContent = filled === 0
+      ? "No players assigned yet."
+      : `${filled}/5 slots filled${filled === 5 ? " · Lineup complete" : " · Fill all slots for a true team OVR"}`;
+
+    // bench list (available cards not in lineup)
+    const assigned = new Set(Object.values(state.lineup).filter(Boolean));
+    const available = state.collection
+      .filter(c => !assigned.has(c.uid))
+      .slice()
+      .sort((a,b) => b.ovr - a.ovr || a.name.localeCompare(b.name));
+
+    const bench = document.getElementById('benchList');
+    if (available.length === 0) {
+      bench.innerHTML = `<div class="bench-empty">${state.collection.length === 0 ? "No cards yet. Open some packs!" : "All your cards are in the lineup."}</div>`;
+      return;
+    }
+    bench.innerHTML = available.map(c => {
+      const t = TIERS[c.tier];
+      return `
+        <div class="bench-item" onclick="addToLineupAuto('${c.uid}')">
+          <div class="bench-ovr" style="color:${t.color};">${c.ovr}</div>
+          <div>
+            <div class="bench-name">${esc(c.name)}</div>
+            <div class="bench-meta">${esc(c.pos)} · ${esc(c.team)} · ${esc(c.tier)}</div>
+          </div>
+          <div class="bench-add">ADD +</div>
+        </div>`;
+    }).join('');
+  }
+
+  function posLabel(pos) {
+    return ({PG:"Point Guard", SG:"Shooting Guard", SF:"Small Forward", PF:"Power Forward", C:"Center"})[pos] || pos;
+  }
+
+  function promptAssign(pos) {
+    // Pick best available player that matches position, else best overall
+    const assigned = new Set(Object.values(state.lineup).filter(Boolean));
+    const available = state.collection.filter(c => !assigned.has(c.uid));
+    if (available.length === 0) { toast("No available players. Open a pack first.", "bad"); return; }
+    const match = available.filter(c => c.pos === pos).sort((a,b) => b.ovr - a.ovr)[0];
+    const pick = match || available.sort((a,b) => b.ovr - a.ovr)[0];
+    state.lineup[pos] = pick.uid;
+    saveState();
+    renderTop();
+    renderLineup();
+    toast(`${pick.name} assigned to ${pos}.`, "good");
+  }
+
+  function addToLineupAuto(uid) {
+    const card = state.collection.find(c => c.uid === uid);
+    if (!card) return;
+    // already in lineup?
+    for (const p of POSITIONS) { if (state.lineup[p] === uid) { toast(`${card.name} is already in your lineup.`, "bad"); return; } }
+    // prefer matching position if empty
+    let target = null;
+    if (!state.lineup[card.pos]) target = card.pos;
+    else target = POSITIONS.find(p => !state.lineup[p]);
+    if (!target) {
+      toast("Lineup is full. Remove a player first.", "bad");
+      // switch to lineup view to help
+      switchView('lineup');
+      return;
+    }
+    state.lineup[target] = uid;
+    saveState();
+    renderTop();
+    renderLineup();
+    toast(`${card.name} added to ${target}.`, "good");
+  }
+
+  function removeFromLineup(pos, e) {
+    if (e) e.stopPropagation();
+    state.lineup[pos] = null;
+    saveState();
+    renderTop();
+    renderLineup();
+  }
+
+  function clearLineup() {
+    state.lineup = { PG:null, SG:null, SF:null, PF:null, C:null };
+    saveState();
+    renderTop();
+    renderLineup();
+    toast("Lineup cleared.", "good");
+  }
+  // -----------------------------
+  // DAILY BONUS
+  // -----------------------------
+  function canClaimDaily() {
+    if (!state.lastDaily) return true;
+    const last = new Date(state.lastDaily);
+    const now = new Date();
+    return last.toDateString() !== now.toDateString();
+  }
+
+  function claimDaily() {
+    if (!canClaimDaily()) {
+      toast("Daily bonus already claimed. Come back tomorrow!", "bad");
+      return;
+    }
+    state.mt += 1500;
+    state.lastDaily = new Date().toISOString();
+    saveState();
+    renderTop();
+    updateDailyButton();
+    toast("Collected 1,500 MT daily bonus!", "good");
+  }
+
+  function updateDailyButton() {
+    const btn = document.getElementById('btnDaily');
+    if (canClaimDaily()) {
+      btn.disabled = false;
+      btn.textContent = "Claim Daily 1,500 MT";
+    } else {
+      btn.disabled = true;
+      btn.textContent = "Daily Claimed ✓";
+    }
+  }
+
+  // -----------------------------
+  // PLAY GAME (VS AI)
+  // -----------------------------
+  const GAME = {
+    active: false,
+    finished: false,
+    quarter: 1,
+    clock: 300, // seconds remaining in quarter
+    homeScore: 0,
+    awayScore: 0,
+    home: [],
+    away: [],
+    awayName: "CPU Squad",
+    log: [],
+    possession: "home", // who has ball
+    stats: { home: {}, away: {} } // uid -> stat line
+  };
+
+  function getUserLineupCards() {
+    return POSITIONS.map(pos => state.collection.find(c => c.uid === state.lineup[pos]) || null);
+  }
+
+  function lineupIsFull() {
+    return getUserLineupCards().every(Boolean);
+  }
+
+  function teamOvr(cards) {
+    const valid = cards.filter(Boolean);
+    if (!valid.length) return 0;
+    return Math.round(valid.reduce((s,c)=>s+c.ovr,0)/valid.length);
+  }
+
+  function makeAiCardFromPool(p) {
+    return { uid: "ai_"+p[0]+"_"+Math.random().toString(36).slice(2,6), name:p[0], team:p[1], pos:p[2], tier:p[3], ovr:p[4] };
+  }
+
+  function generateAiTeam() {
+    // Build a balanced team around user's OVR (or 85 default)
+    const userCards = getUserLineupCards().filter(Boolean);
+    const target = userCards.length ? teamOvr(userCards) : 85;
+    const minOvr = Math.max(68, target - 6);
+    const maxOvr = Math.min(99, target + 6);
+    const used = new Set();
+    const picks = [];
+    for (const pos of POSITIONS) {
+      let pool = PLAYER_POOL.filter(p => p[2] === pos && p[4] >= minOvr && p[4] <= maxOvr && !used.has(p[0]));
+      if (pool.length < 2) pool = PLAYER_POOL.filter(p => p[2] === pos && !used.has(p[0]));
+      // bias toward similar overall
+      pool.sort((a,b) => Math.abs(a[4]-target) - Math.abs(b[4]-target) || (Math.random()-0.5));
+      const slice = pool.slice(0, Math.min(8, pool.length));
+      const pick = slice[Math.floor(Math.random()*slice.length)];
+      used.add(pick[0]);
+      picks.push(makeAiCardFromPool(pick));
+    }
+    // name the team after the best player
+    const star = picks.slice().sort((a,b)=>b.ovr-a.ovr)[0];
+    const names = ["CPU Ballers","Rivals","Blacktop Elite","The Recruits","Court Kings","Metro Hoops","Prime Squad","Lockdown 5"];
+    GAME.awayName = (star ? star.team + " Select" : names[Math.floor(Math.random()*names.length)]);
+    return picks;
+  }
+
+  function ensureAiTeam() {
+    if (!GAME.away || GAME.away.length !== 5) GAME.away = generateAiTeam();
+  }
+
+  function fmtClock(sec) {
+    sec = Math.max(0, Math.floor(sec));
+    const m = Math.floor(sec/60);
+    const s = sec%60;
+    return m + ":" + String(s).padStart(2,'0');
+  }
+
+  function emptyStatLine() {
+    return { pts:0, reb:0, ast:0, stl:0, blk:0, tov:0, fgm:0, fga:0, tpm:0, tpa:0, ftm:0, fta:0 };
+  }
+
+  function initGameStats() {
+    const home = getUserLineupCards().filter(Boolean);
+    const away = (GAME.away && GAME.away.length ? GAME.away : []).filter(Boolean);
+    GAME.stats = { home: {}, away: {} };
+    for (const c of home) GAME.stats.home[c.uid] = emptyStatLine();
+    for (const c of away) GAME.stats.away[c.uid] = emptyStatLine();
+  }
+
+  function statLine(side, uid) {
+    if (!GAME.stats[side][uid]) GAME.stats[side][uid] = emptyStatLine();
+    return GAME.stats[side][uid];
+  }
+
+  function resetGame(keepLog) {
+    GAME.active = false;
+    GAME.finished = false;
+    GAME.quarter = 1;
+    GAME.clock = 300;
+    GAME.homeScore = 0;
+    GAME.awayScore = 0;
+    GAME.possession = Math.random() < 0.5 ? "home" : "away";
+    GAME.log = keepLog ? GAME.log : [];
+    ensureAiTeam();
+    GAME.stats = { home: {}, away: {} };
+  }
+
+  function addPbp(text, cls) {
+    GAME.log.push({ q: GAME.quarter, clock: GAME.clock, text, cls: cls||'' });
+    // keep log manageable
+    if (GAME.log.length > 250) GAME.log = GAME.log.slice(-250);
+  }
+
+  function renderPbp() {
+    const el = document.getElementById('pbpLog');
+    if (!el) return;
+    if (!GAME.log.length) {
+      el.innerHTML = '<div class="pbp-item"><div class="pbp-time">Pregame</div><div class="pbp-text">Set your lineup and press Start Game.</div></div>';
+      return;
+    }
+    // show latest first
+    const items = GAME.log.slice().reverse().map(item => {
+      const t = item.clockLabel || ('Q'+item.q+' ' + fmtClock(item.clock));
+      return `<div class="pbp-item ${esc(item.cls||'')}"><div class="pbp-time">${esc(t)}</div><div class="pbp-text">${esc(item.text)}</div></div>`;
+    }).join('');
+    el.innerHTML = items;
+  }
+
+  function pct(made, att) {
+    if (!att) return '0.0%';
+    return ((made / att) * 100).toFixed(1) + '%';
+  }
+
+  function renderBoxScore() {
+    const panel = document.getElementById('boxScorePanel');
+    const content = document.getElementById('boxScoreContent');
+    if (!panel || !content) return;
+    const hasStats = GAME.stats && ((GAME.stats.home && Object.keys(GAME.stats.home).length) || (GAME.stats.away && Object.keys(GAME.stats.away).length));
+    if (!GAME.finished || !hasStats) {
+      panel.style.display = 'none';
+      content.innerHTML = '';
+      return;
+    }
+    panel.style.display = 'block';
+    const homeCards = getUserLineupCards().filter(Boolean);
+    const awayCards = (GAME.away || []).filter(Boolean);
+    content.innerHTML = `
+      <div class="box-grid">
+        ${renderTeamBox('Your Lineup', homeCards, 'home')}
+        ${renderTeamBox(GAME.awayName || 'AI Lineup', awayCards, 'away')}
+      </div>
+    `;
+  }
+
+  function renderTeamBox(title, cards, side) {
+    const rows = cards.map(c => {
+      const s = (GAME.stats[side] && GAME.stats[side][c.uid]) ? GAME.stats[side][c.uid] : emptyStatLine();
+      return `
+        <tr>
+          <td class="name-cell"><span class="pos">${esc(c.pos)}</span>${esc(c.name)}</td>
+          <td>${s.pts}</td>
+          <td>${s.reb}</td>
+          <td>${s.ast}</td>
+          <td>${s.stl}</td>
+          <td>${s.blk}</td>
+          <td>${s.tov}</td>
+          <td>${s.fgm}/${s.fga}</td>
+          <td class="pct">${pct(s.fgm, s.fga)}</td>
+          <td>${s.tpm}/${s.tpa}</td>
+          <td class="pct">${pct(s.tpm, s.tpa)}</td>
+          <td>${s.ftm}/${s.fta}</td>
+          <td class="pct">${pct(s.ftm, s.fta)}</td>
+        </tr>`;
+    }).join('');
+
+    const totals = cards.reduce((acc, c) => {
+      const s = (GAME.stats[side] && GAME.stats[side][c.uid]) ? GAME.stats[side][c.uid] : emptyStatLine();
+      for (const k of Object.keys(acc)) acc[k] += (s[k] || 0);
+      return acc;
+    }, emptyStatLine());
+
+    return `
+      <div class="box-team">
+        <h4><span>${esc(title)}</span><span class="tag">${totals.pts} PTS</span></h4>
+        <table class="box-table">
+          <thead>
+            <tr>
+              <th>Player</th>
+              <th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th><th>TO</th>
+              <th>FG</th><th>FG%</th><th>3PT</th><th>3P%</th><th>FT</th><th>FT%</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows || `<tr><td colspan="13" style="text-align:left;color:#8a96ad;padding:14px 6px;">No players.</td></tr>`}
+            <tr class="totals">
+              <td class="name-cell">TEAM TOTALS</td>
+              <td>${totals.pts}</td>
+              <td>${totals.reb}</td>
+              <td>${totals.ast}</td>
+              <td>${totals.stl}</td>
+              <td>${totals.blk}</td>
+              <td>${totals.tov}</td>
+              <td>${totals.fgm}/${totals.fga}</td>
+              <td class="pct">${pct(totals.fgm, totals.fga)}</td>
+              <td>${totals.tpm}/${totals.tpa}</td>
+              <td class="pct">${pct(totals.tpm, totals.tpa)}</td>
+              <td>${totals.ftm}/${totals.fta}</td>
+              <td class="pct">${pct(totals.ftm, totals.fta)}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>`;
+  }
+
+  function renderGame() {
+    const home = getUserLineupCards();
+    const away = GAME.away && GAME.away.length ? GAME.away : generateAiTeam();
+    if (!GAME.away || GAME.away.length !== 5) GAME.away = away;
+    const homeOvr = teamOvr(home);
+    const awayOvr = teamOvr(away);
+
+    document.getElementById('homeScore').textContent = GAME.homeScore;
+    document.getElementById('awayScore').textContent = GAME.awayScore;
+    document.getElementById('clockTime').textContent = fmtClock(GAME.clock);
+    document.getElementById('quarterLabel').textContent = GAME.finished ? 'FINAL' : ('Q' + GAME.quarter);
+    document.getElementById('homeSub').textContent = 'OVR ' + (homeOvr || 0);
+    document.getElementById('awaySub').textContent = 'OVR ' + (awayOvr || 0);
+    document.getElementById('homeOvrBox').textContent = homeOvr || 0;
+    document.getElementById('awayOvrBox').textContent = awayOvr || 0;
+    document.getElementById('awayName').textContent = GAME.awayName || 'CPU Squad';
+    document.getElementById('awayTeamLabel').textContent = GAME.awayName || 'AI Lineup';
+
+    // quarter pills
+    document.querySelectorAll('.q-pill').forEach(p => {
+      const q = Number(p.dataset.q);
+      p.classList.toggle('active', !GAME.finished && q === GAME.quarter);
+      p.classList.toggle('done', q < GAME.quarter || (GAME.finished && q <= 4));
+    });
+
+    // lineup lists
+    renderMiniLineup('homeLineupList', home, true);
+    renderMiniLineup('awayLineupList', away, false);
+
+    // controls
+    const startBtn = document.getElementById('btnStartGame');
+    startBtn.textContent = GAME.active ? 'Restart Game' : (GAME.finished ? 'Play Again' : 'Start Game');
+    document.getElementById('btnSimQuarter').disabled = !GAME.active || GAME.finished;
+    document.getElementById('btnSimGame').disabled = !GAME.active || GAME.finished;
+
+    // result
+    const res = document.getElementById('gameResult');
+    if (GAME.finished) {
+      const win = GAME.homeScore > GAME.awayScore;
+      const tie = GAME.homeScore === GAME.awayScore;
+      res.style.display = 'block';
+      res.className = 'game-result ' + (win ? 'win' : 'loss');
+      document.getElementById('resultTitle').textContent = tie ? "It's a Tie!" : (win ? 'You Win!' : 'You Lose');
+      document.getElementById('resultSub').textContent = `Final: You ${GAME.homeScore} - ${GAME.awayScore} ${GAME.awayName}. ${tie ? 'No reward for a tie.' : (win ? 'You earned +1,500 MT.' : 'You earned +250 MT for competing.')}`;
+    } else {
+      res.style.display = 'none';
+    }
+
+    renderPbp();
+    renderBoxScore();
+  }
+
+  function renderMiniLineup(containerId, cards, isUser) {
+    const el = document.getElementById(containerId);
+    if (!el) return;
+    el.innerHTML = POSITIONS.map((pos, i) => {
+      const c = cards[i];
+      if (!c) {
+        return `<div class="mini-player"><div class="mini-pos">${pos}</div><div class="mini-face">?</div><div><div class="mini-name" style="color:#7f8ca3;">Empty slot</div><div class="mini-meta">Assign a ${pos}</div></div><div class="mini-ovr" style="color:#56627a;">--</div></div>`;
+      }
+      const photo = playerPhoto(c.name);
+      const face = photo ? `<img src="${esc(photo)}" alt="${esc(c.name)}" loading="lazy" onerror="this.style.display='none';this.parentNode.textContent='${esc(initials(c.name))}'">` : esc(initials(c.name));
+      return `<div class="mini-player">
+        <div class="mini-pos">${pos}</div>
+        <div class="mini-face">${face}</div>
+        <div style="min-width:0;">
+          <div class="mini-name">${esc(c.name)}</div>
+          <div class="mini-meta">${esc(c.team)} · ${esc(c.tier)}</div>
+        </div>
+        <div class="mini-ovr">${c.ovr}</div>
+      </div>`;
+    }).join('');
+  }
+
+  function startGame() {
+    const home = getUserLineupCards();
+    if (home.some(c => !c)) {
+      toast("Fill all 5 lineup spots before playing.", "bad");
+      switchView('lineup');
+      return;
+    }
+    ensureAiTeam();
+    GAME.active = true;
+    GAME.finished = false;
+    GAME.quarter = 1;
+    GAME.clock = 300;
+    GAME.homeScore = 0;
+    GAME.awayScore = 0;
+    GAME.possession = Math.random() < 0.5 ? "home" : "away";
+    GAME.log = [];
+    initGameStats();
+    addPbp(`Tip-off! ${GAME.possession === 'home' ? 'Your squad' : GAME.awayName} wins the opening possession.`, 'big');
+    renderGame();
+    toast("Game started! Sim a quarter or sim to the end.", "good");
+  }
+
+  function simPossession() {
+    const home = getUserLineupCards().filter(Boolean);
+    const away = GAME.away;
+    const offenseIsHome = GAME.possession === 'home';
+    const offense = offenseIsHome ? home : away;
+    const defense = offenseIsHome ? away : home;
+    const offSide = offenseIsHome ? 'home' : 'away';
+    const defSide = offenseIsHome ? 'away' : 'home';
+    const offOvr = teamOvr(offense);
+    const defOvr = teamOvr(defense);
+    const diff = offOvr - defOvr; // positive favors offense
+    const scorer = offense[Math.floor(Math.random()*offense.length)];
+    const defender = defense[Math.floor(Math.random()*defense.length)];
+    const assister = pickAssister(offense, scorer);
+    const sLine = statLine(offSide, scorer.uid);
+    const dLine = statLine(defSide, defender.uid);
+    const otherName = offenseIsHome ? GAME.awayName : 'your squad';
+
+    // outcome probabilities influenced by OVR
+    const baseScore = 0.44 + (diff * 0.006); // ~44% baseline
+    const threeChance = 0.34 + ((scorer.pos === 'PG' || scorer.pos === 'SG') ? 0.06 : 0);
+    const foulChance = 0.10;
+    const toChance = 0.11 - (diff * 0.002);
+    const roll = Math.random();
+
+    let points = 0;
+    let text = '';
+    let cls = '';
+
+    if (roll < Math.max(0.05, toChance)) {
+      sLine.tov += 1;
+      // credit steal sometimes
+      if (Math.random() < 0.55) {
+        dLine.stl += 1;
+        text = `${scorer.name} turns it over. ${defender.name} picks it off for ${otherName}.`;
+      } else {
+        text = `${scorer.name} turns it over. ${otherName} takes possession.`;
+      }
+    } else if (roll < Math.max(0.05, toChance) + foulChance) {
+      // free throws (2 FT trip)
+      sLine.fta += 2;
+      const ft1Make = Math.random() < (0.68 + scorer.ovr * 0.0022);
+      const ft2Make = Math.random() < (0.68 + scorer.ovr * 0.0022);
+      const made = (ft1Make ? 1 : 0) + (ft2Make ? 1 : 0);
+      sLine.ftm += made;
+      points = made;
+      sLine.pts += made;
+      // rebound on miss of last free throw
+      if (made < 2) {
+        const rebounder = (Math.random() < 0.72) ? pickRebounder(defense) : pickRebounder(offense);
+        const rSide = defense.includes(rebounder) ? defSide : offSide;
+        statLine(rSide, rebounder.uid).reb += 1;
+      }
+      if (made === 2) { text = `${scorer.name} gets to the line and knocks down both free throws.`; cls='score'; }
+      else if (made === 1) { text = `${scorer.name} goes to the line and makes 1 of 2.`; cls='score'; }
+      else { text = `${scorer.name} gets fouled but misses both free throws.`; }
+    } else {
+      const isThree = Math.random() < threeChance;
+      const madeShot = Math.random() < Math.min(0.88, Math.max(0.25, baseScore + (isThree ? -0.06 : 0.02)));
+      sLine.fga += 1;
+      if (isThree) sLine.tpa += 1;
+
+      if (madeShot) {
+        sLine.fgm += 1;
+        if (isThree) sLine.tpm += 1;
+        points = isThree ? 3 : 2;
+        sLine.pts += points;
+        // assist chance
+        if (assister && Math.random() < (isThree ? 0.72 : 0.58)) {
+          statLine(offSide, assister.uid).ast += 1;
+        }
+        if (isThree) {
+          text = `${scorer.name} drains a three-pointer!`;
+          cls = 'score';
+          if (Math.random() < 0.18) { text = `${scorer.name} hits a deep three!`; cls='big'; }
+        } else {
+          const dunk = (scorer.pos === 'C' || scorer.pos === 'PF' || scorer.ovr >= 95) && Math.random() < 0.28;
+          if (dunk) { text = `${scorer.name} throws it down with authority!`; cls = Math.random() < 0.3 ? 'big' : 'score'; }
+          else { text = `${scorer.name} scores inside for two.`; cls='score'; }
+        }
+        if (assister && Math.random() < 0.35 && (isThree || Math.random() < 0.5)) {
+          // make assist visible sometimes in text
+          if (text.endsWith('!')) text = text.slice(0,-1) + ` (assist ${assister.name})!`;
+          else text = text.replace(/\.$/, '') + ` (assist ${assister.name}).`;
+        }
+      } else {
+        // miss
+        const blocked = Math.random() < (0.10 + (defOvr - offOvr) * 0.003);
+        if (blocked) {
+          dLine.blk += 1;
+          // blocked shot is rebounded by defense usually
+          const rebounder = Math.random() < 0.75 ? defender : pickRebounder(defense);
+          statLine(defSide, rebounder.uid).reb += 1;
+          text = `${defender.name} blocks ${scorer.name}'s ${isThree ? 'three' : 'shot'}!`;
+        } else {
+          const offReb = Math.random() < 0.26;
+          if (offReb) {
+            const rebounder = pickRebounder(offense);
+            statLine(offSide, rebounder.uid).reb += 1;
+            // putback chance
+            if (Math.random() < 0.45) {
+              const putLine = statLine(offSide, rebounder.uid);
+              putLine.fga += 1; putLine.fgm += 1; putLine.pts += 2;
+              points = 2;
+              text = `${scorer.name} misses the ${isThree ? 'three' : 'shot'}, but ${rebounder.name} grabs the offensive board and puts it back in.`;
+              cls = 'score';
+            } else {
+              text = `${scorer.name} misses the ${isThree ? 'three' : 'shot'}, but ${rebounder.name} gets the offensive rebound.`;
+              if (offenseIsHome) GAME.homeScore += points; else GAME.awayScore += points;
+              addPbp(text, cls);
+              return; // keep possession, no flip
+            }
+          } else {
+            const rebounder = pickRebounder(defense);
+            statLine(defSide, rebounder.uid).reb += 1;
+            text = `${scorer.name} misses the ${isThree ? 'three' : 'shot'}. ${rebounder.name} secures the rebound.`;
+          }
+        }
+      }
+    }
+
+    if (offenseIsHome) GAME.homeScore += points; else GAME.awayScore += points;
+    addPbp(text, cls);
+    GAME.possession = offenseIsHome ? 'away' : 'home';
+  }
+
+  function pickAssister(offense, scorer) {
+    const others = offense.filter(p => p.uid !== scorer.uid);
+    if (!others.length) return null;
+    // guards more likely to assist
+    const weighted = [];
+    for (const p of others) {
+      let w = 1;
+      if (p.pos === 'PG') w += 2.2;
+      if (p.pos === 'SG') w += 1.2;
+      if (p.pos === 'SF') w += 0.6;
+      weighted.push({p, w});
+    }
+    const total = weighted.reduce((s,x)=>s+x.w,0);
+    let r = Math.random()*total;
+    for (const x of weighted) { r -= x.w; if (r <= 0) return x.p; }
+    return weighted[weighted.length-1].p;
+  }
+
+  function pickRebounder(team) {
+    // bigs rebound more
+    const weighted = team.map(p => {
+      let w = 1;
+      if (p.pos === 'C') w += 2.6;
+      if (p.pos === 'PF') w += 1.8;
+      if (p.pos === 'SF') w += 0.8;
+      if (p.pos === 'SG') w += 0.3;
+      if (p.pos === 'PG') w += 0.2;
+      w += (p.ovr - 80) * 0.01;
+      return {p, w: Math.max(0.2, w)};
+    });
+    const total = weighted.reduce((s,x)=>s+x.w,0);
+    let r = Math.random()*total;
+    for (const x of weighted) { r -= x.w; if (r <= 0) return x.p; }
+    return team[team.length-1];
+  }
+
+  function endQuarterOrGame() {
+    if (GAME.quarter < 4) {
+      addPbp(`End of Q${GAME.quarter}. Score: You ${GAME.homeScore} - ${GAME.awayScore} ${GAME.awayName}.`, 'big');
+      GAME.quarter += 1;
+      GAME.clock = 300;
+      // alternate possession at start of quarters (simple)
+      GAME.possession = (GAME.quarter % 2 === 0) ? 'away' : 'home';
+      addPbp(`Start of Q${GAME.quarter}. ${GAME.possession === 'home' ? 'Your squad' : GAME.awayName} has the ball.`, '');
+    } else {
+      finishGame();
+    }
+  }
+
+  function finishGame() {
+    GAME.finished = true;
+    GAME.active = false;
+    GAME.clock = 0;
+    addPbp(`Final buzzer! You ${GAME.homeScore} - ${GAME.awayScore} ${GAME.awayName}.`, 'end');
+    // rewards
+    if (GAME.homeScore > GAME.awayScore) {
+      state.mt += 1500;
+      addPbp(`Win bonus: +1,500 MT.`, 'end');
+      toast("You won! +1,500 MT", "good");
+    } else if (GAME.homeScore < GAME.awayScore) {
+      state.mt += 250;
+      addPbp(`Participation bonus: +250 MT.`, '');
+      toast("Tough loss. +250 MT participation bonus.", "bad");
+    } else {
+      addPbp(`Tie game. No MT bonus.`, '');
+      toast("Game ended in a tie.", "bad");
+    }
+    saveState();
+    renderTop();
+    renderBoxScore();
+  }
+
+  function simQuarter() {
+    if (!GAME.active || GAME.finished) return;
+    const quarterToSim = GAME.quarter;
+    // simulate possessions until quarter clock runs out
+    let safety = 0;
+    while (GAME.active && !GAME.finished && GAME.quarter === quarterToSim && safety < 200) {
+      safety++;
+      const tick = 10 + Math.floor(Math.random()*15); // 10-24 seconds
+      GAME.clock -= tick;
+      if (GAME.clock <= 0) {
+        GAME.clock = 0;
+        // maybe one last possession at buzzer
+        if (Math.random() < 0.35) simPossession();
+        endQuarterOrGame();
+        break;
+      }
+      simPossession();
+    }
+    renderGame();
+  }
+
+  function simToEnd() {
+    if (!GAME.active || GAME.finished) return;
+    let safety = 0;
+    while (GAME.active && !GAME.finished && safety < 1200) {
+      safety++;
+      simQuarter();
+    }
+    renderGame();
+  }
+
+  // -----------------------------
+  // NAV / INIT
+  // -----------------------------
+  function switchView(view) {
+    document.querySelectorAll('.nav button[data-view]').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.view === view);
+    });
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    const el = document.getElementById('view-' + view);
+    if (el) el.classList.add('active');
+    if (view === 'play') renderGame();
+  }
+
+  function init() {
+    loadState();
+    // One-time creator grant
+    if (!state.granted10m) {
+      state.mt = (Number(state.mt) || 0) + 10000000;
+      state.granted10m = true;
+      saveState();
+    }
+    // seed a couple of starter cards for first-time users so the app isn't empty
+    if (state.collection.length === 0 && state.mt === 10000 && !state.lastDaily) {
+      const starters = [
+        { uid: uid(), name: "Jalen Brunson", team: "NYK", pos: "PG", tier: "Amethyst", ovr: 89 },
+        { uid: uid(), name: "Austin Reaves", team: "LAL", pos: "SG", tier: "Silver", ovr: 79 },
+        { uid: uid(), name: "Josh Hart", team: "NYK", pos: "SF", tier: "Silver", ovr: 76 },
+        { uid: uid(), name: "Bobby Portis", team: "MIL", pos: "PF", tier: "Gold", ovr: 80 },
+        { uid: uid(), name: "Jarrett Allen", team: "CLE", pos: "C", tier: "Gold", ovr: 82 }
+      ];
+      state.collection.push(...starters);
+      // auto-fill lineup
+      starters.forEach(c => { state.lineup[c.pos] = c.uid; });
+      saveState();
+    }
+
+    renderPacks();
+    renderTop();
+    renderReveal([]);
+    renderCollection();
+    renderLineup();
+    updateDailyButton();
+
+    // nav
+    document.querySelectorAll('.nav button[data-view]').forEach(btn => {
+      btn.addEventListener('click', () => switchView(btn.dataset.view));
+    });
+
+    // controls
+    document.getElementById('btnDaily').addEventListener('click', claimDaily);
+    document.getElementById('btnClearReveal').addEventListener('click', clearReveal);
+    document.getElementById('btnSellDupes').addEventListener('click', sellDuplicates);
+    document.getElementById('btnClearLineup').addEventListener('click', clearLineup);
+    document.getElementById('searchInput').addEventListener('input', renderCollection);
+    document.getElementById('filterTier').addEventListener('change', renderCollection);
+    document.getElementById('sortBy').addEventListener('change', renderCollection);
+
+    // play controls
+    document.getElementById('btnGoPlay').addEventListener('click', () => switchView('play'));
+    document.getElementById('btnStartGame').addEventListener('click', startGame);
+    document.getElementById('btnSimQuarter').addEventListener('click', simQuarter);
+    document.getElementById('btnSimGame').addEventListener('click', simToEnd);
+    document.getElementById('btnNewOpponent').addEventListener('click', () => {
+      if (GAME.active && !GAME.finished) {
+        const next = generateAiTeam();
+        GAME._pendingAway = next;
+        GAME._pendingAwayName = GAME.awayName;
+        // restore current awayName (generateAiTeam overwrote it)
+        // actually generateAiTeam set GAME.awayName; we need to keep current name for active game
+        // easier: store pending and revert name
+        addPbp(`New opponent generated (${GAME._pendingAwayName}) will apply next game.`, '');
+        toast(`Next opponent: ${GAME._pendingAwayName} (applies next game)`, "good");
+        renderGame();
+        return;
+      }
+      GAME.away = generateAiTeam();
+      resetGame(false);
+      GAME.away = GAME.away && GAME.away.length ? GAME.away : generateAiTeam(); // keep generated
+      // resetGame generated a new team; use the one we just made? simplify:
+      renderGame();
+      toast(`New opponent: ${GAME.awayName}`, "good");
+    });
+
+    // init game view
+    resetGame(false);
+    renderGame();
+  }
+
+  init();
+  </script>
+</body>
+</html>
