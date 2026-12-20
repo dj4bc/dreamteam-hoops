@@ -598,6 +598,29 @@
     .tier-swish .card-tier-badge { background: rgba(5,35,55,0.55); border-color: #9be8ff; color: #e7faff; }
     .tier-swish .card-stats { background: rgba(5,25,40,0.35); }
 
+    .tier-alley {
+      background:
+        radial-gradient(circle at 75% 16%, rgba(255,225,140,0.30), transparent 28%),
+        linear-gradient(170deg, #3a2405 0%, #a65f12 28%, #ffb43d 56%, #4a2406 100%);
+      box-shadow: 0 16px 36px rgba(170,95,18,0.40), 0 0 0 1px rgba(255,220,150,0.40);
+      border-color: #ffd98a;
+    }
+    .alley-bg {
+      position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden;
+    }
+    .alley-bg::before {
+      content: '🏀';
+      position:absolute; right:10px; top:72px; font-size:42px; opacity:0.20;
+      filter: drop-shadow(0 6px 8px rgba(0,0,0,0.4));
+    }
+    .alley-bg::after {
+      content: 'ALLEY';
+      position:absolute; left:-8px; bottom:68px; font-size:60px; font-family:'Teko',sans-serif;
+      font-weight:700; letter-spacing:2px; color: rgba(255,255,255,0.09); transform: rotate(-18deg);
+    }
+    .tier-alley .card-tier-badge { background: rgba(60,30,5,0.55); border-color: #ffd98a; color: #fff0c8; }
+    .tier-alley .card-stats { background: rgba(40,20,3,0.35); }
+
     /* Christmas Day theme */
     body.xmas {
       background:
@@ -1066,6 +1089,7 @@
           <option value="Holiday">Holiday 🎄</option>
           <option value="Dunk Dynasty">Dunk Dynasty</option>
           <option value="Silent Swish">Silent Swish</option>
+          <option value="Alley Oopsies">Alley Oopsies</option>
           <option value="100 OVR">100 OVR</option>
           <option value="Dark Matter">Dark Matter</option>
           <option value="Galaxy Opal">Galaxy Opal</option>
@@ -1369,9 +1393,10 @@
     // Special holiday-themed cards
     "Holiday":      { color: "#e3262f", class: "tier-holiday",  min: 96, max: 99, value: 20000 },
     "Dunk Dynasty": { color: "#ff7a2f", class: "tier-dunk",     min: 93, max: 99, value: 18000 },
-    "Silent Swish": { color: "#8fe7ff", class: "tier-swish",    min: 92, max: 99, value: 16000 }
+    "Silent Swish": { color: "#8fe7ff", class: "tier-swish",    min: 92, max: 99, value: 16000 },
+    "Alley Oopsies": { color: "#ffd166", class: "tier-alley",    min: 94, max: 99, value: 19000 }
   };
-  const TIER_ORDER = ["GOAT","Invincible","Holiday","100 OVR","Dark Matter","Galaxy Opal","Dunk Dynasty","Silent Swish","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze"];
+  const TIER_ORDER = ["GOAT","Invincible","Holiday","100 OVR","Dark Matter","Galaxy Opal","Dunk Dynasty","Alley Oopsies","Silent Swish","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze"];
 
   // Player headshots (Basketball-Reference). Used for card art.
   const PLAYER_PHOTOS = {
@@ -1478,7 +1503,14 @@
     "Peja Stojakovic": "https://www.basketball-reference.com/req/202106291/images/headshots/stojape01.jpg",
     "Mark Price": "https://www.basketball-reference.com/req/202106291/images/headshots/pricema01.jpg",
     "Steve Kerr": "https://www.basketball-reference.com/req/202106291/images/headshots/kerrst01.jpg",
-    "Drazen Petrovic": "https://www.basketball-reference.com/req/202106291/images/headshots/petrodr01.jpg"
+    "Drazen Petrovic": "https://www.basketball-reference.com/req/202106291/images/headshots/petrodr01.jpg",
+    "Jason Kidd": "https://www.basketball-reference.com/req/202106291/images/headshots/kiddja01.jpg",
+    "Chris Paul": "https://www.basketball-reference.com/req/202106291/images/headshots/paulch01.jpg",
+    "Rajon Rondo": "https://www.basketball-reference.com/req/202106291/images/headshots/rondora01.jpg",
+    "DeAndre Jordan": "https://www.basketball-reference.com/req/202106291/images/headshots/jordade01.jpg",
+    "Tyson Chandler": "https://www.basketball-reference.com/req/202106291/images/headshots/chandty01.jpg",
+    "Amar'e Stoudemire": "https://www.basketball-reference.com/req/202106291/images/headshots/stoudaa01.jpg",
+    "Dwight Howard": "https://www.basketball-reference.com/req/202106291/images/headshots/howardw01.jpg"
   };
 
   // Dunk-themed action photos for Dunk Dynasty cards (fallback to normal headshot)
@@ -1494,11 +1526,19 @@
     "Aaron Gordon": "https://cdn.nba.com/headshots/nba/latest/1040x760/203932.png",
     "Shawn Kemp": "https://www.basketball-reference.com/req/202106291/images/headshots/kempsh01.jpg",
     "Dominique Wilkins": "https://www.basketball-reference.com/req/202106291/images/headshots/wilkido01.jpg",
-    "Blake Griffin": "https://cdn.nba.com/headshots/nba/latest/1040x760/201933.png"
+    "Blake Griffin": "https://cdn.nba.com/headshots/nba/latest/1040x760/201933.png",
+    "Steve Nash": "https://www.basketball-reference.com/req/202106291/images/headshots/nashst01.jpg",
+    "Jason Kidd": "https://www.basketball-reference.com/req/202106291/images/headshots/kiddja01.jpg",
+    "Chris Paul": "https://www.basketball-reference.com/req/202106291/images/headshots/paulch01.jpg",
+    "Rajon Rondo": "https://www.basketball-reference.com/req/202106291/images/headshots/rondora01.jpg",
+    "DeAndre Jordan": "https://www.basketball-reference.com/req/202106291/images/headshots/jordade01.jpg",
+    "Tyson Chandler": "https://www.basketball-reference.com/req/202106291/images/headshots/chandty01.jpg",
+    "Amar'e Stoudemire": "https://www.basketball-reference.com/req/202106291/images/headshots/stoudaa01.jpg",
+    "Dwight Howard": "https://www.basketball-reference.com/req/202106291/images/headshots/howardw01.jpg"
   };
 
   function playerPhoto(name, card) {
-    if (card && card.set === 'Dunk Dynasty' && DUNK_PHOTOS[name]) return DUNK_PHOTOS[name];
+    if (card && (card.set === 'Dunk Dynasty' || card.set === 'Alley Oopsies') && DUNK_PHOTOS[name]) return DUNK_PHOTOS[name];
     return PLAYER_PHOTOS[name] || "";
   }
 
@@ -1584,6 +1624,25 @@
     ["Shawn Kemp", "SEA", "PF", "Dunk Dynasty", 97],
     ["Dominique Wilkins", "ATL", "SF", "Dunk Dynasty", 98],
     ["Blake Griffin", "LAC", "PF", "Dunk Dynasty", 95],
+    // Alley Oopsies (lob threats and the passers who feed them)
+    ["Vince Carter", "TOR", "SG", "Alley Oopsies", 99],
+    ["Steve Nash", "PHX", "PG", "Alley Oopsies", 97],
+    ["Jason Kidd", "NJN", "PG", "Alley Oopsies", 96],
+    ["Chris Paul", "PHX", "PG", "Alley Oopsies", 98],
+    ["Rajon Rondo", "BOS", "PG", "Alley Oopsies", 94],
+    ["LeBron James", "LAL", "SF", "Alley Oopsies", 99],
+    ["Giannis Antetokounmpo", "MIL", "PF", "Alley Oopsies", 99],
+    ["Blake Griffin", "LAC", "PF", "Alley Oopsies", 96],
+    ["DeAndre Jordan", "LAC", "C", "Alley Oopsies", 95],
+    ["Tyson Chandler", "NYK", "C", "Alley Oopsies", 94],
+    ["Amar'e Stoudemire", "PHX", "PF", "Alley Oopsies", 96],
+    ["Dwight Howard", "ORL", "C", "Alley Oopsies", 97],
+    ["Aaron Gordon", "DEN", "PF", "Alley Oopsies", 95],
+    ["Zach LaVine", "CHI", "SG", "Alley Oopsies", 95],
+    ["Ja Morant", "MEM", "PG", "Alley Oopsies", 97],
+    ["Zion Williamson", "NOP", "PF", "Alley Oopsies", 96],
+    ["Shawn Kemp", "SEA", "PF", "Alley Oopsies", 97],
+    ["Dominique Wilkins", "ATL", "SF", "Alley Oopsies", 98],
     // Dark Matter
     ["LeBron James", "LAL", "SF", "Dark Matter", 99],
     ["Michael Jordan", "CHI", "SG", "Dark Matter", 99],
@@ -1775,6 +1834,20 @@
       rareChance: { name: "Seth Curry", odds: 25 }
     },
     {
+      id: "alley_oopsies",
+      name: "Alley Oopsies Pack",
+      tier: "Alley Oopsies",
+      color: "#ffd166",
+      artBg: "linear-gradient(160deg, #ffd98a, #e07a1f 45%, #6b2408)",
+      artPlayer: "Vince Carter",
+      artImg: "https://cdn.nba.com/headshots/nba/latest/1040x760/1713.png",
+      price: 24000,
+      cards: 8,
+      desc: "8 high-flying lob threats and the passers who love throwing it down. Vince Carter headlines the cover.",
+      odds: { "Alley Oopsies": "100%" },
+      weights: { "Alley Oopsies": 100 }
+    },
+    {
       id: "legend",
       name: "Legend Pack",
       tier: "Diamond & Up",
@@ -1945,7 +2018,7 @@
     const t = TIERS[tier];
     let ovr = base[4];
     // keep fixed special tiers stable
-    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish"];
+    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies"];
     if (!fixedTiers.includes(tier)) {
       const wiggle = Math.floor(Math.random() * 3) - 1; // -1,0,1
       ovr = Math.min(t.max, Math.max(t.min, base[4] + wiggle));
@@ -1962,6 +2035,7 @@
     };
     if (tier === "Dunk Dynasty") card.set = "Dunk Dynasty";
     if (tier === "Silent Swish") card.set = "Silent Swish";
+    if (tier === "Alley Oopsies") card.set = "Alley Oopsies";
     return card;
   }
 
@@ -2150,7 +2224,9 @@
       ? `<div class="holiday-bg"></div>`
       : c.tier === 'Dunk Dynasty'
       ? `<div class="dunk-bg"></div>`
-      : (c.tier === 'Silent Swish' ? `<div class="swish-bg"></div>` : '');
+      : c.tier === 'Silent Swish'
+      ? `<div class="swish-bg"></div>`
+      : (c.tier === 'Alley Oopsies' ? `<div class="alley-bg"></div>` : '');
     return `
       <div class="player-card ${t.class} ${anim}" style="${delay}">
         ${goatBg}
