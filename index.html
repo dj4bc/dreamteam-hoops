@@ -1197,6 +1197,45 @@
       desc: "The big one. Diamond or better guaranteed with a chance at Galaxy Opal and Dark Matter legends.",
       odds: { "Dark Matter": "1%", "Galaxy Opal": "4%", "Pink Diamond": "15%", "Diamond": "80%" },
       weights: { "Diamond": 80, "Pink Diamond": 15, "Galaxy Opal": 4, "Dark Matter": 1 }
+    },
+    {
+      id: "hundred",
+      name: "100 OVR Pack",
+      tier: "Guaranteed 100 OVR",
+      color: "#ff4fd8",
+      artBg: "linear-gradient(160deg, #ff7ae6, #b1258a 45%, #4a0d3d)",
+      price: 40000,
+      cards: 3,
+      desc: "One 100 OVR player guaranteed, plus two Pink Diamond or better cards.",
+      odds: { "Guaranteed": "1x 100 OVR", "Dark Matter": "10%", "Galaxy Opal": "30%", "Pink Diamond": "60%" },
+      guaranteed: "100 OVR",
+      weights: { "Pink Diamond": 60, "Galaxy Opal": 30, "Dark Matter": 10 }
+    },
+    {
+      id: "invincible",
+      name: "Invincible Pack",
+      tier: "Guaranteed Invincible",
+      color: "#00f5ff",
+      artBg: "linear-gradient(160deg, #7ffcff, #00a7b8 45%, #0a2f4a)",
+      price: 90000,
+      cards: 3,
+      desc: "One 101 OVR Invincible guaranteed, plus two Galaxy Opal or better cards.",
+      odds: { "Guaranteed": "1x Invincible", "100 OVR": "15%", "Dark Matter": "35%", "Galaxy Opal": "50%" },
+      guaranteed: "Invincible",
+      weights: { "Galaxy Opal": 50, "Dark Matter": 35, "100 OVR": 15 }
+    },
+    {
+      id: "goat",
+      name: "G.O.A.T. Pack",
+      tier: "Guaranteed G.O.A.T.",
+      color: "#ff2d2d",
+      artBg: "linear-gradient(160deg, #ff7a5c, #d61f2c 40%, #7a0d1a 70%, #1b0a0d)",
+      price: 175000,
+      cards: 3,
+      desc: "The ultimate chase. One 102 OVR G.O.A.T. guaranteed, plus two Dark Matter or better cards.",
+      odds: { "Guaranteed": "1x G.O.A.T.", "Invincible": "15%", "100 OVR": "35%", "Dark Matter": "50%" },
+      guaranteed: "GOAT",
+      weights: { "Dark Matter": 50, "100 OVR": 35, "Invincible": 15 }
     }
   ];
   // -----------------------------
@@ -1382,7 +1421,13 @@
         pulls.push({ uid: uid(), name: fc.name, team: fc.team, pos: fc.pos, tier: fc.tier, ovr: fc.ovr });
       }
     } else {
-      for (let i = 0; i < pack.cards; i++) pulls.push(rollCard(pack));
+      let count = pack.cards;
+      // Guaranteed packs: the first card always comes from the guaranteed tier
+      if (pack.guaranteed) {
+        pulls.push(rollCard({ weights: { [pack.guaranteed]: 1 } }));
+        count--;
+      }
+      for (let i = 0; i < count; i++) pulls.push(rollCard(pack));
     }
     state.collection.push(...pulls);
     lastPulls = pulls;
