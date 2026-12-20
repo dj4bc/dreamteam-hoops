@@ -82,6 +82,10 @@
       text-transform: uppercase; margin-left: 4px;
     }
     .top-stats { display: flex; gap: 14px; align-items: stretch; flex-wrap: wrap; }
+    .save-controls { display: flex; flex-direction: column; gap: 6px; align-items: stretch; justify-content: center; }
+    .save-controls .row { display: flex; gap: 6px; }
+    .save-controls .btn { padding: 6px 12px 4px; font-size: 16px; }
+    .save-controls .last-saved { font-size: 12px; color: var(--muted); text-align: center; }
     .stat-pill {
       background: linear-gradient(180deg, #1e2535, #161b27);
       border: 1px solid var(--line);
@@ -675,6 +679,15 @@
         <div class="stat-pill">
           <div class="label">Lineup OVR</div>
           <div class="value"><span id="topOvr">0</span></div>
+        </div>
+        <div class="save-controls">
+          <button class="btn btn-primary" id="btnSave" title="Save your progress in this browser">💾 Save</button>
+          <div class="row">
+            <button class="btn btn-ghost" id="btnBackup" title="Download your progress as a file">Backup</button>
+            <button class="btn btn-ghost" id="btnRestore" title="Load progress from a backup file">Restore</button>
+          </div>
+          <div class="last-saved" id="lastSaved">Auto-save on</div>
+          <input type="file" id="restoreFile" accept=".json,application/json" style="display:none" />
         </div>
       </div>
     </header>
@@ -1279,6 +1292,49 @@
 
   function saveState() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    const el = document.getElementById('lastSaved');
+    if (el) el.textContent = "Saved " + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+  }
+
+  // -----------------------------
+  // SAVE / BACKUP / RESTORE
+  // -----------------------------
+  function manualSave() {
+    saveState();
+    toast("Progress saved!", "good");
+  }
+
+  // Download the whole save as a .json file (safe even if browser data gets cleared)
+  function backupSave() {
+    saveState();
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = "myteam-save-" + new Date().toISOString().slice(0, 10) + ".json";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(a.href);
+    toast("Backup downloaded. Keep that file safe!", "good");
+  }
+
+  function restoreSave(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const data = JSON.parse(reader.result);
+        if (!data || !Array.isArray(data.collection) || typeof data.mt !== 'number') {
+          throw new Error("not a MyTEAM save");
+        }
+        if (!confirm(`Restore this backup? (${data.collection.length} cards, ${fmt(data.mt)} MT)\nYour current progress will be replaced.`)) return;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        location.reload();
+      } catch (e) {
+        toast("That file isn't a valid MyTEAM backup.", "bad");
+      }
+    };
+    reader.readAsText(file);
   }
 
   function uid() { return "c_" + (state.nextId++) + "_" + Math.random().toString(36).slice(2, 7); }
@@ -2391,6 +2447,13 @@
     document.querySelectorAll('.nav button[data-view]').forEach(btn => {
       btn.addEventListener('click', () => switchView(btn.dataset.view));
     });
+
+    // save controls
+    document.getElementById('btnSave').addEventListener('click', manualSave);
+    document.getElementById('btnBackup').addEventListener('click', backupSave);
+    const restoreInput = document.getElementById('restoreFile');
+    document.getElementById('btnRestore').addEventListener('click', () => restoreInput.click());
+    restoreInput.addEventListener('change', () => { restoreSave(restoreInput.files[0]); restoreInput.value = ''; });
 
     // controls
     document.getElementById('btnDaily').addEventListener('click', claimDaily);
