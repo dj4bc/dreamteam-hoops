@@ -360,6 +360,32 @@
     }
     .reveal-empty p { margin: 0; font-size: 14px; }
 
+    /* Codes list */
+    .codes-panel {
+      background: linear-gradient(180deg, #151a25, #10141d);
+      border: 1px solid var(--line); padding: 24px 28px; margin-bottom: 26px;
+    }
+    .codes-panel .stage-top { margin-bottom: 16px; }
+    .codes-panel h3 { font-family: 'Teko', sans-serif; font-size: 34px; margin: 0; text-transform: uppercase; line-height: 0.95; }
+    .codes-panel h3 span { color: var(--accent); }
+    .code-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 10px; }
+    .code-row {
+      display: grid; grid-template-columns: 1fr auto auto; gap: 12px; align-items: center;
+      border: 1px solid #2a3448; background: #121722; padding: 12px 14px;
+    }
+    .code-row.redeemed { opacity: 0.55; }
+    .code-copy {
+      background: none; border: none; padding: 0; cursor: pointer;
+      font-family: 'Teko', sans-serif; font-size: 21px; line-height: 1;
+      color: var(--accent2); letter-spacing: 1px;
+    }
+    .code-copy:hover { color: #fff; text-decoration: underline; }
+    .code-alias { display: block; font-size: 10px; color: var(--muted); margin-top: 3px; letter-spacing: 0.5px; }
+    .code-reward { font-size: 13px; color: #c9d4e8; text-align: right; }
+    .code-status { font-size: 10px; color: var(--good); text-transform: uppercase; letter-spacing: 1px; }
+    .code-row.redeemed .code-status { color: var(--muted); }
+    .codes-note { color: var(--muted); font-size: 12px; margin: 12px 0 0; }
+
     /* Player card */
     .player-card {
       width: 220px; min-height: 320px; border-radius: 10px; padding: 14px 14px 12px;
@@ -1065,6 +1091,17 @@
             <p>Grab a pack from the market to reveal your first pull.</p>
           </div>
         </div>
+      </div>
+
+      <div class="codes-panel">
+        <div class="stage-top">
+          <div>
+            <h3>Codes <span>List</span></h3>
+            <p style="color:var(--muted); margin:6px 0 0; font-size:13px;">Click a code to copy it and load it into the redeem box.</p>
+          </div>
+        </div>
+        <div class="code-list" id="codesList"></div>
+        <p class="codes-note">Codes are one-time per browser save. Redeem them in the box above the packs.</p>
       </div>
     </section>
 
@@ -2603,8 +2640,54 @@
     renderTop();
     renderCollection();
     renderLineup();
+    renderCodesList();
     if (input) input.value = '';
     toast(found.def.message || "Code redeemed!", "good");
+  }
+
+  function codeRewardLabel(def) {
+    if (def.mt) return `+${fmt(def.mt)} MT`;
+    if (Array.isArray(def.cards) && def.cards.length) {
+      return def.cards.map(c => `${c.name} ${c.ovr} ${c.tier}`).join(', ');
+    }
+    return "Reward";
+  }
+
+  function renderCodesList() {
+    const wrap = document.getElementById('codesList');
+    if (!wrap) return;
+    if (!state.redeemedCodes) state.redeemedCodes = {};
+    wrap.innerHTML = Object.entries(REDEEM_CODES).map(([name, def]) => {
+      const key = def.key || name;
+      const redeemed = !!state.redeemedCodes[key];
+      const aliases = Array.isArray(def.aliases) && def.aliases.length
+        ? `<span class="code-alias">also: ${def.aliases.map(a => esc(a)).join(' / ')}</span>`
+        : '';
+      return `
+        <div class="code-row ${redeemed ? 'redeemed' : ''}">
+          <div>
+            <button class="code-copy" onclick="useRedeemCode('${name}')" title="Copy and load code">${esc(name)}</button>
+            ${aliases}
+          </div>
+          <div class="code-reward">${esc(codeRewardLabel(def))}</div>
+          <div class="code-status">${redeemed ? '✓ Used' : 'Ready'}</div>
+        </div>`;
+    }).join('');
+  }
+
+  function useRedeemCode(code) {
+    const input = document.getElementById('redeemCodeInput');
+    if (input) { input.value = code; input.focus(); }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).catch(() => {});
+      else {
+        const ta = document.createElement('textarea');
+        ta.value = code; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        ta.remove();
+      }
+    } catch (e) {}
+    toast(`Loaded ${code} into the redeem box.`, "good");
   }
 
   // -----------------------------
@@ -3441,6 +3524,7 @@
     renderPacks();
     renderTop();
     renderReveal([]);
+    renderCodesList();
     renderCollection();
     renderLineup();
     updateDailyButton();
