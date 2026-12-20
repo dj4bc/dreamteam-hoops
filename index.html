@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MyTEAM Hoops - Card Collection</title>
+  <title>DreamTeam Hoops - Card Collection</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Teko:wght@400;500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -664,7 +664,7 @@
   <div class="app">
     <header>
       <div class="brand">
-        <div class="logo">MY<span>TEAM</span> HOOPS</div>
+        <div class="logo">DREAM<span>TEAM</span> HOOPS</div>
         <div class="tag">Card Collection</div>
       </div>
       <div class="top-stats">
@@ -899,7 +899,7 @@
     </section>
 
     <div class="footnote">
-      <div>MYTEAM HOOPS is a fan-made card collection demo. Not affiliated with 2K or the NBA.</div>
+      <div>DREAMTEAM HOOPS is a fan-made card collection demo. Not affiliated with 2K or the NBA.</div>
       <div>Progress saves automatically in your browser.</div>
     </div>
   </div>
@@ -1310,7 +1310,7 @@
     const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = "myteam-save-" + new Date().toISOString().slice(0, 10) + ".json";
+    a.download = "dreamteam-save-" + new Date().toISOString().slice(0, 10) + ".json";
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -1325,13 +1325,13 @@
       try {
         const data = JSON.parse(reader.result);
         if (!data || !Array.isArray(data.collection) || typeof data.mt !== 'number') {
-          throw new Error("not a MyTEAM save");
+          throw new Error("not a DreamTeam save");
         }
         if (!confirm(`Restore this backup? (${data.collection.length} cards, ${fmt(data.mt)} MT)\nYour current progress will be replaced.`)) return;
         localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
         location.reload();
       } catch (e) {
-        toast("That file isn't a valid MyTEAM backup.", "bad");
+        toast("That file isn't a valid DreamTeam backup.", "bad");
       }
     };
     reader.readAsText(file);
@@ -1442,7 +1442,7 @@
           <div class="pack-tier"><span class="dot" style="background:${p.color}; box-shadow:0 0 10px ${p.color};"></span>${esc(p.tier)}</div>
           <div class="pack-visual">
             <div class="pack-art" style="background:${p.artBg};">
-              <div class="pack-art-label"><small>MyTeam</small>${esc(p.name.split(' ')[0])}</div>
+              <div class="pack-art-label"><small>DreamTeam</small>${esc(p.name.split(' ')[0])}</div>
             </div>
           </div>
           <div class="pack-name">${esc(p.name)}</div>
