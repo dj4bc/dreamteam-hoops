@@ -1911,6 +1911,7 @@
     lastDaily: null,
     nextId: 1,
     claimedPacks: {},
+    redeemedCodes: {},
     record: { wins: 0, losses: 0, ties: 0 },
     aiRecords: {} // teamName -> {wins,losses,ties}
   };
@@ -1928,6 +1929,7 @@
         if (typeof state.mt !== 'number') state.mt = 10000;
         if (typeof state.nextId !== 'number') state.nextId = 1;
         if (!state.claimedPacks || typeof state.claimedPacks !== 'object') state.claimedPacks = {};
+        if (!state.redeemedCodes || typeof state.redeemedCodes !== 'object') state.redeemedCodes = {};
         if (!state.record || typeof state.record !== 'object') state.record = { wins: 0, losses: 0, ties: 0 };
         if (typeof state.record.wins !== 'number') state.record.wins = 0;
         if (typeof state.record.losses !== 'number') state.record.losses = 0;
@@ -2521,9 +2523,62 @@
   // -----------------------------
   // REDEEM CODES (local, one-time per save)
   // -----------------------------
+  const REDEEM_CODES = {
+    OLLIEHOGES151M: {
+      key: 'HOGES15_OLLIE_1M',
+      aliases: ['HOGES15OLLIE1M'],
+      mt: 1000000,
+      message: "Gift redeemed: $1,000,000 MT for Hoges15 from Ollie!"
+    },
+    OLLIE: {
+      mt: 50000,
+      message: "Ollie dropped 50,000 MT into your account!"
+    },
+    FREEMT: {
+      mt: 10000,
+      message: "Free MT code redeemed: +10,000 MT!"
+    },
+    CHRISTMAS: {
+      mt: 25000,
+      message: "Christmas bonus: +25,000 MT!"
+    },
+    SILENTSWISH: {
+      mt: 20000,
+      message: "Silent Swish bonus: +20,000 MT!"
+    },
+    DUNKDYNASTY: {
+      mt: 30000,
+      message: "Dunk Dynasty bonus: +30,000 MT!"
+    },
+    ALLEYOOPIES: {
+      mt: 24000,
+      message: "Alley Oopsies bonus: +24,000 MT!"
+    },
+    GOAT: {
+      cards: [{ name: "Michael Jordan", team: "CHI", pos: "SG", tier: "GOAT", ovr: 102 }],
+      message: "GOAT code redeemed: 102 OVR Michael Jordan added!"
+    },
+    SETH: {
+      cards: [{ name: "Seth Curry", team: "CHA", pos: "SG", tier: "Silent Swish", ovr: 96, set: "Silent Swish" }],
+      message: "Seth Curry Silent Swish card added!"
+    },
+    VINCE: {
+      cards: [{ name: "Vince Carter", team: "TOR", pos: "SG", tier: "Alley Oopsies", ovr: 99, set: "Alley Oopsies" }],
+      message: "Vince Carter Alley Oopsies card added!"
+    }
+  };
+
   function normalizeCode(s) {
     return String(s || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
   }
+
+  function findRedeemCode(code) {
+    for (const [name, def] of Object.entries(REDEEM_CODES)) {
+      if (name === code || (Array.isArray(def.aliases) && def.aliases.includes(code))) return { name, def };
+    }
+    return null;
+  }
+
   function redeemCode() {
     const input = document.getElementById('redeemCodeInput');
     const raw = input ? input.value : '';
@@ -2531,18 +2586,25 @@
     if (!code) { toast("Enter a redeem code.", "bad"); return; }
     if (!state.redeemedCodes) state.redeemedCodes = {};
 
-    // Creator gift code for Hoges15
-    if (code === 'OLLIEHOGES151M' || code === 'HOGES15OLLIE1M') {
-      if (state.redeemedCodes.HOGES15_OLLIE_1M) { toast("That gift code was already redeemed on this save.", "bad"); return; }
-      if (!state.infiniteMT) state.mt = (Number(state.mt) || 0) + 1000000;
-      state.redeemedCodes.HOGES15_OLLIE_1M = { at: new Date().toISOString(), from: 'Ollie', to: 'Hoges15', amount: 1000000 };
-      saveState(); renderTop();
-      if (input) input.value = '';
-      toast("Gift redeemed: $1,000,000 MT for Hoges15 from Ollie!", "good");
+    const found = findRedeemCode(code);
+    if (!found) { toast("Invalid redeem code.", "bad"); return; }
+    const key = found.def.key || found.name;
+    if (state.redeemedCodes[key]) {
+      toast("That code was already redeemed on this save.", "bad");
       return;
     }
 
-    toast("Invalid redeem code.", "bad");
+    if (found.def.mt && !state.infiniteMT) state.mt = (Number(state.mt) || 0) + found.def.mt;
+    if (Array.isArray(found.def.cards)) {
+      found.def.cards.forEach(c => state.collection.push({ uid: uid(), ...c }));
+    }
+    state.redeemedCodes[key] = { at: new Date().toISOString(), code: found.name };
+    saveState();
+    renderTop();
+    renderCollection();
+    renderLineup();
+    if (input) input.value = '';
+    toast(found.def.message || "Code redeemed!", "good");
   }
 
   // -----------------------------
