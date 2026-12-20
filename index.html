@@ -389,7 +389,32 @@
     .tier-dark { background: linear-gradient(170deg, #6a2a9e 0%, #3a125c 35%, #160a24 100%); box-shadow: 0 16px 36px rgba(74,26,107,0.5), 0 0 0 1px rgba(180,100,255,0.35); }
     .tier-100 { background: linear-gradient(170deg, #ff7ae6 0%, #b1258a 35%, #4a0d3d 100%); box-shadow: 0 16px 36px rgba(177,37,138,0.5), 0 0 0 1px rgba(255,130,230,0.4); }
     .tier-invincible { background: linear-gradient(170deg, #7ffcff 0%, #00a7b8 35%, #0a2f4a 100%); box-shadow: 0 16px 36px rgba(0,167,184,0.45), 0 0 0 1px rgba(130,255,255,0.45); }
-    .tier-goat { background: linear-gradient(170deg, #ff7a5c 0%, #d61f2c 30%, #7a0d1a 65%, #1b0a0d 100%); box-shadow: 0 16px 36px rgba(214,31,44,0.45), 0 0 0 1px rgba(255,120,120,0.45); }
+    .tier-goat { 
+      background: linear-gradient(170deg, #fbe58a 0%, #f0c33a 22%, #c88a0a 50%, #7a4a00 100%);
+      box-shadow: 0 16px 36px rgba(212,160,23,0.5), 0 0 0 1px rgba(255,230,140,0.6);
+      color: #fff;
+    }
+    .goat-bg {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 150px;
+      line-height: 1;
+      opacity: 0.13;
+      filter: sepia(1) saturate(4) hue-rotate(5deg) brightness(1.1);
+      z-index: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      text-shadow: 0 0 30px rgba(255,215,90,0.4);
+    }
+    .tier-goat .card-tier-badge {
+      background: rgba(90,55,0,0.35);
+      border-color: rgba(255,236,170,0.55);
+      color: #fff8d6;
+    }
+    .tier-goat .card-stats { background: rgba(60,35,0,0.22); }
 
     /* Collection */
     .controls {
@@ -831,6 +856,7 @@
             <div>
               <div class="score-name" id="homeName">My Squad</div>
               <div class="score-sub" id="homeSub">OVR 0</div>
+              <div class="score-sub" id="homeRecord">Record 0-0</div>
             </div>
           </div>
           <div class="score-center">
@@ -851,6 +877,7 @@
             <div>
               <div class="score-name" id="awayName">CPU Squad</div>
               <div class="score-sub" id="awaySub">OVR 0</div>
+              <div class="score-sub" id="awayRecord">Record 0-0</div>
             </div>
             <div class="score-badge">CPU</div>
           </div>
@@ -1250,6 +1277,43 @@
       guaranteed: "GOAT",
       weights: { "Dark Matter": 50, "100 OVR": 35, "Invincible": 15 }
     }
+,
+    {
+      id: "ovr100",
+      name: "100 OVR Pack",
+      tier: "Guaranteed 100 OVR",
+      color: "#ff4fd8",
+      artBg: "linear-gradient(160deg, #ff8fe8, #b1258a 45%, #3b0d31)",
+      price: 100000,
+      cards: 3,
+      desc: "Guaranteed 100 OVR players. Every pull is a 100 overall superstar.",
+      odds: { "100 OVR": "100%" },
+      weights: { "100 OVR": 100 }
+    },
+    {
+      id: "invincible",
+      name: "Invincible Pack",
+      tier: "Guaranteed Invincible",
+      color: "#00f5ff",
+      artBg: "linear-gradient(160deg, #8fffff, #00a7b8 45%, #08283d)",
+      price: 250000,
+      cards: 3,
+      desc: "Guaranteed Invincible players. 101 OVR monsters only.",
+      odds: { "Invincible": "100%" },
+      weights: { "Invincible": 100 }
+    },
+    {
+      id: "goat",
+      name: "GOAT Pack",
+      tier: "Guaranteed GOAT",
+      color: "#ff2d2d",
+      artBg: "linear-gradient(160deg, #ff8a6a, #d61f2c 40%, #3a0a10)",
+      price: 500000,
+      cards: 3,
+      desc: "Guaranteed GOAT players. The ultimate 102 OVR pulls.",
+      odds: { "GOAT": "100%" },
+      weights: { "GOAT": 100 }
+    }
   ];
   // -----------------------------
   // STATE
@@ -1411,7 +1475,7 @@
   // RENDER: TOP
   // -----------------------------
   function renderTop() {
-    document.getElementById('mtBalance').textContent = fmt(state.mt);
+    document.getElementById('mtBalance').textContent = state.infiniteMT ? '∞' : fmt(state.mt);
     document.getElementById('collectionCount').textContent = fmt(state.collection.length);
     document.getElementById('navCount').textContent = state.collection.length;
     const ovr = calcLineupOvr();
@@ -1466,11 +1530,11 @@
       toast("You've already claimed this pack.", "bad");
       return;
     }
-    if (state.mt < pack.price) {
+    if (!state.infiniteMT && state.mt < pack.price) {
       toast("Not enough MT for that pack.", "bad");
       return;
     }
-    state.mt -= pack.price;
+    if (!state.infiniteMT) state.mt -= pack.price;
     const pulls = [];
     if (Array.isArray(pack.fixedCards)) {
       for (const fc of pack.fixedCards) {
@@ -1542,8 +1606,10 @@
            <button class="card-mini-btn" onclick="quickSell('${c.uid}', 'collection')">Sell ${fmt(cardValue(c))}</button>
          </div>`
       : '';
+    const goatBg = c.tier === 'GOAT' ? `<div class="goat-bg">🐐</div>` : '';
     return `
       <div class="player-card ${t.class} ${anim}" style="${delay}">
+        ${goatBg}
         <div class="card-top">
           <div>
             <div class="card-ovr">${c.ovr}</div>
@@ -1652,7 +1718,7 @@
     }
     const value = cardValue(card);
     state.collection.splice(idx, 1);
-    state.mt += value;
+    if (!state.infiniteMT) state.mt += value;
     saveState();
     renderTop();
     renderCollection();
@@ -1700,7 +1766,7 @@
       }
     }
     state.collection = kept;
-    state.mt += gained;
+    if (!state.infiniteMT) state.mt += gained;
     saveState();
     lastPulls = lastPulls.filter(c => !toSell.has(c.uid));
     renderReveal(lastPulls);
@@ -1847,7 +1913,7 @@
       toast("Daily bonus already claimed. Come back tomorrow!", "bad");
       return;
     }
-    state.mt += 1500;
+    if (!state.infiniteMT) state.mt += 1500;
     state.lastDaily = new Date().toISOString();
     saveState();
     renderTop();
@@ -2088,6 +2154,12 @@
     document.getElementById('quarterLabel').textContent = GAME.finished ? 'FINAL' : ('Q' + GAME.quarter);
     document.getElementById('homeSub').textContent = 'OVR ' + (homeOvr || 0);
     document.getElementById('awaySub').textContent = 'OVR ' + (awayOvr || 0);
+    const myRec = state.record || {wins:0,losses:0,ties:0};
+    const aiRec = (state.aiRecords && state.aiRecords[GAME.awayName]) ? state.aiRecords[GAME.awayName] : {wins:0,losses:0,ties:0};
+    const recEl = document.getElementById('homeRecord');
+    const awayRecEl = document.getElementById('awayRecord');
+    if (recEl) recEl.textContent = 'Record ' + recordText(myRec);
+    if (awayRecEl) awayRecEl.textContent = 'Record ' + recordText(aiRec);
     document.getElementById('homeOvrBox').textContent = homeOvr || 0;
     document.getElementById('awayOvrBox').textContent = awayOvr || 0;
     document.getElementById('awayName').textContent = GAME.awayName || 'CPU Squad';
@@ -2346,27 +2418,44 @@
     }
   }
 
+  function ensureAiRecord(name) {
+    if (!state.aiRecords) state.aiRecords = {};
+    if (!state.aiRecords[name]) state.aiRecords[name] = { wins: 0, losses: 0, ties: 0 };
+    return state.aiRecords[name];
+  }
+  function recordText(rec) {
+    if (!rec) return '0-0';
+    const t = rec.ties || 0;
+    return t > 0 ? `${rec.wins}-${rec.losses}-${t}` : `${rec.wins}-${rec.losses}`;
+  }
+
   function finishGame() {
     GAME.finished = true;
     GAME.active = false;
     GAME.clock = 0;
     addPbp(`Final buzzer! You ${GAME.homeScore} - ${GAME.awayScore} ${GAME.awayName}.`, 'end');
+    if (!state.record) state.record = { wins: 0, losses: 0, ties: 0 };
+    const aiRec = ensureAiRecord(GAME.awayName || 'CPU Squad');
     // rewards
     if (GAME.homeScore > GAME.awayScore) {
-      state.mt += 1500;
+      state.record.wins += 1; aiRec.losses += 1;
+      if (!state.infiniteMT) state.mt += 1500;
       addPbp(`Win bonus: +1,500 MT.`, 'end');
-      toast("You won! +1,500 MT", "good");
+      toast(state.infiniteMT ? "You won!" : "You won! +1,500 MT", "good");
     } else if (GAME.homeScore < GAME.awayScore) {
-      state.mt += 250;
+      state.record.losses += 1; aiRec.wins += 1;
+      if (!state.infiniteMT) state.mt += 250;
       addPbp(`Participation bonus: +250 MT.`, '');
-      toast("Tough loss. +250 MT participation bonus.", "bad");
+      toast(state.infiniteMT ? "Tough loss." : "Tough loss. +250 MT participation bonus.", "bad");
     } else {
+      state.record.ties += 1; aiRec.ties += 1;
       addPbp(`Tie game. No MT bonus.`, '');
       toast("Game ended in a tie.", "bad");
     }
     saveState();
     renderTop();
     renderBoxScore();
+    renderGame();
   }
 
   function simQuarter() {
@@ -2415,6 +2504,8 @@
 
   function init() {
     loadState();
+    // Creator-only infinite MT
+    state.infiniteMT = true;
     // One-time starter bonus for new players: 10,000 starting MT + 90,000 bonus = 100,000 MT.
     // (The creator's save already has granted10m, so it keeps its 10M and never gets this.)
     if (!state.granted10m && !state.starterBonus) {
