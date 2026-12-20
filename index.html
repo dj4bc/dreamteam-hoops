@@ -1268,52 +1268,16 @@
       id: "goat",
       name: "G.O.A.T. Pack",
       tier: "Guaranteed G.O.A.T.",
-      color: "#ff2d2d",
-      artBg: "linear-gradient(160deg, #ff7a5c, #d61f2c 40%, #7a0d1a 70%, #1b0a0d)",
+      color: "#f0c33a",
+      artBg: "linear-gradient(160deg, #ffe68a, #d4a017 40%, #7a4a00)",
       price: 175000,
       cards: 3,
-      desc: "The ultimate chase. One 102 OVR G.O.A.T. guaranteed, plus two Dark Matter or better cards.",
+      desc: "The ultimate chase. One 102 OVR G.O.A.T. guaranteed, plus two Dark Matter or better cards. GOAT cards are gold.",
       odds: { "Guaranteed": "1x G.O.A.T.", "Invincible": "15%", "100 OVR": "35%", "Dark Matter": "50%" },
       guaranteed: "GOAT",
       weights: { "Dark Matter": 50, "100 OVR": 35, "Invincible": 15 }
     }
-,
-    {
-      id: "ovr100",
-      name: "100 OVR Pack",
-      tier: "Guaranteed 100 OVR",
-      color: "#ff4fd8",
-      artBg: "linear-gradient(160deg, #ff8fe8, #b1258a 45%, #3b0d31)",
-      price: 100000,
-      cards: 3,
-      desc: "Guaranteed 100 OVR players. Every pull is a 100 overall superstar.",
-      odds: { "100 OVR": "100%" },
-      weights: { "100 OVR": 100 }
-    },
-    {
-      id: "invincible",
-      name: "Invincible Pack",
-      tier: "Guaranteed Invincible",
-      color: "#00f5ff",
-      artBg: "linear-gradient(160deg, #8fffff, #00a7b8 45%, #08283d)",
-      price: 250000,
-      cards: 3,
-      desc: "Guaranteed Invincible players. 101 OVR monsters only.",
-      odds: { "Invincible": "100%" },
-      weights: { "Invincible": 100 }
-    },
-    {
-      id: "goat",
-      name: "GOAT Pack",
-      tier: "Guaranteed GOAT",
-      color: "#ff2d2d",
-      artBg: "linear-gradient(160deg, #ff8a6a, #d61f2c 40%, #3a0a10)",
-      price: 500000,
-      cards: 3,
-      desc: "Guaranteed GOAT players. The ultimate 102 OVR pulls.",
-      odds: { "GOAT": "100%" },
-      weights: { "GOAT": 100 }
-    }
+
   ];
   // -----------------------------
   // STATE
@@ -2228,6 +2192,12 @@
       switchView('lineup');
       return;
     }
+    if (GAME._pendingAway && GAME._pendingAway.length === 5) {
+      GAME.away = GAME._pendingAway;
+      GAME.awayName = GAME._pendingAwayName || GAME.awayName;
+      GAME._pendingAway = null;
+      GAME._pendingAwayName = null;
+    }
     ensureAiTeam();
     GAME.active = true;
     GAME.finished = false;
@@ -2563,21 +2533,24 @@
     document.getElementById('btnSimGame').addEventListener('click', simToEnd);
     document.getElementById('btnNewOpponent').addEventListener('click', () => {
       if (GAME.active && !GAME.finished) {
-        const next = generateAiTeam();
+        const prevName = GAME.awayName;
+        const next = generateAiTeam(); // sets GAME.awayName to next
         GAME._pendingAway = next;
         GAME._pendingAwayName = GAME.awayName;
-        // restore current awayName (generateAiTeam overwrote it)
-        // actually generateAiTeam set GAME.awayName; we need to keep current name for active game
-        // easier: store pending and revert name
+        GAME.awayName = prevName; // keep current opponent name during active game
         addPbp(`New opponent generated (${GAME._pendingAwayName}) will apply next game.`, '');
         toast(`Next opponent: ${GAME._pendingAwayName} (applies next game)`, "good");
         renderGame();
         return;
       }
       GAME.away = generateAiTeam();
+      GAME._pendingAway = null;
+      GAME._pendingAwayName = null;
       resetGame(false);
-      GAME.away = GAME.away && GAME.away.length ? GAME.away : generateAiTeam(); // keep generated
-      // resetGame generated a new team; use the one we just made? simplify:
+      // resetGame() regenerates AI team; override with the one we just picked so name/team match
+      // (re-generate to keep it simple and consistent)
+      GAME.away = generateAiTeam();
+      GAME.log = [{q:1, clock:300, clockLabel:'Pregame', text:`New opponent ready: ${GAME.awayName}. Press Start Game.`, cls:''}];
       renderGame();
       toast(`New opponent: ${GAME.awayName}`, "good");
     });
