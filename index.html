@@ -678,6 +678,31 @@
     .tier-god .card-tier-badge { background: rgba(20,10,50,0.55); border-color: #ffffff; color: #ffffff; }
     .tier-god .card-stats { background: rgba(20,10,50,0.35); }
 
+    .tier-neon {
+      background:
+        radial-gradient(circle at 25% 15%, rgba(57,255,20,0.30), transparent 28%),
+        radial-gradient(circle at 80% 80%, rgba(255,43,214,0.28), transparent 32%),
+        linear-gradient(170deg, #05060f 0%, #131a3a 30%, #2a0f45 65%, #05060f 100%);
+      box-shadow: 0 0 0 1px rgba(57,255,20,0.65), 0 0 18px rgba(57,255,20,0.35), 0 0 34px rgba(255,43,214,0.25);
+      border-color: #39ff14;
+    }
+    .neon-bg {
+      position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden;
+    }
+    .neon-bg::before {
+      content: '🏀';
+      position:absolute; right:10px; top:70px; font-size:44px; opacity:0.25;
+      filter: drop-shadow(0 0 10px rgba(57,255,20,0.8));
+    }
+    .neon-bg::after {
+      content: 'HANDLES';
+      position:absolute; left:-12px; bottom:68px; font-size:48px; font-family:'Teko',sans-serif;
+      font-weight:700; letter-spacing:1px; color: rgba(57,255,20,0.18);
+      text-shadow: 0 0 14px rgba(255,43,214,0.35); transform: rotate(-16deg);
+    }
+    .tier-neon .card-tier-badge { background: rgba(5,8,25,0.65); border-color: #39ff14; color: #b6ffae; }
+    .tier-neon .card-stats { background: rgba(5,8,25,0.45); }
+
     /* Christmas Day theme */
     body.xmas {
       background:
@@ -1153,6 +1178,7 @@
         <select class="filter-select" id="filterTier">
           <option value="all">All Tiers</option>
           <option value="GOD">GOD 🌈 (111 OVR)</option>
+          <option value="Neon Handles">Neon Handles</option>
           <option value="GOAT">GOAT</option>
           <option value="Invincible">Invincible</option>
           <option value="Holiday">Holiday 🎄</option>
@@ -1464,9 +1490,10 @@
     "Dunk Dynasty": { color: "#ff7a2f", class: "tier-dunk",     min: 93, max: 99, value: 18000 },
     "Silent Swish": { color: "#8fe7ff", class: "tier-swish",    min: 92, max: 100, value: 16000 },
     "Alley Oopsies": { color: "#ffd166", class: "tier-alley",    min: 94, max: 99, value: 19000 },
-    "GOD":           { color: "#ff8ad8", class: "tier-god",      min: 111, max: 111, value: 1000000 }
+    "GOD":           { color: "#ff8ad8", class: "tier-god",      min: 111, max: 111, value: 1000000 },
+    "Neon Handles":  { color: "#39ff14", class: "tier-neon",     min: 98, max: 100, value: 40000 }
   };
-  const TIER_ORDER = ["GOD","GOAT","Invincible","Holiday","100 OVR","Dark Matter","Galaxy Opal","Dunk Dynasty","Alley Oopsies","Silent Swish","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze"];
+  const TIER_ORDER = ["GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Alley Oopsies","Silent Swish","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze"];
 
   // Player headshots (Basketball-Reference). Used for card art.
   const PLAYER_PHOTOS = {
@@ -1580,7 +1607,8 @@
     "DeAndre Jordan": "https://www.basketball-reference.com/req/202106291/images/headshots/jordade01.jpg",
     "Tyson Chandler": "https://www.basketball-reference.com/req/202106291/images/headshots/chandty01.jpg",
     "Amar'e Stoudemire": "https://www.basketball-reference.com/req/202106291/images/headshots/stoudaa01.jpg",
-    "Dwight Howard": "https://www.basketball-reference.com/req/202106291/images/headshots/howardw01.jpg"
+    "Dwight Howard": "https://www.basketball-reference.com/req/202106291/images/headshots/howardw01.jpg",
+    "Kyrie Irving": "https://cdn.nba.com/headshots/nba/latest/1040x760/202681.png"
   };
 
   // Dunk-themed action photos for Dunk Dynasty cards (fallback to normal headshot)
@@ -1604,11 +1632,12 @@
     "DeAndre Jordan": "https://www.basketball-reference.com/req/202106291/images/headshots/jordade01.jpg",
     "Tyson Chandler": "https://www.basketball-reference.com/req/202106291/images/headshots/chandty01.jpg",
     "Amar'e Stoudemire": "https://www.basketball-reference.com/req/202106291/images/headshots/stoudaa01.jpg",
-    "Dwight Howard": "https://www.basketball-reference.com/req/202106291/images/headshots/howardw01.jpg"
+    "Dwight Howard": "https://www.basketball-reference.com/req/202106291/images/headshots/howardw01.jpg",
+    "Kyrie Irving": "https://cdn.nba.com/headshots/nba/latest/1040x760/202681.png"
   };
 
   function playerPhoto(name, card) {
-    if (card && (card.set === 'Dunk Dynasty' || card.set === 'Alley Oopsies') && DUNK_PHOTOS[name]) return DUNK_PHOTOS[name];
+    if (card && (card.set === 'Dunk Dynasty' || card.set === 'Alley Oopsies' || card.set === 'Neon Handles') && DUNK_PHOTOS[name]) return DUNK_PHOTOS[name];
     return PLAYER_PHOTOS[name] || "";
   }
 
@@ -1629,6 +1658,14 @@
     ["Nikola Jokic", "DEN", "C", "GOD", 111],
     ["Luka Doncic", "DAL", "PG", "GOD", 111],
     ["Vince Carter", "TOR", "SG", "GOD", 111],
+    // Neon Handles (elite ball-handlers)
+    ["Kyrie Irving", "BKN", "PG", "Neon Handles", 100],
+    ["Stephen Curry", "GSW", "PG", "Neon Handles", 99],
+    ["Damian Lillard", "MIL", "PG", "Neon Handles", 99],
+    ["Ja Morant", "MEM", "PG", "Neon Handles", 98],
+    ["Trae Young", "ATL", "PG", "Neon Handles", 98],
+    ["LaMelo Ball", "CHA", "PG", "Neon Handles", 98],
+    ["Steve Nash", "PHX", "PG", "Neon Handles", 99],
     // GOAT
     ["Michael Jordan", "CHI", "SG", "GOAT", 102],
     ["LeBron James", "LAL", "SF", "GOAT", 102],
@@ -1996,6 +2033,21 @@
       desc: "The next level. Three 111 OVR GOD cards with rainbow backgrounds guaranteed in every pack.",
       odds: { "Guaranteed": "3x GOD (111 OVR)" },
       weights: { "GOD": 100 }
+    },
+    {
+      id: "neon_handles",
+      name: "Neon Handles Pack",
+      tier: "Guaranteed 100 OVR Kyrie",
+      color: "#39ff14",
+      artBg: "linear-gradient(135deg, #07110a, #123a2a 35%, #2a0f45 70%, #ff2bd6)",
+      artPlayer: "Kyrie Irving",
+      artImg: "https://cdn.nba.com/headshots/nba/latest/1040x760/202681.png",
+      price: 40000,
+      cards: 5,
+      desc: "Guaranteed 100 OVR Kyrie Irving plus four more neon handles cards from the game's best ball-handlers.",
+      odds: { "Guaranteed": "1x 100 OVR Kyrie Irving", "Neon Handles": "4 more cards" },
+      weights: { "Neon Handles": 100 },
+      guaranteedCard: { name: "Kyrie Irving", team: "BKN", pos: "PG", tier: "Neon Handles", ovr: 100, set: "Neon Handles" }
     }
 
   ];
@@ -2119,7 +2171,7 @@
     const t = TIERS[tier];
     let ovr = base[4];
     // keep fixed special tiers stable
-    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD"];
+    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles"];
     if (!fixedTiers.includes(tier)) {
       const wiggle = Math.floor(Math.random() * 3) - 1; // -1,0,1
       ovr = Math.min(t.max, Math.max(t.min, base[4] + wiggle));
@@ -2234,6 +2286,12 @@
       }
     } else {
       let count = pack.cards;
+      // Specific guaranteed card (e.g. Kyrie Irving in Neon Handles)
+      if (pack.guaranteedCard) {
+        const gc = pack.guaranteedCard;
+        pulls.push({ uid: uid(), name: gc.name, team: gc.team, pos: gc.pos, tier: gc.tier, ovr: gc.ovr, set: gc.set || gc.tier });
+        count--;
+      }
       // Guaranteed packs: the first card always comes from the guaranteed tier
       if (pack.guaranteed) {
         pulls.push(rollCard({ weights: { [pack.guaranteed]: 1 } }));
@@ -2329,7 +2387,9 @@
       ? `<div class="swish-bg"></div>`
       : c.tier === 'Alley Oopsies'
       ? `<div class="alley-bg"></div>`
-      : (c.tier === 'GOD' ? `<div class="god-bg"></div>` : '');
+      : c.tier === 'GOD'
+      ? `<div class="god-bg"></div>`
+      : (c.tier === 'Neon Handles' ? `<div class="neon-bg"></div>` : '');
     return `
       <div class="player-card ${t.class} ${anim}" style="${delay}">
         ${goatBg}
