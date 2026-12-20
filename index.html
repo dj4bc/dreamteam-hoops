@@ -2415,10 +2415,11 @@
 
   function init() {
     loadState();
-    // One-time creator grant
-    if (!state.granted10m) {
-      state.mt = (Number(state.mt) || 0) + 10000000;
-      state.granted10m = true;
+    // One-time starter bonus for new players: 10,000 starting MT + 90,000 bonus = 100,000 MT.
+    // (The creator's save already has granted10m, so it keeps its 10M and never gets this.)
+    if (!state.granted10m && !state.starterBonus) {
+      state.mt = (Number(state.mt) || 0) + 90000;
+      state.starterBonus = true;
       saveState();
     }
     // seed a couple of starter cards for first-time users so the app isn't empty
