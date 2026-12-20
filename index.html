@@ -2631,8 +2631,8 @@
 
   function init() {
     loadState();
-    // Creator-only infinite MT
-    state.infiniteMT = true;
+    // Only the creator's save (the one that got the old 10M grant) has infinite MT.
+    state.infiniteMT = !!state.granted10m;
     // One-time starter bonus for new players: 10,000 starting MT + 90,000 bonus = 100,000 MT.
     // (The creator's save already has granted10m, so it keeps its 10M and never gets this.)
     if (!state.granted10m && !state.starterBonus) {
