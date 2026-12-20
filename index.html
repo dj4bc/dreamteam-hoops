@@ -661,6 +661,65 @@
       .scoreboard-top { justify-content:center; }
     }
 
+    /* ---------- Friends & trading ---------- */
+    .fr-grid { display:grid; grid-template-columns: 360px 1fr; gap:20px; align-items:start; }
+    .fr-panel { background:linear-gradient(180deg,#1a2030,#141925); border:1px solid var(--line); padding:18px; margin-bottom:20px; }
+    .fr-panel h3 { margin:0 0 12px; font-family:'Teko',sans-serif; font-size:28px; text-transform:uppercase; letter-spacing:1px; display:flex; align-items:center; justify-content:space-between; gap:10px; }
+    .fr-panel h3 .muted { font-family:'Barlow',sans-serif; font-size:12px; color:var(--muted); letter-spacing:0; text-transform:none; }
+    .fr-code { font-family:'Teko',sans-serif; font-size:42px; line-height:1; color:var(--accent2); letter-spacing:2px; }
+    .fr-sub { color:var(--muted); font-size:13px; margin:6px 0 12px; }
+    .fr-row { display:flex; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid #222a3a; }
+    .fr-row:last-child { border-bottom:none; }
+    .fr-row .who { flex:1; min-width:0; }
+    .fr-row .nick { font-weight:700; color:#fff; font-size:15px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .fr-row .meta { color:var(--muted); font-size:11px; letter-spacing:0.6px; text-transform:uppercase; margin-top:2px; }
+    .fr-row .btn { padding:6px 12px 4px; font-size:16px; }
+    .fr-input { background:#0f141d; border:1px solid var(--line); color:#fff; padding:10px 12px; font-size:15px; font-family:'Barlow',sans-serif; outline:none; width:100%; }
+    .fr-input:focus { border-color:var(--accent); }
+    .fr-inline { display:flex; gap:8px; }
+    .fr-empty { color:var(--muted); font-size:13px; padding:6px 0; }
+    .fr-dot { width:9px; height:9px; border-radius:50%; background:#56627a; flex-shrink:0; }
+    .fr-dot.on { background:var(--good); box-shadow:0 0 8px var(--good); }
+    .nav .count.alert { background:var(--bad); color:#fff; border-radius:10px; padding:0 7px; font-size:13px; }
+    .trade-box { border:1px solid #2a3448; background:#121722; padding:12px; margin-bottom:12px; }
+    .trade-box .trade-head { display:flex; justify-content:space-between; gap:10px; align-items:center; margin-bottom:8px; font-size:13px; color:#cfd8ea; }
+    .trade-box .trade-head b { color:#fff; }
+    .trade-sides { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .trade-side h5 { margin:0 0 6px; font-size:11px; letter-spacing:1.5px; text-transform:uppercase; color:var(--muted); }
+    .trade-actions { display:flex; gap:8px; margin-top:10px; justify-content:flex-end; flex-wrap:wrap; }
+    .trade-actions .btn { padding:6px 14px 4px; font-size:17px; }
+    .tchip { display:flex; align-items:center; gap:8px; padding:5px 8px; margin-bottom:4px; background:#1a2131; border-left:4px solid var(--tc,#888); font-size:13px; }
+    .tchip .o { font-family:'Teko',sans-serif; font-size:22px; line-height:1; color:#fff; min-width:30px; }
+    .tchip .n { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#eef2f8; font-weight:600; }
+    .tchip .t { font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:0.8px; white-space:nowrap; }
+    .tchip.mt { border-left-color:#d18a00; }
+    .tchip.pick { cursor:pointer; user-select:none; }
+    .tchip.pick:hover { background:#222b3e; }
+    .tchip.sel { background:#3a2f12; outline:1px solid var(--accent); }
+    .tchip.locked { opacity:0.45; cursor:not-allowed; }
+    .trade-history { font-size:13px; color:#cfd8ea; }
+    .trade-history .fr-row { padding:7px 0; }
+    .st-accepted { color:var(--good); } .st-declined, .st-cancelled { color:var(--bad); }
+
+    /* Modals (nickname + trade builder) */
+    .modal-back { position:fixed; inset:0; background:rgba(5,7,12,0.78); backdrop-filter:blur(3px); z-index:50; display:none; align-items:flex-start; justify-content:center; padding:40px 16px; overflow:auto; }
+    .modal-back.open { display:flex; }
+    .modal { background:linear-gradient(180deg,#1e2535,#141925); border:1px solid #3a455e; width:100%; max-width:460px; padding:24px; box-shadow:0 30px 80px rgba(0,0,0,0.6); }
+    .modal.wide { max-width:1000px; }
+    .modal h3 { margin:0 0 6px; font-family:'Teko',sans-serif; font-size:36px; text-transform:uppercase; line-height:1; }
+    .modal h3 span { color:var(--accent); }
+    .modal p { color:var(--muted); font-size:14px; margin:0 0 14px; }
+    .modal .err { color:var(--bad); font-size:13px; min-height:18px; margin-top:8px; }
+    .modal-actions { display:flex; gap:10px; justify-content:flex-end; margin-top:16px; flex-wrap:wrap; }
+    .tb-cols { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    .tb-col h4 { margin:0 0 8px; font-family:'Teko',sans-serif; font-size:24px; text-transform:uppercase; display:flex; justify-content:space-between; }
+    .tb-col h4 .sel-count { color:var(--accent); }
+    .tb-list { max-height:380px; overflow:auto; border:1px solid #2a3448; background:#0f141d; padding:6px; }
+    .tb-filter { margin-bottom:8px; }
+    .tb-mt { display:flex; align-items:center; gap:8px; margin-top:8px; font-size:13px; color:var(--muted); }
+    .tb-mt input { width:140px; }
+    @media (max-width: 900px) { .fr-grid, .tb-cols, .trade-sides { grid-template-columns:1fr; } }
+
     /* Responsive */
     @media (max-width: 1200px) {
       .packs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -722,6 +781,7 @@
       <button data-view="collection">My Collection <span class="count" id="navCount">0</span></button>
       <button data-view="lineup">My Lineup</button>
       <button data-view="play">Play Game</button>
+      <button data-view="friends">Friends <span class="count" id="navFriends"></span></button>
     </nav>
     <!-- PACKS VIEW -->
     <section class="view active" id="view-packs">
@@ -925,6 +985,60 @@
       </div>
     </section>
 
+    <!-- FRIENDS VIEW -->
+    <section class="view" id="view-friends">
+      <div class="section-head">
+        <div>
+          <h2>Friends <span>&amp; Trades</span></h2>
+          <p>Share your friend code, add friends, and trade cards and MT with them. Trades only happen when both of you agree.</p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-ghost" id="btnFriendsRefresh">Refresh</button>
+        </div>
+      </div>
+      <div id="friendsOffline" class="fr-panel" style="display:none;">
+        <h3>Go <span style="color:var(--accent);">Online</span></h3>
+        <p class="fr-sub">Pick a nickname to get your own friend code. Your friends will see your nickname and the cards in your collection.</p>
+        <button class="btn btn-primary" id="btnGoOnline">Get My Friend Code</button>
+      </div>
+      <div id="friendsOnline" class="fr-grid" style="display:none;">
+        <div>
+          <div class="fr-panel">
+            <h3>My Friend Code</h3>
+            <div class="fr-code" id="myFriendCode">—</div>
+            <div class="fr-sub">Playing as <b id="myNickname" style="color:#fff;"></b> · <a href="#" id="lnkChangeNick" style="color:var(--accent);">change</a></div>
+            <button class="btn btn-secondary" id="btnCopyCode">Copy Code</button>
+          </div>
+          <div class="fr-panel">
+            <h3>Add a Friend</h3>
+            <div class="fr-inline">
+              <input class="fr-input" id="addFriendCode" placeholder="HOOP-AB12CD" maxlength="14" autocomplete="off" />
+              <button class="btn btn-primary" id="btnAddFriend" style="padding:8px 16px 6px; font-size:18px;">Add</button>
+            </div>
+            <div id="friendRequests"></div>
+          </div>
+          <div class="fr-panel">
+            <h3>Friends <span class="muted" id="friendCountLbl"></span></h3>
+            <div id="friendsList"></div>
+          </div>
+        </div>
+        <div>
+          <div class="fr-panel">
+            <h3>Trade Offers <span class="muted">for you</span></h3>
+            <div id="tradesIncoming"></div>
+          </div>
+          <div class="fr-panel">
+            <h3>Waiting on Friends <span class="muted">your cards are held until they answer</span></h3>
+            <div id="tradesOutgoing"></div>
+          </div>
+          <div class="fr-panel">
+            <h3>Recent Trades</h3>
+            <div id="tradesRecent" class="trade-history"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <div class="footnote">
       <div>DREAMTEAM HOOPS is a fan-made card collection demo. Not affiliated with 2K or the NBA.</div>
       <div>Progress saves automatically in your browser.</div>
@@ -932,6 +1046,47 @@
   </div>
 
   <div class="toast-wrap" id="toastWrap"></div>
+
+  <!-- Nickname modal -->
+  <div class="modal-back" id="nickModal">
+    <div class="modal">
+      <h3>Pick a <span>Nickname</span></h3>
+      <p id="nickModalText">This is the name your friends will see when you trade. Don't use your real full name.</p>
+      <input class="fr-input" id="nickInput" maxlength="16" placeholder="e.g. HoopsKing23" autocomplete="off" />
+      <div class="err" id="nickErr"></div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="btnNickLater">Maybe Later</button>
+        <button class="btn btn-primary" id="btnNickSave">Let's Go</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Trade builder modal -->
+  <div class="modal-back" id="tradeModal">
+    <div class="modal wide">
+      <h3>Trade with <span id="tbFriendName"></span></h3>
+      <p>Click cards to add them. Your cards are held safely until your friend accepts or declines.</p>
+      <div class="tb-cols">
+        <div class="tb-col">
+          <h4>You Give <span class="sel-count" id="tbGiveCount">0</span></h4>
+          <input class="fr-input tb-filter" id="tbGiveFilter" placeholder="Search your cards..." />
+          <div class="tb-list" id="tbGiveList"></div>
+          <div class="tb-mt mt-field"><span class="coin">M</span> Add MT <input class="fr-input" id="tbGiveMt" type="number" min="0" step="100" value="0" /></div>
+        </div>
+        <div class="tb-col">
+          <h4>You Get <span class="sel-count" id="tbWantCount">0</span></h4>
+          <input class="fr-input tb-filter" id="tbWantFilter" placeholder="Search their cards..." />
+          <div class="tb-list" id="tbWantList"></div>
+          <div class="tb-mt mt-field"><span class="coin">M</span> Ask for MT <input class="fr-input" id="tbWantMt" type="number" min="0" step="100" value="0" /></div>
+        </div>
+      </div>
+      <div class="err" id="tbErr"></div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="btnTbCancel">Cancel</button>
+        <button class="btn btn-primary" id="btnTbSend">Send Offer</button>
+      </div>
+    </div>
+  </div>
   <script>
   // -----------------------------
   // DATA
@@ -1322,6 +1477,8 @@
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     const el = document.getElementById('lastSaved');
     if (el) el.textContent = "Saved " + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    // Keep the copy of this collection that friends can see up to date
+    if (typeof onlineAfterSave === 'function') onlineAfterSave();
   }
 
   // -----------------------------
@@ -2561,6 +2718,393 @@
   }
 
   init();
+  </script>
+  <script>
+  // =====================================================================
+  // ONLINE: nickname, friend codes, friends list and trading.
+  // Talks to the DreamTeam Hoops API (Cloudflare Worker, see api/ folder).
+  // Cards still live in this browser's save; the server only holds a copy
+  // friends can browse, plus cards "in escrow" while a trade is waiting.
+  // =====================================================================
+  const API_BASE = "https://dreamteam-hoops-api.adamforbes.workers.dev";
+  let online = null;          // last GET /me response
+  let tradeTarget = null;     // { code, nickname, cards } while building a trade
+  let tbGive = new Set(), tbWant = new Set();
+  let showcaseTimer = null, pollTimer = null, refreshing = false;
+
+  async function api(method, path, body) {
+    const headers = { "Content-Type": "application/json" };
+    if (state.online && state.online.token) headers.Authorization = "Bearer " + state.online.token;
+    let res;
+    try {
+      res = await fetch(API_BASE + path, { method, headers, body: body ? JSON.stringify(body) : undefined });
+    } catch (e) {
+      throw new Error("Can't reach the trading server. Check your internet connection.");
+    }
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      const err = new Error(data.error || ("Server error " + res.status));
+      err.status = res.status;
+      throw err;
+    }
+    return data;
+  }
+
+  function isOnline() { return !!(state.online && state.online.token); }
+  function tierColor(tier) { return (TIERS[tier] && TIERS[tier].color) || "#888"; }
+  function chipHTML(c, extra = "", attrs = "") {
+    return `<div class="tchip ${extra}" style="--tc:${tierColor(c.tier)}" ${attrs}>
+      <span class="o">${esc(c.ovr)}</span><span class="n">${esc(c.name)}</span><span class="t">${esc(c.pos)} · ${esc(c.tier)}</span></div>`;
+  }
+  function mtChip(n) { return `<div class="tchip mt"><span class="coin">M</span><span class="n">${fmt(n)} MT</span></div>`; }
+  function sideHTML(cards, mt) {
+    const parts = cards.map(c => chipHTML(c));
+    if (mt) parts.push(mtChip(mt));
+    return parts.join("") || `<div class="fr-empty">Nothing</div>`;
+  }
+  function ago(ts) {
+    const m = Math.round((Date.now() - ts) / 60000);
+    if (m < 2) return "online now";
+    if (m < 60) return m + " min ago";
+    const h = Math.round(m / 60);
+    if (h < 24) return h + " hr ago";
+    return Math.round(h / 24) + " days ago";
+  }
+
+  // Remove cards from the local collection (and lineup) by uid.
+  function removeCardsLocal(uids) {
+    const set = new Set(uids);
+    for (const pos of Object.keys(state.lineup)) if (set.has(state.lineup[pos])) state.lineup[pos] = null;
+    state.collection = state.collection.filter(c => !set.has(c.uid));
+    lastPulls = lastPulls.filter(c => !set.has(c.uid));
+  }
+  function refreshAllViews() {
+    renderTop(); renderCollection(); renderLineup(); renderReveal(lastPulls);
+  }
+
+  // ---------- nickname / sign-up ----------
+  function openNickModal(mode) {
+    const m = document.getElementById('nickModal');
+    m.dataset.mode = mode;
+    document.getElementById('nickErr').textContent = "";
+    document.getElementById('nickInput').value = mode === "change" && state.online ? state.online.nickname : "";
+    document.getElementById('btnNickLater').textContent = mode === "change" ? "Cancel" : "Maybe Later";
+    document.getElementById('nickModalText').textContent = mode === "change"
+      ? "Pick a new nickname. Your friend code stays the same."
+      : "Welcome to DreamTeam Hoops! Pick a nickname so friends can trade with you. Don't use your real full name.";
+    m.classList.add('open');
+    setTimeout(() => document.getElementById('nickInput').focus(), 50);
+  }
+  function closeNickModal() { document.getElementById('nickModal').classList.remove('open'); }
+
+  async function saveNickname() {
+    const m = document.getElementById('nickModal');
+    const nick = document.getElementById('nickInput').value.trim();
+    const errEl = document.getElementById('nickErr');
+    const btn = document.getElementById('btnNickSave');
+    errEl.textContent = ""; btn.disabled = true;
+    try {
+      if (m.dataset.mode === "change" && isOnline()) {
+        const r = await api("PUT", "/me/nickname", { nickname: nick });
+        state.online.nickname = r.nickname;
+        toast("Nickname changed to " + r.nickname, "good");
+      } else {
+        const r = await api("POST", "/register", { nickname: nick });
+        state.online = { token: r.token, friendCode: r.friendCode, nickname: r.nickname };
+        toast("You're online! Your friend code is " + r.friendCode, "good");
+      }
+      saveState();
+      closeNickModal();
+      syncShowcase();
+      refreshOnline();
+    } catch (e) {
+      errEl.textContent = e.message;
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  // ---------- keep friends' view of my cards up to date ----------
+  function onlineAfterSave() {
+    if (!isOnline()) return;
+    clearTimeout(showcaseTimer);
+    showcaseTimer = setTimeout(syncShowcase, 1500);
+  }
+  async function syncShowcase() {
+    if (!isOnline()) return;
+    try {
+      const cards = state.collection.map(c => ({ uid: c.uid, name: c.name, team: c.team, pos: c.pos, tier: c.tier, ovr: c.ovr }));
+      await api("PUT", "/me/showcase", { cards, lineupOvr: calcLineupOvr() });
+    } catch (e) { console.warn("showcase sync failed", e); }
+  }
+
+  // ---------- fetch friends/trades and collect delivered cards ----------
+  async function refreshOnline(quiet = true) {
+    if (!isOnline() || refreshing) return;
+    refreshing = true;
+    try {
+      online = await api("GET", "/me");
+      state.online.nickname = online.me.nickname;
+      applyDeliveries(online.deliveries || []);
+      renderFriends();
+    } catch (e) {
+      if (e.status === 401) {
+        toast("Your online profile wasn't found. Pick a nickname to get a new friend code.", "bad");
+        state.online = null; saveState(); renderFriends();
+      } else if (!quiet) toast(e.message, "bad");
+    } finally {
+      refreshing = false;
+    }
+  }
+
+  function applyDeliveries(list) {
+    if (!list.length) return;
+    state.appliedDeliveries = state.appliedDeliveries || [];
+    const done = new Set(state.appliedDeliveries);
+    const claimIds = [];
+    for (const d of list) {
+      claimIds.push(d.id);
+      if (done.has(d.id)) continue; // already added on an earlier visit
+      const newCards = (d.cards || []).map(c => ({ uid: uid(), name: c.name, team: c.team, pos: c.pos, tier: c.tier, ovr: c.ovr }));
+      state.collection.push(...newCards);
+      if (d.mt && !state.infiniteMT) state.mt += d.mt;
+      state.appliedDeliveries.push(d.id);
+      const what = [newCards.length ? `${newCards.length} card${newCards.length > 1 ? "s" : ""}` : "", d.mt ? `${fmt(d.mt)} MT` : ""].filter(Boolean).join(" + ");
+      const msg = {
+        trade_accepted: "Trade accepted! You received " + what,
+        trade_received: "Trade complete! You received " + what,
+        trade_declined: "Trade declined. " + what + " returned to you",
+        trade_cancelled: "Trade cancelled. " + what + " returned to you",
+      }[d.reason] || ("Received " + what);
+      toast(msg, d.reason === "trade_declined" ? "bad" : "good");
+    }
+    state.appliedDeliveries = state.appliedDeliveries.slice(-300);
+    saveState();
+    refreshAllViews();
+    api("POST", "/deliveries/claim", { ids: claimIds }).catch(() => {});
+  }
+
+  // ---------- render ----------
+  function renderFriends() {
+    const on = isOnline();
+    document.getElementById('friendsOffline').style.display = on ? "none" : "block";
+    document.getElementById('friendsOnline').style.display = on ? "grid" : "none";
+    const badge = document.getElementById('navFriends');
+    const alerts = online && on ? online.requests.incoming.length + online.trades.incoming.length : 0;
+    badge.textContent = alerts || "";
+    badge.classList.toggle('alert', alerts > 0);
+    document.querySelectorAll('.mt-field').forEach(el => el.style.display = state.infiniteMT ? "none" : "flex");
+    if (!on) return;
+
+    document.getElementById('myFriendCode').textContent = state.online.friendCode;
+    document.getElementById('myNickname').textContent = state.online.nickname;
+    if (!online) return;
+
+    // friend requests
+    const rq = online.requests;
+    document.getElementById('friendRequests').innerHTML =
+      rq.incoming.map(r => `<div class="fr-row"><div class="who"><div class="nick">${esc(r.nickname)}</div><div class="meta">wants to be friends · ${esc(r.code)}</div></div>
+        <button class="btn btn-primary" onclick="answerRequest('${r.id}', true)">Accept</button>
+        <button class="btn btn-ghost" onclick="answerRequest('${r.id}', false)">No</button></div>`).join("") +
+      rq.outgoing.map(r => `<div class="fr-row"><div class="who"><div class="nick">${esc(r.nickname)}</div><div class="meta">request sent · waiting</div></div>
+        <button class="btn btn-ghost" onclick="answerRequest('${r.id}', false)">Cancel</button></div>`).join("");
+
+    // friends list
+    document.getElementById('friendCountLbl').textContent = online.friends.length ? online.friends.length + " friends" : "";
+    document.getElementById('friendsList').innerHTML = online.friends.length
+      ? online.friends.map(f => {
+          const live = Date.now() - f.lastSeen < 5 * 60000;
+          return `<div class="fr-row"><span class="fr-dot ${live ? "on" : ""}"></span>
+            <div class="who"><div class="nick">${esc(f.nickname)}</div>
+            <div class="meta">${esc(f.code)} · ${f.cardCount} cards · OVR ${f.lineupOvr || "—"} · ${ago(f.lastSeen)}</div></div>
+            <button class="btn btn-primary" onclick="openTrade('${f.code}')">Trade</button>
+            <button class="btn btn-ghost" title="Remove friend" onclick="removeFriend('${f.code}', '${esc(f.nickname).replace(/'/g, "")}')">✕</button></div>`;
+        }).join("")
+      : `<div class="fr-empty">No friends yet. Share your code or add a friend's code above.</div>`;
+
+    // trades
+    const tin = online.trades.incoming, tout = online.trades.outgoing;
+    document.getElementById('tradesIncoming').innerHTML = tin.length ? tin.map(t => `
+      <div class="trade-box">
+        <div class="trade-head"><span><b>${esc(t.from.nickname)}</b> wants to trade</span><span class="meta">${ago(t.createdAt).replace("online now", "just now")}</span></div>
+        <div class="trade-sides">
+          <div class="trade-side"><h5>You get</h5>${sideHTML(t.giveCards, t.giveMt)}</div>
+          <div class="trade-side"><h5>You give</h5>${sideHTML(t.wantCards, t.wantMt)}</div>
+        </div>
+        <div class="trade-actions">
+          <button class="btn btn-ghost" onclick="tradeAction('${t.id}', 'decline')">Decline</button>
+          <button class="btn btn-primary" onclick="tradeAction('${t.id}', 'accept')">Accept Trade</button>
+        </div>
+      </div>`).join("") : `<div class="fr-empty">No offers right now.</div>`;
+
+    document.getElementById('tradesOutgoing').innerHTML = tout.length ? tout.map(t => `
+      <div class="trade-box">
+        <div class="trade-head"><span>Offer to <b>${esc(t.to.nickname)}</b></span><span class="meta">waiting for answer</span></div>
+        <div class="trade-sides">
+          <div class="trade-side"><h5>You give</h5>${sideHTML(t.giveCards, t.giveMt)}</div>
+          <div class="trade-side"><h5>You get</h5>${sideHTML(t.wantCards, t.wantMt)}</div>
+        </div>
+        <div class="trade-actions"><button class="btn btn-ghost" onclick="tradeAction('${t.id}', 'cancel')">Cancel Offer</button></div>
+      </div>`).join("") : `<div class="fr-empty">No offers waiting.</div>`;
+
+    document.getElementById('tradesRecent').innerHTML = online.trades.recent.length ? online.trades.recent.map(t => {
+      const mine = t.from.code === state.online.friendCode;
+      const other = mine ? t.to.nickname : t.from.nickname;
+      const got = mine ? t.wantCards : t.giveCards, gave = mine ? t.giveCards : t.wantCards;
+      const label = { accepted: "Done", declined: "Declined", cancelled: "Cancelled" }[t.status] || t.status;
+      const summary = t.status === "accepted"
+        ? `Got ${got.map(c => esc(c.name)).join(", ") || "nothing"} for ${gave.map(c => esc(c.name)).join(", ") || "MT"}`
+        : `${gave.map(c => esc(c.name)).join(", ") || "MT"} for ${got.map(c => esc(c.name)).join(", ") || "MT"}`;
+      return `<div class="fr-row"><div class="who"><div class="nick" style="font-size:13px;">${esc(other)} · <span class="st-${t.status}">${label}</span></div>
+        <div class="meta" style="text-transform:none;">${summary}</div></div></div>`;
+    }).join("") : `<div class="fr-empty">No trades yet.</div>`;
+  }
+
+  // ---------- friend actions ----------
+  async function addFriend() {
+    const input = document.getElementById('addFriendCode');
+    const code = input.value.trim();
+    if (!code) return;
+    try {
+      const r = await api("POST", "/friends/requests", { code });
+      toast(r.status === "friends" ? `You and ${r.nickname} are now friends!` : `Friend request sent to ${r.nickname}.`, "good");
+      input.value = "";
+      refreshOnline(false);
+    } catch (e) { toast(e.message, "bad"); }
+  }
+  async function answerRequest(id, accept) {
+    try { await api("POST", `/friends/requests/${id}/${accept ? "accept" : "decline"}`); refreshOnline(false); }
+    catch (e) { toast(e.message, "bad"); }
+  }
+  async function removeFriend(code, nick) {
+    if (!confirm(`Remove ${nick} from your friends? Any trades waiting between you will be cancelled.`)) return;
+    try { await api("DELETE", `/friends/${code}`); toast(`Removed ${nick}.`, "good"); refreshOnline(false); }
+    catch (e) { toast(e.message, "bad"); }
+  }
+
+  // ---------- trade builder ----------
+  async function openTrade(code) {
+    try {
+      tradeTarget = await api("GET", `/friends/${code}/cards`);
+    } catch (e) { toast(e.message, "bad"); return; }
+    tbGive = new Set(); tbWant = new Set();
+    document.getElementById('tbFriendName').textContent = tradeTarget.nickname;
+    document.getElementById('tbGiveFilter').value = "";
+    document.getElementById('tbWantFilter').value = "";
+    document.getElementById('tbGiveMt').value = 0;
+    document.getElementById('tbWantMt').value = 0;
+    document.getElementById('tbErr').textContent = "";
+    renderTradeBuilder();
+    document.getElementById('tradeModal').classList.add('open');
+  }
+  function closeTrade() { document.getElementById('tradeModal').classList.remove('open'); tradeTarget = null; }
+
+  function sortCards(list) { return list.slice().sort((a, b) => b.ovr - a.ovr || a.name.localeCompare(b.name)); }
+  function renderTradeBuilder() {
+    if (!tradeTarget) return;
+    const gf = document.getElementById('tbGiveFilter').value.toLowerCase();
+    const wf = document.getElementById('tbWantFilter').value.toLowerCase();
+    const inLineup = new Set(Object.values(state.lineup));
+    const mine = sortCards(state.collection).filter(c => !gf || c.name.toLowerCase().includes(gf) || c.tier.toLowerCase().includes(gf));
+    const theirs = sortCards(tradeTarget.cards).filter(c => !wf || c.name.toLowerCase().includes(wf) || c.tier.toLowerCase().includes(wf));
+    document.getElementById('tbGiveList').innerHTML = mine.length
+      ? mine.map(c => chipHTML({ ...c, name: c.name + (inLineup.has(c.uid) ? " ★" : "") }, "pick" + (tbGive.has(c.uid) ? " sel" : ""), `onclick="tbToggle('give','${c.uid}')"`)).join("")
+      : `<div class="fr-empty">No cards.</div>`;
+    document.getElementById('tbWantList').innerHTML = theirs.length
+      ? theirs.map(c => chipHTML(c, "pick" + (tbWant.has(c.uid) ? " sel" : ""), `onclick="tbToggle('want','${c.uid}')"`)).join("")
+      : `<div class="fr-empty">${esc(tradeTarget.nickname)} has no cards to trade yet.</div>`;
+    document.getElementById('tbGiveCount').textContent = tbGive.size + " selected";
+    document.getElementById('tbWantCount').textContent = tbWant.size + " selected";
+  }
+  function tbToggle(side, id) {
+    const set = side === "give" ? tbGive : tbWant;
+    if (set.has(id)) set.delete(id);
+    else if (set.size >= 8) { toast("Up to 8 cards on each side.", "bad"); return; }
+    else set.add(id);
+    renderTradeBuilder();
+  }
+  async function sendTrade() {
+    const errEl = document.getElementById('tbErr');
+    errEl.textContent = "";
+    const giveCards = state.collection.filter(c => tbGive.has(c.uid));
+    const giveMt = state.infiniteMT ? 0 : Math.max(0, Math.floor(Number(document.getElementById('tbGiveMt').value) || 0));
+    const wantMt = state.infiniteMT ? 0 : Math.max(0, Math.floor(Number(document.getElementById('tbWantMt').value) || 0));
+    if (!giveCards.length && !giveMt) { errEl.textContent = "Pick at least one of your cards (or add MT) to offer."; return; }
+    if (!state.infiniteMT && giveMt > state.mt) { errEl.textContent = "You don't have that much MT."; return; }
+    const btn = document.getElementById('btnTbSend'); btn.disabled = true;
+    try {
+      await api("POST", "/trades", { to: tradeTarget.code, giveCards, giveMt, wantUids: [...tbWant], wantMt });
+      // Offered cards and MT leave this save now; they come back if the trade is declined or cancelled.
+      removeCardsLocal(giveCards.map(c => c.uid));
+      if (giveMt && !state.infiniteMT) state.mt -= giveMt;
+      saveState(); refreshAllViews();
+      toast(`Offer sent to ${tradeTarget.nickname}!`, "good");
+      closeTrade();
+      refreshOnline();
+    } catch (e) {
+      errEl.textContent = e.message;
+    } finally { btn.disabled = false; }
+  }
+
+  async function tradeAction(id, action) {
+    if (action === "accept") {
+      const t = online && online.trades.incoming.find(x => x.id === id);
+      if (!t) return;
+      const have = new Set(state.collection.map(c => c.uid));
+      const missing = t.wantCards.filter(c => !have.has(c.uid));
+      if (missing.length) { toast(`You no longer have ${missing.map(c => c.name).join(", ")}. Decline this trade instead.`, "bad"); return; }
+      if (t.wantMt && !state.infiniteMT && state.mt < t.wantMt) { toast(`You need ${fmt(t.wantMt)} MT for this trade.`, "bad"); return; }
+      if (!confirm(`Accept this trade with ${t.from.nickname}?`)) return;
+      try {
+        await api("POST", `/trades/${id}/accept`);
+        removeCardsLocal(t.wantCards.map(c => c.uid));
+        if (t.wantMt && !state.infiniteMT) state.mt -= t.wantMt;
+        saveState(); refreshAllViews();
+        await refreshOnline(false); // picks up the cards you received
+      } catch (e) { toast(e.message, "bad"); refreshOnline(); }
+      return;
+    }
+    try {
+      await api("POST", `/trades/${id}/${action}`);
+      toast(action === "cancel" ? "Offer cancelled." : "Trade declined.", "good");
+      refreshOnline(false);
+    } catch (e) { toast(e.message, "bad"); refreshOnline(); }
+  }
+
+  // ---------- start up ----------
+  function onlineInit() {
+    document.getElementById('btnNickSave').addEventListener('click', saveNickname);
+    document.getElementById('nickInput').addEventListener('keydown', e => { if (e.key === "Enter") saveNickname(); });
+    document.getElementById('btnNickLater').addEventListener('click', () => {
+      if (document.getElementById('nickModal').dataset.mode !== "change") { state.onlineSkipped = true; saveState(); }
+      closeNickModal();
+    });
+    document.getElementById('lnkChangeNick').addEventListener('click', e => { e.preventDefault(); openNickModal("change"); });
+    document.getElementById('btnGoOnline').addEventListener('click', () => openNickModal("new"));
+    document.getElementById('btnCopyCode').addEventListener('click', () => {
+      navigator.clipboard.writeText(state.online.friendCode).then(() => toast("Friend code copied!", "good"), () => toast(state.online.friendCode, "good"));
+    });
+    document.getElementById('btnAddFriend').addEventListener('click', addFriend);
+    document.getElementById('addFriendCode').addEventListener('keydown', e => { if (e.key === "Enter") addFriend(); });
+    document.getElementById('btnFriendsRefresh').addEventListener('click', () => refreshOnline(false));
+    document.getElementById('btnTbCancel').addEventListener('click', closeTrade);
+    document.getElementById('btnTbSend').addEventListener('click', sendTrade);
+    document.getElementById('tbGiveFilter').addEventListener('input', renderTradeBuilder);
+    document.getElementById('tbWantFilter').addEventListener('input', renderTradeBuilder);
+    document.querySelector('.nav button[data-view="friends"]').addEventListener('click', () => refreshOnline(false));
+
+    renderFriends();
+    if (isOnline()) {
+      syncShowcase();
+      refreshOnline();
+    } else if (!state.onlineSkipped) {
+      openNickModal("new"); // first visit: ask for a nickname
+    }
+    // Check for new friend requests and trades every 30 seconds while the tab is open.
+    pollTimer = setInterval(() => { if (!document.hidden) refreshOnline(); }, 30000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshOnline(); });
+  }
+  onlineInit();
   </script>
 </body>
 </html>
