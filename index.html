@@ -34,31 +34,108 @@
     html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: 'Barlow', sans-serif; min-height: 100%; }
     body {
       background:
-        radial-gradient(1200px 600px at 80% -10%, rgba(245,166,35,0.18), transparent 60%),
-        radial-gradient(900px 500px at 10% 10%, rgba(79,211,255,0.08), transparent 60%),
-        linear-gradient(180deg, #0a0c11 0%, #0f131c 100%);
+        radial-gradient(1000px 500px at 15% -5%, rgba(220, 40, 60, 0.20), transparent 60%),
+        radial-gradient(900px 500px at 85% 10%, rgba(60, 200, 120, 0.14), transparent 60%),
+        radial-gradient(700px 300px at 50% 0%, rgba(255, 215, 120, 0.10), transparent 70%),
+        linear-gradient(180deg, #0b1210 0%, #101618 45%, #140f12 100%);
       overflow-x: hidden;
     }
-    /* subtle court lines */
+    /* festive glow rings */
     body::before {
       content: '';
       position: fixed;
       top: -10vh; right: -10vw;
       width: 55vw; height: 55vw;
-      border: 2px solid rgba(245,166,35,0.06);
+      border: 2px solid rgba(220, 60, 70, 0.10);
       border-radius: 50%;
       pointer-events: none;
       z-index: 0;
+      box-shadow: 0 0 80px rgba(220,60,70,0.05);
     }
     body::after {
       content: '';
       position: fixed;
       bottom: -15vh; left: -10vw;
       width: 40vw; height: 40vw;
-      border: 2px solid rgba(245,166,35,0.04);
+      border: 2px solid rgba(70, 190, 120, 0.08);
       border-radius: 50%;
       pointer-events: none;
       z-index: 0;
+      box-shadow: 0 0 80px rgba(70,190,120,0.04);
+    }
+    /* snow overlay */
+    .snow-layer {
+      position: fixed;
+      inset: -10% 0 0 0;
+      pointer-events: none;
+      z-index: 2;
+      background-image:
+        radial-gradient(2px 2px at 20px 30px, rgba(255,255,255,0.95) 50%, transparent 52%),
+        radial-gradient(2px 2px at 90px 120px, rgba(255,255,255,0.75) 50%, transparent 52%),
+        radial-gradient(1.5px 1.5px at 160px 60px, rgba(255,255,255,0.85) 50%, transparent 52%),
+        radial-gradient(2px 2px at 60px 180px, rgba(255,255,255,0.65) 50%, transparent 52%),
+        radial-gradient(1.5px 1.5px at 200px 150px, rgba(255,255,255,0.8) 50%, transparent 52%),
+        radial-gradient(2.5px 2.5px at 130px 220px, rgba(255,255,255,0.55) 50%, transparent 52%);
+      background-size: 240px 260px;
+      opacity: 0.55;
+      animation: snowFall 14s linear infinite;
+    }
+    .snow-layer.layer2 {
+      background-size: 320px 340px;
+      background-position: 80px 40px;
+      opacity: 0.35;
+      animation-duration: 22s;
+      filter: blur(0.4px);
+    }
+    .snow-layer.layer3 {
+      background-size: 180px 200px;
+      background-position: 40px 10px;
+      opacity: 0.25;
+      animation-duration: 10s;
+    }
+    @keyframes snowFall {
+      0% { transform: translateY(-10%); }
+      100% { transform: translateY(110%); }
+    }
+
+    /* Christmas lights border */
+    .lights-border {
+      position: fixed;
+      pointer-events: none;
+      z-index: 3;
+    }
+    .lights-border.top, .lights-border.bottom {
+      left: 10px; right: 10px; height: 18px;
+      display: flex; justify-content: space-around; align-items: center;
+    }
+    .lights-border.top { top: 6px; }
+    .lights-border.bottom { bottom: 6px; }
+    .lights-border.left, .lights-border.right {
+      top: 10px; bottom: 10px; width: 18px;
+      display: flex; flex-direction: column; justify-content: space-around; align-items: center;
+    }
+    .lights-border.left { left: 6px; }
+    .lights-border.right { right: 6px; }
+    .lights-border span {
+      width: 10px; height: 14px; border-radius: 50% 50% 45% 45%;
+      display: inline-block;
+      box-shadow: 0 0 10px currentColor, 0 0 20px currentColor;
+      animation: bulbBlink 1.6s ease-in-out infinite;
+      position: relative;
+    }
+    .lights-border span::before {
+      content: '';
+      position: absolute;
+      top: -3px; left: 2px; right: 2px; height: 3px;
+      background: #3a3a3a; border-radius: 2px;
+    }
+    .lights-border span:nth-child(4n+1){ color:#ff4d5e; background:#ff4d5e; }
+    .lights-border span:nth-child(4n+2){ color:#53e08a; background:#53e08a; animation-delay:.2s; }
+    .lights-border span:nth-child(4n+3){ color:#ffd76a; background:#ffd76a; animation-delay:.4s; }
+    .lights-border span:nth-child(4n+4){ color:#6fd3ff; background:#6fd3ff; animation-delay:.6s; }
+    @keyframes bulbBlink {
+      0%,100% { opacity:.35; filter: brightness(0.8); transform: scale(0.9); }
+      50% { opacity:1; filter: brightness(1.3); transform: scale(1.05); }
     }
     .app { position: relative; z-index: 1; max-width: 1480px; margin: 0 auto; padding: 24px 24px 60px; }
 
@@ -75,7 +152,21 @@
       letter-spacing: 1px; text-transform: uppercase;
       color: #fff;
     }
-    .brand .logo span { color: var(--accent); }
+    .brand .logo span { color: #e04a4a; text-shadow: 0 0 24px rgba(224,74,74,0.25); }
+    .xmas-lights {
+      display:flex; gap:10px; align-items:center; margin-left:10px; padding-bottom:8px;
+    }
+    .xmas-lights i {
+      width:10px; height:10px; border-radius:50%; display:inline-block;
+      box-shadow: 0 0 10px currentColor;
+      animation: twinkle 1.8s ease-in-out infinite;
+    }
+    .xmas-lights i:nth-child(1){ color:#ff5a6a; background:#ff5a6a; }
+    .xmas-lights i:nth-child(2){ color:#5ee38f; background:#5ee38f; animation-delay:.2s; }
+    .xmas-lights i:nth-child(3){ color:#ffd86a; background:#ffd86a; animation-delay:.4s; }
+    .xmas-lights i:nth-child(4){ color:#6fd3ff; background:#6fd3ff; animation-delay:.6s; }
+    .xmas-lights i:nth-child(5){ color:#ff5a6a; background:#ff5a6a; animation-delay:.8s; }
+    @keyframes twinkle { 0%,100%{ opacity:.35; transform:scale(.8);} 50%{ opacity:1; transform:scale(1.15);} }
     .brand .tag {
       font-family: 'Teko', sans-serif;
       font-size: 22px; letter-spacing: 3px; color: var(--muted);
@@ -416,6 +507,34 @@
     }
     .tier-goat .card-stats { background: rgba(60,35,0,0.22); }
 
+    .tier-holiday {
+      background:
+        radial-gradient(circle at 20% 15%, rgba(255,255,255,0.25), transparent 25%),
+        linear-gradient(170deg, #1f8f5a 0%, #156a43 28%, #b3202f 72%, #6d1018 100%);
+      box-shadow: 0 16px 36px rgba(20,100,60,0.45), 0 0 0 1px rgba(255,220,160,0.4);
+    }
+    .holiday-bg {
+      position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden;
+      background-image:
+        radial-gradient(2px 2px at 20px 30px, rgba(255,255,255,0.8) 50%, transparent 52%),
+        radial-gradient(2px 2px at 90px 120px, rgba(255,255,255,0.6) 50%, transparent 52%),
+        radial-gradient(1.5px 1.5px at 160px 60px, rgba(255,255,255,0.7) 50%, transparent 52%),
+        radial-gradient(2px 2px at 60px 180px, rgba(255,255,255,0.5) 50%, transparent 52%);
+      background-size: 180px 200px;
+      opacity: 0.45;
+    }
+    .holiday-bg::before {
+      content: '🎄';
+      position:absolute; right:8px; bottom:52px; font-size:58px; opacity:0.22;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+    }
+    .holiday-bg::after {
+      content: '❄';
+      position:absolute; left:10px; top:72px; font-size:34px; color: rgba(255,255,255,0.7);
+      opacity:0.35;
+      text-shadow: 60px 40px 0 rgba(255,255,255,0.25), 120px -10px 0 rgba(255,255,255,0.18);
+    }
+
     /* Holiday tier (Christmas Day bonus card) */
     .tier-holiday {
       background:
@@ -430,6 +549,54 @@
     .holiday-bg { filter: none; opacity: 0.18; }
     .tier-holiday .card-tier-badge { background: rgba(10,60,30,0.55); border-color: #f2c14e; color: #fff4c8; }
     .tier-holiday .card-stats { background: rgba(20,40,20,0.3); }
+
+    .tier-dunk {
+      background:
+        radial-gradient(circle at 70% 15%, rgba(255,180,80,0.28), transparent 30%),
+        linear-gradient(170deg, #3a1208 0%, #b33a10 30%, #ff7a2f 55%, #5a1608 100%);
+      box-shadow: 0 16px 36px rgba(180,60,20,0.45), 0 0 0 1px rgba(255,180,120,0.35);
+      border-color: #ffb06a;
+    }
+    .dunk-bg {
+      position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden;
+      background:
+        radial-gradient(ellipse 60% 35% at 50% 110%, rgba(0,0,0,0.35), transparent 70%);
+    }
+    .dunk-bg::before {
+      content: '🏀';
+      position:absolute; right:10px; top:72px; font-size:42px; opacity:0.18;
+      filter: drop-shadow(0 6px 8px rgba(0,0,0,0.4));
+    }
+    .dunk-bg::after {
+      content: 'DUNK';
+      position:absolute; left:-8px; bottom:70px; font-size:64px; font-family:'Teko',sans-serif;
+      font-weight:700; letter-spacing:2px; color: rgba(255,255,255,0.08); transform: rotate(-18deg);
+    }
+    .tier-dunk .card-tier-badge { background: rgba(70,20,5,0.55); border-color: #ffb06a; color: #ffe2c2; }
+    .tier-dunk .card-stats { background: rgba(40,12,5,0.35); }
+
+    .tier-swish {
+      background:
+        radial-gradient(circle at 75% 18%, rgba(180,245,255,0.28), transparent 28%),
+        linear-gradient(170deg, #0b2a3a 0%, #165a78 30%, #4fc3e8 58%, #0a2233 100%);
+      box-shadow: 0 16px 36px rgba(30,140,180,0.35), 0 0 0 1px rgba(160,230,255,0.35);
+      border-color: #9be8ff;
+    }
+    .swish-bg {
+      position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden;
+    }
+    .swish-bg::before {
+      content: '🏀';
+      position:absolute; right:10px; top:72px; font-size:42px; opacity:0.16;
+      filter: drop-shadow(0 6px 8px rgba(0,0,0,0.4));
+    }
+    .swish-bg::after {
+      content: 'SWISH';
+      position:absolute; left:-10px; bottom:68px; font-size:62px; font-family:'Teko',sans-serif;
+      font-weight:700; letter-spacing:2px; color: rgba(255,255,255,0.08); transform: rotate(-18deg);
+    }
+    .tier-swish .card-tier-badge { background: rgba(5,35,55,0.55); border-color: #9be8ff; color: #e7faff; }
+    .tier-swish .card-stats { background: rgba(5,25,40,0.35); }
 
     /* Christmas Day theme */
     body.xmas {
@@ -790,11 +957,27 @@
   </style>
 </head>
 <body>
+  <div class="snow-layer"></div>
+  <div class="snow-layer layer2"></div>
+  <div class="snow-layer layer3"></div>
+  <div class="lights-border top">
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <div class="lights-border bottom">
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <div class="lights-border left">
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <div class="lights-border right">
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
   <div class="app">
     <header>
       <div class="brand">
         <div class="logo">DREAM<span>TEAM</span> HOOPS</div>
         <div class="tag">Card Collection</div>
+        <div class="xmas-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
       </div>
       <div class="top-stats">
         <div class="stat-pill">
@@ -836,8 +1019,10 @@
           <h2>Pack <span>Market</span></h2>
           <p>Rip packs, pull players, and build your dream squad. Open packs to reveal cards and add them to your collection.</p>
         </div>
-        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
           <button class="btn btn-secondary" id="btnDaily">Claim Daily 1,500 MT</button>
+          <input class="search-input" id="redeemCodeInput" type="text" placeholder="Redeem code" style="min-width:170px; max-width:220px;" />
+          <button class="btn btn-ghost" id="btnRedeemCode">Redeem</button>
         </div>
       </div>
 
@@ -879,6 +1064,8 @@
           <option value="GOAT">GOAT</option>
           <option value="Invincible">Invincible</option>
           <option value="Holiday">Holiday 🎄</option>
+          <option value="Dunk Dynasty">Dunk Dynasty</option>
+          <option value="Silent Swish">Silent Swish</option>
           <option value="100 OVR">100 OVR</option>
           <option value="Dark Matter">Dark Matter</option>
           <option value="Galaxy Opal">Galaxy Opal</option>
@@ -949,10 +1136,26 @@
       <div class="section-head">
         <div>
           <h2>Play <span>Game</span></h2>
-          <p>Take your lineup against an AI squad. 4 quarters, 5 minutes each. Win games to earn MT.</p>
+          <p>Take your lineup against an AI squad or a friend’s lineup. 4 quarters, 5 minutes each. Win games to earn MT.</p>
         </div>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
           <button class="btn btn-secondary" id="btnNewOpponent">New Opponent</button>
+        </div>
+      </div>
+
+      <div class="play-panel" style="margin-bottom:18px;">
+        <h3>Opponent</h3>
+        <p>Choose who to play. AI works anytime. Friend mode uses your friend’s shared collection (they need to be added as a friend online).</p>
+        <div class="controls" style="margin-bottom:0;">
+          <select class="filter-select" id="opponentMode">
+            <option value="ai">VS AI</option>
+            <option value="friend">VS Friend</option>
+          </select>
+          <select class="filter-select" id="friendOpponent" style="display:none; min-width:260px;">
+            <option value="">Select a friend...</option>
+          </select>
+          <button class="btn btn-ghost" id="btnLoadFriend" style="display:none;">Load Friend Team</button>
+          <span id="friendOpponentStatus" style="color:var(--muted); font-size:13px;"></span>
         </div>
       </div>
 
@@ -1162,11 +1365,13 @@
     "Dark Matter":  { color: "#8a4bff", class: "tier-dark",     min: 99, max: 99, value: 15000 },
     "100 OVR":      { color: "#ff4fd8", class: "tier-100",      min: 100, max: 100, value: 30000 },
     "Invincible":   { color: "#00f5ff", class: "tier-invincible", min: 101, max: 101, value: 60000 },
-    "GOAT":         { color: "#ff2d2d", class: "tier-goat",     min: 102, max: 102, value: 120000 },
-    // Special: only from the Christmas Day bonus, never from packs
-    "Holiday":      { color: "#e3262f", class: "tier-holiday",  min: 101, max: 101, value: 50000 }
+    "GOAT":         { color: "#d4a017", class: "tier-goat",     min: 102, max: 102, value: 120000 },
+    // Special holiday-themed cards
+    "Holiday":      { color: "#e3262f", class: "tier-holiday",  min: 96, max: 99, value: 20000 },
+    "Dunk Dynasty": { color: "#ff7a2f", class: "tier-dunk",     min: 93, max: 99, value: 18000 },
+    "Silent Swish": { color: "#8fe7ff", class: "tier-swish",    min: 92, max: 99, value: 16000 }
   };
-  const TIER_ORDER = ["GOAT","Invincible","Holiday","100 OVR","Dark Matter","Galaxy Opal","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze"];
+  const TIER_ORDER = ["GOAT","Invincible","Holiday","100 OVR","Dark Matter","Galaxy Opal","Dunk Dynasty","Silent Swish","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze"];
 
   // Player headshots (Basketball-Reference). Used for card art.
   const PLAYER_PHOTOS = {
@@ -1254,10 +1459,48 @@
     "Jevon Carter": "https://www.basketball-reference.com/req/202106291/images/headshots/carteje01.jpg",
     "Torrey Craig": "https://www.basketball-reference.com/req/202106291/images/headshots/craigto01.jpg",
     "Thanasis Antetokounmpo": "https://www.basketball-reference.com/req/202106291/images/headshots/antetth01.jpg",
-    "Gabe Vincent": "https://www.basketball-reference.com/req/202106291/images/headshots/vincega01.jpg"
+    "Gabe Vincent": "https://www.basketball-reference.com/req/202106291/images/headshots/vincega01.jpg",
+    "Ben Simmons": "https://www.basketball-reference.com/req/202106291/images/headshots/simmobe01.jpg",
+    "Vince Carter": "https://www.basketball-reference.com/req/202106291/images/headshots/cartevi01.jpg",
+    "Zach LaVine": "https://www.basketball-reference.com/req/202106291/images/headshots/lavinza01.jpg",
+    "Aaron Gordon": "https://www.basketball-reference.com/req/202106291/images/headshots/gordoaa01.jpg",
+    "Shawn Kemp": "https://www.basketball-reference.com/req/202106291/images/headshots/kempsh01.jpg",
+    "Dominique Wilkins": "https://www.basketball-reference.com/req/202106291/images/headshots/wilkido01.jpg",
+    "Blake Griffin": "https://www.basketball-reference.com/req/202106291/images/headshots/griffbl01.jpg",
+    "JaVale McGee": "https://www.basketball-reference.com/req/202106291/images/headshots/mcgeeja01.jpg",
+    "Seth Curry": "https://www.basketball-reference.com/req/202106291/images/headshots/curryse01.jpg",
+    "Ray Allen": "https://www.basketball-reference.com/req/202106291/images/headshots/allenra02.jpg",
+    "Reggie Miller": "https://www.basketball-reference.com/req/202106291/images/headshots/millere01.jpg",
+    "Steve Nash": "https://www.basketball-reference.com/req/202106291/images/headshots/nashst01.jpg",
+    "Dirk Nowitzki": "https://www.basketball-reference.com/req/202106291/images/headshots/nowitdi01.jpg",
+    "Kyle Korver": "https://www.basketball-reference.com/req/202106291/images/headshots/korveky01.jpg",
+    "JJ Redick": "https://www.basketball-reference.com/req/202106291/images/headshots/redicjj01.jpg",
+    "Peja Stojakovic": "https://www.basketball-reference.com/req/202106291/images/headshots/stojape01.jpg",
+    "Mark Price": "https://www.basketball-reference.com/req/202106291/images/headshots/pricema01.jpg",
+    "Steve Kerr": "https://www.basketball-reference.com/req/202106291/images/headshots/kerrst01.jpg",
+    "Drazen Petrovic": "https://www.basketball-reference.com/req/202106291/images/headshots/petrodr01.jpg"
   };
 
-  function playerPhoto(name) { return PLAYER_PHOTOS[name] || ""; }
+  // Dunk-themed action photos for Dunk Dynasty cards (fallback to normal headshot)
+  const DUNK_PHOTOS = {
+    "Ben Simmons": "https://cdn.nba.com/headshots/nba/latest/1040x760/1627732.png",
+    "Zion Williamson": "https://cdn.nba.com/headshots/nba/latest/1040x760/1629627.png",
+    "Ja Morant": "https://cdn.nba.com/headshots/nba/latest/1040x760/1629630.png",
+    "Anthony Edwards": "https://cdn.nba.com/headshots/nba/latest/1040x760/1630162.png",
+    "Giannis Antetokounmpo": "https://cdn.nba.com/headshots/nba/latest/1040x760/203507.png",
+    "LeBron James": "https://cdn.nba.com/headshots/nba/latest/1040x760/2544.png",
+    "Vince Carter": "https://cdn.nba.com/headshots/nba/latest/1040x760/1713.png",
+    "Zach LaVine": "https://cdn.nba.com/headshots/nba/latest/1040x760/203897.png",
+    "Aaron Gordon": "https://cdn.nba.com/headshots/nba/latest/1040x760/203932.png",
+    "Shawn Kemp": "https://www.basketball-reference.com/req/202106291/images/headshots/kempsh01.jpg",
+    "Dominique Wilkins": "https://www.basketball-reference.com/req/202106291/images/headshots/wilkido01.jpg",
+    "Blake Griffin": "https://cdn.nba.com/headshots/nba/latest/1040x760/201933.png"
+  };
+
+  function playerPhoto(name, card) {
+    if (card && card.set === 'Dunk Dynasty' && DUNK_PHOTOS[name]) return DUNK_PHOTOS[name];
+    return PLAYER_PHOTOS[name] || "";
+  }
 
   // Player pool: [name, team, pos, tier, ovr]
   const PLAYER_POOL = [
@@ -1294,6 +1537,53 @@
     ["Giannis Antetokounmpo", "MIL", "PF", "100 OVR", 100],
     ["Nikola Jokic", "DEN", "C", "100 OVR", 100],
     ["Luka Doncic", "DAL", "PG", "100 OVR", 100],
+    // Holiday (Christmas-themed cards)
+    ["Stephen Curry", "GSW", "PG", "Holiday", 99],
+    ["LeBron James", "LAL", "SF", "Holiday", 99],
+    ["Kobe Bryant", "LAL", "SG", "Holiday", 99],
+    ["Michael Jordan", "CHI", "SG", "Holiday", 99],
+    ["Kevin Durant", "PHX", "SF", "Holiday", 98],
+    ["Giannis Antetokounmpo", "MIL", "PF", "Holiday", 98],
+    ["Nikola Jokic", "DEN", "C", "Holiday", 98],
+    ["Luka Doncic", "DAL", "PG", "Holiday", 97],
+    ["Jayson Tatum", "BOS", "SF", "Holiday", 97],
+    ["Shaquille O'Neal", "LAL", "C", "Holiday", 99],
+    ["Magic Johnson", "LAL", "PG", "Holiday", 98],
+    ["Larry Bird", "BOS", "SF", "Holiday", 98],
+    ["Kawhi Leonard", "LAC", "SF", "Holiday", 96],
+    ["Anthony Edwards", "MIN", "SG", "Holiday", 96],
+    ["Shai Gilgeous-Alexander", "OKC", "PG", "Holiday", 97],
+    ["Victor Wembanyama", "SAS", "C", "Holiday", 97],
+    // Silent Swish (all-time shooters set; Seth Curry is the rarest pull in pack logic)
+    ["Seth Curry", "CHA", "SG", "Silent Swish", 96],
+    ["Stephen Curry", "GSW", "PG", "Silent Swish", 99],
+    ["Klay Thompson", "GSW", "SG", "Silent Swish", 97],
+    ["Ray Allen", "BOS", "SG", "Silent Swish", 98],
+    ["Reggie Miller", "IND", "SG", "Silent Swish", 98],
+    ["Larry Bird", "BOS", "SF", "Silent Swish", 99],
+    ["Kevin Durant", "PHX", "SF", "Silent Swish", 98],
+    ["Damian Lillard", "MIL", "PG", "Silent Swish", 96],
+    ["Steve Nash", "PHX", "PG", "Silent Swish", 97],
+    ["Dirk Nowitzki", "DAL", "PF", "Silent Swish", 98],
+    ["Kyle Korver", "ATL", "SG", "Silent Swish", 94],
+    ["JJ Redick", "LAC", "SG", "Silent Swish", 93],
+    ["Peja Stojakovic", "SAC", "SF", "Silent Swish", 95],
+    ["Mark Price", "CLE", "PG", "Silent Swish", 95],
+    ["Steve Kerr", "CHI", "PG", "Silent Swish", 92],
+    ["Drazen Petrovic", "NJN", "SG", "Silent Swish", 95],
+    // Dunk Dynasty (dunkers set)
+    ["Ben Simmons", "BKN", "PG", "Dunk Dynasty", 95],
+    ["Zion Williamson", "NOP", "PF", "Dunk Dynasty", 96],
+    ["Ja Morant", "MEM", "PG", "Dunk Dynasty", 97],
+    ["Anthony Edwards", "MIN", "SG", "Dunk Dynasty", 96],
+    ["Giannis Antetokounmpo", "MIL", "PF", "Dunk Dynasty", 99],
+    ["LeBron James", "LAL", "SF", "Dunk Dynasty", 98],
+    ["Vince Carter", "TOR", "SG", "Dunk Dynasty", 99],
+    ["Zach LaVine", "CHI", "SG", "Dunk Dynasty", 94],
+    ["Aaron Gordon", "DEN", "PF", "Dunk Dynasty", 93],
+    ["Shawn Kemp", "SEA", "PF", "Dunk Dynasty", 97],
+    ["Dominique Wilkins", "ATL", "SF", "Dunk Dynasty", 98],
+    ["Blake Griffin", "LAC", "PF", "Dunk Dynasty", 95],
     // Dark Matter
     ["LeBron James", "LAL", "SF", "Dark Matter", 99],
     ["Michael Jordan", "CHI", "SG", "Dark Matter", 99],
@@ -1420,6 +1710,18 @@
       weights: { "Bronze": 70, "Silver": 25, "Gold": 5 }
     },
     {
+      id: "christmas",
+      name: "Christmas Pack",
+      tier: "Holiday Special",
+      color: "#5ee38f",
+      artBg: "linear-gradient(160deg, #3fd07f, #b3202f 55%, #6d1018)",
+      price: 25000,
+      cards: 8,
+      desc: "A festive pack with 8 cards and Christmas-themed card backgrounds. Packed with holiday pulls.",
+      odds: { "Holiday": "100%" },
+      weights: { "Holiday": 100 }
+    },
+    {
       id: "allstar",
       name: "All-Star Pack",
       tier: "Silver & Up",
@@ -1442,6 +1744,35 @@
       desc: "Chase elite pulls. Guaranteed Gold or better with real Pink Diamond potential.",
       odds: { "Pink Diamond+": "2%", "Diamond": "10%", "Amethyst": "28%", "Gold": "60%" },
       weights: { "Gold": 60, "Amethyst": 28, "Diamond": 10, "Pink Diamond": 2 }
+    },
+    {
+      id: "dunk_dynasty",
+      name: "Dunk Dynasty Pack",
+      tier: "Dunk Dynasty",
+      color: "#ff7a2f",
+      artBg: "linear-gradient(160deg, #ffb06a, #d44a12 45%, #4a1208)",
+      artPlayer: "Ben Simmons",
+      artImg: "https://cdn.nba.com/headshots/nba/latest/1040x760/1627732.png",
+      price: 30000,
+      cards: 8,
+      desc: "A high-flying pack with 8 dunkers. Every card is a Dunk Dynasty card with dunk-themed photos.",
+      odds: { "Dunk Dynasty": "100%" },
+      weights: { "Dunk Dynasty": 100 }
+    },
+    {
+      id: "silent_swish",
+      name: "Silent Swish Pack",
+      tier: "All-Time Shooters",
+      color: "#8fe7ff",
+      artBg: "linear-gradient(160deg, #b9f3ff, #3aaed1 45%, #0f2d42)",
+      artPlayer: "Seth Curry",
+      artImg: "https://cdn.nba.com/headshots/nba/latest/1040x760/203552.png",
+      price: 20000,
+      cards: 5,
+      desc: "All-time NBA snipers. Seth Curry is the rarest card in this pack (1 in 25 packs).", 
+      odds: { "Seth Curry (Rarest)": "1 in 25 packs", "Elite Shooters": "Common in pack" },
+      weights: { "Silent Swish": 100 },
+      rareChance: { name: "Seth Curry", odds: 25 }
     },
     {
       id: "legend",
@@ -1614,14 +1945,14 @@
     const t = TIERS[tier];
     let ovr = base[4];
     // keep fixed special tiers stable
-    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT"];
+    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish"];
     if (!fixedTiers.includes(tier)) {
       const wiggle = Math.floor(Math.random() * 3) - 1; // -1,0,1
       ovr = Math.min(t.max, Math.max(t.min, base[4] + wiggle));
     } else {
-      ovr = t.max;
+      ovr = base[4];
     }
-    return {
+    const card = {
       uid: uid(),
       name: base[0],
       team: base[1],
@@ -1629,6 +1960,9 @@
       tier: tier,
       ovr: ovr
     };
+    if (tier === "Dunk Dynasty") card.set = "Dunk Dynasty";
+    if (tier === "Silent Swish") card.set = "Silent Swish";
+    return card;
   }
 
   function cardValue(card) {
@@ -1688,8 +2022,8 @@
           <div class="glow" style="background:${p.color};"></div>
           <div class="pack-tier"><span class="dot" style="background:${p.color}; box-shadow:0 0 10px ${p.color};"></span>${esc(p.tier)}</div>
           <div class="pack-visual">
-            <div class="pack-art" style="background:${p.artBg};">
-              <div class="pack-art-label"><small>DreamTeam</small>${esc(p.name.split(' ')[0])}</div>
+            <div class="pack-art" style="background:${p.artBg};${p.artImg ? `background-image:linear-gradient(180deg,rgba(0,0,0,0.05),rgba(0,0,0,0.55)),url('${p.artImg}');background-size:cover;background-position:center 18%;` : ''}">
+              <div class="pack-art-label"><small>${p.artPlayer ? esc(p.artPlayer) : 'DreamTeam'}</small>${esc(p.name.split(' ')[0])}</div>
             </div>
           </div>
           <div class="pack-name">${esc(p.name)}</div>
@@ -1730,7 +2064,28 @@
         pulls.push(rollCard({ weights: { [pack.guaranteed]: 1 } }));
         count--;
       }
-      for (let i = 0; i < count; i++) pulls.push(rollCard(pack));
+      // Rare card chance (e.g. Seth Curry 1 in 25 packs)
+      let forceRare = false;
+      if (pack.rareChance && pack.rareChance.name && pack.rareChance.odds) {
+        forceRare = Math.floor(Math.random() * pack.rareChance.odds) === 0;
+      }
+      for (let i = 0; i < count; i++) {
+        if (forceRare && i === 0 && pack.id === 'silent_swish') {
+          const base = PLAYER_POOL.find(p => p[0] === pack.rareChance.name && p[3] === 'Silent Swish');
+          if (base) {
+            pulls.push({ uid: uid(), name: base[0], team: base[1], pos: base[2], tier: base[3], ovr: base[4], set: 'Silent Swish', rare: true });
+            continue;
+          }
+        }
+        let card = rollCard(pack);
+        // keep Seth Curry as the rarest in Silent Swish pack unless forceRare hit
+        if (pack.id === 'silent_swish' && card.name === 'Seth Curry' && !forceRare) {
+          const nonSeth = PLAYER_POOL.filter(p => p[3] === 'Silent Swish' && p[0] !== 'Seth Curry');
+          const b = nonSeth[Math.floor(Math.random() * nonSeth.length)];
+          card = { uid: uid(), name: b[0], team: b[1], pos: b[2], tier: b[3], ovr: b[4], set: 'Silent Swish' };
+        }
+        pulls.push(card);
+      }
     }
     state.collection.push(...pulls);
     lastPulls = pulls;
@@ -1789,8 +2144,13 @@
            <button class="card-mini-btn" onclick="quickSell('${c.uid}', 'collection')">Sell ${fmt(cardValue(c))}</button>
          </div>`
       : '';
-    const goatBg = c.tier === 'GOAT' ? `<div class="goat-bg">🐐</div>`
-      : c.tier === 'Holiday' ? `<div class="goat-bg holiday-bg">🎄</div>` : '';
+    const goatBg = c.tier === 'GOAT'
+      ? `<div class="goat-bg">🐐</div>`
+      : c.tier === 'Holiday'
+      ? `<div class="holiday-bg"></div>`
+      : c.tier === 'Dunk Dynasty'
+      ? `<div class="dunk-bg"></div>`
+      : (c.tier === 'Silent Swish' ? `<div class="swish-bg"></div>` : '');
     return `
       <div class="player-card ${t.class} ${anim}" style="${delay}">
         ${goatBg}
@@ -1803,7 +2163,7 @@
         </div>
         <div class="card-art">
           <div class="card-avatar">
-            ${playerPhoto(c.name) ? `<img src="${esc(playerPhoto(c.name))}" alt="${esc(c.name)}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="initials-fallback" style="display:none;">${esc(initials(c.name))}</span>` : `<span class="initials-fallback" style="display:block;">${esc(initials(c.name))}</span>`}
+            ${playerPhoto(c.name, c) ? `<img src="${esc(playerPhoto(c.name, c))}" alt="${esc(c.name)}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="initials-fallback" style="display:none;">${esc(initials(c.name))}</span>` : `<span class="initials-fallback" style="display:block;">${esc(initials(c.name))}</span>`}
           </div>
         </div>
         <div class="card-name">${esc(c.name)}</div>
@@ -2083,6 +2443,33 @@
     toast("Lineup cleared.", "good");
   }
   // -----------------------------
+  // REDEEM CODES (local, one-time per save)
+  // -----------------------------
+  function normalizeCode(s) {
+    return String(s || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+  }
+  function redeemCode() {
+    const input = document.getElementById('redeemCodeInput');
+    const raw = input ? input.value : '';
+    const code = normalizeCode(raw);
+    if (!code) { toast("Enter a redeem code.", "bad"); return; }
+    if (!state.redeemedCodes) state.redeemedCodes = {};
+
+    // Creator gift code for Hoges15
+    if (code === 'OLLIEHOGES151M' || code === 'HOGES15OLLIE1M') {
+      if (state.redeemedCodes.HOGES15_OLLIE_1M) { toast("That gift code was already redeemed on this save.", "bad"); return; }
+      if (!state.infiniteMT) state.mt = (Number(state.mt) || 0) + 1000000;
+      state.redeemedCodes.HOGES15_OLLIE_1M = { at: new Date().toISOString(), from: 'Ollie', to: 'Hoges15', amount: 1000000 };
+      saveState(); renderTop();
+      if (input) input.value = '';
+      toast("Gift redeemed: $1,000,000 MT for Hoges15 from Ollie!", "good");
+      return;
+    }
+
+    toast("Invalid redeem code.", "bad");
+  }
+
+  // -----------------------------
   // DAILY BONUS
   // -----------------------------
   function canClaimDaily() {
@@ -2129,6 +2516,9 @@
     home: [],
     away: [],
     awayName: "CPU Squad",
+    mode: "ai", // "ai" | "friend"
+    friendCode: "",
+    friendName: "",
     log: [],
     possession: "home", // who has ball
     stats: { home: {}, away: {} } // uid -> stat line
@@ -2222,6 +2612,88 @@
     GAME.log.push({ q: GAME.quarter, clock: GAME.clock, text, cls: cls||'' });
     // keep log manageable
     if (GAME.log.length > 250) GAME.log = GAME.log.slice(-250);
+  }
+
+  // --------------------------------------------------------------------
+  // Build a team from a friend's shared collection (their top player at
+  // each position) so you can play against them.
+  // --------------------------------------------------------------------
+  function buildFriendTeam(cards) {
+    if (!Array.isArray(cards) || !cards.length) return null;
+    const used = new Set();
+    const picks = [];
+    for (const pos of POSITIONS) {
+      const pool = cards.filter(c => c && c.pos === pos && c.uid && !used.has(c.uid))
+        .sort((a,b) => (b.ovr||0) - (a.ovr||0) || String(a.name).localeCompare(String(b.name)));
+      const pick = pool[0];
+      if (!pick) return null; // need a full 5-position lineup
+      used.add(pick.uid);
+      picks.push({ uid: "fr_"+pick.uid, name: pick.name, team: pick.team, pos: pick.pos, tier: pick.tier, ovr: pick.ovr });
+    }
+    return picks;
+  }
+
+  async function loadFriendOpponent() {
+    const code = document.getElementById('friendOpponent').value;
+    const status = document.getElementById('friendOpponentStatus');
+    if (!isOnline()) { status.textContent = "Go online and add friends first (Friends tab)."; toast("You're not online yet.", "bad"); return; }
+    if (!code) { status.textContent = "Pick a friend first."; return; }
+    status.textContent = "Loading friend's team...";
+    try {
+      const data = await api("GET", `/friends/${code}/cards`);
+      const team = buildFriendTeam(data.cards || []);
+      if (!team) {
+        status.textContent = `${data.nickname} doesn't have a full 5-position lineup to play against yet.`;
+        toast("That friend doesn't have a full lineup shared yet.", "bad");
+        return;
+      }
+      GAME.mode = "friend";
+      GAME.friendCode = data.code;
+      GAME.friendName = data.nickname;
+      GAME.away = team;
+      GAME.awayName = data.nickname + "'s Squad";
+      status.textContent = `Loaded ${data.nickname}'s lineup (OVR ${teamOvr(team)}).`;
+      renderGame();
+      toast(`Opponent set to ${data.nickname}.`, "good");
+    } catch (e) {
+      status.textContent = e.message || "Could not load friend team.";
+      toast(e.message || "Could not load friend team.", "bad");
+    }
+  }
+
+  function populateFriendOpponentSelect() {
+    const sel = document.getElementById('friendOpponent');
+    if (!sel) return;
+    const current = sel.value;
+    const friends = (online && Array.isArray(online.friends)) ? online.friends : [];
+    sel.innerHTML = `<option value="">Select a friend...</option>` + friends.map(f =>
+      `<option value="${esc(f.code)}">${esc(f.nickname)} (${esc(f.code)})</option>`
+    ).join('');
+    if (friends.some(f => f.code === current)) sel.value = current;
+    const status = document.getElementById('friendOpponentStatus');
+    if (!isOnline()) status.textContent = "Go online in Friends tab to play friends.";
+    else if (!friends.length) status.textContent = "Add a friend first (Friends tab).";
+    else status.textContent = "Pick a friend and load their team.";
+  }
+
+  function setOpponentMode(mode) {
+    GAME.mode = mode === 'friend' ? 'friend' : 'ai';
+    const friendSel = document.getElementById('friendOpponent');
+    const loadBtn = document.getElementById('btnLoadFriend');
+    const status = document.getElementById('friendOpponentStatus');
+    const showFriend = GAME.mode === 'friend';
+    friendSel.style.display = showFriend ? '' : 'none';
+    loadBtn.style.display = showFriend ? '' : 'none';
+    document.getElementById('btnNewOpponent').style.display = showFriend ? 'none' : '';
+    if (showFriend) {
+      populateFriendOpponentSelect();
+      if (!isOnline()) status.textContent = "Go online in Friends tab to play friends.";
+    } else {
+      status.textContent = '';
+      GAME.friendCode = ''; GAME.friendName = '';
+      GAME.away = generateAiTeam();
+      renderGame();
+    }
   }
 
   function renderPbp() {
@@ -2348,6 +2820,8 @@
     document.getElementById('awayOvrBox').textContent = awayOvr || 0;
     document.getElementById('awayName').textContent = GAME.awayName || 'CPU Squad';
     document.getElementById('awayTeamLabel').textContent = GAME.awayName || 'AI Lineup';
+    const awayBadge = document.querySelector('.score-team.away .score-badge');
+    if (awayBadge) awayBadge.textContent = GAME.mode === 'friend' ? 'FR' : 'CPU';
 
     // quarter pills
     document.querySelectorAll('.q-pill').forEach(p => {
@@ -2412,13 +2886,20 @@
       switchView('lineup');
       return;
     }
-    if (GAME._pendingAway && GAME._pendingAway.length === 5) {
-      GAME.away = GAME._pendingAway;
-      GAME.awayName = GAME._pendingAwayName || GAME.awayName;
-      GAME._pendingAway = null;
-      GAME._pendingAwayName = null;
+    if (GAME.mode === 'friend') {
+      if (!GAME.away || GAME.away.length !== 5 || !GAME.friendName) {
+        toast("Load a friend's team first.", "bad");
+        return;
+      }
+    } else {
+      if (GAME._pendingAway && GAME._pendingAway.length === 5) {
+        GAME.away = GAME._pendingAway;
+        GAME.awayName = GAME._pendingAwayName || GAME.awayName;
+        GAME._pendingAway = null;
+        GAME._pendingAwayName = null;
+      }
+      ensureAiTeam();
     }
-    ensureAiTeam();
     GAME.active = true;
     GAME.finished = false;
     GAME.quarter = 1;
@@ -2767,13 +3248,37 @@
     document.getElementById('xmasModal').classList.add('open');
   }
 
+  function grantAllCards() {
+    const existing = new Set(state.collection.map(c => c.name + '|' + c.tier + '|' + c.ovr + '|' + c.pos + '|' + c.team));
+    let added = 0;
+    for (const p of PLAYER_POOL) {
+      const [name, team, pos, tier, ovr] = p;
+      const key = name + '|' + tier + '|' + ovr + '|' + pos + '|' + team;
+      if (existing.has(key)) continue;
+      state.collection.push({ uid: uid(), name, team, pos, tier, ovr });
+      existing.add(key);
+      added++;
+    }
+    return added;
+  }
+
   function init() {
     loadState();
-    // Only the creator's save (the one that got the old 10M grant) has infinite MT.
-    state.infiniteMT = !!state.granted10m;
+    // Creator-only perks (this local save only). New/fresh saves do NOT get these.
+    const isCreatorSave = !!(state.granted10m || state.creatorMode || state.grantedAllCards);
+    if (isCreatorSave) {
+      state.creatorMode = true;
+      state.infiniteMT = true;
+      if (!state.grantedAllCards) {
+        grantAllCards();
+        state.grantedAllCards = true;
+        saveState();
+      }
+    } else {
+      state.infiniteMT = false;
+    }
     // One-time starter bonus for new players: 10,000 starting MT + 90,000 bonus = 100,000 MT.
-    // (The creator's save already has granted10m, so it keeps its 10M and never gets this.)
-    if (!state.granted10m && !state.starterBonus) {
+    if (!state.creatorMode && !state.granted10m && !state.starterBonus) {
       state.mt = (Number(state.mt) || 0) + 90000;
       state.starterBonus = true;
       saveState();
@@ -2828,7 +3333,13 @@
     document.getElementById('btnStartGame').addEventListener('click', startGame);
     document.getElementById('btnSimQuarter').addEventListener('click', simQuarter);
     document.getElementById('btnSimGame').addEventListener('click', simToEnd);
+    document.getElementById('btnRedeemCode').addEventListener('click', redeemCode);
+    document.getElementById('redeemCodeInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') redeemCode(); });
     document.getElementById('btnNewOpponent').addEventListener('click', () => {
+      if (GAME.mode === 'friend') {
+        toast("Friend mode uses your friend's lineup. Use VS AI for random opponents.", "bad");
+        return;
+      }
       if (GAME.active && !GAME.finished) {
         const prevName = GAME.awayName;
         const next = generateAiTeam(); // sets GAME.awayName to next
@@ -2844,13 +3355,13 @@
       GAME._pendingAway = null;
       GAME._pendingAwayName = null;
       resetGame(false);
-      // resetGame() regenerates AI team; override with the one we just picked so name/team match
-      // (re-generate to keep it simple and consistent)
       GAME.away = generateAiTeam();
       GAME.log = [{q:1, clock:300, clockLabel:'Pregame', text:`New opponent ready: ${GAME.awayName}. Press Start Game.`, cls:''}];
       renderGame();
       toast(`New opponent: ${GAME.awayName}`, "good");
     });
+    document.getElementById('opponentMode').addEventListener('change', (e) => setOpponentMode(e.target.value));
+    document.getElementById('btnLoadFriend').addEventListener('click', loadFriendOpponent);
 
     // init game view
     resetGame(false);
@@ -2984,6 +3495,7 @@
     refreshing = true;
     try {
       online = await api("GET", "/me");
+      try { populateFriendOpponentSelect(); } catch (e) {}
       state.online.nickname = online.me.nickname;
       applyDeliveries(online.deliveries || []);
       renderFriends();
