@@ -647,6 +647,37 @@
     .tier-alley .card-tier-badge { background: rgba(60,30,5,0.55); border-color: #ffd98a; color: #fff0c8; }
     .tier-alley .card-stats { background: rgba(40,20,3,0.35); }
 
+    .tier-god {
+      background:
+        radial-gradient(circle at 20% 12%, rgba(255,255,255,0.35), transparent 28%),
+        linear-gradient(135deg,
+          #ff4d4d 0%, #ff9f43 14%, #ffe66d 28%, #5ee38f 42%,
+          #4fd3ff 58%, #7d7dff 74%, #ff5fb8 100%);
+      background-size: 220% 220%;
+      animation: godRainbow 7s ease-in-out infinite;
+      box-shadow: 0 0 0 2px rgba(255,255,255,0.55), 0 18px 44px rgba(120,80,255,0.45), 0 0 55px rgba(255,80,180,0.25);
+      border-color: #ffffff;
+    }
+    @keyframes godRainbow {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    .god-bg {
+      position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden;
+    }
+    .god-bg::before {
+      content: '🌈';
+      position:absolute; right:8px; top:64px; font-size:46px; opacity:0.35;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.35));
+    }
+    .god-bg::after {
+      content: 'GOD';
+      position:absolute; left:-6px; bottom:70px; font-size:58px; font-family:'Teko',sans-serif;
+      font-weight:700; letter-spacing:2px; color: rgba(255,255,255,0.18); transform: rotate(-16deg);
+    }
+    .tier-god .card-tier-badge { background: rgba(20,10,50,0.55); border-color: #ffffff; color: #ffffff; }
+    .tier-god .card-stats { background: rgba(20,10,50,0.35); }
+
     /* Christmas Day theme */
     body.xmas {
       background:
@@ -1121,6 +1152,7 @@
         <input class="search-input" id="searchInput" type="text" placeholder="Search player or team..." />
         <select class="filter-select" id="filterTier">
           <option value="all">All Tiers</option>
+          <option value="GOD">GOD 🌈 (111 OVR)</option>
           <option value="GOAT">GOAT</option>
           <option value="Invincible">Invincible</option>
           <option value="Holiday">Holiday 🎄</option>
@@ -1431,9 +1463,10 @@
     "Holiday":      { color: "#e3262f", class: "tier-holiday",  min: 96, max: 99, value: 20000 },
     "Dunk Dynasty": { color: "#ff7a2f", class: "tier-dunk",     min: 93, max: 99, value: 18000 },
     "Silent Swish": { color: "#8fe7ff", class: "tier-swish",    min: 92, max: 100, value: 16000 },
-    "Alley Oopsies": { color: "#ffd166", class: "tier-alley",    min: 94, max: 99, value: 19000 }
+    "Alley Oopsies": { color: "#ffd166", class: "tier-alley",    min: 94, max: 99, value: 19000 },
+    "GOD":           { color: "#ff8ad8", class: "tier-god",      min: 111, max: 111, value: 500000 }
   };
-  const TIER_ORDER = ["GOAT","Invincible","Holiday","100 OVR","Dark Matter","Galaxy Opal","Dunk Dynasty","Alley Oopsies","Silent Swish","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze"];
+  const TIER_ORDER = ["GOD","GOAT","Invincible","Holiday","100 OVR","Dark Matter","Galaxy Opal","Dunk Dynasty","Alley Oopsies","Silent Swish","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze"];
 
   // Player headshots (Basketball-Reference). Used for card art.
   const PLAYER_PHOTOS = {
@@ -1581,6 +1614,21 @@
 
   // Player pool: [name, team, pos, tier, ovr]
   const PLAYER_POOL = [
+    // GOD cards (111 OVR, rainbow backgrounds)
+    ["Michael Jordan", "CHI", "SG", "GOD", 111],
+    ["LeBron James", "LAL", "SF", "GOD", 111],
+    ["Kobe Bryant", "LAL", "SG", "GOD", 111],
+    ["Stephen Curry", "GSW", "PG", "GOD", 111],
+    ["Kareem Abdul-Jabbar", "LAL", "C", "GOD", 111],
+    ["Shaquille O'Neal", "LAL", "C", "GOD", 111],
+    ["Magic Johnson", "LAL", "PG", "GOD", 111],
+    ["Larry Bird", "BOS", "SF", "GOD", 111],
+    ["Tim Duncan", "SAS", "PF", "GOD", 111],
+    ["Kevin Durant", "PHX", "SF", "GOD", 111],
+    ["Giannis Antetokounmpo", "MIL", "PF", "GOD", 111],
+    ["Nikola Jokic", "DEN", "C", "GOD", 111],
+    ["Luka Doncic", "DAL", "PG", "GOD", 111],
+    ["Vince Carter", "TOR", "SG", "GOD", 111],
     // GOAT
     ["Michael Jordan", "CHI", "SG", "GOAT", 102],
     ["LeBron James", "LAL", "SF", "GOAT", 102],
@@ -1934,6 +1982,20 @@
       odds: { "Guaranteed": "1x G.O.A.T.", "Invincible": "15%", "100 OVR": "35%", "Dark Matter": "50%" },
       guaranteed: "GOAT",
       weights: { "Dark Matter": 50, "100 OVR": 35, "Invincible": 15 }
+    },
+    {
+      id: "one11",
+      name: "111 OVR Pack",
+      tier: "Guaranteed GOD",
+      color: "#ff8ad8",
+      artBg: "linear-gradient(135deg, #ff4d4d, #ff9f43, #ffe66d, #5ee38f, #4fd3ff, #7d7dff, #ff5fb8)",
+      artPlayer: "Michael Jordan",
+      artImg: "https://www.basketball-reference.com/req/202106291/images/headshots/jordami01.jpg",
+      price: 500000,
+      cards: 3,
+      desc: "The next level. Three 111 OVR GOD cards with rainbow backgrounds guaranteed in every pack.",
+      odds: { "Guaranteed": "3x GOD (111 OVR)" },
+      weights: { "GOD": 100 }
     }
 
   ];
@@ -2057,7 +2119,7 @@
     const t = TIERS[tier];
     let ovr = base[4];
     // keep fixed special tiers stable
-    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies"];
+    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD"];
     if (!fixedTiers.includes(tier)) {
       const wiggle = Math.floor(Math.random() * 3) - 1; // -1,0,1
       ovr = Math.min(t.max, Math.max(t.min, base[4] + wiggle));
@@ -2265,7 +2327,9 @@
       ? `<div class="dunk-bg"></div>`
       : c.tier === 'Silent Swish'
       ? `<div class="swish-bg"></div>`
-      : (c.tier === 'Alley Oopsies' ? `<div class="alley-bg"></div>` : '');
+      : c.tier === 'Alley Oopsies'
+      ? `<div class="alley-bg"></div>`
+      : (c.tier === 'GOD' ? `<div class="god-bg"></div>` : '');
     return `
       <div class="player-card ${t.class} ${anim}" style="${delay}">
         ${goatBg}
@@ -3480,8 +3544,8 @@
     if (isCreatorSave) {
       state.creatorMode = true;
       state.infiniteMT = true;
-      if (!state.grantedAllCards) {
-        grantAllCards();
+      const added = grantAllCards();
+      if (!state.grantedAllCards || added > 0) {
         state.grantedAllCards = true;
         saveState();
       }
