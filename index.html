@@ -1018,6 +1018,27 @@
     .tier-aussie .card-tier-badge { background: rgba(0,45,22,0.65); border-color: #ffe680; color: #fff8d6; }
     .tier-aussie .card-stats { background: rgba(0,35,18,0.40); }
 
+    .tier-floor { background: radial-gradient(circle at 75% 18%, rgba(180,220,255,0.25), transparent 22%), linear-gradient(170deg, #081a33 0%, #1f4f8f 30%, #4da6ff 55%, #163a66 80%, #07111f 100%); box-shadow: 0 0 0 2px rgba(120,180,255,0.35), 0 18px 40px rgba(20,50,100,0.45); border-color: #9fd0ff; }
+    .floor-bg { position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+    .floor-bg::before { content:'🧠'; position:absolute; right:10px; top:66px; font-size:42px; opacity:0.28; }
+    .floor-bg::after { content:'FLOOR GENERAL'; position:absolute; left:-14px; bottom:72px; font-size:38px; font-family:'Teko',sans-serif; font-weight:700; color:rgba(220,240,255,0.16); transform:rotate(-16deg); }
+    .tier-floor .card-tier-badge { background: rgba(8,20,45,0.65); border-color:#9fd0ff; color:#eaf5ff; }
+    .tier-floor .card-stats { background: rgba(8,20,40,0.42); }
+
+    .tier-ankle { background: radial-gradient(circle at 75% 18%, rgba(255,220,160,0.25), transparent 22%), linear-gradient(170deg, #1a0a05 0%, #7a2a10 28%, #ff7a18 52%, #a03010 78%, #140603 100%); box-shadow: 0 0 0 2px rgba(255,150,80,0.35), 0 18px 40px rgba(120,40,10,0.45); border-color: #ffc08a; }
+    .ankle-bg { position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+    .ankle-bg::before { content:'🫨'; position:absolute; right:10px; top:66px; font-size:40px; opacity:0.30; }
+    .ankle-bg::after { content:'ANKLE BREAKER'; position:absolute; left:-14px; bottom:72px; font-size:38px; font-family:'Teko',sans-serif; font-weight:700; color:rgba(255,230,210,0.16); transform:rotate(-16deg); }
+    .tier-ankle .card-tier-badge { background: rgba(55,15,8,0.65); border-color:#ffc08a; color:#fff1e8; }
+    .tier-ankle .card-stats { background: rgba(45,12,8,0.40); }
+
+    .tier-paint { background: radial-gradient(circle at 75% 18%, rgba(255,230,200,0.2), transparent 22%), linear-gradient(170deg, #1a120b 0%, #5a3a22 28%, #b87333 52%, #6a3f1e 78%, #120b06 100%); box-shadow: 0 0 0 2px rgba(220,160,100,0.35), 0 18px 40px rgba(80,40,15,0.45); border-color: #e0b07a; }
+    .paint-bg { position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+    .paint-bg::before { content:''; position:absolute; left:8%; right:8%; top:58%; height:34%; border:3px solid rgba(255,220,180,0.18); border-bottom:0; }
+    .paint-bg::after { content:'PAINT BEAST'; position:absolute; left:-10px; bottom:72px; font-size:42px; font-family:'Teko',sans-serif; font-weight:700; color:rgba(255,230,200,0.16); transform:rotate(-16deg); }
+    .tier-paint .card-tier-badge { background: rgba(50,28,12,0.65); border-color:#e0b07a; color:#fff1de; }
+    .tier-paint .card-stats { background: rgba(40,22,10,0.42); }
+
     /* Christmas Day theme */
     body.xmas {
       background:
@@ -1526,6 +1547,9 @@
           <option value="Steals">Steals</option>
           <option value="Nothing But Net">Nothing But Net</option>
           <option value="Aussie">Aussie Aussie Aussie</option>
+          <option value="Floor Generals">Floor Generals</option>
+          <option value="Ankle Breakers">Ankle Breakers</option>
+          <option value="Paint Beasts">Paint Beasts</option>
           <option value="GOAT">GOAT</option>
           <option value="Invincible">Invincible</option>
           <option value="Holiday">Holiday 🎄</option>
@@ -1888,9 +1912,12 @@
     "Lottery":       { color: "#46d39a", class: "tier-lottery",   min: 96, max: 99, value: 25000 },
     "Steals":        { color: "#ffd166", class: "tier-steals",    min: 95, max: 99, value: 25000 },
     "Nothing But Net": { color: "#b0b7c3", class: "tier-brick",   min: 96, max: 98, value: 1000 },
-    "Aussie":        { color: "#1e8f3a", class: "tier-aussie",    min: 90, max: 99, value: 15000 }
+    "Aussie":        { color: "#1e8f3a", class: "tier-aussie",    min: 90, max: 99, value: 15000 },
+    "Floor Generals":{ color: "#4da6ff", class: "tier-floor",     min: 95, max: 99, value: 20000 },
+    "Ankle Breakers":{ color: "#ff7a18", class: "tier-ankle",     min: 95, max: 99, value: 20000 },
+    "Paint Beasts":  { color: "#b87333", class: "tier-paint",     min: 95, max: 99, value: 22000 }
   };
-  const TIER_ORDER = ["Betty","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Aussie","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze","Nothing But Net"];
+  const TIER_ORDER = ["Betty","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze","Nothing But Net"];
 
   // Player headshots (Basketball-Reference). Used for card art.
   const PLAYER_PHOTOS = {
@@ -2263,6 +2290,45 @@
     ["Zion Williamson", "NOP", "PF", "Alley Oopsies", 96],
     ["Shawn Kemp", "SEA", "PF", "Alley Oopsies", 97],
     ["Dominique Wilkins", "ATL", "SF", "Alley Oopsies", 98],
+    // Floor Generals (elite playmakers)
+    ["Magic Johnson", "LAL", "PG", "Floor Generals", 99],
+    ["Stephen Curry", "GSW", "PG", "Floor Generals", 99],
+    ["Chris Paul", "PHX", "PG", "Floor Generals", 98],
+    ["Steve Nash", "PHX", "PG", "Floor Generals", 98],
+    ["Luka Doncic", "DAL", "PG", "Floor Generals", 99],
+    ["Tyrese Haliburton", "IND", "PG", "Floor Generals", 96],
+    ["Trae Young", "ATL", "PG", "Floor Generals", 96],
+    ["Penny Hardaway", "ORL", "PG", "Floor Generals", 97],
+    ["Damian Lillard", "MIL", "PG", "Floor Generals", 97],
+    ["Shai Gilgeous-Alexander", "OKC", "PG", "Floor Generals", 98],
+    ["LaMelo Ball", "CHA", "PG", "Floor Generals", 96],
+    ["LeBron James", "LAL", "SF", "Floor Generals", 99],
+    // Ankle Breakers (nastiest handles)
+    ["Kyrie Irving", "BKN", "PG", "Ankle Breakers", 99],
+    ["Allen Iverson", "PHI", "SG", "Ankle Breakers", 99],
+    ["Jamal Crawford", "LAC", "SG", "Ankle Breakers", 96],
+    ["Stephen Curry", "GSW", "PG", "Ankle Breakers", 99],
+    ["James Harden", "PHI", "SG", "Ankle Breakers", 97],
+    ["Luka Doncic", "DAL", "PG", "Ankle Breakers", 98],
+    ["Derrick Rose", "CHI", "PG", "Ankle Breakers", 96],
+    ["Ja Morant", "MEM", "PG", "Ankle Breakers", 97],
+    ["Trae Young", "ATL", "PG", "Ankle Breakers", 96],
+    ["Kemba Walker", "CHA", "PG", "Ankle Breakers", 95],
+    ["Chris Paul", "PHX", "PG", "Ankle Breakers", 97],
+    ["Penny Hardaway", "ORL", "PG", "Ankle Breakers", 96],
+    // Paint Beasts (dominant interior bigs)
+    ["Shaquille O'Neal", "LAL", "C", "Paint Beasts", 99],
+    ["Joel Embiid", "PHI", "C", "Paint Beasts", 98],
+    ["Giannis Antetokounmpo", "MIL", "PF", "Paint Beasts", 99],
+    ["Nikola Jokic", "DEN", "C", "Paint Beasts", 99],
+    ["Tim Duncan", "SAS", "PF", "Paint Beasts", 99],
+    ["Hakeem Olajuwon", "HOU", "C", "Paint Beasts", 99],
+    ["Karl-Anthony Towns", "MIN", "C", "Paint Beasts", 96],
+    ["Anthony Davis", "LAL", "PF", "Paint Beasts", 97],
+    ["Zion Williamson", "NOP", "PF", "Paint Beasts", 96],
+    ["Bam Adebayo", "MIA", "C", "Paint Beasts", 95],
+    ["David Robinson", "SAS", "C", "Paint Beasts", 98],
+    ["Kevin Garnett", "BOS", "PF", "Paint Beasts", 98],
     // Aussie Aussie Aussie (best Australian NBA players)
     ["Kyrie Irving", "BKN", "PG", "Aussie", 99],
     ["Ben Simmons", "PHI", "PG", "Aussie", 96],
@@ -2772,6 +2838,48 @@
       weights: { "Aussie": 100 }
     },
     {
+      id: "floor_generals",
+      name: "Floor Generals Pack",
+      tier: "Floor Generals",
+      color: "#4da6ff",
+      artBg: "linear-gradient(160deg, #9fd0ff, #2a6fbd 45%, #081a33)",
+      artPlayer: "Magic Johnson",
+      artImg: "https://cdn.nba.com/headshots/nba/latest/1040x760/77142.png",
+      price: 25000,
+      cards: 5,
+      desc: "Run the show. 5 Floor Generals cards featuring the NBA's best playmakers and floor leaders.",
+      odds: { "Floor Generals": "100%" },
+      weights: { "Floor Generals": 100 }
+    },
+    {
+      id: "ankle_breakers",
+      name: "Ankle Breakers Pack",
+      tier: "Ankle Breakers",
+      color: "#ff7a18",
+      artBg: "linear-gradient(160deg, #ffb067, #d95a12 45%, #2a0d06)",
+      artPlayer: "Kyrie Irving",
+      artImg: "https://cdn.nba.com/headshots/nba/latest/1040x760/202681.png",
+      price: 25000,
+      cards: 5,
+      desc: "Handle with caution. 5 Ankle Breakers cards featuring the nastiest handles in NBA history.",
+      odds: { "Ankle Breakers": "100%" },
+      weights: { "Ankle Breakers": 100 }
+    },
+    {
+      id: "paint_beasts",
+      name: "Paint Beasts Pack",
+      tier: "Paint Beasts",
+      color: "#b87333",
+      artBg: "linear-gradient(160deg, #d8a06a, #8a4f24 45%, #1a120b)",
+      artPlayer: "Shaquille O'Neal",
+      artImg: "https://cdn.nba.com/headshots/nba/latest/1040x760/406.png",
+      price: 28000,
+      cards: 5,
+      desc: "Own the paint. 5 Paint Beasts cards featuring dominant interior bigs and rim finishers.",
+      odds: { "Paint Beasts": "100%" },
+      weights: { "Paint Beasts": 100 }
+    },
+    {
       id: "silent_swish",
       name: "Silent Swish Pack",
       tier: "All-Time Shooters",
@@ -3063,6 +3171,9 @@
     if (tier === "Steals") card.set = "Steals";
     if (tier === "Nothing But Net") card.set = "Nothing But Net";
     if (tier === "Aussie") card.set = "Aussie";
+    if (tier === "Floor Generals") card.set = "Floor Generals";
+    if (tier === "Ankle Breakers") card.set = "Ankle Breakers";
+    if (tier === "Paint Beasts") card.set = "Paint Beasts";
     return card;
   }
 
@@ -3289,7 +3400,13 @@
       ? `<div class="steals-bg"></div>`
       : c.tier === 'Nothing But Net'
       ? `<div class="brick-bg"></div>`
-      : (c.tier === 'Aussie' ? `<div class="aussie-bg"></div>` : '');
+      : c.tier === 'Aussie'
+      ? `<div class="aussie-bg"></div>`
+      : c.tier === 'Floor Generals'
+      ? `<div class="floor-bg"></div>`
+      : c.tier === 'Ankle Breakers'
+      ? `<div class="ankle-bg"></div>`
+      : (c.tier === 'Paint Beasts' ? `<div class="paint-bg"></div>` : '');
     return `
       <div class="player-card ${t.class} ${anim}" style="${delay}">
         ${goatBg}
