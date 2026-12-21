@@ -1561,7 +1561,7 @@
       <div class="section-head">
         <div>
           <h2>My <span>Lineup</span></h2>
-          <p>Build your starting five. Click a slot to assign a player from your collection, or pick from the list on the right.</p>
+          <p>Build your starting five and bench. Click a slot to assign a starter, or use START/BENCH on the right.</p>
         </div>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
           <button class="btn btn-secondary" id="btnGoPlay">Play vs AI</button>
@@ -1589,8 +1589,8 @@
               <div class="sub" id="lineupSummary">No players assigned yet.</div>
             </div>
           </div>
-          <h3 style="font-size:26px; margin-bottom:10px;">Available Players</h3>
-          <p style="margin-bottom:12px;">Click a player to add them to the next open slot.</p>
+          <h3 style="font-size:26px; margin-bottom:10px;">Bench &amp; Available Players</h3>
+          <p style="margin-bottom:12px;">Add extra cards to your bench, or move them into a starting slot.</p>
           <div class="bench-list" id="benchList"></div>
         </div>
       </div>
@@ -1601,7 +1601,7 @@
       <div class="section-head">
         <div>
           <h2>Play <span>Game</span></h2>
-          <p>Take your lineup against an AI squad or a friend’s lineup. 4 quarters, 5 minutes each. Win games to earn MT.</p>
+          <p>Take your lineup against an AI squad or a friend’s lineup. 4 quarters, 12 minutes each. Win games to earn MT.</p>
         </div>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
           <button class="btn btn-secondary" id="btnNewOpponent">New Opponent</button>
@@ -1662,7 +1662,7 @@
           <button class="btn btn-secondary" id="btnSimQuarter">Sim Quarter</button>
           <button class="btn btn-ghost" id="btnSimGame">Sim to End</button>
         </div>
-        <div class="game-note" id="gameNote">Tip: set your full 5-player lineup first for the best chance to win. Each quarter is 5:00 (simulated play-by-play).</div>
+        <div class="game-note" id="gameNote">Tip: set your full 5-player lineup first for the best chance to win. Each quarter is 12:00 (simulated play-by-play).</div>
         <div class="game-result" id="gameResult">
           <div class="result-title" id="resultTitle"></div>
           <div class="result-sub" id="resultSub"></div>
@@ -3807,7 +3807,7 @@
     GAME.active = false;
     GAME.finished = false;
     GAME.quarter = 1;
-    GAME.clock = 300;
+    GAME.clock = 720;
     GAME.homeScore = 0;
     GAME.awayScore = 0;
     GAME.possession = Math.random() < 0.5 ? "home" : "away";
@@ -4288,7 +4288,7 @@
     if (GAME.quarter < 4) {
       addPbp(`End of Q${GAME.quarter}. Score: You ${GAME.homeScore} - ${GAME.awayScore} ${GAME.awayName}.`, 'big');
       GAME.quarter += 1;
-      GAME.clock = 300;
+      GAME.clock = 720;
       // alternate possession at start of quarters (simple)
       GAME.possession = (GAME.quarter % 2 === 0) ? 'away' : 'home';
       addPbp(`Start of Q${GAME.quarter}. ${GAME.possession === 'home' ? 'Your squad' : GAME.awayName} has the ball.`, '');
