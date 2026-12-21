@@ -1573,6 +1573,45 @@
     .trivia-option:hover { border-color:var(--accent); background:#1b2434; color:#fff; }
     .trivia-status { margin-top:12px; font-size:13px; color:var(--muted); min-height:18px; }
 
+    /* ---------- Quests, sets, season ---------- */
+    .progress-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+    .progress-card { background:linear-gradient(180deg,#1a2030,#121722); border:1px solid var(--line); padding:16px; }
+    .progress-card h3 { margin:0 0 4px; font-family:'Teko',sans-serif; font-size:27px; text-transform:uppercase; line-height:1; }
+    .progress-card .pc-sub { color:var(--muted); font-size:12px; margin-bottom:12px; }
+    .quest-row { padding:10px 0; border-top:1px solid #293347; }
+    .quest-top { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+    .quest-name { color:#fff; font-size:13px; }
+    .quest-reward { color:var(--accent2); font-size:12px; white-space:nowrap; }
+    .progress-track { height:7px; background:#0d121c; border:1px solid #2c374c; margin-top:7px; overflow:hidden; }
+    .progress-fill { height:100%; background:linear-gradient(90deg,var(--accent),var(--accent2)); }
+    .quest-foot { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:7px; font-size:11px; color:var(--muted); }
+    .sets-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+    .set-card { background:#141a27; border:1px solid #2a3448; padding:14px; }
+    .set-card.complete { border-color:var(--good); box-shadow:0 0 0 1px rgba(124,255,178,.2) inset; }
+    .set-name { font-family:'Teko',sans-serif; font-size:24px; text-transform:uppercase; line-height:1; color:#fff; }
+    .set-meta { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:1px; margin:5px 0 10px; }
+    .set-foot { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:8px; font-size:12px; color:var(--muted); }
+    .season-hero { background:linear-gradient(135deg,#2a1608,#6b3d0b 45%,#f5c86e 110%); border:1px solid #ffe2a0; padding:22px; margin-bottom:18px; }
+    .season-level { font-family:'Teko',sans-serif; font-size:64px; line-height:.9; color:#fff; }
+    .season-xp { font-size:13px; color:#ffeec9; margin-top:8px; }
+    .season-list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+    .season-row { background:#141a27; border:1px solid #2a3448; padding:12px; display:flex; justify-content:space-between; align-items:center; gap:10px; }
+    .season-row.locked { opacity:.5; }
+    .season-row.claimed { border-color:var(--good); }
+    .season-row .sl-title { font-family:'Teko',sans-serif; font-size:23px; text-transform:uppercase; line-height:1; color:#fff; }
+    .season-row .sl-sub { font-size:11px; color:var(--muted); margin-top:4px; }
+    @media (max-width: 1100px) { .sets-grid, .season-list { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media (max-width: 800px) { .progress-grid, .sets-grid, .season-list { grid-template-columns:1fr; } }
+
+    .lock-badge {
+      position:absolute; right:8px; top:8px; z-index:5; font-size:21px;
+      background:rgba(6,10,18,.75); border:1px solid rgba(255,255,255,.25);
+      border-radius:50%; width:32px; height:32px; display:grid; place-items:center;
+      box-shadow:0 3px 8px rgba(0,0,0,.5);
+    }
+    .card-mini-btn.locked { color:#ffd479; border-color:#8a6a22; }
+    .team-boost-line { text-align:center; font-size:12px; color:var(--accent2); letter-spacing:1px; margin-top:8px; min-height:16px; }
+
     /* ---------- Friends & trading ---------- */
     .fr-grid { display:grid; grid-template-columns: 360px 1fr; gap:20px; align-items:start; }
     .fr-panel { background:linear-gradient(180deg,#1a2030,#141925); border:1px solid var(--line); padding:18px; margin-bottom:20px; }
@@ -1712,6 +1751,9 @@
       <button data-view="lineup">My Lineup</button>
       <button data-view="play">Play Game</button>
       <button data-view="wheel">Daily Wheel</button>
+      <button data-view="quests">Quests</button>
+      <button data-view="sets">Sets</button>
+      <button data-view="season">Season Pass</button>
       <button data-view="friends">Friends <span class="count" id="navFriends"></span></button>
       <button data-view="market">Trade Market</button>
     </nav>
@@ -1964,6 +2006,7 @@
             <div class="score-badge">CPU</div>
           </div>
         </div>
+        <div class="team-boost-line" id="teamBoostLine"></div>
         <div class="game-controls">
           <button class="btn btn-primary" id="btnStartGame">Start Game</button>
           <button class="btn btn-secondary" id="btnSimQuarter">Sim Quarter</button>
@@ -2081,6 +2124,56 @@
         <div class="mini-result-head" id="miniResultHead"></div>
         <div class="mini-log" id="miniResultLog"></div>
       </div>
+    </section>
+
+    <!-- QUESTS VIEW -->
+    <section class="view" id="view-quests">
+      <div class="section-head">
+        <div>
+          <h2>Daily &amp; <span>Weekly Quests</span></h2>
+          <p>Complete tasks while you play. Rewards are added instantly when you claim them.</p>
+        </div>
+      </div>
+      <div class="progress-grid">
+        <div class="progress-card">
+          <h3>Daily Quests</h3>
+          <div class="pc-sub">Resets every day</div>
+          <div id="dailyQuestList"></div>
+        </div>
+        <div class="progress-card">
+          <h3>Weekly Quests</h3>
+          <div class="pc-sub">Resets every Monday</div>
+          <div id="weeklyQuestList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SETS VIEW -->
+    <section class="view" id="view-sets">
+      <div class="section-head">
+        <div>
+          <h2>Collection <span>Sets</span></h2>
+          <p>Collect every card in a tier to unlock completion MT and XP.</p>
+        </div>
+        <div class="lineup-ovr-panel">
+          <div class="label">Sets Complete</div>
+          <div class="big" id="setsCompleteCount">0/0</div>
+        </div>
+      </div>
+      <input id="setSearch" class="input" placeholder="Search sets..." style="width:100%; max-width:360px; margin-bottom:16px;" />
+      <div class="sets-grid" id="setsGrid"></div>
+    </section>
+
+    <!-- SEASON PASS VIEW -->
+    <section class="view" id="view-season">
+      <div class="section-head">
+        <div>
+          <h2>Season <span>Pass</span></h2>
+          <p>Earn XP from games, packs, mini contests, quests, and sets. Claim every level reward.</p>
+        </div>
+      </div>
+      <div class="season-hero" id="seasonHero"></div>
+      <div class="season-list" id="seasonLevelList"></div>
     </section>
 
     <!-- TRADE MARKET VIEW -->
@@ -3937,6 +4030,20 @@
     { q: "Who scored 81 points in a single NBA game?", options: ["Kobe Bryant", "Wilt Chamberlain", "Michael Jordan", "Kevin Durant"], answer: 0 },
     { q: "Who won the 2020 NBA Finals in the bubble?", options: ["Los Angeles Lakers", "Miami Heat", "Milwaukee Bucks", "Toronto Raptors"], answer: 0 }
   ];
+  const DAILY_QUESTS = [
+    { id: "d_win", label: "Win 1 game", key: "gameWins", target: 1, mt: 5000, xp: 60 },
+    { id: "d_pack", label: "Open 2 packs", key: "packsOpened", target: 2, mt: 3000, xp: 40 },
+    { id: "d_wheel", label: "Spin the daily wheel", key: "wheelSpins", target: 1, mt: 2000, xp: 40 },
+    { id: "d_mini", label: "Win 1 mini contest", key: "miniWins", target: 1, mt: 5000, xp: 60 }
+  ];
+  const WEEKLY_QUESTS = [
+    { id: "w_win", label: "Win 5 games", key: "gameWins", target: 5, mt: 25000, xp: 200 },
+    { id: "w_pack", label: "Open 10 packs", key: "packsOpened", target: 10, mt: 20000, xp: 180 },
+    { id: "w_mini", label: "Win 3 mini contests", key: "miniWins", target: 3, mt: 30000, xp: 220 },
+    { id: "w_sell", label: "Sell 10 cards", key: "cardsSold", target: 10, mt: 10000, xp: 120 }
+  ];
+  const XP_PER_LEVEL = 1000;
+  const XP_EVENTS = { gameWins: 100, packsOpened: 50, wheelSpins: 40, miniWins: 120, cardsSold: 10 };
   const MINI = { mode: "ai", friendCode: "", friendName: "", friendTeam: null };
   let TRIVIA = null;
   let MINI_LAST_RESULT = null;
@@ -3956,6 +4063,16 @@
     claimedPacks: {},
     redeemedCodes: {},
     miniGames: {},
+    lockedCards: {},
+    questProgress: { daily: {}, weekly: {} },
+    questDailyClaimed: {},
+    questWeeklyClaimed: {},
+    questDay: "",
+    questWeek: "",
+    xp: 0,
+    levelClaimed: {},
+    seasonPackReady: {},
+    setsClaimed: {},
     record: { wins: 0, losses: 0, ties: 0 },
     aiRecords: {} // teamName -> {wins,losses,ties}
   };
@@ -3977,6 +4094,16 @@
         if (!state.claimedPacks || typeof state.claimedPacks !== 'object') state.claimedPacks = {};
         if (!state.redeemedCodes || typeof state.redeemedCodes !== 'object') state.redeemedCodes = {};
         if (!state.miniGames || typeof state.miniGames !== 'object') state.miniGames = {};
+        if (!state.lockedCards || typeof state.lockedCards !== 'object') state.lockedCards = {};
+        if (!state.questProgress || typeof state.questProgress !== 'object') state.questProgress = { daily: {}, weekly: {} };
+        if (!state.questProgress.daily || typeof state.questProgress.daily !== 'object') state.questProgress.daily = {};
+        if (!state.questProgress.weekly || typeof state.questProgress.weekly !== 'object') state.questProgress.weekly = {};
+        if (!state.questDailyClaimed || typeof state.questDailyClaimed !== 'object') state.questDailyClaimed = {};
+        if (!state.questWeeklyClaimed || typeof state.questWeeklyClaimed !== 'object') state.questWeeklyClaimed = {};
+        if (typeof state.xp !== 'number') state.xp = 0;
+        if (!state.levelClaimed || typeof state.levelClaimed !== 'object') state.levelClaimed = {};
+        if (!state.seasonPackReady || typeof state.seasonPackReady !== 'object') state.seasonPackReady = {};
+        if (!state.setsClaimed || typeof state.setsClaimed !== 'object') state.setsClaimed = {};
         if (!state.wheelPackReady) state.wheelPackReady = false;
         if (!state.wheelCardReady) state.wheelCardReady = false;
         if (!state.record || typeof state.record !== 'object') state.record = { wins: 0, losses: 0, ties: 0 };
@@ -4267,6 +4394,7 @@
       if (!state.claimedPacks) state.claimedPacks = {};
       state.claimedPacks[pack.id] = true;
     }
+    trackProgress('packsOpened', 1);
     saveState();
     renderTop();
     renderReveal(pulls);
@@ -4306,6 +4434,11 @@
     const t = TIERS[c.tier];
     const delay = opts.delay ? `animation-delay:${opts.delay}s;` : '';
     const anim = opts.animate ? 'reveal-anim' : '';
+    const locked = isCardLocked(c.uid);
+    const lockBadge = locked ? `<div class="lock-badge" title="Locked">🔒</div>` : '';
+    const lockBtn = opts.showAdd
+      ? `<button class="card-mini-btn ${locked ? 'locked' : ''}" onclick="toggleCardLock('${c.uid}')">${locked ? '🔒 Unlock' : '🔓 Lock'}</button>`
+      : '';
     const sellLabel = `Quick Sell <span style="opacity:.8;margin-left:4px;">${fmt(cardValue(c))}</span>`;
     const sellBtn = opts.showSell
       ? `<div class="card-actions">
@@ -4316,6 +4449,7 @@
       ? `<div class="card-actions">
            <button class="card-mini-btn" onclick="addToLineupAuto('${c.uid}')">Add to Lineup</button>
            <button class="card-mini-btn" onclick="quickSell('${c.uid}', 'collection')">Sell ${fmt(cardValue(c))}</button>
+           ${lockBtn}
          </div>`
       : '';
     const goatBg = c.tier === 'GOAT'
@@ -4400,8 +4534,9 @@
       ? `<div class="sao-bg">${['b1','b2','b3','b4','b5','b6','b7','b8','b9','b10','b11','b12'].map(b => `<span class="sao-ball ${b}">🏀</span>`).join('')}</div>`
       : '');
     return `
-      <div class="player-card ${t.class} ${anim}" style="${delay}">
+      <div class="player-card ${t.class} ${anim} ${locked ? 'locked-card' : ''}" style="${delay}">
         ${goatBg}
+        ${lockBadge}
         <div class="card-top">
           <div>
             <div class="card-ovr">${c.ovr}</div>
@@ -4504,6 +4639,10 @@
     const idx = state.collection.findIndex(c => c.uid === uid);
     if (idx === -1) return;
     const card = state.collection[idx];
+    if (isCardLocked(uid)) {
+      toast(`${card.name} is locked. Unlock it before selling.`, "bad");
+      return;
+    }
     // remove from lineup if assigned
     for (const pos of Object.keys(state.lineup)) {
       if (state.lineup[pos] === uid) state.lineup[pos] = null;
@@ -4525,6 +4664,7 @@
       const had = lastPulls.some(c => c.uid === uid);
       if (had) { lastPulls = lastPulls.filter(c => c.uid !== uid); renderReveal(lastPulls); }
     }
+    trackProgress('cardsSold', 1);
     toast(`Sold ${card.name} for ${fmt(value)} MT.`, "good");
   }
 
@@ -4532,6 +4672,7 @@
     // Keep the highest-OVR copy of each player name; sell the rest.
     const groups = {};
     for (const c of state.collection) {
+      if (isCardLocked(c.uid)) continue;
       if (!groups[c.name]) groups[c.name] = [];
       groups[c.name].push(c);
     }
@@ -4567,6 +4708,7 @@
     renderTop();
     renderCollection();
     renderLineup();
+    trackProgress('cardsSold', toSell.size);
     toast(`Sold ${toSell.size} duplicate(s) for ${fmt(gained)} MT.`, "good");
   }
   // -----------------------------
@@ -4946,6 +5088,234 @@
   }
 
   // -----------------------------
+  // QUESTS / SETS / SEASON PASS
+  // -----------------------------
+  function questWeekKey(d = new Date()) {
+    const x = new Date(d);
+    x.setHours(0, 0, 0, 0);
+    x.setDate(x.getDate() - ((x.getDay() + 6) % 7));
+    return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`;
+  }
+
+  function ensureQuestPeriods() {
+    const day = new Date().toISOString().slice(0, 10);
+    const week = questWeekKey();
+    let changed = false;
+    if (state.questDay !== day) {
+      state.questDay = day;
+      state.questProgress.daily = {};
+      state.questDailyClaimed = {};
+      changed = true;
+    }
+    if (state.questWeek !== week) {
+      state.questWeek = week;
+      state.questProgress.weekly = {};
+      state.questWeeklyClaimed = {};
+      changed = true;
+    }
+    if (changed) saveState();
+  }
+
+  function addXp(n) { state.xp = Math.max(0, (Number(state.xp) || 0) + Number(n || 0)); }
+  function currentLevel() { return Math.floor((Number(state.xp) || 0) / XP_PER_LEVEL) + 1; }
+  function levelReward(level) { return { mt: 5000 * level, pack: Number(level) % 5 === 0 }; }
+
+  function trackProgress(key, amount = 1) {
+    ensureQuestPeriods();
+    const n = Math.max(0, Number(amount) || 0);
+    state.questProgress.daily[key] = (state.questProgress.daily[key] || 0) + n;
+    state.questProgress.weekly[key] = (state.questProgress.weekly[key] || 0) + n;
+    addXp((XP_EVENTS[key] || 0) * n);
+    saveState();
+    renderProgressViews();
+  }
+
+  function renderQuests() {
+    ensureQuestPeriods();
+    const renderList = (el, list, claimed, period) => {
+      if (!el) return;
+      el.innerHTML = list.map(q => {
+        const prog = Math.min(q.target, state.questProgress[period][q.key] || 0);
+        const done = prog >= q.target;
+        const isClaimed = !!claimed[q.id];
+        const pct = Math.round((prog / q.target) * 100);
+        return `
+          <div class="quest-row">
+            <div class="quest-top">
+              <span class="quest-name">${esc(q.label)}</span>
+              <span class="quest-reward">${fmt(q.mt)} MT · ${q.xp} XP</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width:${pct}%;"></div></div>
+            <div class="quest-foot">
+              <span>${prog}/${q.target}</span>
+              <button class="btn ${isClaimed ? 'btn-ghost' : 'btn-primary'}" onclick="claimQuest('${period}', '${q.id}')" ${(!done || isClaimed) ? 'disabled' : ''}>
+                ${isClaimed ? 'Claimed ✓' : (done ? 'Claim Reward' : 'In Progress')}
+              </button>
+            </div>
+          </div>`;
+      }).join('');
+    };
+    renderList(document.getElementById('dailyQuestList'), DAILY_QUESTS, state.questDailyClaimed, 'daily');
+    renderList(document.getElementById('weeklyQuestList'), WEEKLY_QUESTS, state.questWeeklyClaimed, 'weekly');
+  }
+
+  function claimQuest(period, id) {
+    ensureQuestPeriods();
+    const list = period === 'daily' ? DAILY_QUESTS : WEEKLY_QUESTS;
+    const claimed = period === 'daily' ? state.questDailyClaimed : state.questWeeklyClaimed;
+    const q = list.find(x => x.id === id);
+    if (!q || claimed[id]) return;
+    if ((state.questProgress[period][q.key] || 0) < q.target) {
+      toast('That quest is not complete yet.', 'bad');
+      return;
+    }
+    claimed[id] = true;
+    if (!state.infiniteMT) state.mt += q.mt;
+    addXp(q.xp);
+    saveState();
+    renderTop();
+    renderProgressViews();
+    toast(`${q.label} complete! +${fmt(q.mt)} MT and ${q.xp} XP.`, 'good');
+  }
+
+  function getCollectionSets() {
+    const groups = {};
+    for (const p of PLAYER_POOL) {
+      const tier = p[3];
+      if (!tier) continue;
+      if (!groups[tier]) groups[tier] = { tier, keys: new Set() };
+      groups[tier].keys.add(p[0] + '|' + tier);
+    }
+    const ownedByTier = {};
+    for (const c of state.collection) {
+      if (!ownedByTier[c.tier]) ownedByTier[c.tier] = new Set();
+      ownedByTier[c.tier].add(c.name + '|' + c.tier);
+    }
+    return Object.values(groups).map(g => {
+      const required = g.keys.size;
+      const owned = [...g.keys].filter(k => (ownedByTier[g.tier] || new Set()).has(k)).length;
+      return {
+        tier: g.tier,
+        required,
+        owned,
+        complete: owned >= required,
+        claimed: !!state.setsClaimed[g.tier],
+        rewardMt: 5000 + required * 500,
+        rewardXp: 100 + required * 25
+      };
+    }).sort((a, b) => tierIndex(a.tier) - tierIndex(b.tier) || a.tier.localeCompare(b.tier));
+  }
+
+  function renderSets() {
+    const grid = document.getElementById('setsGrid');
+    if (!grid) return;
+    const qEl = document.getElementById('setSearch');
+    const q = qEl ? qEl.value.trim().toLowerCase() : '';
+    const sets = getCollectionSets().filter(s => !q || s.tier.toLowerCase().includes(q));
+    const complete = sets.filter(s => s.complete).length;
+    const countEl = document.getElementById('setsCompleteCount');
+    if (countEl) countEl.textContent = `${complete}/${sets.length}`;
+    grid.innerHTML = sets.map(s => {
+      const pct = s.required ? Math.round((s.owned / s.required) * 100) : 0;
+      return `
+        <div class="set-card ${s.complete ? 'complete' : ''}">
+          <div class="set-name" style="color:${(TIERS[s.tier] || {}).color || '#fff'};">${esc(s.tier)}</div>
+          <div class="set-meta">${s.owned}/${s.required} cards</div>
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%;"></div></div>
+          <div class="set-foot">
+            <span>${fmt(s.rewardMt)} MT · ${s.rewardXp} XP</span>
+            <button class="btn ${s.claimed ? 'btn-ghost' : 'btn-primary'}" onclick="claimSet('${esc(s.tier).replace(/'/g, "\'")}')" ${(!s.complete || s.claimed) ? 'disabled' : ''}>
+              ${s.claimed ? 'Claimed ✓' : (s.complete ? 'Claim Set' : 'Locked')}
+            </button>
+          </div>
+        </div>`;
+    }).join('') || `<div style="color:var(--muted);">No sets match that search.</div>`;
+  }
+
+  function claimSet(tier) {
+    const s = getCollectionSets().find(x => x.tier === tier);
+    if (!s || !s.complete || state.setsClaimed[tier]) return;
+    state.setsClaimed[tier] = true;
+    if (!state.infiniteMT) state.mt += s.rewardMt;
+    addXp(s.rewardXp);
+    saveState();
+    renderTop();
+    renderProgressViews();
+    toast(`${tier} set complete! +${fmt(s.rewardMt)} MT and ${s.rewardXp} XP.`, 'good');
+  }
+
+  function renderSeason() {
+    const hero = document.getElementById('seasonHero');
+    const list = document.getElementById('seasonLevelList');
+    if (!hero || !list) return;
+    const level = currentLevel();
+    const into = (Number(state.xp) || 0) % XP_PER_LEVEL;
+    const pct = Math.round((into / XP_PER_LEVEL) * 100);
+    hero.innerHTML = `
+      <div class="season-level">LEVEL ${level}</div>
+      <div class="season-xp">${fmt(into)} / ${fmt(XP_PER_LEVEL)} XP to Level ${level + 1}</div>
+      <div class="progress-track" style="background:rgba(0,0,0,.35); border-color:rgba(255,255,255,.25);"><div class="progress-fill" style="width:${pct}%;"></div></div>`;
+    const show = Math.max(level + 2, 8);
+    list.innerHTML = Array.from({ length: show }, (_, i) => i + 1).map(l => {
+      const r = levelReward(l);
+      const claimed = !!state.levelClaimed[l];
+      const unlocked = l < level;
+      const packWaiting = !!state.seasonPackReady[l];
+      const cls = claimed ? 'claimed' : (unlocked ? '' : 'locked');
+      const reward = `${fmt(r.mt)} MT${r.pack ? ' + Free Pack' : ''}`;
+      const btn = packWaiting
+        ? `<button class="btn btn-secondary" onclick="openSeasonPackReward(${l})">Choose Pack</button>`
+        : `<button class="btn ${claimed ? 'btn-ghost' : 'btn-primary'}" onclick="claimSeasonLevel(${l})" ${(!unlocked || claimed) ? 'disabled' : ''}>${claimed ? 'Claimed ✓' : (unlocked ? 'Claim' : 'Locked')}</button>`;
+      return `
+        <div class="season-row ${cls}">
+          <div><div class="sl-title">Level ${l}</div><div class="sl-sub">${reward}</div></div>
+          ${btn}
+        </div>`;
+    }).join('');
+  }
+
+  function claimSeasonLevel(level) {
+    level = Number(level);
+    if (level >= currentLevel() || state.levelClaimed[level]) return;
+    const r = levelReward(level);
+    state.levelClaimed[level] = true;
+    if (!state.infiniteMT) state.mt += r.mt;
+    if (r.pack) state.seasonPackReady[level] = true;
+    saveState();
+    renderTop();
+    renderProgressViews();
+    toast(`Level ${level} reward claimed: ${fmt(r.mt)} MT${r.pack ? ' + free pack' : ''}.`, 'good');
+    if (r.pack) openSeasonPackReward(level);
+  }
+
+  function openSeasonPackReward(level) {
+    if (!state.seasonPackReady[level]) {
+      toast('That free pack is not waiting.', 'bad');
+      return;
+    }
+    PACK_REWARD_SOURCE = 'season';
+    PACK_REWARD_ID = Number(level);
+    showPackRewardModal();
+  }
+
+  function renderProgressViews() {
+    renderQuests();
+    renderSets();
+    renderSeason();
+  }
+
+  function isCardLocked(uid) { return !!(state.lockedCards && state.lockedCards[uid]); }
+
+  function toggleCardLock(uid) {
+    if (!state.lockedCards || typeof state.lockedCards !== 'object') state.lockedCards = {};
+    state.lockedCards[uid] = !state.lockedCards[uid];
+    saveState();
+    renderCollection();
+    renderReveal(lastPulls);
+    toast(state.lockedCards[uid] ? 'Card locked and protected.' : 'Card unlocked.', 'good');
+  }
+
+  // -----------------------------
   // DAILY BONUS
   // -----------------------------
   function canClaimDaily() {
@@ -5012,6 +5382,45 @@
     const valid = cards.filter(Boolean);
     if (!valid.length) return 0;
     return Math.round(valid.reduce((s,c)=>s+c.ovr,0)/valid.length);
+  }
+
+  function coachBoost() {
+    if (!state.coach) return 0;
+    const c = state.collection.find(x => x.uid === state.coach);
+    if (!c) return 0;
+    return c.ovr >= 98 ? 2 : (c.ovr >= 95 ? 1 : 0);
+  }
+
+  function teamChemistryBonus(cards) {
+    const valid = cards.filter(Boolean);
+    if (!valid.length) return 0;
+    const counts = {};
+    for (const c of valid) counts[c.team] = (counts[c.team] || 0) + 1;
+    const best = Math.max(0, ...Object.values(counts));
+    return (best >= 4 ? 3 : (best >= 3 ? 2 : (best >= 2 ? 1 : 0))) + coachBoost();
+  }
+
+  function benchBoostValue() {
+    const bench = (state.bench || []).map(uid => state.collection.find(c => c.uid === uid)).filter(Boolean);
+    if (!bench.length) return GAME && GAME.quarter >= 4 ? -1 : 0;
+    const top = bench.slice().sort((a,b) => b.ovr - a.ovr).slice(0, 3);
+    const avg = top.reduce((s,c) => s + c.ovr, 0) / top.length;
+    let boost = (avg - teamOvr(getUserLineupCards())) * 0.18;
+    if (GAME && GAME.quarter >= 3) boost += 0.75;
+    return Math.max(-2, Math.min(3, boost));
+  }
+
+  function effectiveUserOvr() {
+    const cards = getUserLineupCards();
+    const base = teamOvr(cards);
+    return Math.max(50, Math.round(base + teamChemistryBonus(cards) + benchBoostValue()));
+  }
+
+  function gameBoostSummary() {
+    const chem = teamChemistryBonus(getUserLineupCards());
+    const bench = benchBoostValue();
+    const fmtNum = n => `${n >= 0 ? '+' : ''}${Number(n).toFixed(n % 1 ? 1 : 0)}`;
+    return `Chemistry ${fmtNum(chem)} · Bench ${fmtNum(bench)} · Effective OVR ${effectiveUserOvr()}`;
   }
 
   function makeAiCardFromPool(p) {
@@ -5277,7 +5686,7 @@
     const home = getUserLineupCards();
     const away = GAME.away && GAME.away.length ? GAME.away : generateAiTeam();
     if (!GAME.away || GAME.away.length !== 5) GAME.away = away;
-    const homeOvr = teamOvr(home);
+    const homeOvr = effectiveUserOvr();
     const awayOvr = teamOvr(away);
 
     document.getElementById('homeScore').textContent = GAME.homeScore;
@@ -5296,6 +5705,8 @@
     document.getElementById('awayOvrBox').textContent = awayOvr || 0;
     document.getElementById('awayName').textContent = GAME.awayName || 'CPU Squad';
     document.getElementById('awayTeamLabel').textContent = GAME.awayName || 'AI Lineup';
+    const boostEl = document.getElementById('teamBoostLine');
+    if (boostEl) boostEl.textContent = gameBoostSummary();
     const awayBadge = document.querySelector('.score-team.away .score-badge');
     if (awayBadge) awayBadge.textContent = GAME.mode === 'friend' ? 'FR' : 'CPU';
 
@@ -5398,8 +5809,8 @@
     const defense = offenseIsHome ? away : home;
     const offSide = offenseIsHome ? 'home' : 'away';
     const defSide = offenseIsHome ? 'away' : 'home';
-    const offOvr = teamOvr(offense);
-    const defOvr = teamOvr(defense);
+    const offOvr = offenseIsHome ? effectiveUserOvr() : teamOvr(offense);
+    const defOvr = offenseIsHome ? teamOvr(defense) : effectiveUserOvr();
     const diff = offOvr - defOvr; // positive favors offense
     const scorer = offense[Math.floor(Math.random()*offense.length)];
     const defender = defense[Math.floor(Math.random()*defense.length)];
@@ -5587,6 +5998,7 @@
     if (GAME.homeScore > GAME.awayScore) {
       state.record.wins += 1; aiRec.losses += 1;
       if (!state.infiniteMT) state.mt += 1500;
+      trackProgress('gameWins', 1);
       addPbp(`Win bonus: +1,500 MT.`, 'end');
       toast(state.infiniteMT ? "You won!" : "You won! +1,500 MT", "good");
     } else if (GAME.homeScore < GAME.awayScore) {
@@ -5766,6 +6178,7 @@
     WHEEL_SPINNING = true;
     state.lastWheel = new Date().toISOString();
     applyWheelPrize(prize);
+    trackProgress('wheelSpins', 1);
     saveState();
     renderTop();
     updateWheelButton();
@@ -5973,7 +6386,10 @@
   function applyMiniResult(g, result) {
     const prog = miniProgress(g.id);
     prog.plays = (Number(prog.plays) || 0) + 1;
-    if (result.win) prog.wins = (Number(prog.wins) || 0) + 1;
+    if (result.win) {
+      prog.wins = (Number(prog.wins) || 0) + 1;
+      trackProgress('miniWins', 1);
+    }
 
     let rewardText = 'No reward this time.';
     if (result.win && !prog.paid) {
@@ -6307,6 +6723,9 @@
       if (!state.wheelPackReady) return;
       state.wheelPackReady = false;
       state.wheelPackClaimed = true;
+    } else if (source === 'season') {
+      if (!id || !state.seasonPackReady[id]) return;
+      delete state.seasonPackReady[id];
     } else {
       return;
     }
@@ -6315,6 +6734,7 @@
     openPack(packId, { free: true });
     renderMiniGames();
     renderWheel();
+    renderProgressViews();
     renderTop();
     switchView('packs');
   }
@@ -6441,6 +6861,7 @@
   function doMarketTrade() {
     const offer = state.collection.find(c => c.uid === MARKET.offerUid);
     if (!offer) { toast("Pick a duplicate card to offer.", "bad"); return; }
+    if (isCardLocked(offer.uid)) { toast(`${offer.name} is locked. Unlock it before trading.`, "bad"); return; }
     const count = state.collection.filter(c => c.name === offer.name).length;
     if (count < 2) { toast("That card is no longer a duplicate.", "bad"); renderMarket(); return; }
     if (!MARKET.wantKey) { toast("Pick a missing card to receive.", "bad"); return; }
@@ -6483,6 +6904,9 @@
       try { populateMiniFriendSelect(); } catch (e) {}
       renderMiniGames();
     }
+    if (view === 'quests') renderQuests();
+    if (view === 'sets') renderSets();
+    if (view === 'season') renderSeason();
   }
 
   // -----------------------------
@@ -6620,6 +7044,7 @@
     renderLineup();
     renderWheel();
     renderMiniGames();
+    renderProgressViews();
     updateDailyButton();
 
     // nav
@@ -6642,6 +7067,7 @@
     document.getElementById('searchInput').addEventListener('input', renderCollection);
     document.getElementById('filterTier').addEventListener('change', renderCollection);
     document.getElementById('sortBy').addEventListener('change', renderCollection);
+    document.getElementById('setSearch').addEventListener('input', renderSets);
 
     // play controls
     document.getElementById('btnGoPlay').addEventListener('click', () => switchView('play'));
