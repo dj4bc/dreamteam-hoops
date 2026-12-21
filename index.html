@@ -1060,6 +1060,27 @@
     .tier-triple .card-tier-badge { background: rgba(6,35,35,.65); border-color:#a8fff3; color:#ecfffc; }
     .tier-triple .card-stats { background: rgba(5,30,30,.42); }
 
+    .tier-transition { background: linear-gradient(170deg,#1a0620 0%,#7a1f6a 30%,#ff3cac 55%,#ff9a3c 85%,#1a0810 100%); box-shadow:0 0 0 2px rgba(255,120,200,.35),0 18px 40px rgba(120,20,90,.45); border-color:#ffb0e0; }
+    .transition-bg { position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+    .transition-bg::before { content:'💨'; position:absolute; right:10px; top:66px; font-size:42px; opacity:.28; }
+    .transition-bg::after { content:'FAST BREAK'; position:absolute; left:-12px; bottom:72px; font-size:42px; font-family:'Teko',sans-serif; font-weight:700; color:rgba(255,220,245,.16); transform:rotate(-16deg); }
+    .tier-transition .card-tier-badge { background: rgba(45,10,35,.65); border-color:#ffb0e0; color:#fff0fa; }
+    .tier-transition .card-stats { background: rgba(35,8,28,.42); }
+
+    .tier-midrange { background: linear-gradient(170deg,#1a1408 0%,#6a5328 30%,#cfa86a 55%,#7a5a2a 80%,#120d05 100%); box-shadow:0 0 0 2px rgba(220,180,120,.35),0 18px 40px rgba(90,60,20,.45); border-color:#efd3a0; }
+    .midrange-bg { position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+    .midrange-bg::before { content:'🎯'; position:absolute; right:10px; top:66px; font-size:40px; opacity:.28; }
+    .midrange-bg::after { content:'MIDRANGE'; position:absolute; left:-8px; bottom:72px; font-size:44px; font-family:'Teko',sans-serif; font-weight:700; color:rgba(255,235,200,.16); transform:rotate(-16deg); }
+    .tier-midrange .card-tier-badge { background: rgba(45,32,10,.65); border-color:#efd3a0; color:#fff6e0; }
+    .tier-midrange .card-stats { background: rgba(35,25,8,.42); }
+
+    .tier-logo { background: linear-gradient(170deg,#03131f 0%,#0a4f7a 30%,#00d4ff 55%,#0a3a66 80%,#020a14 100%); box-shadow:0 0 0 2px rgba(100,220,255,.35),0 18px 40px rgba(0,70,120,.45); border-color:#9aefff; }
+    .logo-bg { position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+    .logo-bg::before { content:'📍'; position:absolute; right:10px; top:66px; font-size:40px; opacity:.28; }
+    .logo-bg::after { content:'LOGO RANGE'; position:absolute; left:-12px; bottom:72px; font-size:42px; font-family:'Teko',sans-serif; font-weight:700; color:rgba(210,245,255,.16); transform:rotate(-16deg); }
+    .tier-logo .card-tier-badge { background: rgba(5,25,45,.65); border-color:#9aefff; color:#eafaff; }
+    .tier-logo .card-stats { background: rgba(4,20,38,.42); }
+
     /* Christmas Day theme */
     body.xmas {
       background:
@@ -1574,6 +1595,9 @@
           <option value="No-Fly Zone">No-Fly Zone</option>
           <option value="Two-Way Kings">Two-Way Kings</option>
           <option value="Triple-Double Club">Triple-Double Club</option>
+          <option value="Transition Terrors">Transition Terrors</option>
+          <option value="Midrange Masters">Midrange Masters</option>
+          <option value="Logo Range">Logo Range</option>
           <option value="GOAT">GOAT</option>
           <option value="Invincible">Invincible</option>
           <option value="Holiday">Holiday 🎄</option>
@@ -1942,9 +1966,12 @@
     "Paint Beasts":  { color: "#b87333", class: "tier-paint",     min: 95, max: 99, value: 22000 },
     "No-Fly Zone":   { color: "#7fb3ff", class: "tier-nofly",     min: 95, max: 99, value: 22000 },
     "Two-Way Kings": { color: "#b19cd9", class: "tier-twoway",    min: 95, max: 99, value: 22000 },
-    "Triple-Double Club": { color: "#40e0d0", class: "tier-triple", min: 96, max: 99, value: 24000 }
+    "Triple-Double Club": { color: "#40e0d0", class: "tier-triple", min: 96, max: 99, value: 24000 },
+    "Transition Terrors": { color: "#ff3cac", class: "tier-transition", min: 95, max: 99, value: 22000 },
+    "Midrange Masters": { color: "#cfa86a", class: "tier-midrange", min: 95, max: 99, value: 22000 },
+    "Logo Range": { color: "#00d4ff", class: "tier-logo", min: 96, max: 100, value: 26000 }
   };
-  const TIER_ORDER = ["Betty","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze","Nothing But Net"];
+  const TIER_ORDER = ["Betty","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze","Nothing But Net"];
 
   // Player headshots (Basketball-Reference). Used for card art.
   const PLAYER_PHOTOS = {
@@ -2369,6 +2396,45 @@
     ["Anthony Edwards", "MIN", "SG", "Two-Way Kings", 97],
     ["Kevin Durant", "PHX", "SF", "Two-Way Kings", 98],
     ["Jaylen Brown", "BOS", "SG", "Two-Way Kings", 96],
+    // Transition Terrors (fast-break/open-court)
+    ["Ja Morant", "MEM", "PG", "Transition Terrors", 98],
+    ["Russell Westbrook", "OKC", "PG", "Transition Terrors", 98],
+    ["Giannis Antetokounmpo", "MIL", "PF", "Transition Terrors", 99],
+    ["LeBron James", "LAL", "SF", "Transition Terrors", 99],
+    ["Anthony Edwards", "MIN", "SG", "Transition Terrors", 97],
+    ["Zion Williamson", "NOP", "PF", "Transition Terrors", 96],
+    ["Derrick Rose", "CHI", "PG", "Transition Terrors", 97],
+    ["Dwyane Wade", "MIA", "SG", "Transition Terrors", 98],
+    ["De'Aaron Fox", "SAC", "PG", "Transition Terrors", 96],
+    ["John Wall", "WAS", "PG", "Transition Terrors", 96],
+    ["Tyrese Maxey", "PHI", "PG", "Transition Terrors", 95],
+    ["Kobe Bryant", "LAL", "SG", "Transition Terrors", 99],
+    // Midrange Masters (pure footwork and tough shots)
+    ["Michael Jordan", "CHI", "SG", "Midrange Masters", 99],
+    ["Kobe Bryant", "LAL", "SG", "Midrange Masters", 99],
+    ["Kevin Durant", "PHX", "SF", "Midrange Masters", 99],
+    ["Dirk Nowitzki", "DAL", "PF", "Midrange Masters", 99],
+    ["Kawhi Leonard", "TOR", "SF", "Midrange Masters", 98],
+    ["DeMar DeRozan", "CHI", "SF", "Midrange Masters", 97],
+    ["Chris Paul", "PHX", "PG", "Midrange Masters", 97],
+    ["Devin Booker", "PHX", "SG", "Midrange Masters", 97],
+    ["Shai Gilgeous-Alexander", "OKC", "PG", "Midrange Masters", 98],
+    ["Carmelo Anthony", "DEN", "SF", "Midrange Masters", 97],
+    ["Tim Duncan", "SAS", "PF", "Midrange Masters", 98],
+    ["Rip Hamilton", "DET", "SG", "Midrange Masters", 95],
+    // Logo Range (deepest shooters)
+    ["Stephen Curry", "GSW", "PG", "Logo Range", 100],
+    ["Damian Lillard", "MIL", "PG", "Logo Range", 99],
+    ["Trae Young", "ATL", "PG", "Logo Range", 97],
+    ["Sabrina Ionescu", "NYL", "PG", "Logo Range", 96],
+    ["Klay Thompson", "GSW", "SG", "Logo Range", 96],
+    ["Luka Doncic", "DAL", "PG", "Logo Range", 98],
+    ["James Harden", "PHI", "SG", "Logo Range", 97],
+    ["Caitlin Clark", "IND", "PG", "Logo Range", 96],
+    ["LaMelo Ball", "CHA", "PG", "Logo Range", 96],
+    ["Tyrese Haliburton", "IND", "PG", "Logo Range", 96],
+    ["Kevin Durant", "PHX", "SF", "Logo Range", 97],
+    ["Donovan Mitchell", "CLE", "SG", "Logo Range", 96],
     // Triple-Double Club (all-around stat stuffers)
     ["Russell Westbrook", "OKC", "PG", "Triple-Double Club", 98],
     ["Nikola Jokic", "DEN", "C", "Triple-Double Club", 99],
@@ -2988,6 +3054,48 @@
       weights: { "Triple-Double Club": 100 }
     },
     {
+      id: "transition_terrors",
+      name: "Transition Terrors Pack",
+      tier: "Transition Terrors",
+      color: "#ff3cac",
+      artBg: "linear-gradient(160deg, #ff9a3c, #ff3cac 45%, #2a0830)",
+      artPlayer: "Ja Morant",
+      artImg: "https://cdn.nba.com/headshots/nba/latest/1040x760/1630217.png",
+      price: 28000,
+      cards: 5,
+      desc: "Blink and they're gone. 5 Transition Terrors cards featuring fast-break monsters.",
+      odds: { "Transition Terrors": "100%" },
+      weights: { "Transition Terrors": 100 }
+    },
+    {
+      id: "midrange_masters",
+      name: "Midrange Masters Pack",
+      tier: "Midrange Masters",
+      color: "#cfa86a",
+      artBg: "linear-gradient(160deg, #efd3a0, #a67c45 45%, #1a1408)",
+      artPlayer: "Kobe Bryant",
+      artImg: "https://cdn.nba.com/headshots/nba/latest/1040x760/977.png",
+      price: 28000,
+      cards: 5,
+      desc: "Tough shot? Buckets. 5 Midrange Masters cards featuring the smoothest killers from midrange.",
+      odds: { "Midrange Masters": "100%" },
+      weights: { "Midrange Masters": 100 }
+    },
+    {
+      id: "logo_range",
+      name: "Logo Range Pack",
+      tier: "Logo Range",
+      color: "#00d4ff",
+      artBg: "linear-gradient(160deg, #9aefff, #1a7fb5 45%, #03131f)",
+      artPlayer: "Stephen Curry",
+      artImg: "https://cdn.nba.com/headshots/nba/latest/1040x760/201939.png",
+      price: 35000,
+      cards: 5,
+      desc: "From the logo! 5 Logo Range cards featuring the deepest shooters in basketball.",
+      odds: { "Logo Range": "100%" },
+      weights: { "Logo Range": 100 }
+    },
+    {
       id: "silent_swish",
       name: "Silent Swish Pack",
       tier: "All-Time Shooters",
@@ -3249,7 +3357,7 @@
     const t = TIERS[tier];
     let ovr = base[4];
     // keep fixed special tiers stable
-    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Nothing But Net","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club"];
+    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Nothing But Net","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range"];
     if (!fixedTiers.includes(tier)) {
       const wiggle = Math.floor(Math.random() * 3) - 1; // -1,0,1
       ovr = Math.min(t.max, Math.max(t.min, base[4] + wiggle));
@@ -3285,6 +3393,9 @@
     if (tier === "No-Fly Zone") card.set = "No-Fly Zone";
     if (tier === "Two-Way Kings") card.set = "Two-Way Kings";
     if (tier === "Triple-Double Club") card.set = "Triple-Double Club";
+    if (tier === "Transition Terrors") card.set = "Transition Terrors";
+    if (tier === "Midrange Masters") card.set = "Midrange Masters";
+    if (tier === "Logo Range") card.set = "Logo Range";
     return card;
   }
 
@@ -3523,7 +3634,13 @@
       ? `<div class="nofly-bg"></div>`
       : c.tier === 'Two-Way Kings'
       ? `<div class="twoway-bg"></div>`
-      : (c.tier === 'Triple-Double Club' ? `<div class="triple-bg"></div>` : '');
+      : c.tier === 'Triple-Double Club'
+      ? `<div class="triple-bg"></div>`
+      : c.tier === 'Transition Terrors'
+      ? `<div class="transition-bg"></div>`
+      : c.tier === 'Midrange Masters'
+      ? `<div class="midrange-bg"></div>`
+      : (c.tier === 'Logo Range' ? `<div class="logo-bg"></div>` : '');
     return `
       <div class="player-card ${t.class} ${anim}" style="${delay}">
         ${goatBg}
