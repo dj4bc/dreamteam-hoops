@@ -1081,6 +1081,69 @@
     .tier-logo .card-tier-badge { background: rgba(5,25,45,.65); border-color:#9aefff; color:#eafaff; }
     .tier-logo .card-stats { background: rgba(4,20,38,.42); }
 
+    .tier-poster { background: linear-gradient(170deg,#2a0b0b 0%,#8f1f1f 30%,#ff5e57 55%,#6a1a1a 80%,#140606 100%); box-shadow:0 0 0 2px rgba(255,120,110,.35),0 18px 40px rgba(100,20,20,.45); border-color:#ffb3ad; }
+    .poster-bg { position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+    .poster-bg::before { content:'📸'; position:absolute; right:10px; top:66px; font-size:40px; opacity:.28; }
+    .poster-bg::after { content:'POSTERIZED'; position:absolute; left:-14px; bottom:72px; font-size:40px; font-family:'Teko',sans-serif; font-weight:700; color:rgba(255,225,220,.16); transform:rotate(-16deg); }
+    .tier-poster .card-tier-badge { background: rgba(55,12,12,.65); border-color:#ffb3ad; color:#fff0ee; }
+    .tier-poster .card-stats { background: rgba(45,10,10,.42); }
+
+    .tier-sixth { background: linear-gradient(170deg,#2a1a06 0%,#8a5a14 30%,#ffb142 55%,#7a4a10 80%,#140d03 100%); box-shadow:0 0 0 2px rgba(255,200,120,.35),0 18px 40px rgba(100,60,10,.45); border-color:#ffd79a; }
+    .sixth-bg { position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+    .sixth-bg::before { content:'6️⃣'; position:absolute; right:10px; top:66px; font-size:38px; opacity:.28; }
+    .sixth-bg::after { content:'SIXTH MAN'; position:absolute; left:-10px; bottom:72px; font-size:42px; font-family:'Teko',sans-serif; font-weight:700; color:rgba(255,235,200,.16); transform:rotate(-16deg); }
+    .tier-sixth .card-tier-badge { background: rgba(55,35,8,.65); border-color:#ffd79a; color:#fff7e6; }
+    .tier-sixth .card-stats { background: rgba(45,28,8,.42); }
+
+    .tier-euro { background: linear-gradient(170deg,#081a2a 0%,#1f5f8f 30%,#5dade2 55%,#1a4d73 80%,#061018 100%); box-shadow:0 0 0 2px rgba(130,200,255,.35),0 18px 40px rgba(20,60,100,.45); border-color:#b7e3ff; }
+    .euro-bg { position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+    .euro-bg::before { content:'🌍'; position:absolute; right:10px; top:66px; font-size:40px; opacity:.28; }
+    .euro-bg::after { content:'EURO BUCKETS'; position:absolute; left:-14px; bottom:72px; font-size:38px; font-family:'Teko',sans-serif; font-weight:700; color:rgba(220,240,255,.16); transform:rotate(-16deg); }
+    .tier-euro .card-tier-badge { background: rgba(8,28,45,.65); border-color:#b7e3ff; color:#eef8ff; }
+    .tier-euro .card-stats { background: rgba(8,24,38,.42); }
+
+    .tier-oldschool { background: linear-gradient(170deg,#1f180f 0%,#6b5330 30%,#d7b377 55%,#7a5b34 80%,#120d07 100%); box-shadow:0 0 0 2px rgba(220,190,140,.35),0 18px 40px rgba(80,55,20,.45); border-color:#ead0a0; }
+    .oldschool-bg { position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+    .oldschool-bg::before { content:'📼'; position:absolute; right:10px; top:66px; font-size:38px; opacity:.28; }
+    .oldschool-bg::after { content:'OLD SCHOOL'; position:absolute; left:-12px; bottom:72px; font-size:42px; font-family:'Teko',sans-serif; font-weight:700; color:rgba(255,240,210,.16); transform:rotate(-16deg); }
+    .tier-oldschool .card-tier-badge { background: rgba(50,38,18,.65); border-color:#ead0a0; color:#fff8e8; }
+    .tier-oldschool .card-stats { background: rgba(40,30,14,.42); }
+
+    .tier-rookie { background: linear-gradient(170deg,#082015 0%,#1f7a52 30%,#7bed9f 55%,#1e6a52 80%,#05140e 100%); box-shadow:0 0 0 2px rgba(140,255,190,.35),0 18px 40px rgba(20,90,60,.45); border-color:#b8ffd0; }
+    .rookie-bg { position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+    .rookie-bg::before { content:'🌱'; position:absolute; right:10px; top:66px; font-size:40px; opacity:.28; }
+    .rookie-bg::after { content:'ROOKIE RISING'; position:absolute; left:-14px; bottom:72px; font-size:38px; font-family:'Teko',sans-serif; font-weight:700; color:rgba(220,255,235,.16); transform:rotate(-16deg); }
+    .tier-rookie .card-tier-badge { background: rgba(8,45,30,.65); border-color:#b8ffd0; color:#effff6; }
+    .tier-rookie .card-stats { background: rgba(6,35,24,.42); }
+
+    .tier-champ { background: linear-gradient(170deg,#2a1d00 0%,#8a6508 28%,#f1c40f 52%,#b8860b 78%,#140e00 100%); box-shadow:0 0 0 2px rgba(255,220,100,.40),0 18px 40px rgba(120,90,10,.50); border-color:#ffe27a; }
+    .champ-bg { position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+    .champ-bg::before { content:'🏆'; position:absolute; right:10px; top:66px; font-size:40px; opacity:.30; }
+    .champ-bg::after { content:'CHAMPION'; position:absolute; left:-8px; bottom:72px; font-size:48px; font-family:'Teko',sans-serif; font-weight:700; color:rgba(255,245,200,.18); transform:rotate(-16deg); }
+    .tier-champ .card-tier-badge { background: rgba(55,40,5,.65); border-color:#ffe27a; color:#fff9d8; }
+    .tier-champ .card-stats { background: rgba(45,32,5,.42); }
+
+    .tier-iron { background: linear-gradient(170deg,#12161b 0%,#4a5866 30%,#aab7c4 55%,#5a6672 80%,#0b0e12 100%); box-shadow:0 0 0 2px rgba(200,210,220,.30),0 18px 40px rgba(40,50,60,.45); border-color:#d7e0e8; }
+    .iron-bg { position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+    .iron-bg::before { content:'⛓️'; position:absolute; right:10px; top:66px; font-size:38px; opacity:.28; }
+    .iron-bg::after { content:'IRON MAN'; position:absolute; left:-8px; bottom:72px; font-size:48px; font-family:'Teko',sans-serif; font-weight:700; color:rgba(230,238,245,.16); transform:rotate(-16deg); }
+    .tier-iron .card-tier-badge { background: rgba(25,30,36,.65); border-color:#d7e0e8; color:#f3f7fa; }
+    .tier-iron .card-stats { background: rgba(20,25,30,.42); }
+
+    .tier-underdog { background: linear-gradient(170deg,#160a20 0%,#5a2d7a 30%,#9b59b6 55%,#5a2f78 80%,#0d0612 100%); box-shadow:0 0 0 2px rgba(190,130,230,.35),0 18px 40px rgba(70,30,100,.45); border-color:#d8b0f0; }
+    .underdog-bg { position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+    .underdog-bg::before { content:'💎'; position:absolute; right:10px; top:66px; font-size:40px; opacity:.28; }
+    .underdog-bg::after { content:'UNDERDOG'; position:absolute; left:-10px; bottom:72px; font-size:46px; font-family:'Teko',sans-serif; font-weight:700; color:rgba(240,225,255,.16); transform:rotate(-16deg); }
+    .tier-underdog .card-tier-badge { background: rgba(35,15,50,.65); border-color:#d8b0f0; color:#f8f0ff; }
+    .tier-underdog .card-stats { background: rgba(28,12,40,.42); }
+
+    .tier-wingspan { background: linear-gradient(170deg,#061a18 0%,#1f6f66 30%,#76d7c4 55%,#1a5a58 80%,#051210 100%); box-shadow:0 0 0 2px rgba(140,235,215,.35),0 18px 40px rgba(20,90,80,.45); border-color:#baf3e8; }
+    .wingspan-bg { position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+    .wingspan-bg::before { content:'🪽'; position:absolute; right:10px; top:66px; font-size:40px; opacity:.28; }
+    .wingspan-bg::after { content:'WINGSPAN'; position:absolute; left:-10px; bottom:72px; font-size:46px; font-family:'Teko',sans-serif; font-weight:700; color:rgba(225,255,248,.16); transform:rotate(-16deg); }
+    .tier-wingspan .card-tier-badge { background: rgba(8,40,36,.65); border-color:#baf3e8; color:#effffb; }
+    .tier-wingspan .card-stats { background: rgba(6,32,28,.42); }
+
     /* Christmas Day theme */
     body.xmas {
       background:
@@ -1598,6 +1661,15 @@
           <option value="Transition Terrors">Transition Terrors</option>
           <option value="Midrange Masters">Midrange Masters</option>
           <option value="Logo Range">Logo Range</option>
+          <option value="Poster Patrol">Poster Patrol</option>
+          <option value="Sixth Man Sparks">Sixth Man Sparks</option>
+          <option value="Euro Buckets">Euro Buckets</option>
+          <option value="Old School Hoops">Old School Hoops</option>
+          <option value="Rookie Rising">Rookie Rising</option>
+          <option value="Championship DNA">Championship DNA</option>
+          <option value="Iron Men">Iron Men</option>
+          <option value="Underdog Gems">Underdog Gems</option>
+          <option value="Wingspan Problems">Wingspan Problems</option>
           <option value="GOAT">GOAT</option>
           <option value="Invincible">Invincible</option>
           <option value="Holiday">Holiday 🎄</option>
@@ -1969,9 +2041,18 @@
     "Triple-Double Club": { color: "#40e0d0", class: "tier-triple", min: 96, max: 99, value: 24000 },
     "Transition Terrors": { color: "#ff3cac", class: "tier-transition", min: 95, max: 99, value: 22000 },
     "Midrange Masters": { color: "#cfa86a", class: "tier-midrange", min: 95, max: 99, value: 22000 },
-    "Logo Range": { color: "#00d4ff", class: "tier-logo", min: 96, max: 100, value: 26000 }
+    "Logo Range": { color: "#00d4ff", class: "tier-logo", min: 96, max: 100, value: 26000 },
+    "Poster Patrol": { color: "#ff5e57", class: "tier-poster", min: 95, max: 99, value: 22000 },
+    "Sixth Man Sparks": { color: "#ffb142", class: "tier-sixth", min: 90, max: 97, value: 15000 },
+    "Euro Buckets": { color: "#5dade2", class: "tier-euro", min: 94, max: 99, value: 20000 },
+    "Old School Hoops": { color: "#d7b377", class: "tier-oldschool", min: 95, max: 99, value: 22000 },
+    "Rookie Rising": { color: "#7bed9f", class: "tier-rookie", min: 88, max: 99, value: 14000 },
+    "Championship DNA": { color: "#f1c40f", class: "tier-champ", min: 97, max: 100, value: 30000 },
+    "Iron Men": { color: "#aab7c4", class: "tier-iron", min: 95, max: 99, value: 22000 },
+    "Underdog Gems": { color: "#9b59b6", class: "tier-underdog", min: 92, max: 99, value: 18000 },
+    "Wingspan Problems": { color: "#76d7c4", class: "tier-wingspan", min: 95, max: 99, value: 24000 }
   };
-  const TIER_ORDER = ["Betty","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze","Nothing But Net"];
+  const TIER_ORDER = ["Betty","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze","Nothing But Net"];
 
   // Player headshots (Basketball-Reference). Used for card art.
   const PLAYER_PHOTOS = {
@@ -2422,6 +2503,123 @@
     ["Carmelo Anthony", "DEN", "SF", "Midrange Masters", 97],
     ["Tim Duncan", "SAS", "PF", "Midrange Masters", 98],
     ["Rip Hamilton", "DET", "SG", "Midrange Masters", 95],
+    // Poster Patrol (posterizers)
+    ["Vince Carter", "TOR", "SG", "Poster Patrol", 99],
+    ["Dominique Wilkins", "ATL", "SF", "Poster Patrol", 98],
+    ["Ja Morant", "MEM", "PG", "Poster Patrol", 97],
+    ["Anthony Edwards", "MIN", "SG", "Poster Patrol", 97],
+    ["Zion Williamson", "NOP", "PF", "Poster Patrol", 96],
+    ["Giannis Antetokounmpo", "MIL", "PF", "Poster Patrol", 99],
+    ["LeBron James", "LAL", "SF", "Poster Patrol", 98],
+    ["Julius Erving", "PHI", "SF", "Poster Patrol", 98],
+    ["Shawn Kemp", "SEA", "PF", "Poster Patrol", 96],
+    ["Derrick Rose", "CHI", "PG", "Poster Patrol", 96],
+    ["Jalen Brunson", "NYK", "PG", "Poster Patrol", 95],
+    ["Paul George", "LAC", "SF", "Poster Patrol", 95],
+    // Sixth Man Sparks (instant offense off the bench)
+    ["Jamal Crawford", "LAC", "SG", "Sixth Man Sparks", 96],
+    ["Tyler Herro", "MIA", "SG", "Sixth Man Sparks", 94],
+    ["Jordan Clarkson", "UTA", "SG", "Sixth Man Sparks", 93],
+    ["Bobby Portis", "MIL", "PF", "Sixth Man Sparks", 92],
+    ["Payton Pritchard", "BOS", "PG", "Sixth Man Sparks", 92],
+    ["Derrick Rose", "NYK", "PG", "Sixth Man Sparks", 93],
+    ["Malik Monk", "SAC", "SG", "Sixth Man Sparks", 93],
+    ["Austin Reaves", "LAL", "SG", "Sixth Man Sparks", 92],
+    ["Jalen Wilson", "BKN", "PF", "Sixth Man Sparks", 90],
+    ["Naz Reid", "MIN", "C", "Sixth Man Sparks", 92],
+    ["Immanuel Quickley", "TOR", "PG", "Sixth Man Sparks", 91],
+    ["Dennis Schroder", "BKN", "PG", "Sixth Man Sparks", 91],
+    // Euro Buckets (international stars)
+    ["Luka Doncic", "DAL", "PG", "Euro Buckets", 99],
+    ["Nikola Jokic", "DEN", "C", "Euro Buckets", 99],
+    ["Giannis Antetokounmpo", "MIL", "PF", "Euro Buckets", 99],
+    ["Dirk Nowitzki", "DAL", "PF", "Euro Buckets", 98],
+    ["Tony Parker", "SAS", "PG", "Euro Buckets", 96],
+    ["Pau Gasol", "LAL", "PF", "Euro Buckets", 96],
+    ["Domantas Sabonis", "SAC", "C", "Euro Buckets", 95],
+    ["Victor Wembanyama", "SAS", "C", "Euro Buckets", 98],
+    ["Bogdan Bogdanovic", "ATL", "SG", "Euro Buckets", 94],
+    ["Franz Wagner", "ORL", "SF", "Euro Buckets", 94],
+    ["Rudy Gobert", "MIN", "C", "Euro Buckets", 96],
+    ["Kristaps Porzingis", "BOS", "C", "Euro Buckets", 95],
+    // Old School Hoops (vintage legends)
+    ["Wilt Chamberlain", "LAL", "C", "Old School Hoops", 99],
+    ["Bill Russell", "BOS", "C", "Old School Hoops", 98],
+    ["Kareem Abdul-Jabbar", "LAL", "C", "Old School Hoops", 99],
+    ["Larry Bird", "BOS", "SF", "Old School Hoops", 99],
+    ["Magic Johnson", "LAL", "PG", "Old School Hoops", 99],
+    ["Julius Erving", "PHI", "SF", "Old School Hoops", 98],
+    ["Moses Malone", "PHI", "C", "Old School Hoops", 98],
+    ["Oscar Robertson", "MIL", "PG", "Old School Hoops", 98],
+    ["Jerry West", "LAL", "PG", "Old School Hoops", 97],
+    ["Hakeem Olajuwon", "HOU", "C", "Old School Hoops", 99],
+    ["Isiah Thomas", "DET", "PG", "Old School Hoops", 97],
+    ["George Gervin", "SAS", "SG", "Old School Hoops", 96],
+    // Rookie Rising (young rising stars)
+    ["Victor Wembanyama", "SAS", "C", "Rookie Rising", 99],
+    ["Paolo Banchero", "ORL", "PF", "Rookie Rising", 95],
+    ["Chet Holmgren", "OKC", "C", "Rookie Rising", 95],
+    ["Jalen Wilson", "BKN", "PF", "Rookie Rising", 88],
+    ["Anthony Edwards", "MIN", "SG", "Rookie Rising", 96],
+    ["LaMelo Ball", "CHA", "PG", "Rookie Rising", 95],
+    ["Tyrese Maxey", "PHI", "PG", "Rookie Rising", 95],
+    ["Scoot Henderson", "POR", "PG", "Rookie Rising", 90],
+    ["Amen Thompson", "HOU", "SG", "Rookie Rising", 91],
+    ["Ausar Thompson", "DET", "SF", "Rookie Rising", 90],
+    ["Brandon Miller", "CHA", "SF", "Rookie Rising", 91],
+    ["Dereck Lively II", "DAL", "C", "Rookie Rising", 89],
+    // Championship DNA (winners and Finals heroes)
+    ["Michael Jordan", "CHI", "SG", "Championship DNA", 100],
+    ["LeBron James", "MIA", "SF", "Championship DNA", 99],
+    ["Kobe Bryant", "LAL", "SG", "Championship DNA", 99],
+    ["Tim Duncan", "SAS", "PF", "Championship DNA", 99],
+    ["Stephen Curry", "GSW", "PG", "Championship DNA", 99],
+    ["Magic Johnson", "LAL", "PG", "Championship DNA", 99],
+    ["Larry Bird", "BOS", "SF", "Championship DNA", 99],
+    ["Kawhi Leonard", "TOR", "SF", "Championship DNA", 98],
+    ["Hakeem Olajuwon", "HOU", "C", "Championship DNA", 99],
+    ["Dwyane Wade", "MIA", "SG", "Championship DNA", 98],
+    ["Shaquille O'Neal", "LAL", "C", "Championship DNA", 99],
+    ["Nikola Jokic", "DEN", "C", "Championship DNA", 99],
+    // Iron Men (durable warriors)
+    ["LeBron James", "LAL", "SF", "Iron Men", 99],
+    ["Karl Malone", "UTA", "PF", "Iron Men", 99],
+    ["Kareem Abdul-Jabbar", "LAL", "C", "Iron Men", 99],
+    ["Dirk Nowitzki", "DAL", "PF", "Iron Men", 98],
+    ["Kobe Bryant", "LAL", "SG", "Iron Men", 98],
+    ["Kevin Durant", "PHX", "SF", "Iron Men", 98],
+    ["Chris Paul", "PHX", "PG", "Iron Men", 97],
+    ["Russell Westbrook", "OKC", "PG", "Iron Men", 97],
+    ["Mikal Bridges", "BKN", "SF", "Iron Men", 95],
+    ["DeMar DeRozan", "CHI", "SF", "Iron Men", 96],
+    ["Tim Duncan", "SAS", "PF", "Iron Men", 98],
+    ["James Harden", "PHI", "SG", "Iron Men", 97],
+    // Underdog Gems (overlooked players who became stars)
+    ["Nikola Jokic", "DEN", "C", "Underdog Gems", 99],
+    ["Giannis Antetokounmpo", "MIL", "PF", "Underdog Gems", 99],
+    ["Jalen Brunson", "NYK", "PG", "Underdog Gems", 97],
+    ["Jimmy Butler", "MIA", "SF", "Underdog Gems", 97],
+    ["Fred VanVleet", "HOU", "PG", "Underdog Gems", 94],
+    ["Jose Alvarado", "NOP", "PG", "Underdog Gems", 92],
+    ["Austin Reaves", "LAL", "SG", "Underdog Gems", 93],
+    ["Donovan Mitchell", "CLE", "SG", "Underdog Gems", 96],
+    ["Draymond Green", "GSW", "PF", "Underdog Gems", 95],
+    ["Isaiah Thomas", "BOS", "PG", "Underdog Gems", 95],
+    ["Duncan Robinson", "MIA", "SF", "Underdog Gems", 92],
+    ["Luguentz Dort", "OKC", "SG", "Underdog Gems", 92],
+    // Wingspan Problems (long, disruptive two-way players)
+    ["Victor Wembanyama", "SAS", "C", "Wingspan Problems", 99],
+    ["Giannis Antetokounmpo", "MIL", "PF", "Wingspan Problems", 99],
+    ["Anthony Davis", "LAL", "PF", "Wingspan Problems", 99],
+    ["Kevin Durant", "PHX", "SF", "Wingspan Problems", 99],
+    ["Kawhi Leonard", "SAS", "SF", "Wingspan Problems", 98],
+    ["Jayson Tatum", "BOS", "SF", "Wingspan Problems", 97],
+    ["Evan Mobley", "CLE", "PF", "Wingspan Problems", 96],
+    ["Jaren Jackson Jr.", "MEM", "PF", "Wingspan Problems", 96],
+    ["Chet Holmgren", "OKC", "C", "Wingspan Problems", 96],
+    ["Paul George", "LAC", "SF", "Wingspan Problems", 96],
+    ["Rudy Gobert", "MIN", "C", "Wingspan Problems", 96],
+    ["Mikal Bridges", "BKN", "SF", "Wingspan Problems", 95],
     // Logo Range (deepest shooters)
     ["Stephen Curry", "GSW", "PG", "Logo Range", 100],
     ["Damian Lillard", "MIL", "PG", "Logo Range", 99],
@@ -3096,6 +3294,132 @@
       weights: { "Logo Range": 100 }
     },
     {
+      id: "poster_patrol",
+      name: "Poster Patrol Pack",
+      tier: "Poster Patrol",
+      color: "#ff5e57",
+      artBg: "linear-gradient(160deg, #ff9a95, #d8433a 45%, #2a0b0b)",
+      artPlayer: "Vince Carter",
+      artImg: "https://cdn.nba.com/headshots/nba/latest/1040x760/1713.png",
+      price: 28000,
+      cards: 5,
+      desc: "Get out of the way! 5 Poster Patrol cards featuring the NBA's most vicious posterizers.",
+      odds: { "Poster Patrol": "100%" },
+      weights: { "Poster Patrol": 100 }
+    },
+    {
+      id: "sixth_man_sparks",
+      name: "Sixth Man Sparks Pack",
+      tier: "Sixth Man Sparks",
+      color: "#ffb142",
+      artBg: "linear-gradient(160deg, #ffd79a, #d98a1f 45%, #2a1a06)",
+      artPlayer: "Jamal Crawford",
+      artImg: "https://cdn.nba.com/headshots/nba/latest/1040x760/2037.png",
+      price: 18000,
+      cards: 5,
+      desc: "Instant offense. 5 Sixth Man Sparks cards featuring the best bench weapons in the game.",
+      odds: { "Sixth Man Sparks": "100%" },
+      weights: { "Sixth Man Sparks": 100 }
+    },
+    {
+      id: "euro_buckets",
+      name: "Euro Buckets Pack",
+      tier: "Euro Buckets",
+      color: "#5dade2",
+      artBg: "linear-gradient(160deg, #b7e3ff, #3a8fca 45%, #081a2a)",
+      artPlayer: "Luka Doncic",
+      artImg: "https://cdn.nba.com/headshots/nba/latest/1040x760/1629029.png",
+      price: 28000,
+      cards: 5,
+      desc: "International takeover. 5 Euro Buckets cards featuring top global NBA stars.",
+      odds: { "Euro Buckets": "100%" },
+      weights: { "Euro Buckets": 100 }
+    },
+    {
+      id: "old_school_hoops",
+      name: "Old School Hoops Pack",
+      tier: "Old School Hoops",
+      color: "#d7b377",
+      artBg: "linear-gradient(160deg, #ead0a0, #a67c45 45%, #1f180f)",
+      artPlayer: "Kareem Abdul-Jabbar",
+      artImg: "https://cdn.nba.com/headshots/nba/latest/1040x760/76003.png",
+      price: 30000,
+      cards: 5,
+      desc: "Respect the legends. 5 Old School Hoops cards featuring vintage-era NBA icons.",
+      odds: { "Old School Hoops": "100%" },
+      weights: { "Old School Hoops": 100 }
+    },
+    {
+      id: "rookie_rising",
+      name: "Rookie Rising Pack",
+      tier: "Rookie Rising",
+      color: "#7bed9f",
+      artBg: "linear-gradient(160deg, #b8ffd0, #3fbf7a 45%, #082015)",
+      artPlayer: "Victor Wembanyama",
+      artImg: "https://cdn.nba.com/headshots/nba/latest/1040x760/1641705.png",
+      price: 15000,
+      cards: 5,
+      desc: "The future is now. 5 Rookie Rising cards featuring young stars on the come-up.",
+      odds: { "Rookie Rising": "100%" },
+      weights: { "Rookie Rising": 100 }
+    },
+    {
+      id: "championship_dna",
+      name: "Championship DNA Pack",
+      tier: "Championship DNA",
+      color: "#f1c40f",
+      artBg: "linear-gradient(160deg, #ffe27a, #caa10a 45%, #2a1d00)",
+      artPlayer: "Michael Jordan",
+      artImg: "https://cdn.nba.com/headshots/nba/latest/1040x760/893.png",
+      price: 40000,
+      cards: 5,
+      desc: "Built for banners. 5 Championship DNA cards featuring proven winners and Finals heroes.",
+      odds: { "Championship DNA": "100%" },
+      weights: { "Championship DNA": 100 }
+    },
+    {
+      id: "iron_men",
+      name: "Iron Men Pack",
+      tier: "Iron Men",
+      color: "#aab7c4",
+      artBg: "linear-gradient(160deg, #d7e0e8, #7a8896 45%, #12161b)",
+      artPlayer: "LeBron James",
+      artImg: "https://cdn.nba.com/headshots/nba/latest/1040x760/2544.png",
+      price: 28000,
+      cards: 5,
+      desc: "Never miss a battle. 5 Iron Men cards featuring durable, high-minute warriors.",
+      odds: { "Iron Men": "100%" },
+      weights: { "Iron Men": 100 }
+    },
+    {
+      id: "underdog_gems",
+      name: "Underdog Gems Pack",
+      tier: "Underdog Gems",
+      color: "#9b59b6",
+      artBg: "linear-gradient(160deg, #d8b0f0, #7a3fa0 45%, #160a20)",
+      artPlayer: "Nikola Jokic",
+      artImg: "https://cdn.nba.com/headshots/nba/latest/1040x760/203999.png",
+      price: 22000,
+      cards: 5,
+      desc: "Overlooked, then unstoppable. 5 Underdog Gems cards featuring players who beat the odds.",
+      odds: { "Underdog Gems": "100%" },
+      weights: { "Underdog Gems": 100 }
+    },
+    {
+      id: "wingspan_problems",
+      name: "Wingspan Problems Pack",
+      tier: "Wingspan Problems",
+      color: "#76d7c4",
+      artBg: "linear-gradient(160deg, #baf3e8, #3fb7a8 45%, #061a18)",
+      artPlayer: "Victor Wembanyama",
+      artImg: "https://cdn.nba.com/headshots/nba/latest/1040x760/1641705.png",
+      price: 32000,
+      cards: 5,
+      desc: "Too long, too tough. 5 Wingspan Problems cards featuring long, disruptive two-way players.",
+      odds: { "Wingspan Problems": "100%" },
+      weights: { "Wingspan Problems": 100 }
+    },
+    {
       id: "silent_swish",
       name: "Silent Swish Pack",
       tier: "All-Time Shooters",
@@ -3357,7 +3681,7 @@
     const t = TIERS[tier];
     let ovr = base[4];
     // keep fixed special tiers stable
-    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Nothing But Net","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range"];
+    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Nothing But Net","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems"];
     if (!fixedTiers.includes(tier)) {
       const wiggle = Math.floor(Math.random() * 3) - 1; // -1,0,1
       ovr = Math.min(t.max, Math.max(t.min, base[4] + wiggle));
@@ -3396,6 +3720,15 @@
     if (tier === "Transition Terrors") card.set = "Transition Terrors";
     if (tier === "Midrange Masters") card.set = "Midrange Masters";
     if (tier === "Logo Range") card.set = "Logo Range";
+    if (tier === "Poster Patrol") card.set = "Poster Patrol";
+    if (tier === "Sixth Man Sparks") card.set = "Sixth Man Sparks";
+    if (tier === "Euro Buckets") card.set = "Euro Buckets";
+    if (tier === "Old School Hoops") card.set = "Old School Hoops";
+    if (tier === "Rookie Rising") card.set = "Rookie Rising";
+    if (tier === "Championship DNA") card.set = "Championship DNA";
+    if (tier === "Iron Men") card.set = "Iron Men";
+    if (tier === "Underdog Gems") card.set = "Underdog Gems";
+    if (tier === "Wingspan Problems") card.set = "Wingspan Problems";
     return card;
   }
 
@@ -3640,7 +3973,25 @@
       ? `<div class="transition-bg"></div>`
       : c.tier === 'Midrange Masters'
       ? `<div class="midrange-bg"></div>`
-      : (c.tier === 'Logo Range' ? `<div class="logo-bg"></div>` : '');
+      : c.tier === 'Logo Range'
+      ? `<div class="logo-bg"></div>`
+      : c.tier === 'Poster Patrol'
+      ? `<div class="poster-bg"></div>`
+      : c.tier === 'Sixth Man Sparks'
+      ? `<div class="sixth-bg"></div>`
+      : c.tier === 'Euro Buckets'
+      ? `<div class="euro-bg"></div>`
+      : c.tier === 'Old School Hoops'
+      ? `<div class="oldschool-bg"></div>`
+      : c.tier === 'Rookie Rising'
+      ? `<div class="rookie-bg"></div>`
+      : c.tier === 'Championship DNA'
+      ? `<div class="champ-bg"></div>`
+      : c.tier === 'Iron Men'
+      ? `<div class="iron-bg"></div>`
+      : c.tier === 'Underdog Gems'
+      ? `<div class="underdog-bg"></div>`
+      : (c.tier === 'Wingspan Problems' ? `<div class="wingspan-bg"></div>` : '');
     return `
       <div class="player-card ${t.class} ${anim}" style="${delay}">
         ${goatBg}
