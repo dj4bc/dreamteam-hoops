@@ -968,6 +968,33 @@
     .tier-steals .card-tier-badge { background: rgba(60,40,8,0.65); border-color: #ffe08a; color: #fff6d8; }
     .tier-steals .card-stats { background: rgba(45,30,8,0.40); }
 
+    .tier-brick {
+      background:
+        radial-gradient(circle at 75% 18%, rgba(255,255,255,0.16), transparent 22%),
+        linear-gradient(170deg, #5a3a2a 0%, #8a4b3a 22%, #b86a52 40%, #7a3e2f 62%, #3d1f18 100%);
+      box-shadow: 0 0 0 2px rgba(255,180,150,0.25), 0 18px 40px rgba(60,25,15,0.45);
+      border-color: #d8a090;
+    }
+    .brick-bg {
+      position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden;
+      background:
+        repeating-linear-gradient(0deg, rgba(40,18,12,0.22) 0 2px, transparent 2px 28px),
+        repeating-linear-gradient(90deg, rgba(40,18,12,0.18) 0 2px, transparent 2px 52px);
+      opacity:0.45;
+    }
+    .brick-bg::before {
+      content: '🧱';
+      position:absolute; right:10px; top:66px; font-size:42px; opacity:0.32;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.35));
+    }
+    .brick-bg::after {
+      content: 'BRICK';
+      position:absolute; left:-4px; bottom:72px; font-size:56px; font-family:'Teko',sans-serif;
+      font-weight:700; letter-spacing:2px; color: rgba(255,230,220,0.16); transform: rotate(-16deg);
+    }
+    .tier-brick .card-tier-badge { background: rgba(55,25,18,0.65); border-color: #d8a090; color: #ffe6dc; }
+    .tier-brick .card-stats { background: rgba(45,20,15,0.42); }
+
     /* Christmas Day theme */
     body.xmas {
       background:
@@ -1473,6 +1500,7 @@
           <option value="Lord of the Rims">Lord of the Rims</option>
           <option value="Lottery">Lottery</option>
           <option value="Steals">Steals</option>
+          <option value="Nothing But Net">Nothing But Net</option>
           <option value="GOAT">GOAT</option>
           <option value="Invincible">Invincible</option>
           <option value="Holiday">Holiday 🎄</option>
@@ -1796,9 +1824,10 @@
     "Buzzer Beater": { color: "#ff3b30", class: "tier-buzzer",    min: 96, max: 100, value: 30000 },
     "Lord of the Rims": { color: "#c97c2a", class: "tier-rimlord", min: 95, max: 99, value: 25000 },
     "Lottery":       { color: "#46d39a", class: "tier-lottery",   min: 96, max: 99, value: 25000 },
-    "Steals":        { color: "#ffd166", class: "tier-steals",    min: 95, max: 99, value: 25000 }
+    "Steals":        { color: "#ffd166", class: "tier-steals",    min: 95, max: 99, value: 25000 },
+    "Nothing But Net": { color: "#b0b7c3", class: "tier-brick",   min: 70, max: 85, value: 1000 }
   };
-  const TIER_ORDER = ["Betty","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze"];
+  const TIER_ORDER = ["Betty","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze","Nothing But Net"];
 
   // Player headshots (Basketball-Reference). Used for card art.
   const PLAYER_PHOTOS = {
@@ -1946,6 +1975,8 @@
     "Andre Drummond": "https://cdn.nba.com/headshots/nba/latest/1040x760/203083.png",
     "Manu Ginobili": "https://www.basketball-reference.com/req/202106291/images/headshots/ginobma01.jpg",
     "Karl Malone": "https://www.basketball-reference.com/req/202106291/images/headshots/malonka01.jpg",
+    "Joakim Noah": "https://www.basketball-reference.com/req/202106291/images/headshots/noahjo01.jpg",
+    "Joakim Noah": "https://www.basketball-reference.com/req/202106291/images/headshots/noahjo01.jpg",
     "Manu Ginobili": "https://www.basketball-reference.com/req/202106291/images/headshots/ginobma01.jpg",
     "Karl Malone": "https://www.basketball-reference.com/req/202106291/images/headshots/malonka01.jpg",
     "Bill Russell": "https://www.basketball-reference.com/req/202106291/images/headshots/russebi01.jpg",
@@ -2145,6 +2176,19 @@
     ["Zion Williamson", "NOP", "PF", "Alley Oopsies", 96],
     ["Shawn Kemp", "SEA", "PF", "Alley Oopsies", 97],
     ["Dominique Wilkins", "ATL", "SF", "Alley Oopsies", 98],
+    // Nothing But Net (NBA's worst shooters - ironic theme)
+    ["Ben Simmons", "BKN", "PG", "Nothing But Net", 75],
+    ["Tony Allen", "MEM", "SG", "Nothing But Net", 78],
+    ["DeAndre Jordan", "LAC", "C", "Nothing But Net", 74],
+    ["Dwight Howard", "ORL", "C", "Nothing But Net", 76],
+    ["Rajon Rondo", "BOS", "PG", "Nothing But Net", 80],
+    ["Andre Drummond", "CHI", "C", "Nothing But Net", 77],
+    ["Rudy Gobert", "MIN", "C", "Nothing But Net", 79],
+    ["Shaquille O'Neal", "LAL", "C", "Nothing But Net", 82],
+    ["Ben Wallace", "DET", "C", "Nothing But Net", 80],
+    ["Dennis Rodman", "CHI", "PF", "Nothing But Net", 81],
+    ["Muggsy Bogues", "CHA", "PG", "Nothing But Net", 78],
+    ["Joakim Noah", "CHI", "C", "Nothing But Net", 79],
     // Steals (NBA's best draft steals)
     ["Nikola Jokic", "DEN", "C", "Steals", 99],
     ["Giannis Antetokounmpo", "MIL", "PF", "Steals", 99],
@@ -2600,6 +2644,20 @@
       weights: { "Steals": 100 }
     },
     {
+      id: "nothing_but_net",
+      name: "Nothing But Net Pack",
+      tier: "Nothing But Net",
+      color: "#b86a52",
+      artBg: "linear-gradient(160deg, #d08a74, #8a4b3a 45%, #3d1f18)",
+      artPlayer: "Ben Simmons",
+      artImg: "https://cdn.nba.com/headshots/nba/latest/1040x760/1627732.png",
+      price: 5000,
+      cards: 5,
+      desc: "Nothing but... brick? 5 Nothing But Net cards featuring some of the NBA's worst shooters (ironically).",
+      odds: { "Nothing But Net": "100%" },
+      weights: { "Nothing But Net": 100 }
+    },
+    {
       id: "silent_swish",
       name: "Silent Swish Pack",
       tier: "All-Time Shooters",
@@ -2852,7 +2910,7 @@
     const t = TIERS[tier];
     let ovr = base[4];
     // keep fixed special tiers stable
-    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals"];
+    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Nothing But Net"];
     if (!fixedTiers.includes(tier)) {
       const wiggle = Math.floor(Math.random() * 3) - 1; // -1,0,1
       ovr = Math.min(t.max, Math.max(t.min, base[4] + wiggle));
@@ -2880,6 +2938,7 @@
     if (tier === "Lord of the Rims") card.set = "Lord of the Rims";
     if (tier === "Lottery") card.set = "Lottery";
     if (tier === "Steals") card.set = "Steals";
+    if (tier === "Nothing But Net") card.set = "Nothing But Net";
     return card;
   }
 
@@ -3102,7 +3161,9 @@
       ? `<div class="rimlord-bg"></div>`
       : c.tier === 'Lottery'
       ? `<div class="lottery-bg"></div>`
-      : (c.tier === 'Steals' ? `<div class="steals-bg"></div>` : '');
+      : c.tier === 'Steals'
+      ? `<div class="steals-bg"></div>`
+      : (c.tier === 'Nothing But Net' ? `<div class="brick-bg"></div>` : '');
     return `
       <div class="player-card ${t.class} ${anim}" style="${delay}">
         ${goatBg}
