@@ -800,6 +800,29 @@
     .tier-stars .card-tier-badge { background: rgba(10,16,50,0.65); border-color: #9ad8ff; color: #dff4ff; }
     .tier-stars .card-stats { background: rgba(10,16,45,0.40); }
 
+    .tier-tiny {
+      background:
+        radial-gradient(circle at 75% 18%, rgba(255,255,255,0.25), transparent 22%),
+        linear-gradient(170deg, #0b2a1a 0%, #1f7a4a 30%, #7CFF6B 58%, #145a36 82%, #071a10 100%);
+      box-shadow: 0 0 0 2px rgba(124,255,107,0.35), 0 18px 40px rgba(20,90,50,0.45);
+      border-color: #b7ffad;
+    }
+    .tiny-bg {
+      position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden;
+    }
+    .tiny-bg::before {
+      content: '⚡';
+      position:absolute; right:12px; top:68px; font-size:42px; opacity:0.28;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.35));
+    }
+    .tiny-bg::after {
+      content: 'TINY TITAN';
+      position:absolute; left:-10px; bottom:72px; font-size:44px; font-family:'Teko',sans-serif;
+      font-weight:700; letter-spacing:1px; color: rgba(255,255,255,0.18); transform: rotate(-16deg);
+    }
+    .tier-tiny .card-tier-badge { background: rgba(8,40,20,0.6); border-color: #b7ffad; color: #eaffea; }
+    .tier-tiny .card-stats { background: rgba(8,35,18,0.38); }
+
     /* Christmas Day theme */
     body.xmas {
       background:
@@ -1298,6 +1321,7 @@
           <option value="Dunkin Donuts">Dunkin Donuts</option>
           <option value="King Courts">King Courts</option>
           <option value="Shooting Stars">Shooting Stars</option>
+          <option value="Tiny Titans">Tiny Titans</option>
           <option value="GOAT">GOAT</option>
           <option value="Invincible">Invincible</option>
           <option value="Holiday">Holiday 🎄</option>
@@ -1614,9 +1638,10 @@
     "Betty":         { color: "#2ecc71", class: "tier-betty",    min: 111, max: 111, value: 500000 },
     "Dunkin Donuts": { color: "#ff6fae", class: "tier-donut",    min: 96, max: 99, value: 25000 },
     "King Courts":   { color: "#ff9a2a", class: "tier-kingcourt", min: 95, max: 99, value: 22000 },
-    "Shooting Stars":{ color: "#9ad8ff", class: "tier-stars",     min: 88, max: 99, value: 12000 }
+    "Shooting Stars":{ color: "#9ad8ff", class: "tier-stars",     min: 88, max: 99, value: 12000 },
+    "Tiny Titans":   { color: "#7CFF6B", class: "tier-tiny",      min: 90, max: 99, value: 15000 }
   };
-  const TIER_ORDER = ["Betty","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze"];
+  const TIER_ORDER = ["Betty","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze"];
 
   // Player headshots (Basketball-Reference). Used for card art.
   const PLAYER_PHOTOS = {
@@ -1734,6 +1759,24 @@
     "Victor Wembanyama": "https://cdn.nba.com/headshots/nba/latest/1040x760/1641705.png",
     "Kyrie Irving": "https://cdn.nba.com/headshots/nba/latest/1040x760/202681.png",
     "Bob Cousy": "https://www.basketball-reference.com/req/202106291/images/headshots/cousybo01.jpg",
+    "Muggsy Bogues": "https://www.basketball-reference.com/req/202106291/images/headshots/boguemu01.jpg",
+    "Spud Webb": "https://www.basketball-reference.com/req/202106291/images/headshots/webbsp01.jpg",
+    "Isaiah Thomas": "https://www.basketball-reference.com/req/202106291/images/headshots/thomais02.jpg",
+    "Nate Robinson": "https://www.basketball-reference.com/req/202106291/images/headshots/robinna01.jpg",
+    "Calvin Murphy": "https://www.basketball-reference.com/req/202106291/images/headshots/murphca01.jpg",
+    "Earl Boykins": "https://www.basketball-reference.com/req/202106291/images/headshots/boykiea01.jpg",
+    "J.J. Barea": "https://www.basketball-reference.com/req/202106291/images/headshots/bareajo01.jpg",
+    "Fred VanVleet": "https://www.basketball-reference.com/req/202106291/images/headshots/vanvlfr01.jpg",
+    "Kemba Walker": "https://www.basketball-reference.com/req/202106291/images/headshots/walkeke02.jpg",
+    "Muggsy Bogues": "https://www.basketball-reference.com/req/202106291/images/headshots/boguemu01.jpg",
+    "Spud Webb": "https://www.basketball-reference.com/req/202106291/images/headshots/webbsp01.jpg",
+    "Isaiah Thomas": "https://www.basketball-reference.com/req/202106291/images/headshots/thomais02.jpg",
+    "Nate Robinson": "https://www.basketball-reference.com/req/202106291/images/headshots/robinna01.jpg",
+    "Calvin Murphy": "https://www.basketball-reference.com/req/202106291/images/headshots/murphca01.jpg",
+    "Earl Boykins": "https://www.basketball-reference.com/req/202106291/images/headshots/boykiea01.jpg",
+    "J.J. Barea": "https://www.basketball-reference.com/req/202106291/images/headshots/bareajo01.jpg",
+    "Fred VanVleet": "https://www.basketball-reference.com/req/202106291/images/headshots/vanvlfr01.jpg",
+    "Kemba Walker": "https://www.basketball-reference.com/req/202106291/images/headshots/walkeke02.jpg",
     "Bob Cousy": "https://www.basketball-reference.com/req/202106291/images/headshots/cousybo01.jpg"
   };
 
@@ -1903,6 +1946,22 @@
     ["Zion Williamson", "NOP", "PF", "Alley Oopsies", 96],
     ["Shawn Kemp", "SEA", "PF", "Alley Oopsies", 97],
     ["Dominique Wilkins", "ATL", "SF", "Alley Oopsies", 98],
+    // Tiny Titans (best small NBA players)
+    ["Muggsy Bogues", "CHA", "PG", "Tiny Titans", 92],
+    ["Spud Webb", "ATL", "PG", "Tiny Titans", 90],
+    ["Isaiah Thomas", "BOS", "PG", "Tiny Titans", 95],
+    ["Allen Iverson", "PHI", "SG", "Tiny Titans", 99],
+    ["Chris Paul", "PHX", "PG", "Tiny Titans", 96],
+    ["Jalen Brunson", "NYK", "PG", "Tiny Titans", 95],
+    ["Trae Young", "ATL", "PG", "Tiny Titans", 94],
+    ["Kyrie Irving", "BKN", "PG", "Tiny Titans", 97],
+    ["Fred VanVleet", "HOU", "PG", "Tiny Titans", 91],
+    ["Kemba Walker", "CHA", "PG", "Tiny Titans", 93],
+    ["Nate Robinson", "NYK", "PG", "Tiny Titans", 90],
+    ["Calvin Murphy", "HOU", "PG", "Tiny Titans", 93],
+    ["Earl Boykins", "DEN", "PG", "Tiny Titans", 90],
+    ["J.J. Barea", "DAL", "PG", "Tiny Titans", 90],
+    ["Jose Alvarado", "NOP", "PG", "Tiny Titans", 90],
     // Shooting Stars (players in this app with less than 5 NBA years)
     ["Victor Wembanyama", "SAS", "C", "Shooting Stars", 99],
     ["Paolo Banchero", "ORL", "PF", "Shooting Stars", 93],
@@ -2162,6 +2221,20 @@
       weights: { "Shooting Stars": 100 }
     },
     {
+      id: "tiny_titans",
+      name: "Tiny Titans Pack",
+      tier: "Tiny Titans",
+      color: "#7CFF6B",
+      artBg: "linear-gradient(160deg, #7CFF6B, #1f7a4a 45%, #071a10)",
+      artPlayer: "Allen Iverson",
+      artImg: "https://cdn.nba.com/headshots/nba/latest/1040x760/947.png",
+      price: 18000,
+      cards: 5,
+      desc: "Small players, huge game. 5 Tiny Titans cards featuring the NBA's best small guards.",
+      odds: { "Tiny Titans": "100%" },
+      weights: { "Tiny Titans": 100 }
+    },
+    {
       id: "silent_swish",
       name: "Silent Swish Pack",
       tier: "All-Time Shooters",
@@ -2414,7 +2487,7 @@
     const t = TIERS[tier];
     let ovr = base[4];
     // keep fixed special tiers stable
-    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars"];
+    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans"];
     if (!fixedTiers.includes(tier)) {
       const wiggle = Math.floor(Math.random() * 3) - 1; // -1,0,1
       ovr = Math.min(t.max, Math.max(t.min, base[4] + wiggle));
@@ -2435,6 +2508,7 @@
     if (tier === "Dunkin Donuts") card.set = "Dunkin Donuts";
     if (tier === "King Courts") card.set = "King Courts";
     if (tier === "Shooting Stars") card.set = "Shooting Stars";
+    if (tier === "Tiny Titans") card.set = "Tiny Titans";
     return card;
   }
 
@@ -2643,7 +2717,9 @@
       ? `<div class="donut-bg"></div>`
       : c.tier === 'King Courts'
       ? `<div class="kingcourt-bg"></div>`
-      : (c.tier === 'Shooting Stars' ? `<div class="stars-bg"></div>` : '');
+      : c.tier === 'Shooting Stars'
+      ? `<div class="stars-bg"></div>`
+      : (c.tier === 'Tiny Titans' ? `<div class="tiny-bg"></div>` : '');
     return `
       <div class="player-card ${t.class} ${anim}" style="${delay}">
         ${goatBg}
