@@ -750,6 +750,31 @@
     .tier-donut .card-tier-badge { background: rgba(90,20,50,0.55); border-color: #ffd1e6; color: #fff0f7; }
     .tier-donut .card-stats { background: rgba(70,18,35,0.35); }
 
+    .tier-kingcourt {
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.08), rgba(0,0,0,0.10)),
+        repeating-linear-gradient(90deg, rgba(90,45,10,0.18) 0, rgba(90,45,10,0.18) 28px, rgba(255,255,255,0.03) 28px, rgba(255,255,255,0.03) 56px),
+        linear-gradient(170deg, #f7b267 0%, #e67e22 38%, #c65d16 68%, #8a3b0f 100%);
+      box-shadow: 0 0 0 2px rgba(255,210,150,0.35), 0 18px 40px rgba(150,70,20,0.40);
+      border-color: #ffd199;
+    }
+    .kingcourt-bg {
+      position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden;
+    }
+    .kingcourt-bg::before {
+      content: '';
+      position:absolute; left:50%; top:52%; width:170px; height:170px; margin:-85px 0 0 -85px;
+      border:3px solid rgba(255,255,255,0.18); border-radius:50%;
+      box-shadow: inset 0 0 0 42px rgba(255,255,255,0.02);
+    }
+    .kingcourt-bg::after {
+      content: 'KING COURTS';
+      position:absolute; left:-8px; bottom:72px; font-size:42px; font-family:'Teko',sans-serif;
+      font-weight:700; letter-spacing:1px; color: rgba(255,255,255,0.18); transform: rotate(-16deg);
+    }
+    .tier-kingcourt .card-tier-badge { background: rgba(80,35,8,0.55); border-color: #ffd199; color: #fff3df; }
+    .tier-kingcourt .card-stats { background: rgba(70,30,8,0.35); }
+
     /* Christmas Day theme */
     body.xmas {
       background:
@@ -1228,6 +1253,7 @@
           <option value="Neon Handles">Neon Handles</option>
           <option value="Betty">Betty</option>
           <option value="Dunkin Donuts">Dunkin Donuts</option>
+          <option value="King Courts">King Courts</option>
           <option value="GOAT">GOAT</option>
           <option value="Invincible">Invincible</option>
           <option value="Holiday">Holiday 🎄</option>
@@ -1542,9 +1568,10 @@
     "GOD":           { color: "#ff8ad8", class: "tier-god",      min: 111, max: 111, value: 1000000 },
     "Neon Handles":  { color: "#39ff14", class: "tier-neon",     min: 98, max: 100, value: 40000 },
     "Betty":         { color: "#2ecc71", class: "tier-betty",    min: 111, max: 111, value: 500000 },
-    "Dunkin Donuts": { color: "#ff6fae", class: "tier-donut",    min: 96, max: 99, value: 25000 }
+    "Dunkin Donuts": { color: "#ff6fae", class: "tier-donut",    min: 96, max: 99, value: 25000 },
+    "King Courts":   { color: "#ff9a2a", class: "tier-kingcourt", min: 95, max: 99, value: 22000 }
   };
-  const TIER_ORDER = ["Betty","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","Alley Oopsies","Silent Swish","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze"];
+  const TIER_ORDER = ["Betty","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze"];
 
   // Player headshots (Basketball-Reference). Used for card art.
   const PLAYER_PHOTOS = {
@@ -1690,7 +1717,7 @@
   };
 
   function playerPhoto(name, card) {
-    if (card && (card.set === 'Dunk Dynasty' || card.set === 'Alley Oopsies' || card.set === 'Neon Handles' || card.set === 'Dunkin Donuts') && DUNK_PHOTOS[name]) return DUNK_PHOTOS[name];
+    if (card && (card.set === 'Dunk Dynasty' || card.set === 'Alley Oopsies' || card.set === 'Neon Handles' || card.set === 'Dunkin Donuts' || card.set === 'King Courts') && DUNK_PHOTOS[name]) return DUNK_PHOTOS[name];
     return PLAYER_PHOTOS[name] || "";
   }
 
@@ -1828,6 +1855,19 @@
     ["Zion Williamson", "NOP", "PF", "Alley Oopsies", 96],
     ["Shawn Kemp", "SEA", "PF", "Alley Oopsies", 97],
     ["Dominique Wilkins", "ATL", "SF", "Alley Oopsies", 98],
+    // King Courts (court kings / all-around stars)
+    ["LeBron James", "LAL", "SF", "King Courts", 99],
+    ["Michael Jordan", "CHI", "SG", "King Courts", 99],
+    ["Kobe Bryant", "LAL", "SG", "King Courts", 99],
+    ["Stephen Curry", "GSW", "PG", "King Courts", 99],
+    ["Kevin Durant", "PHX", "SF", "King Courts", 98],
+    ["Jayson Tatum", "BOS", "SF", "King Courts", 97],
+    ["Luka Doncic", "DAL", "PG", "King Courts", 98],
+    ["Giannis Antetokounmpo", "MIL", "PF", "King Courts", 99],
+    ["Shai Gilgeous-Alexander", "OKC", "PG", "King Courts", 98],
+    ["Anthony Edwards", "MIN", "SG", "King Courts", 97],
+    ["Nikola Jokic", "DEN", "C", "King Courts", 99],
+    ["Kawhi Leonard", "LAC", "SF", "King Courts", 96],
     // Dunkin Donuts (best dunkers)
     ["Vince Carter", "TOR", "SG", "Dunkin Donuts", 99],
     ["Zion Williamson", "NOP", "PF", "Dunkin Donuts", 98],
@@ -2029,6 +2069,20 @@
       desc: "The best dunkers in hoops. 8 Dunkin Donuts cards featuring the nastiest posters and rim-rockers.",
       odds: { "Dunkin Donuts": "100%" },
       weights: { "Dunkin Donuts": 100 }
+    },
+    {
+      id: "king_courts",
+      name: "King Courts Pack",
+      tier: "King Courts",
+      color: "#ff9a2a",
+      artBg: "linear-gradient(160deg, #f7b267, #e67e22 45%, #8a3b0f)",
+      artPlayer: "LeBron James",
+      artImg: "https://cdn.nba.com/headshots/nba/latest/1040x760/2544.png",
+      price: 35000,
+      cards: 5,
+      desc: "Rule the hardwood. 5 King Courts cards with an orange basketball-court background.",
+      odds: { "King Courts": "100%" },
+      weights: { "King Courts": 100 }
     },
     {
       id: "silent_swish",
@@ -2274,7 +2328,7 @@
     const t = TIERS[tier];
     let ovr = base[4];
     // keep fixed special tiers stable
-    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts"];
+    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts"];
     if (!fixedTiers.includes(tier)) {
       const wiggle = Math.floor(Math.random() * 3) - 1; // -1,0,1
       ovr = Math.min(t.max, Math.max(t.min, base[4] + wiggle));
@@ -2292,6 +2346,8 @@
     if (tier === "Dunk Dynasty") card.set = "Dunk Dynasty";
     if (tier === "Silent Swish") card.set = "Silent Swish";
     if (tier === "Alley Oopsies") card.set = "Alley Oopsies";
+    if (tier === "Dunkin Donuts") card.set = "Dunkin Donuts";
+    if (tier === "King Courts") card.set = "King Courts";
     return card;
   }
 
@@ -2496,7 +2552,9 @@
       ? `<div class="neon-bg"></div>`
       : c.tier === 'Betty'
       ? `<div class="betty-bg"></div>`
-      : (c.tier === 'Dunkin Donuts' ? `<div class="donut-bg"></div>` : '');
+      : c.tier === 'Dunkin Donuts'
+      ? `<div class="donut-bg"></div>`
+      : (c.tier === 'King Courts' ? `<div class="kingcourt-bg"></div>` : '');
     return `
       <div class="player-card ${t.class} ${anim}" style="${delay}">
         ${goatBg}
