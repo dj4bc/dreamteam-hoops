@@ -823,6 +823,29 @@
     .tier-tiny .card-tier-badge { background: rgba(8,40,20,0.6); border-color: #b7ffad; color: #eaffea; }
     .tier-tiny .card-stats { background: rgba(8,35,18,0.38); }
 
+    .tier-viper {
+      background:
+        radial-gradient(circle at 75% 18%, rgba(180,220,255,0.20), transparent 24%),
+        linear-gradient(170deg, #0b1014 0%, #26343f 28%, #6f8798 52%, #1b2730 78%, #070b0f 100%);
+      box-shadow: 0 0 0 2px rgba(160,200,220,0.35), 0 18px 40px rgba(20,30,40,0.55);
+      border-color: #b7d3e3;
+    }
+    .viper-bg {
+      position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden;
+    }
+    .viper-bg::before {
+      content: '🐍';
+      position:absolute; right:10px; top:66px; font-size:42px; opacity:0.28;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.45));
+    }
+    .viper-bg::after {
+      content: 'STEEL VIPER';
+      position:absolute; left:-12px; bottom:72px; font-size:42px; font-family:'Teko',sans-serif;
+      font-weight:700; letter-spacing:1px; color: rgba(210,230,245,0.16); transform: rotate(-16deg);
+    }
+    .tier-viper .card-tier-badge { background: rgba(10,18,24,0.65); border-color: #b7d3e3; color: #e7f5ff; }
+    .tier-viper .card-stats { background: rgba(10,16,20,0.42); }
+
     /* Christmas Day theme */
     body.xmas {
       background:
@@ -1322,6 +1345,7 @@
           <option value="King Courts">King Courts</option>
           <option value="Shooting Stars">Shooting Stars</option>
           <option value="Tiny Titans">Tiny Titans</option>
+          <option value="Steel Vipers">Steel Vipers</option>
           <option value="GOAT">GOAT</option>
           <option value="Invincible">Invincible</option>
           <option value="Holiday">Holiday 🎄</option>
@@ -1639,9 +1663,10 @@
     "Dunkin Donuts": { color: "#ff6fae", class: "tier-donut",    min: 96, max: 99, value: 25000 },
     "King Courts":   { color: "#ff9a2a", class: "tier-kingcourt", min: 95, max: 99, value: 22000 },
     "Shooting Stars":{ color: "#9ad8ff", class: "tier-stars",     min: 88, max: 99, value: 12000 },
-    "Tiny Titans":   { color: "#7CFF6B", class: "tier-tiny",      min: 90, max: 99, value: 15000 }
+    "Tiny Titans":   { color: "#7CFF6B", class: "tier-tiny",      min: 90, max: 99, value: 15000 },
+    "Steel Vipers":  { color: "#8fb3c9", class: "tier-viper",     min: 95, max: 99, value: 22000 }
   };
-  const TIER_ORDER = ["Betty","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze"];
+  const TIER_ORDER = ["Betty","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze"];
 
   // Player headshots (Basketball-Reference). Used for card art.
   const PLAYER_PHOTOS = {
@@ -1768,6 +1793,24 @@
     "J.J. Barea": "https://www.basketball-reference.com/req/202106291/images/headshots/bareajo01.jpg",
     "Fred VanVleet": "https://www.basketball-reference.com/req/202106291/images/headshots/vanvlfr01.jpg",
     "Kemba Walker": "https://www.basketball-reference.com/req/202106291/images/headshots/walkeke02.jpg",
+    "Gary Payton": "https://www.basketball-reference.com/req/202106291/images/headshots/paytoga01.jpg",
+    "Dennis Rodman": "https://www.basketball-reference.com/req/202106291/images/headshots/rodmade01.jpg",
+    "Scottie Pippen": "https://www.basketball-reference.com/req/202106291/images/headshots/pippesc01.jpg",
+    "Dikembe Mutombo": "https://www.basketball-reference.com/req/202106291/images/headshots/mutomdi01.jpg",
+    "Ben Wallace": "https://www.basketball-reference.com/req/202106291/images/headshots/wallabe01.jpg",
+    "Tony Allen": "https://www.basketball-reference.com/req/202106291/images/headshots/allento01.jpg",
+    "Bruce Bowen": "https://www.basketball-reference.com/req/202106291/images/headshots/bowenbr01.jpg",
+    "Sidney Moncrief": "https://www.basketball-reference.com/req/202106291/images/headshots/moncrsi01.jpg",
+    "Alvin Robertson": "https://www.basketball-reference.com/req/202106291/images/headshots/roberal01.jpg",
+    "Gary Payton": "https://www.basketball-reference.com/req/202106291/images/headshots/paytoga01.jpg",
+    "Dennis Rodman": "https://www.basketball-reference.com/req/202106291/images/headshots/rodmade01.jpg",
+    "Scottie Pippen": "https://www.basketball-reference.com/req/202106291/images/headshots/pippesc01.jpg",
+    "Dikembe Mutombo": "https://www.basketball-reference.com/req/202106291/images/headshots/mutomdi01.jpg",
+    "Ben Wallace": "https://www.basketball-reference.com/req/202106291/images/headshots/wallabe01.jpg",
+    "Tony Allen": "https://www.basketball-reference.com/req/202106291/images/headshots/allento01.jpg",
+    "Bruce Bowen": "https://www.basketball-reference.com/req/202106291/images/headshots/bowenbr01.jpg",
+    "Sidney Moncrief": "https://www.basketball-reference.com/req/202106291/images/headshots/moncrsi01.jpg",
+    "Alvin Robertson": "https://www.basketball-reference.com/req/202106291/images/headshots/roberal01.jpg",
     "Muggsy Bogues": "https://www.basketball-reference.com/req/202106291/images/headshots/boguemu01.jpg",
     "Spud Webb": "https://www.basketball-reference.com/req/202106291/images/headshots/webbsp01.jpg",
     "Isaiah Thomas": "https://www.basketball-reference.com/req/202106291/images/headshots/thomais02.jpg",
@@ -1946,6 +1989,23 @@
     ["Zion Williamson", "NOP", "PF", "Alley Oopsies", 96],
     ["Shawn Kemp", "SEA", "PF", "Alley Oopsies", 97],
     ["Dominique Wilkins", "ATL", "SF", "Alley Oopsies", 98],
+    // Steel Vipers (best defenders ever)
+    ["Gary Payton", "SEA", "PG", "Steel Vipers", 98],
+    ["Michael Jordan", "CHI", "SG", "Steel Vipers", 99],
+    ["Scottie Pippen", "CHI", "SF", "Steel Vipers", 98],
+    ["Dennis Rodman", "CHI", "PF", "Steel Vipers", 98],
+    ["Hakeem Olajuwon", "HOU", "C", "Steel Vipers", 99],
+    ["Dikembe Mutombo", "DEN", "C", "Steel Vipers", 97],
+    ["Ben Wallace", "DET", "C", "Steel Vipers", 97],
+    ["Kawhi Leonard", "SAS", "SF", "Steel Vipers", 98],
+    ["Draymond Green", "GSW", "PF", "Steel Vipers", 96],
+    ["Tony Allen", "MEM", "SG", "Steel Vipers", 95],
+    ["Jrue Holiday", "BOS", "PG", "Steel Vipers", 96],
+    ["Marcus Smart", "BOS", "PG", "Steel Vipers", 95],
+    ["Rudy Gobert", "UTA", "C", "Steel Vipers", 97],
+    ["Bruce Bowen", "SAS", "SF", "Steel Vipers", 95],
+    ["Sidney Moncrief", "MIL", "SG", "Steel Vipers", 96],
+    ["Alvin Robertson", "SAS", "SG", "Steel Vipers", 95],
     // Tiny Titans (best small NBA players)
     ["Muggsy Bogues", "CHA", "PG", "Tiny Titans", 92],
     ["Spud Webb", "ATL", "PG", "Tiny Titans", 90],
@@ -2235,6 +2295,20 @@
       weights: { "Tiny Titans": 100 }
     },
     {
+      id: "steel_vipers",
+      name: "Steel Vipers Pack",
+      tier: "Steel Vipers",
+      color: "#8fb3c9",
+      artBg: "linear-gradient(160deg, #9fb6c8, #425766 45%, #0b1014)",
+      artPlayer: "Gary Payton",
+      artImg: "https://www.basketball-reference.com/req/202106291/images/headshots/paytoga01.jpg",
+      price: 30000,
+      cards: 5,
+      desc: "Lockdown legends. 5 Steel Vipers cards featuring the NBA's best defenders ever.",
+      odds: { "Steel Vipers": "100%" },
+      weights: { "Steel Vipers": 100 }
+    },
+    {
       id: "silent_swish",
       name: "Silent Swish Pack",
       tier: "All-Time Shooters",
@@ -2487,7 +2561,7 @@
     const t = TIERS[tier];
     let ovr = base[4];
     // keep fixed special tiers stable
-    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans"];
+    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans","Steel Vipers"];
     if (!fixedTiers.includes(tier)) {
       const wiggle = Math.floor(Math.random() * 3) - 1; // -1,0,1
       ovr = Math.min(t.max, Math.max(t.min, base[4] + wiggle));
@@ -2509,6 +2583,7 @@
     if (tier === "King Courts") card.set = "King Courts";
     if (tier === "Shooting Stars") card.set = "Shooting Stars";
     if (tier === "Tiny Titans") card.set = "Tiny Titans";
+    if (tier === "Steel Vipers") card.set = "Steel Vipers";
     return card;
   }
 
@@ -2719,7 +2794,9 @@
       ? `<div class="kingcourt-bg"></div>`
       : c.tier === 'Shooting Stars'
       ? `<div class="stars-bg"></div>`
-      : (c.tier === 'Tiny Titans' ? `<div class="tiny-bg"></div>` : '');
+      : c.tier === 'Tiny Titans'
+      ? `<div class="tiny-bg"></div>`
+      : (c.tier === 'Steel Vipers' ? `<div class="viper-bg"></div>` : '');
     return `
       <div class="player-card ${t.class} ${anim}" style="${delay}">
         ${goatBg}
