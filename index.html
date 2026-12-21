@@ -874,6 +874,30 @@
     .tier-ripper .card-tier-badge { background: rgba(55,10,10,0.65); border-color: #ff9a8f; color: #ffe6e3; }
     .tier-ripper .card-stats { background: rgba(45,8,8,0.40); }
 
+    .tier-buzzer {
+      background:
+        radial-gradient(circle at 75% 18%, rgba(255,255,255,0.22), transparent 22%),
+        linear-gradient(170deg, #120304 0%, #5c0a10 28%, #e3262f 52%, #8a5a00 78%, #140a02 100%);
+      box-shadow: 0 0 0 2px rgba(255,90,80,0.35), 0 18px 40px rgba(120,20,20,0.45);
+      border-color: #ffb0a8;
+    }
+    .buzzer-bg {
+      position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden;
+    }
+    .buzzer-bg::before {
+      content: '0:00';
+      position:absolute; right:10px; top:66px; font-size:34px; font-family:'Teko',sans-serif;
+      font-weight:700; color: rgba(255,80,70,0.35); letter-spacing:1px;
+      text-shadow: 0 0 10px rgba(255,50,50,0.35);
+    }
+    .buzzer-bg::after {
+      content: 'BUZZER BEATER';
+      position:absolute; left:-14px; bottom:72px; font-size:40px; font-family:'Teko',sans-serif;
+      font-weight:700; letter-spacing:1px; color: rgba(255,220,210,0.16); transform: rotate(-16deg);
+    }
+    .tier-buzzer .card-tier-badge { background: rgba(50,8,10,0.65); border-color: #ffb0a8; color: #ffe6e3; }
+    .tier-buzzer .card-stats { background: rgba(40,8,10,0.40); }
+
     /* Christmas Day theme */
     body.xmas {
       background:
@@ -1375,6 +1399,7 @@
           <option value="Tiny Titans">Tiny Titans</option>
           <option value="Steel Vipers">Steel Vipers</option>
           <option value="Net Rippers">Net Rippers</option>
+          <option value="Buzzer Beater">Buzzer Beater</option>
           <option value="GOAT">GOAT</option>
           <option value="Invincible">Invincible</option>
           <option value="Holiday">Holiday 🎄</option>
@@ -1694,9 +1719,10 @@
     "Shooting Stars":{ color: "#9ad8ff", class: "tier-stars",     min: 88, max: 99, value: 12000 },
     "Tiny Titans":   { color: "#7CFF6B", class: "tier-tiny",      min: 90, max: 99, value: 15000 },
     "Steel Vipers":  { color: "#8fb3c9", class: "tier-viper",     min: 95, max: 99, value: 22000 },
-    "Net Rippers":   { color: "#ff4b3e", class: "tier-ripper",    min: 94, max: 99, value: 20000 }
+    "Net Rippers":   { color: "#ff4b3e", class: "tier-ripper",    min: 94, max: 99, value: 20000 },
+    "Buzzer Beater": { color: "#ff3b30", class: "tier-buzzer",    min: 96, max: 100, value: 30000 }
   };
-  const TIER_ORDER = ["Betty","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze"];
+  const TIER_ORDER = ["Betty","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze"];
 
   // Player headshots (Basketball-Reference). Used for card art.
   const PLAYER_PHOTOS = {
@@ -2031,6 +2057,19 @@
     ["Zion Williamson", "NOP", "PF", "Alley Oopsies", 96],
     ["Shawn Kemp", "SEA", "PF", "Alley Oopsies", 97],
     ["Dominique Wilkins", "ATL", "SF", "Alley Oopsies", 98],
+    // Buzzer Beater (NBA's most clutch shooters)
+    ["Damian Lillard", "MIL", "PG", "Buzzer Beater", 99],
+    ["Stephen Curry", "GSW", "PG", "Buzzer Beater", 99],
+    ["Ray Allen", "BOS", "SG", "Buzzer Beater", 98],
+    ["Reggie Miller", "IND", "SG", "Buzzer Beater", 98],
+    ["Michael Jordan", "CHI", "SG", "Buzzer Beater", 100],
+    ["Kobe Bryant", "LAL", "SG", "Buzzer Beater", 100],
+    ["Kyrie Irving", "BKN", "PG", "Buzzer Beater", 98],
+    ["Kawhi Leonard", "TOR", "SF", "Buzzer Beater", 97],
+    ["Klay Thompson", "GSW", "SG", "Buzzer Beater", 96],
+    ["Larry Bird", "BOS", "SF", "Buzzer Beater", 99],
+    ["Kevin Durant", "PHX", "SF", "Buzzer Beater", 99],
+    ["Dirk Nowitzki", "DAL", "PF", "Buzzer Beater", 98],
     // Net Rippers (NBA's most aggressive players)
     ["Russell Westbrook", "OKC", "PG", "Net Rippers", 97],
     ["Kevin Garnett", "BOS", "PF", "Net Rippers", 99],
@@ -2378,6 +2417,20 @@
       weights: { "Net Rippers": 100 }
     },
     {
+      id: "buzzer_beater",
+      name: "Buzzer Beater Pack",
+      tier: "Buzzer Beater",
+      color: "#ff3b30",
+      artBg: "linear-gradient(160deg, #ff7a6e, #d92b2b 40%, #5a1a00)",
+      artPlayer: "Damian Lillard",
+      artImg: "https://cdn.nba.com/headshots/nba/latest/1040x760/203081.png",
+      price: 30000,
+      cards: 5,
+      desc: "Ice in their veins. 5 Buzzer Beater cards featuring the NBA's most clutch shooters.",
+      odds: { "Buzzer Beater": "100%" },
+      weights: { "Buzzer Beater": 100 }
+    },
+    {
       id: "silent_swish",
       name: "Silent Swish Pack",
       tier: "All-Time Shooters",
@@ -2630,7 +2683,7 @@
     const t = TIERS[tier];
     let ovr = base[4];
     // keep fixed special tiers stable
-    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers"];
+    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater"];
     if (!fixedTiers.includes(tier)) {
       const wiggle = Math.floor(Math.random() * 3) - 1; // -1,0,1
       ovr = Math.min(t.max, Math.max(t.min, base[4] + wiggle));
@@ -2654,6 +2707,7 @@
     if (tier === "Tiny Titans") card.set = "Tiny Titans";
     if (tier === "Steel Vipers") card.set = "Steel Vipers";
     if (tier === "Net Rippers") card.set = "Net Rippers";
+    if (tier === "Buzzer Beater") card.set = "Buzzer Beater";
     return card;
   }
 
@@ -2868,7 +2922,9 @@
       ? `<div class="tiny-bg"></div>`
       : c.tier === 'Steel Vipers'
       ? `<div class="viper-bg"></div>`
-      : (c.tier === 'Net Rippers' ? `<div class="ripper-bg"></div>` : '');
+      : c.tier === 'Net Rippers'
+      ? `<div class="ripper-bg"></div>`
+      : (c.tier === 'Buzzer Beater' ? `<div class="buzzer-bg"></div>` : '');
     return `
       <div class="player-card ${t.class} ${anim}" style="${delay}">
         ${goatBg}
