@@ -846,6 +846,34 @@
     .tier-viper .card-tier-badge { background: rgba(10,18,24,0.65); border-color: #b7d3e3; color: #e7f5ff; }
     .tier-viper .card-stats { background: rgba(10,16,20,0.42); }
 
+    .tier-ripper {
+      background:
+        radial-gradient(circle at 75% 18%, rgba(255,180,120,0.25), transparent 24%),
+        linear-gradient(170deg, #1a0505 0%, #7a1212 28%, #d92b2b 52%, #5a0f0f 78%, #120303 100%);
+      box-shadow: 0 0 0 2px rgba(255,120,100,0.35), 0 18px 40px rgba(120,20,20,0.45);
+      border-color: #ff9a8f;
+    }
+    .ripper-bg {
+      position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden;
+    }
+    .ripper-bg::before {
+      content: '';
+      position:absolute; inset:18% 12% 28% 12%;
+      background:
+        repeating-linear-gradient(75deg, rgba(255,255,255,0.16) 0 2px, transparent 2px 18px),
+        repeating-linear-gradient(-75deg, rgba(255,255,255,0.16) 0 2px, transparent 2px 18px);
+      opacity:0.28;
+      border-radius: 8px;
+      transform: skewY(-4deg);
+    }
+    .ripper-bg::after {
+      content: 'NET RIPPER';
+      position:absolute; left:-12px; bottom:72px; font-size:42px; font-family:'Teko',sans-serif;
+      font-weight:700; letter-spacing:1px; color: rgba(255,220,210,0.18); transform: rotate(-16deg);
+    }
+    .tier-ripper .card-tier-badge { background: rgba(55,10,10,0.65); border-color: #ff9a8f; color: #ffe6e3; }
+    .tier-ripper .card-stats { background: rgba(45,8,8,0.40); }
+
     /* Christmas Day theme */
     body.xmas {
       background:
@@ -1346,6 +1374,7 @@
           <option value="Shooting Stars">Shooting Stars</option>
           <option value="Tiny Titans">Tiny Titans</option>
           <option value="Steel Vipers">Steel Vipers</option>
+          <option value="Net Rippers">Net Rippers</option>
           <option value="GOAT">GOAT</option>
           <option value="Invincible">Invincible</option>
           <option value="Holiday">Holiday 🎄</option>
@@ -1664,9 +1693,10 @@
     "King Courts":   { color: "#ff9a2a", class: "tier-kingcourt", min: 95, max: 99, value: 22000 },
     "Shooting Stars":{ color: "#9ad8ff", class: "tier-stars",     min: 88, max: 99, value: 12000 },
     "Tiny Titans":   { color: "#7CFF6B", class: "tier-tiny",      min: 90, max: 99, value: 15000 },
-    "Steel Vipers":  { color: "#8fb3c9", class: "tier-viper",     min: 95, max: 99, value: 22000 }
+    "Steel Vipers":  { color: "#8fb3c9", class: "tier-viper",     min: 95, max: 99, value: 22000 },
+    "Net Rippers":   { color: "#ff4b3e", class: "tier-ripper",    min: 94, max: 99, value: 20000 }
   };
-  const TIER_ORDER = ["Betty","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze"];
+  const TIER_ORDER = ["Betty","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze"];
 
   // Player headshots (Basketball-Reference). Used for card art.
   const PLAYER_PHOTOS = {
@@ -1802,6 +1832,18 @@
     "Bruce Bowen": "https://www.basketball-reference.com/req/202106291/images/headshots/bowenbr01.jpg",
     "Sidney Moncrief": "https://www.basketball-reference.com/req/202106291/images/headshots/moncrsi01.jpg",
     "Alvin Robertson": "https://www.basketball-reference.com/req/202106291/images/headshots/roberal01.jpg",
+    "Russell Westbrook": "https://cdn.nba.com/headshots/nba/latest/1040x760/201566.png",
+    "Kevin Garnett": "https://www.basketball-reference.com/req/202106291/images/headshots/garneke01.jpg",
+    "Metta World Peace": "https://www.basketball-reference.com/req/202106291/images/headshots/artesro01.jpg",
+    "Rasheed Wallace": "https://www.basketball-reference.com/req/202106291/images/headshots/wallara01.jpg",
+    "Patrick Beverley": "https://www.basketball-reference.com/req/202106291/images/headshots/beverpa01.jpg",
+    "Dillon Brooks": "https://cdn.nba.com/headshots/nba/latest/1040x760/1628415.png",
+    "Russell Westbrook": "https://cdn.nba.com/headshots/nba/latest/1040x760/201566.png",
+    "Kevin Garnett": "https://www.basketball-reference.com/req/202106291/images/headshots/garneke01.jpg",
+    "Metta World Peace": "https://www.basketball-reference.com/req/202106291/images/headshots/artesro01.jpg",
+    "Rasheed Wallace": "https://www.basketball-reference.com/req/202106291/images/headshots/wallara01.jpg",
+    "Patrick Beverley": "https://www.basketball-reference.com/req/202106291/images/headshots/beverpa01.jpg",
+    "Dillon Brooks": "https://cdn.nba.com/headshots/nba/latest/1040x760/1628415.png",
     "Gary Payton": "https://www.basketball-reference.com/req/202106291/images/headshots/paytoga01.jpg",
     "Dennis Rodman": "https://www.basketball-reference.com/req/202106291/images/headshots/rodmade01.jpg",
     "Scottie Pippen": "https://www.basketball-reference.com/req/202106291/images/headshots/pippesc01.jpg",
@@ -1989,6 +2031,19 @@
     ["Zion Williamson", "NOP", "PF", "Alley Oopsies", 96],
     ["Shawn Kemp", "SEA", "PF", "Alley Oopsies", 97],
     ["Dominique Wilkins", "ATL", "SF", "Alley Oopsies", 98],
+    // Net Rippers (NBA's most aggressive players)
+    ["Russell Westbrook", "OKC", "PG", "Net Rippers", 97],
+    ["Kevin Garnett", "BOS", "PF", "Net Rippers", 99],
+    ["Draymond Green", "GSW", "PF", "Net Rippers", 96],
+    ["Dennis Rodman", "CHI", "PF", "Net Rippers", 98],
+    ["Metta World Peace", "LAL", "SF", "Net Rippers", 95],
+    ["Rasheed Wallace", "DET", "PF", "Net Rippers", 96],
+    ["Patrick Beverley", "LAC", "PG", "Net Rippers", 94],
+    ["Dillon Brooks", "HOU", "SF", "Net Rippers", 94],
+    ["Jimmy Butler", "MIA", "SF", "Net Rippers", 97],
+    ["Anthony Edwards", "MIN", "SG", "Net Rippers", 98],
+    ["Ja Morant", "MEM", "PG", "Net Rippers", 97],
+    ["Zion Williamson", "NOP", "PF", "Net Rippers", 96],
     // Steel Vipers (best defenders ever)
     ["Gary Payton", "SEA", "PG", "Steel Vipers", 98],
     ["Michael Jordan", "CHI", "SG", "Steel Vipers", 99],
@@ -2309,6 +2364,20 @@
       weights: { "Steel Vipers": 100 }
     },
     {
+      id: "net_rippers",
+      name: "Net Rippers Pack",
+      tier: "Net Rippers",
+      color: "#ff4b3e",
+      artBg: "linear-gradient(160deg, #ff8a7a, #d92b2b 45%, #3a0808)",
+      artPlayer: "Russell Westbrook",
+      artImg: "https://cdn.nba.com/headshots/nba/latest/1040x760/201566.png",
+      price: 25000,
+      cards: 5,
+      desc: "Pure intensity. 5 Net Rippers cards featuring the NBA's most aggressive players.",
+      odds: { "Net Rippers": "100%" },
+      weights: { "Net Rippers": 100 }
+    },
+    {
       id: "silent_swish",
       name: "Silent Swish Pack",
       tier: "All-Time Shooters",
@@ -2561,7 +2630,7 @@
     const t = TIERS[tier];
     let ovr = base[4];
     // keep fixed special tiers stable
-    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans","Steel Vipers"];
+    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers"];
     if (!fixedTiers.includes(tier)) {
       const wiggle = Math.floor(Math.random() * 3) - 1; // -1,0,1
       ovr = Math.min(t.max, Math.max(t.min, base[4] + wiggle));
@@ -2584,6 +2653,7 @@
     if (tier === "Shooting Stars") card.set = "Shooting Stars";
     if (tier === "Tiny Titans") card.set = "Tiny Titans";
     if (tier === "Steel Vipers") card.set = "Steel Vipers";
+    if (tier === "Net Rippers") card.set = "Net Rippers";
     return card;
   }
 
@@ -2796,7 +2866,9 @@
       ? `<div class="stars-bg"></div>`
       : c.tier === 'Tiny Titans'
       ? `<div class="tiny-bg"></div>`
-      : (c.tier === 'Steel Vipers' ? `<div class="viper-bg"></div>` : '');
+      : c.tier === 'Steel Vipers'
+      ? `<div class="viper-bg"></div>`
+      : (c.tier === 'Net Rippers' ? `<div class="ripper-bg"></div>` : '');
     return `
       <div class="player-card ${t.class} ${anim}" style="${delay}">
         ${goatBg}
