@@ -995,6 +995,29 @@
     .tier-brick .card-tier-badge { background: rgba(55,25,18,0.65); border-color: #d8a090; color: #ffe6dc; }
     .tier-brick .card-stats { background: rgba(45,20,15,0.42); }
 
+    .tier-aussie {
+      background:
+        radial-gradient(circle at 75% 18%, rgba(255,255,255,0.22), transparent 22%),
+        linear-gradient(170deg, #003a1f 0%, #0a7a3d 28%, #ffd100 52%, #0a7a3d 78%, #002b16 100%);
+      box-shadow: 0 0 0 2px rgba(255,230,120,0.35), 0 18px 40px rgba(0,80,40,0.45);
+      border-color: #ffe680;
+    }
+    .aussie-bg {
+      position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden;
+    }
+    .aussie-bg::before {
+      content: '🇦🇺';
+      position:absolute; right:10px; top:66px; font-size:42px; opacity:0.35;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.35));
+    }
+    .aussie-bg::after {
+      content: 'AUSSIE';
+      position:absolute; left:-6px; bottom:72px; font-size:52px; font-family:'Teko',sans-serif;
+      font-weight:700; letter-spacing:2px; color: rgba(255,255,255,0.18); transform: rotate(-16deg);
+    }
+    .tier-aussie .card-tier-badge { background: rgba(0,45,22,0.65); border-color: #ffe680; color: #fff8d6; }
+    .tier-aussie .card-stats { background: rgba(0,35,18,0.40); }
+
     /* Christmas Day theme */
     body.xmas {
       background:
@@ -1501,6 +1524,7 @@
           <option value="Lottery">Lottery</option>
           <option value="Steals">Steals</option>
           <option value="Nothing But Net">Nothing But Net</option>
+          <option value="Aussie">Aussie Aussie Aussie</option>
           <option value="GOAT">GOAT</option>
           <option value="Invincible">Invincible</option>
           <option value="Holiday">Holiday 🎄</option>
@@ -1825,9 +1849,10 @@
     "Lord of the Rims": { color: "#c97c2a", class: "tier-rimlord", min: 95, max: 99, value: 25000 },
     "Lottery":       { color: "#46d39a", class: "tier-lottery",   min: 96, max: 99, value: 25000 },
     "Steals":        { color: "#ffd166", class: "tier-steals",    min: 95, max: 99, value: 25000 },
-    "Nothing But Net": { color: "#b0b7c3", class: "tier-brick",   min: 96, max: 98, value: 1000 }
+    "Nothing But Net": { color: "#b0b7c3", class: "tier-brick",   min: 96, max: 98, value: 1000 },
+    "Aussie":        { color: "#1e8f3a", class: "tier-aussie",    min: 90, max: 99, value: 15000 }
   };
-  const TIER_ORDER = ["Betty","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze","Nothing But Net"];
+  const TIER_ORDER = ["Betty","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Aussie","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze","Nothing But Net"];
 
   // Player headshots (Basketball-Reference). Used for card art.
   const PLAYER_PHOTOS = {
@@ -1976,6 +2001,30 @@
     "Manu Ginobili": "https://www.basketball-reference.com/req/202106291/images/headshots/ginobma01.jpg",
     "Karl Malone": "https://www.basketball-reference.com/req/202106291/images/headshots/malonka01.jpg",
     "Joakim Noah": "https://www.basketball-reference.com/req/202106291/images/headshots/noahjo01.jpg",
+    "Ben Simmons": "https://cdn.nba.com/headshots/nba/latest/1040x760/1627732.png",
+    "Kyrie Irving": "https://cdn.nba.com/headshots/nba/latest/1040x760/202681.png",
+    "Josh Giddey": "https://cdn.nba.com/headshots/nba/latest/1040x760/1630581.png",
+    "Dyson Daniels": "https://cdn.nba.com/headshots/nba/latest/1040x760/1630700.png",
+    "Andrew Bogut": "https://www.basketball-reference.com/req/202106291/images/headshots/bogutan01.jpg",
+    "Matthew Dellavedova": "https://www.basketball-reference.com/req/202106291/images/headshots/dellama01.jpg",
+    "Joe Ingles": "https://cdn.nba.com/headshots/nba/latest/1040x760/203187.png",
+    "Patty Mills": "https://cdn.nba.com/headshots/nba/latest/1040x760/201988.png",
+    "Aaron Baynes": "https://cdn.nba.com/headshots/nba/latest/1040x760/203382.png",
+    "Dante Exum": "https://www.basketball-reference.com/req/202106291/images/headshots/exumda01.jpg",
+    "Matisse Thybulle": "https://cdn.nba.com/headshots/nba/latest/1040x760/1629680.png",
+    "Luc Longley": "https://www.basketball-reference.com/req/202106291/images/headshots/longllu01.jpg",
+    "Ben Simmons": "https://cdn.nba.com/headshots/nba/latest/1040x760/1627732.png",
+    "Kyrie Irving": "https://cdn.nba.com/headshots/nba/latest/1040x760/202681.png",
+    "Josh Giddey": "https://cdn.nba.com/headshots/nba/latest/1040x760/1630581.png",
+    "Dyson Daniels": "https://cdn.nba.com/headshots/nba/latest/1040x760/1630700.png",
+    "Andrew Bogut": "https://www.basketball-reference.com/req/202106291/images/headshots/bogutan01.jpg",
+    "Matthew Dellavedova": "https://www.basketball-reference.com/req/202106291/images/headshots/dellama01.jpg",
+    "Joe Ingles": "https://cdn.nba.com/headshots/nba/latest/1040x760/203187.png",
+    "Patty Mills": "https://cdn.nba.com/headshots/nba/latest/1040x760/201988.png",
+    "Aaron Baynes": "https://cdn.nba.com/headshots/nba/latest/1040x760/203382.png",
+    "Dante Exum": "https://www.basketball-reference.com/req/202106291/images/headshots/exumda01.jpg",
+    "Matisse Thybulle": "https://cdn.nba.com/headshots/nba/latest/1040x760/1629680.png",
+    "Luc Longley": "https://www.basketball-reference.com/req/202106291/images/headshots/longllu01.jpg",
     "Joakim Noah": "https://www.basketball-reference.com/req/202106291/images/headshots/noahjo01.jpg",
     "Manu Ginobili": "https://www.basketball-reference.com/req/202106291/images/headshots/ginobma01.jpg",
     "Karl Malone": "https://www.basketball-reference.com/req/202106291/images/headshots/malonka01.jpg",
@@ -2176,6 +2225,19 @@
     ["Zion Williamson", "NOP", "PF", "Alley Oopsies", 96],
     ["Shawn Kemp", "SEA", "PF", "Alley Oopsies", 97],
     ["Dominique Wilkins", "ATL", "SF", "Alley Oopsies", 98],
+    // Aussie Aussie Aussie (best Australian NBA players)
+    ["Kyrie Irving", "BKN", "PG", "Aussie", 99],
+    ["Ben Simmons", "PHI", "PG", "Aussie", 96],
+    ["Josh Giddey", "OKC", "PG", "Aussie", 94],
+    ["Dyson Daniels", "ATL", "SG", "Aussie", 93],
+    ["Andrew Bogut", "MIL", "C", "Aussie", 94],
+    ["Matthew Dellavedova", "CLE", "PG", "Aussie", 90],
+    ["Joe Ingles", "UTA", "SF", "Aussie", 91],
+    ["Patty Mills", "SAS", "PG", "Aussie", 92],
+    ["Aaron Baynes", "PHX", "C", "Aussie", 90],
+    ["Dante Exum", "UTA", "PG", "Aussie", 90],
+    ["Matisse Thybulle", "PHI", "SG", "Aussie", 91],
+    ["Luc Longley", "CHI", "C", "Aussie", 90],
     // Nothing But Net (NBA's worst shooters - ironic theme)
     ["Ben Simmons", "BKN", "PG", "Nothing But Net", 96],
     ["Tony Allen", "MEM", "SG", "Nothing But Net", 96],
@@ -2658,6 +2720,20 @@
       weights: { "Nothing But Net": 100 }
     },
     {
+      id: "aussie",
+      name: "Aussie Aussie Aussie Pack",
+      tier: "Aussie",
+      color: "#1e8f3a",
+      artBg: "linear-gradient(160deg, #2fb45f, #ffd100 45%, #0a5f2d)",
+      artPlayer: "Kyrie Irving",
+      artImg: "https://cdn.nba.com/headshots/nba/latest/1040x760/202681.png",
+      price: 20000,
+      cards: 5,
+      desc: "Aussie Aussie Aussie! 5 cards featuring the NBA's best Australian players (including Kyrie Irving).",
+      odds: { "Aussie": "100%" },
+      weights: { "Aussie": 100 }
+    },
+    {
       id: "silent_swish",
       name: "Silent Swish Pack",
       tier: "All-Time Shooters",
@@ -2910,7 +2986,7 @@
     const t = TIERS[tier];
     let ovr = base[4];
     // keep fixed special tiers stable
-    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Nothing But Net"];
+    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Nothing But Net","Aussie"];
     if (!fixedTiers.includes(tier)) {
       const wiggle = Math.floor(Math.random() * 3) - 1; // -1,0,1
       ovr = Math.min(t.max, Math.max(t.min, base[4] + wiggle));
@@ -2939,6 +3015,7 @@
     if (tier === "Lottery") card.set = "Lottery";
     if (tier === "Steals") card.set = "Steals";
     if (tier === "Nothing But Net") card.set = "Nothing But Net";
+    if (tier === "Aussie") card.set = "Aussie";
     return card;
   }
 
@@ -3163,7 +3240,9 @@
       ? `<div class="lottery-bg"></div>`
       : c.tier === 'Steals'
       ? `<div class="steals-bg"></div>`
-      : (c.tier === 'Nothing But Net' ? `<div class="brick-bg"></div>` : '');
+      : c.tier === 'Nothing But Net'
+      ? `<div class="brick-bg"></div>`
+      : (c.tier === 'Aussie' ? `<div class="aussie-bg"></div>` : '');
     return `
       <div class="player-card ${t.class} ${anim}" style="${delay}">
         ${goatBg}
