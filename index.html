@@ -1431,6 +1431,7 @@
       <button data-view="lineup">My Lineup</button>
       <button data-view="play">Play Game</button>
       <button data-view="friends">Friends <span class="count" id="navFriends"></span></button>
+      <button data-view="market">Trade Market</button>
     </nav>
     <!-- PACKS VIEW -->
     <section class="view active" id="view-packs">
@@ -1697,6 +1698,43 @@
         <h3>Box <span style="color:var(--accent);">Score</span></h3>
         <p>Player stats for the game. Shooting percentages are shown for field goals, 3-pointers, and free throws.</p>
         <div id="boxScoreContent"></div>
+      </div>
+    </section>
+
+    <!-- TRADE MARKET VIEW -->
+    <section class="view" id="view-market">
+      <div class="section-head">
+        <div>
+          <h2>Trade <span>Market</span></h2>
+          <p>Trade your duplicate cards for cards you don't have yet. Pick a duplicate to offer, then pick a missing card to receive.</p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-ghost" id="btnRefreshMarket">Refresh Market</button>
+        </div>
+      </div>
+      <div class="fr-grid">
+        <div>
+          <div class="fr-panel">
+            <h3>Your Duplicates <span class="muted">offer one</span></h3>
+            <div id="marketDupes"></div>
+          </div>
+        </div>
+        <div>
+          <div class="fr-panel">
+            <h3>Missing Cards <span class="muted">receive one</span></h3>
+            <div class="fr-inline" style="margin-bottom:10px;">
+              <input class="fr-input" id="marketSearch" placeholder="Search missing cards..." />
+            </div>
+            <div id="marketMissing" style="max-height:520px; overflow:auto; padding-right:4px;"></div>
+          </div>
+          <div class="fr-panel">
+            <h3>Trade Preview</h3>
+            <div id="marketPreview" class="fr-sub">Select a duplicate and a missing card to make a trade.</div>
+            <div class="modal-actions" style="justify-content:flex-start; margin-top:12px;">
+              <button class="btn btn-primary" id="btnDoTrade">Confirm Trade</button>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -2874,6 +2912,7 @@
     mt: 10000,
     collection: [], // { uid, name, team, pos, tier, ovr }
     lineup: { PG: null, SG: null, SF: null, PF: null, C: null }, // stores uid
+    bench: [], // uids of bench players
     lastDaily: null,
     nextId: 1,
     claimedPacks: {},
@@ -2891,6 +2930,7 @@
         state = { ...state, ...saved };
         // basic sanity
         if (!state.lineup) state.lineup = { PG: null, SG: null, SF: null, PF: null, C: null };
+        if (!Array.isArray(state.bench)) state.bench = [];
         if (!Array.isArray(state.collection)) state.collection = [];
         if (typeof state.mt !== 'number') state.mt = 10000;
         if (typeof state.nextId !== 'number') state.nextId = 1;
@@ -2901,6 +2941,13 @@
         if (typeof state.record.losses !== 'number') state.record.losses = 0;
         if (typeof state.record.ties !== 'number') state.record.ties = 0;
         if (!state.aiRecords || typeof state.aiRecords !== 'object') state.aiRecords = {};
+        const validIds = new Set(state.collection.map(c => c.uid));
+        const starting = new Set(Object.values(state.lineup).filter(Boolean));
+        const seenBench = new Set();
+        state.bench = (state.bench || []).filter(uid => {
+          if (!uid || !validIds.has(uid) || starting.has(uid) || seenBench.has(uid)) return false;
+          seenBench.add(uid); return true;
+        });
       }
     } catch (e) {
       console.warn("Failed to load save:", e);
@@ -3352,6 +3399,7 @@
     for (const pos of Object.keys(state.lineup)) {
       if (state.lineup[pos] === uid) state.lineup[pos] = null;
     }
+    if (Array.isArray(state.bench)) state.bench = state.bench.filter(id => id !== uid);
     const value = cardValue(card);
     state.collection.splice(idx, 1);
     if (!state.infiniteMT) state.mt += value;
@@ -3396,6 +3444,7 @@
         for (const pos of Object.keys(state.lineup)) {
           if (state.lineup[pos] === c.uid) state.lineup[pos] = null;
         }
+        if (Array.isArray(state.bench)) state.bench = state.bench.filter(id => id !== c.uid);
         gained += cardValue(c);
       } else {
         kept.push(c);
@@ -3448,35 +3497,61 @@
     // summary
     const ovr = calcLineupOvr();
     const filled = POSITIONS.filter(p => state.lineup[p]).length;
+    if (!Array.isArray(state.bench)) state.bench = [];
+    const benchCount = state.bench.filter(uid => state.collection.find(c => c.uid === uid)).length;
     document.getElementById('lineupOvr').textContent = ovr > 0 ? ovr : '—';
     document.getElementById('lineupSummary').textContent = filled === 0
       ? "No players assigned yet."
-      : `${filled}/5 slots filled${filled === 5 ? " · Lineup complete" : " · Fill all slots for a true team OVR"}`;
+      : `${filled}/5 starters · ${benchCount} on bench${filled === 5 ? " · Lineup complete" : " · Fill all slots for a true team OVR"}`;
 
-    // bench list (available cards not in lineup)
+    // bench + available cards
     const assigned = new Set(Object.values(state.lineup).filter(Boolean));
+    const benchSet = new Set(state.bench.filter(Boolean));
+    const benchCards = state.bench.map(uid => state.collection.find(c => c.uid === uid)).filter(Boolean);
     const available = state.collection
-      .filter(c => !assigned.has(c.uid))
+      .filter(c => !assigned.has(c.uid) && !benchSet.has(c.uid))
       .slice()
       .sort((a,b) => b.ovr - a.ovr || a.name.localeCompare(b.name));
 
     const bench = document.getElementById('benchList');
-    if (available.length === 0) {
-      bench.innerHTML = `<div class="bench-empty">${state.collection.length === 0 ? "No cards yet. Open some packs!" : "All your cards are in the lineup."}</div>`;
-      return;
+    let htmlOut = '';
+    htmlOut += `<div style="font-size:11px; color:var(--muted); letter-spacing:1.5px; text-transform:uppercase; margin:2px 0 8px;">Bench (${benchCards.length})</div>`;
+    if (benchCards.length === 0) {
+      htmlOut += `<div class="bench-empty">No bench players yet. Add extras below.</div>`;
+    } else {
+      htmlOut += benchCards.map(c => {
+        const t = TIERS[c.tier];
+        return `
+          <div class="bench-item">
+            <div class="bench-ovr" style="color:${t.color};">${c.ovr}</div>
+            <div style="flex:1; min-width:0;">
+              <div class="bench-name">${esc(c.name)}</div>
+              <div class="bench-meta">${esc(c.pos)} · ${esc(c.team)} · ${esc(c.tier)}</div>
+            </div>
+            <button class="card-mini-btn" style="padding:4px 8px; font-size:10px;" onclick="startFromBench('${c.uid}', event)">START</button>
+            <button class="card-mini-btn" style="padding:4px 8px; font-size:10px;" onclick="removeFromBench('${c.uid}', event)">REMOVE</button>
+          </div>`;
+      }).join('');
     }
-    bench.innerHTML = available.map(c => {
-      const t = TIERS[c.tier];
-      return `
-        <div class="bench-item" onclick="addToLineupAuto('${c.uid}')">
-          <div class="bench-ovr" style="color:${t.color};">${c.ovr}</div>
-          <div>
-            <div class="bench-name">${esc(c.name)}</div>
-            <div class="bench-meta">${esc(c.pos)} · ${esc(c.team)} · ${esc(c.tier)}</div>
-          </div>
-          <div class="bench-add">ADD +</div>
-        </div>`;
-    }).join('');
+    htmlOut += `<div style="font-size:11px; color:var(--muted); letter-spacing:1.5px; text-transform:uppercase; margin:14px 0 8px;">Available Players</div>`;
+    if (available.length === 0) {
+      htmlOut += `<div class="bench-empty">${state.collection.length === 0 ? "No cards yet. Open some packs!" : "All your cards are in the lineup or bench."}</div>`;
+    } else {
+      htmlOut += available.map(c => {
+        const t = TIERS[c.tier];
+        return `
+          <div class="bench-item">
+            <div class="bench-ovr" style="color:${t.color};">${c.ovr}</div>
+            <div style="flex:1; min-width:0;">
+              <div class="bench-name">${esc(c.name)}</div>
+              <div class="bench-meta">${esc(c.pos)} · ${esc(c.team)} · ${esc(c.tier)}</div>
+            </div>
+            <button class="card-mini-btn" style="padding:4px 8px; font-size:10px;" onclick="addToLineupAuto('${c.uid}')">START</button>
+            <button class="card-mini-btn" style="padding:4px 8px; font-size:10px;" onclick="addToBench('${c.uid}', event)">BENCH</button>
+          </div>`;
+      }).join('');
+    }
+    bench.innerHTML = htmlOut;
   }
 
   function posLabel(pos) {
@@ -3491,6 +3566,7 @@
     const match = available.filter(c => c.pos === pos).sort((a,b) => b.ovr - a.ovr)[0];
     const pick = match || available.sort((a,b) => b.ovr - a.ovr)[0];
     state.lineup[pos] = pick.uid;
+    if (Array.isArray(state.bench)) state.bench = state.bench.filter(id => id !== pick.uid);
     saveState();
     renderTop();
     renderLineup();
@@ -3507,12 +3583,13 @@
     if (!state.lineup[card.pos]) target = card.pos;
     else target = POSITIONS.find(p => !state.lineup[p]);
     if (!target) {
-      toast("Lineup is full. Remove a player first.", "bad");
+      toast("Lineup is full. Remove a starter first, or add this card to the bench.", "bad");
       // switch to lineup view to help
       switchView('lineup');
       return;
     }
     state.lineup[target] = uid;
+    if (Array.isArray(state.bench)) state.bench = state.bench.filter(id => id !== uid);
     saveState();
     renderTop();
     renderLineup();
@@ -3527,12 +3604,34 @@
     renderLineup();
   }
 
+  function addToBench(uid, e) {
+    if (e) e.stopPropagation();
+    const card = state.collection.find(c => c.uid === uid);
+    if (!card) return;
+    if (!Array.isArray(state.bench)) state.bench = [];
+    if (Object.values(state.lineup).includes(uid)) { toast(`${card.name} is already starting.`, "bad"); return; }
+    if (state.bench.includes(uid)) { toast(`${card.name} is already on the bench.`, "bad"); return; }
+    state.bench.push(uid);
+    saveState();
+    renderLineup();
+    toast(`${card.name} added to bench.`, "good");
+  }
+  function removeFromBench(uid, e) {
+    if (e) e.stopPropagation();
+    if (!Array.isArray(state.bench)) state.bench = [];
+    state.bench = state.bench.filter(id => id !== uid);
+    saveState();
+    renderLineup();
+  }
+  function startFromBench(uid, e) { if (e) e.stopPropagation(); addToLineupAuto(uid); }
+
   function clearLineup() {
     state.lineup = { PG:null, SG:null, SF:null, PF:null, C:null };
+    state.bench = [];
     saveState();
     renderTop();
     renderLineup();
-    toast("Lineup cleared.", "good");
+    toast("Lineup and bench cleared.", "good");
   }
   // -----------------------------
   // REDEEM CODES (local, one-time per save)
@@ -3718,7 +3817,7 @@
     active: false,
     finished: false,
     quarter: 1,
-    clock: 300, // seconds remaining in quarter
+    clock: 720, // seconds remaining in quarter
     homeScore: 0,
     awayScore: 0,
     home: [],
@@ -4111,7 +4210,7 @@
     GAME.active = true;
     GAME.finished = false;
     GAME.quarter = 1;
-    GAME.clock = 300;
+    GAME.clock = 720;
     GAME.homeScore = 0;
     GAME.awayScore = 0;
     GAME.possession = Math.random() < 0.5 ? "home" : "away";
@@ -4368,6 +4467,153 @@
     renderGame();
   }
 
+
+  // -----------------------------
+  // TRADE MARKET (local)
+  // -----------------------------
+  let MARKET = { offerUid: null, wantKey: null };
+
+  function cardKey(c) { return `${c.name}||${c.tier}||${c.ovr}||${c.team}||${c.pos}`; }
+  function keyToCard(key) {
+    const [name, tier, ovr, team, pos] = String(key).split('||');
+    return { name, tier, ovr: parseInt(ovr,10)||0, team, pos, set: tier };
+  }
+  function getOwnedNameSet() {
+    return new Set(state.collection.map(c => c.name));
+  }
+  function getDuplicateCards() {
+    const groups = {};
+    for (const c of state.collection) {
+      if (!groups[c.name]) groups[c.name] = [];
+      groups[c.name].push(c);
+    }
+    const dupes = [];
+    for (const name of Object.keys(groups)) {
+      const group = groups[name].slice().sort((a,b) => b.ovr - a.ovr || tierIndex(a.tier) - tierIndex(b.tier));
+      for (let i = 1; i < group.length; i++) dupes.push(group[i]);
+    }
+    dupes.sort((a,b) => b.ovr - a.ovr || tierIndex(a.tier) - tierIndex(b.tier) || a.name.localeCompare(b.name));
+    return dupes;
+  }
+  function getMissingMarketCards() {
+    const owned = getOwnedNameSet();
+    const seen = new Set();
+    const out = [];
+    for (const p of PLAYER_POOL) {
+      const [name, team, pos, tier, ovr] = p;
+      if (owned.has(name)) continue;
+      const key = cardKey({name, tier, ovr, team, pos});
+      if (seen.has(key)) continue;
+      seen.add(key);
+      out.push({ name, team, pos, tier, ovr, set: tier, key });
+    }
+    out.sort((a,b) => b.ovr - a.ovr || tierIndex(a.tier) - tierIndex(b.tier) || a.name.localeCompare(b.name));
+    return out;
+  }
+  function renderMarket() {
+    const dupes = getDuplicateCards();
+    const qEl = document.getElementById('marketSearch');
+    const q = ((qEl && qEl.value) || '').trim().toLowerCase();
+    const missingAll = getMissingMarketCards();
+    const missing = missingAll.filter(c => !q || c.name.toLowerCase().includes(q) || c.team.toLowerCase().includes(q) || c.tier.toLowerCase().includes(q));
+
+    if (MARKET.offerUid && !state.collection.find(c => c.uid === MARKET.offerUid)) MARKET.offerUid = null;
+    if (MARKET.offerUid && !dupes.find(c => c.uid === MARKET.offerUid)) MARKET.offerUid = null;
+    if (MARKET.wantKey && !missingAll.find(c => c.key === MARKET.wantKey)) MARKET.wantKey = null;
+
+    const dupesEl = document.getElementById('marketDupes');
+    const missingEl = document.getElementById('marketMissing');
+    const previewEl = document.getElementById('marketPreview');
+    if (!dupesEl || !missingEl || !previewEl) return;
+
+    if (dupes.length === 0) {
+      dupesEl.innerHTML = `<div class="bench-empty">No duplicates available to trade. Open packs or use Quick Sell Duplicates for MT.</div>`;
+    } else {
+      dupesEl.innerHTML = dupes.slice(0, 100).map(c => {
+        const t = TIERS[c.tier] || {color:'#fff'};
+        const selected = MARKET.offerUid === c.uid;
+        return `
+          <div class="bench-item" style="${selected ? 'border-color:var(--accent); box-shadow:0 0 0 1px rgba(245,197,66,0.35) inset;' : ''}" onclick="selectMarketOffer('${c.uid}')">
+            <div class="bench-ovr" style="color:${t.color};">${c.ovr}</div>
+            <div style="flex:1; min-width:0;">
+              <div class="bench-name">${esc(c.name)}</div>
+              <div class="bench-meta">${esc(c.pos)} · ${esc(c.team)} · ${esc(c.tier)}</div>
+            </div>
+            <div class="bench-add">${selected ? 'OFFERING' : 'OFFER'}</div>
+          </div>`;
+      }).join('');
+    }
+
+    if (missing.length === 0) {
+      missingEl.innerHTML = `<div class="bench-empty">${q ? 'No missing cards match that search.' : 'You already own every card in the pool!'}</div>`;
+    } else {
+      missingEl.innerHTML = missing.slice(0, 140).map(c => {
+        const t = TIERS[c.tier] || {color:'#fff'};
+        const selected = MARKET.wantKey === c.key;
+        const safeKey = c.key.replace(/\\/g,'\\\\').replace(/'/g, "\\'");
+        return `
+          <div class="bench-item" style="${selected ? 'border-color:#7CFFB2; box-shadow:0 0 0 1px rgba(124,255,178,0.25) inset;' : ''}" onclick="selectMarketWant('${safeKey}')">
+            <div class="bench-ovr" style="color:${t.color};">${c.ovr}</div>
+            <div style="flex:1; min-width:0;">
+              <div class="bench-name">${esc(c.name)}</div>
+              <div class="bench-meta">${esc(c.pos)} · ${esc(c.team)} · ${esc(c.tier)}</div>
+            </div>
+            <div class="bench-add" style="color:#7CFFB2;">${selected ? 'WANTED' : 'GET'}</div>
+          </div>`;
+      }).join('');
+    }
+
+    const offer = state.collection.find(c => c.uid === MARKET.offerUid);
+    const want = missingAll.find(c => c.key === MARKET.wantKey) || (MARKET.wantKey ? keyToCard(MARKET.wantKey) : null);
+    if (!offer && !want) {
+      previewEl.innerHTML = `Select a duplicate and a missing card to make a trade.`;
+    } else {
+      previewEl.innerHTML = `
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+          <div style="border:1px solid #2a3448; background:#121722; padding:10px;">
+            <div style="font-size:11px; color:var(--muted); letter-spacing:1.5px; text-transform:uppercase; margin-bottom:6px;">You give (duplicate)</div>
+            ${offer ? `<div style="color:#fff; font-weight:700;">${esc(offer.name)}</div><div style="color:var(--muted); font-size:12px;">${offer.ovr} OVR · ${esc(offer.tier)} · ${esc(offer.team)}</div>` : `<div style="color:var(--muted);">Select a duplicate</div>`}
+          </div>
+          <div style="border:1px solid #2a3448; background:#121722; padding:10px;">
+            <div style="font-size:11px; color:var(--muted); letter-spacing:1.5px; text-transform:uppercase; margin-bottom:6px;">You get (missing)</div>
+            ${want && MARKET.wantKey ? `<div style="color:#fff; font-weight:700;">${esc(want.name)}</div><div style="color:var(--muted); font-size:12px;">${want.ovr} OVR · ${esc(want.tier)} · ${esc(want.team)}</div>` : `<div style="color:var(--muted);">Select a missing card</div>`}
+          </div>
+        </div>`;
+    }
+  }
+
+  function selectMarketOffer(uid) { MARKET.offerUid = uid; renderMarket(); }
+  function selectMarketWant(key) { MARKET.wantKey = key; renderMarket(); }
+
+  function doMarketTrade() {
+    const offer = state.collection.find(c => c.uid === MARKET.offerUid);
+    if (!offer) { toast("Pick a duplicate card to offer.", "bad"); return; }
+    const count = state.collection.filter(c => c.name === offer.name).length;
+    if (count < 2) { toast("That card is no longer a duplicate.", "bad"); renderMarket(); return; }
+    if (!MARKET.wantKey) { toast("Pick a missing card to receive.", "bad"); return; }
+    const want = keyToCard(MARKET.wantKey);
+    const owned = getOwnedNameSet();
+    if (owned.has(want.name)) { toast("You already own that card. Pick a missing one.", "bad"); renderMarket(); return; }
+
+    const idx = state.collection.findIndex(c => c.uid === offer.uid);
+    if (idx < 0) { toast("Offered card not found.", "bad"); renderMarket(); return; }
+    for (const pos of Object.keys(state.lineup)) { if (state.lineup[pos] === offer.uid) state.lineup[pos] = null; }
+    if (Array.isArray(state.bench)) state.bench = state.bench.filter(id => id !== offer.uid);
+    state.collection.splice(idx, 1);
+
+    const newCard = { uid: uid(), name: want.name, team: want.team, pos: want.pos, tier: want.tier, ovr: want.ovr, set: want.set || want.tier };
+    state.collection.push(newCard);
+    lastPulls = [newCard];
+    MARKET.offerUid = null;
+    MARKET.wantKey = null;
+    saveState();
+    renderTop();
+    renderReveal(lastPulls);
+    renderCollection();
+    renderLineup();
+    renderMarket();
+    toast(`Trade complete! ${offer.name} traded for ${newCard.name}.`, "good");
+  }
   // -----------------------------
   // NAV / INIT
   // -----------------------------
@@ -4544,6 +4790,10 @@
     document.getElementById('btnSimGame').addEventListener('click', simToEnd);
     document.getElementById('btnRedeemCode').addEventListener('click', redeemCode);
     document.getElementById('redeemCodeInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') redeemCode(); });
+    // Trade market
+    document.getElementById('btnRefreshMarket').addEventListener('click', renderMarket);
+    document.getElementById('marketSearch').addEventListener('input', renderMarket);
+    document.getElementById('btnDoTrade').addEventListener('click', doMarketTrade);
     document.getElementById('btnNewOpponent').addEventListener('click', () => {
       if (GAME.mode === 'friend') {
         toast("Friend mode uses your friend's lineup. Use VS AI for random opponents.", "bad");
