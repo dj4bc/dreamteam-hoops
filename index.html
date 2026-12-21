@@ -1039,6 +1039,27 @@
     .tier-paint .card-tier-badge { background: rgba(50,28,12,0.65); border-color:#e0b07a; color:#fff1de; }
     .tier-paint .card-stats { background: rgba(40,22,10,0.42); }
 
+    .tier-nofly { background: linear-gradient(170deg,#091522 0%,#244a78 30%,#7fb3ff 55%,#1a3558 80%,#07101a 100%); box-shadow:0 0 0 2px rgba(140,190,255,.35),0 18px 40px rgba(20,50,90,.45); border-color:#b6d8ff; }
+    .nofly-bg { position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+    .nofly-bg::before { content:'🚫'; position:absolute; right:10px; top:66px; font-size:42px; opacity:.28; }
+    .nofly-bg::after { content:'NO-FLY ZONE'; position:absolute; left:-12px; bottom:72px; font-size:40px; font-family:'Teko',sans-serif; font-weight:700; color:rgba(220,235,255,.16); transform:rotate(-16deg); }
+    .tier-nofly .card-tier-badge { background: rgba(8,20,40,.65); border-color:#b6d8ff; color:#eef6ff; }
+    .tier-nofly .card-stats { background: rgba(8,20,35,.42); }
+
+    .tier-twoway { background: linear-gradient(170deg,#120a1f 0%,#4a2f7a 30%,#b19cd9 55%,#3a245f 80%,#0d0816 100%); box-shadow:0 0 0 2px rgba(190,160,240,.35),0 18px 40px rgba(60,30,100,.45); border-color:#d8c8ff; }
+    .twoway-bg { position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+    .twoway-bg::before { content:'⚔️'; position:absolute; right:10px; top:66px; font-size:40px; opacity:.28; }
+    .twoway-bg::after { content:'TWO-WAY'; position:absolute; left:-8px; bottom:72px; font-size:48px; font-family:'Teko',sans-serif; font-weight:700; color:rgba(235,225,255,.16); transform:rotate(-16deg); }
+    .tier-twoway .card-tier-badge { background: rgba(30,16,50,.65); border-color:#d8c8ff; color:#f4efff; }
+    .tier-twoway .card-stats { background: rgba(25,14,42,.42); }
+
+    .tier-triple { background: linear-gradient(170deg,#061a1a 0%,#0f6a66 30%,#40e0d0 55%,#0f4f5a 80%, #051214 100%); box-shadow:0 0 0 2px rgba(120,240,225,.35),0 18px 40px rgba(10,80,80,.45); border-color:#a8fff3; }
+    .triple-bg { position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+    .triple-bg::before { content:'3x'; position:absolute; right:10px; top:68px; font-size:34px; font-family:'Teko',sans-serif; font-weight:700; color:rgba(255,255,255,.28); }
+    .triple-bg::after { content:'TRIPLE-DOUBLE'; position:absolute; left:-16px; bottom:72px; font-size:36px; font-family:'Teko',sans-serif; font-weight:700; color:rgba(220,255,250,.16); transform:rotate(-16deg); }
+    .tier-triple .card-tier-badge { background: rgba(6,35,35,.65); border-color:#a8fff3; color:#ecfffc; }
+    .tier-triple .card-stats { background: rgba(5,30,30,.42); }
+
     /* Christmas Day theme */
     body.xmas {
       background:
@@ -1550,6 +1571,9 @@
           <option value="Floor Generals">Floor Generals</option>
           <option value="Ankle Breakers">Ankle Breakers</option>
           <option value="Paint Beasts">Paint Beasts</option>
+          <option value="No-Fly Zone">No-Fly Zone</option>
+          <option value="Two-Way Kings">Two-Way Kings</option>
+          <option value="Triple-Double Club">Triple-Double Club</option>
           <option value="GOAT">GOAT</option>
           <option value="Invincible">Invincible</option>
           <option value="Holiday">Holiday 🎄</option>
@@ -1915,9 +1939,12 @@
     "Aussie":        { color: "#1e8f3a", class: "tier-aussie",    min: 90, max: 99, value: 15000 },
     "Floor Generals":{ color: "#4da6ff", class: "tier-floor",     min: 95, max: 99, value: 20000 },
     "Ankle Breakers":{ color: "#ff7a18", class: "tier-ankle",     min: 95, max: 99, value: 20000 },
-    "Paint Beasts":  { color: "#b87333", class: "tier-paint",     min: 95, max: 99, value: 22000 }
+    "Paint Beasts":  { color: "#b87333", class: "tier-paint",     min: 95, max: 99, value: 22000 },
+    "No-Fly Zone":   { color: "#7fb3ff", class: "tier-nofly",     min: 95, max: 99, value: 22000 },
+    "Two-Way Kings": { color: "#b19cd9", class: "tier-twoway",    min: 95, max: 99, value: 22000 },
+    "Triple-Double Club": { color: "#40e0d0", class: "tier-triple", min: 96, max: 99, value: 24000 }
   };
-  const TIER_ORDER = ["Betty","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze","Nothing But Net"];
+  const TIER_ORDER = ["Betty","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze","Nothing But Net"];
 
   // Player headshots (Basketball-Reference). Used for card art.
   const PLAYER_PHOTOS = {
@@ -2316,6 +2343,45 @@
     ["Kemba Walker", "CHA", "PG", "Ankle Breakers", 95],
     ["Chris Paul", "PHX", "PG", "Ankle Breakers", 97],
     ["Penny Hardaway", "ORL", "PG", "Ankle Breakers", 96],
+    // No-Fly Zone (elite shot blockers/rim protectors)
+    ["Dikembe Mutombo", "DEN", "C", "No-Fly Zone", 98],
+    ["Hakeem Olajuwon", "HOU", "C", "No-Fly Zone", 99],
+    ["Rudy Gobert", "MIN", "C", "No-Fly Zone", 97],
+    ["Anthony Davis", "LAL", "PF", "No-Fly Zone", 98],
+    ["Jaren Jackson Jr.", "MEM", "PF", "No-Fly Zone", 96],
+    ["Ben Wallace", "DET", "C", "No-Fly Zone", 97],
+    ["Myles Turner", "IND", "C", "No-Fly Zone", 95],
+    ["David Robinson", "SAS", "C", "No-Fly Zone", 99],
+    ["Victor Wembanyama", "SAS", "C", "No-Fly Zone", 98],
+    ["Evan Mobley", "CLE", "PF", "No-Fly Zone", 95],
+    ["Serge Ibaka", "OKC", "PF", "No-Fly Zone", 95],
+    ["Alonzo Mourning", "MIA", "C", "No-Fly Zone", 97],
+    // Two-Way Kings (lock up and score)
+    ["Kawhi Leonard", "SAS", "SF", "Two-Way Kings", 99],
+    ["Michael Jordan", "CHI", "SG", "Two-Way Kings", 99],
+    ["LeBron James", "LAL", "SF", "Two-Way Kings", 99],
+    ["Giannis Antetokounmpo", "MIL", "PF", "Two-Way Kings", 99],
+    ["Paul George", "LAC", "SF", "Two-Way Kings", 96],
+    ["Jayson Tatum", "BOS", "SF", "Two-Way Kings", 98],
+    ["Jimmy Butler", "MIA", "SF", "Two-Way Kings", 97],
+    ["Jrue Holiday", "BOS", "PG", "Two-Way Kings", 96],
+    ["Scottie Pippen", "CHI", "SF", "Two-Way Kings", 98],
+    ["Anthony Edwards", "MIN", "SG", "Two-Way Kings", 97],
+    ["Kevin Durant", "PHX", "SF", "Two-Way Kings", 98],
+    ["Jaylen Brown", "BOS", "SG", "Two-Way Kings", 96],
+    // Triple-Double Club (all-around stat stuffers)
+    ["Russell Westbrook", "OKC", "PG", "Triple-Double Club", 98],
+    ["Nikola Jokic", "DEN", "C", "Triple-Double Club", 99],
+    ["Luka Doncic", "DAL", "PG", "Triple-Double Club", 99],
+    ["LeBron James", "LAL", "SF", "Triple-Double Club", 99],
+    ["Magic Johnson", "LAL", "PG", "Triple-Double Club", 99],
+    ["Oscar Robertson", "MIL", "PG", "Triple-Double Club", 98],
+    ["James Harden", "PHI", "SG", "Triple-Double Club", 97],
+    ["Domantas Sabonis", "SAC", "C", "Triple-Double Club", 96],
+    ["Jayson Tatum", "BOS", "SF", "Triple-Double Club", 97],
+    ["Giannis Antetokounmpo", "MIL", "PF", "Triple-Double Club", 99],
+    ["Ben Simmons", "PHI", "PG", "Triple-Double Club", 96],
+    ["LaMelo Ball", "CHA", "PG", "Triple-Double Club", 96],
     // Paint Beasts (dominant interior bigs)
     ["Shaquille O'Neal", "LAL", "C", "Paint Beasts", 99],
     ["Joel Embiid", "PHI", "C", "Paint Beasts", 98],
@@ -2880,6 +2946,48 @@
       weights: { "Paint Beasts": 100 }
     },
     {
+      id: "no_fly_zone",
+      name: "No-Fly Zone Pack",
+      tier: "No-Fly Zone",
+      color: "#7fb3ff",
+      artBg: "linear-gradient(160deg, #b6d8ff, #3d6fa8 45%, #091522)",
+      artPlayer: "Dikembe Mutombo",
+      artImg: "https://www.basketball-reference.com/req/202106291/images/headshots/mutomdi01.jpg",
+      price: 28000,
+      cards: 5,
+      desc: "Not in this paint. 5 No-Fly Zone cards featuring elite shot blockers and rim protectors.",
+      odds: { "No-Fly Zone": "100%" },
+      weights: { "No-Fly Zone": 100 }
+    },
+    {
+      id: "two_way_kings",
+      name: "Two-Way Kings Pack",
+      tier: "Two-Way Kings",
+      color: "#b19cd9",
+      artBg: "linear-gradient(160deg, #d8c8ff, #6a4fa3 45%, #120a1f)",
+      artPlayer: "Kawhi Leonard",
+      artImg: "https://cdn.nba.com/headshots/nba/latest/1040x760/202695.png",
+      price: 28000,
+      cards: 5,
+      desc: "Lock up. Get buckets. 5 Two-Way Kings cards featuring stars who dominate both ends.",
+      odds: { "Two-Way Kings": "100%" },
+      weights: { "Two-Way Kings": 100 }
+    },
+    {
+      id: "triple_double_club",
+      name: "Triple-Double Club Pack",
+      tier: "Triple-Double Club",
+      color: "#40e0d0",
+      artBg: "linear-gradient(160deg, #a8fff3, #1a9a90 45%, #061a1a)",
+      artPlayer: "Russell Westbrook",
+      artImg: "https://cdn.nba.com/headshots/nba/latest/1040x760/201566.png",
+      price: 30000,
+      cards: 5,
+      desc: "Do it all. 5 Triple-Double Club cards featuring the NBA's most complete stat-stuffers.",
+      odds: { "Triple-Double Club": "100%" },
+      weights: { "Triple-Double Club": 100 }
+    },
+    {
       id: "silent_swish",
       name: "Silent Swish Pack",
       tier: "All-Time Shooters",
@@ -3141,7 +3249,7 @@
     const t = TIERS[tier];
     let ovr = base[4];
     // keep fixed special tiers stable
-    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Nothing But Net","Aussie","Floor Generals","Ankle Breakers","Paint Beasts"];
+    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Nothing But Net","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club"];
     if (!fixedTiers.includes(tier)) {
       const wiggle = Math.floor(Math.random() * 3) - 1; // -1,0,1
       ovr = Math.min(t.max, Math.max(t.min, base[4] + wiggle));
@@ -3174,6 +3282,9 @@
     if (tier === "Floor Generals") card.set = "Floor Generals";
     if (tier === "Ankle Breakers") card.set = "Ankle Breakers";
     if (tier === "Paint Beasts") card.set = "Paint Beasts";
+    if (tier === "No-Fly Zone") card.set = "No-Fly Zone";
+    if (tier === "Two-Way Kings") card.set = "Two-Way Kings";
+    if (tier === "Triple-Double Club") card.set = "Triple-Double Club";
     return card;
   }
 
@@ -3406,7 +3517,13 @@
       ? `<div class="floor-bg"></div>`
       : c.tier === 'Ankle Breakers'
       ? `<div class="ankle-bg"></div>`
-      : (c.tier === 'Paint Beasts' ? `<div class="paint-bg"></div>` : '');
+      : c.tier === 'Paint Beasts'
+      ? `<div class="paint-bg"></div>`
+      : c.tier === 'No-Fly Zone'
+      ? `<div class="nofly-bg"></div>`
+      : c.tier === 'Two-Way Kings'
+      ? `<div class="twoway-bg"></div>`
+      : (c.tier === 'Triple-Double Club' ? `<div class="triple-bg"></div>` : '');
     return `
       <div class="player-card ${t.class} ${anim}" style="${delay}">
         ${goatBg}
