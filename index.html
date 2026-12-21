@@ -898,6 +898,53 @@
     .tier-buzzer .card-tier-badge { background: rgba(50,8,10,0.65); border-color: #ffb0a8; color: #ffe6e3; }
     .tier-buzzer .card-stats { background: rgba(40,8,10,0.40); }
 
+    .tier-rimlord {
+      background:
+        radial-gradient(circle at 75% 18%, rgba(255,220,170,0.22), transparent 24%),
+        linear-gradient(170deg, #1a0d05 0%, #5a2d12 28%, #c97c2a 52%, #7a3b12 78%, #160a04 100%);
+      box-shadow: 0 0 0 2px rgba(255,180,100,0.35), 0 18px 40px rgba(100,45,10,0.45);
+      border-color: #ffcc88;
+    }
+    .rimlord-bg {
+      position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden;
+    }
+    .rimlord-bg::before {
+      content: '';
+      position:absolute; left:50%; top:54%; width:150px; height:70px; margin:-35px 0 0 -75px;
+      border:4px solid rgba(255,140,60,0.35); border-radius:50%;
+      box-shadow: 0 10px 0 -2px rgba(255,255,255,0.08);
+    }
+    .rimlord-bg::after {
+      content: 'LORD OF RIMS';
+      position:absolute; left:-14px; bottom:72px; font-size:42px; font-family:'Teko',sans-serif;
+      font-weight:700; letter-spacing:1px; color: rgba(255,220,180,0.16); transform: rotate(-16deg);
+    }
+    .tier-rimlord .card-tier-badge { background: rgba(60,25,8,0.65); border-color: #ffcc88; color: #fff1de; }
+    .tier-rimlord .card-stats { background: rgba(50,20,8,0.40); }
+
+    .tier-lottery {
+      background:
+        radial-gradient(circle at 75% 18%, rgba(255,255,255,0.22), transparent 22%),
+        linear-gradient(170deg, #062018 0%, #0f6a4a 28%, #46d39a 52%, #145a7a 78%, #06131f 100%);
+      box-shadow: 0 0 0 2px rgba(120,255,200,0.35), 0 18px 40px rgba(20,100,80,0.45);
+      border-color: #9fffd8;
+    }
+    .lottery-bg {
+      position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden;
+    }
+    .lottery-bg::before {
+      content: '7  1  3  2';
+      position:absolute; right:10px; top:68px; font-size:28px; font-family:'Teko',sans-serif;
+      font-weight:700; color: rgba(255,255,255,0.18); letter-spacing:4px;
+    }
+    .lottery-bg::after {
+      content: 'LOTTERY';
+      position:absolute; left:-10px; bottom:72px; font-size:48px; font-family:'Teko',sans-serif;
+      font-weight:700; letter-spacing:1px; color: rgba(255,255,255,0.16); transform: rotate(-16deg);
+    }
+    .tier-lottery .card-tier-badge { background: rgba(5,35,28,0.65); border-color: #9fffd8; color: #eafff7; }
+    .tier-lottery .card-stats { background: rgba(5,30,24,0.40); }
+
     /* Christmas Day theme */
     body.xmas {
       background:
@@ -1400,6 +1447,8 @@
           <option value="Steel Vipers">Steel Vipers</option>
           <option value="Net Rippers">Net Rippers</option>
           <option value="Buzzer Beater">Buzzer Beater</option>
+          <option value="Lord of the Rims">Lord of the Rims</option>
+          <option value="Lottery">Lottery</option>
           <option value="GOAT">GOAT</option>
           <option value="Invincible">Invincible</option>
           <option value="Holiday">Holiday 🎄</option>
@@ -1720,9 +1769,11 @@
     "Tiny Titans":   { color: "#7CFF6B", class: "tier-tiny",      min: 90, max: 99, value: 15000 },
     "Steel Vipers":  { color: "#8fb3c9", class: "tier-viper",     min: 95, max: 99, value: 22000 },
     "Net Rippers":   { color: "#ff4b3e", class: "tier-ripper",    min: 94, max: 99, value: 20000 },
-    "Buzzer Beater": { color: "#ff3b30", class: "tier-buzzer",    min: 96, max: 100, value: 30000 }
+    "Buzzer Beater": { color: "#ff3b30", class: "tier-buzzer",    min: 96, max: 100, value: 30000 },
+    "Lord of the Rims": { color: "#c97c2a", class: "tier-rimlord", min: 95, max: 99, value: 25000 },
+    "Lottery":       { color: "#46d39a", class: "tier-lottery",   min: 96, max: 99, value: 25000 }
   };
-  const TIER_ORDER = ["Betty","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze"];
+  const TIER_ORDER = ["Betty","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze"];
 
   // Player headshots (Basketball-Reference). Used for card art.
   const PLAYER_PHOTOS = {
@@ -1864,6 +1915,14 @@
     "Rasheed Wallace": "https://www.basketball-reference.com/req/202106291/images/headshots/wallara01.jpg",
     "Patrick Beverley": "https://www.basketball-reference.com/req/202106291/images/headshots/beverpa01.jpg",
     "Dillon Brooks": "https://cdn.nba.com/headshots/nba/latest/1040x760/1628415.png",
+    "Bill Russell": "https://www.basketball-reference.com/req/202106291/images/headshots/russebi01.jpg",
+    "Wilt Chamberlain": "https://www.basketball-reference.com/req/202106291/images/headshots/chambwi01.jpg",
+    "Moses Malone": "https://www.basketball-reference.com/req/202106291/images/headshots/malonmo01.jpg",
+    "Andre Drummond": "https://cdn.nba.com/headshots/nba/latest/1040x760/203083.png",
+    "Bill Russell": "https://www.basketball-reference.com/req/202106291/images/headshots/russebi01.jpg",
+    "Wilt Chamberlain": "https://www.basketball-reference.com/req/202106291/images/headshots/chambwi01.jpg",
+    "Moses Malone": "https://www.basketball-reference.com/req/202106291/images/headshots/malonmo01.jpg",
+    "Andre Drummond": "https://cdn.nba.com/headshots/nba/latest/1040x760/203083.png",
     "Russell Westbrook": "https://cdn.nba.com/headshots/nba/latest/1040x760/201566.png",
     "Kevin Garnett": "https://www.basketball-reference.com/req/202106291/images/headshots/garneke01.jpg",
     "Metta World Peace": "https://www.basketball-reference.com/req/202106291/images/headshots/artesro01.jpg",
@@ -2057,6 +2116,32 @@
     ["Zion Williamson", "NOP", "PF", "Alley Oopsies", 96],
     ["Shawn Kemp", "SEA", "PF", "Alley Oopsies", 97],
     ["Dominique Wilkins", "ATL", "SF", "Alley Oopsies", 98],
+    // Lottery (NBA's best lottery picks)
+    ["LeBron James", "LAL", "SF", "Lottery", 99],
+    ["Victor Wembanyama", "SAS", "C", "Lottery", 99],
+    ["Luka Doncic", "DAL", "PG", "Lottery", 99],
+    ["Anthony Edwards", "MIN", "SG", "Lottery", 98],
+    ["Zion Williamson", "NOP", "PF", "Lottery", 97],
+    ["Kyrie Irving", "BKN", "PG", "Lottery", 98],
+    ["Shaquille O'Neal", "LAL", "C", "Lottery", 99],
+    ["Magic Johnson", "LAL", "PG", "Lottery", 99],
+    ["Kevin Durant", "PHX", "SF", "Lottery", 99],
+    ["Stephen Curry", "GSW", "PG", "Lottery", 99],
+    ["Kobe Bryant", "LAL", "SG", "Lottery", 99],
+    ["Damian Lillard", "MIL", "PG", "Lottery", 97],
+    // Lord of the Rims (NBA's best rebounders)
+    ["Dennis Rodman", "CHI", "PF", "Lord of the Rims", 99],
+    ["Bill Russell", "BOS", "C", "Lord of the Rims", 99],
+    ["Wilt Chamberlain", "LAL", "C", "Lord of the Rims", 99],
+    ["Moses Malone", "PHI", "C", "Lord of the Rims", 98],
+    ["Dwight Howard", "ORL", "C", "Lord of the Rims", 97],
+    ["Andre Drummond", "CHI", "C", "Lord of the Rims", 95],
+    ["Domantas Sabonis", "SAC", "C", "Lord of the Rims", 96],
+    ["Ben Wallace", "DET", "C", "Lord of the Rims", 97],
+    ["Kevin Garnett", "BOS", "PF", "Lord of the Rims", 98],
+    ["Rudy Gobert", "MIN", "C", "Lord of the Rims", 96],
+    ["Shaquille O'Neal", "LAL", "C", "Lord of the Rims", 98],
+    ["Nikola Jokic", "DEN", "C", "Lord of the Rims", 99],
     // Buzzer Beater (NBA's most clutch shooters)
     ["Damian Lillard", "MIL", "PG", "Buzzer Beater", 99],
     ["Stephen Curry", "GSW", "PG", "Buzzer Beater", 99],
@@ -2431,6 +2516,34 @@
       weights: { "Buzzer Beater": 100 }
     },
     {
+      id: "lord_of_the_rims",
+      name: "Lord of the Rims Pack",
+      tier: "Lord of the Rims",
+      color: "#c97c2a",
+      artBg: "linear-gradient(160deg, #e0a15a, #c97c2a 45%, #4a1f0a)",
+      artPlayer: "Dennis Rodman",
+      artImg: "https://www.basketball-reference.com/req/202106291/images/headshots/rodmade01.jpg",
+      price: 30000,
+      cards: 5,
+      desc: "Own the glass. 5 Lord of the Rims cards featuring the NBA's best rebounders ever.",
+      odds: { "Lord of the Rims": "100%" },
+      weights: { "Lord of the Rims": 100 }
+    },
+    {
+      id: "lottery",
+      name: "The Lottery Pack",
+      tier: "Lottery",
+      color: "#46d39a",
+      artBg: "linear-gradient(160deg, #7ff0c8, #1ca06f 45%, #0a2f4a)",
+      artPlayer: "LeBron James",
+      artImg: "https://cdn.nba.com/headshots/nba/latest/1040x760/2544.png",
+      price: 30000,
+      cards: 5,
+      desc: "Top-pick greatness. 5 Lottery cards featuring the NBA's best lottery picks.",
+      odds: { "Lottery": "100%" },
+      weights: { "Lottery": 100 }
+    },
+    {
       id: "silent_swish",
       name: "Silent Swish Pack",
       tier: "All-Time Shooters",
@@ -2683,7 +2796,7 @@
     const t = TIERS[tier];
     let ovr = base[4];
     // keep fixed special tiers stable
-    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater"];
+    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery"];
     if (!fixedTiers.includes(tier)) {
       const wiggle = Math.floor(Math.random() * 3) - 1; // -1,0,1
       ovr = Math.min(t.max, Math.max(t.min, base[4] + wiggle));
@@ -2708,6 +2821,8 @@
     if (tier === "Steel Vipers") card.set = "Steel Vipers";
     if (tier === "Net Rippers") card.set = "Net Rippers";
     if (tier === "Buzzer Beater") card.set = "Buzzer Beater";
+    if (tier === "Lord of the Rims") card.set = "Lord of the Rims";
+    if (tier === "Lottery") card.set = "Lottery";
     return card;
   }
 
@@ -2924,7 +3039,11 @@
       ? `<div class="viper-bg"></div>`
       : c.tier === 'Net Rippers'
       ? `<div class="ripper-bg"></div>`
-      : (c.tier === 'Buzzer Beater' ? `<div class="buzzer-bg"></div>` : '');
+      : c.tier === 'Buzzer Beater'
+      ? `<div class="buzzer-bg"></div>`
+      : c.tier === 'Lord of the Rims'
+      ? `<div class="rimlord-bg"></div>`
+      : (c.tier === 'Lottery' ? `<div class="lottery-bg"></div>` : '');
     return `
       <div class="player-card ${t.class} ${anim}" style="${delay}">
         ${goatBg}
