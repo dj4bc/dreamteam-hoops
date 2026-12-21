@@ -1461,6 +1461,103 @@
       .scoreboard-top { justify-content:center; }
     }
 
+    /* ---------- Daily wheel ---------- */
+    .wheel-layout { display:grid; grid-template-columns:420px 1fr; gap:24px; align-items:start; }
+    .wheel-panel { background:linear-gradient(180deg,#1a2030,#121722); border:1px solid var(--line); padding:20px; text-align:center; }
+    .wheel-wrap { position:relative; width:330px; height:330px; margin:34px auto 26px; }
+    .wheel-pointer {
+      position:absolute; top:-20px; left:50%; transform:translateX(-50%); z-index:4;
+      width:0; height:0; border-left:15px solid transparent; border-right:15px solid transparent;
+      border-top:30px solid #fff; filter:drop-shadow(0 3px 5px rgba(0,0,0,.6));
+    }
+    .wheel-disc {
+      position:absolute; inset:0; border-radius:50%;
+      background:conic-gradient(
+        #ff4fb8 0deg 72deg,
+        #f5c86e 72deg 144deg,
+        #ff5f5f 144deg 216deg,
+        #7dffb2 216deg 288deg,
+        #4fd3ff 288deg 360deg
+      );
+      border:7px solid #0c1018;
+      box-shadow:0 0 0 3px rgba(255,255,255,.16), 0 18px 45px rgba(0,0,0,.5);
+      transition:transform 4.2s cubic-bezier(.12,.72,.12,1);
+    }
+    .wheel-disc::after {
+      content:'SPIN'; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+      width:76px; height:76px; border-radius:50%; display:grid; place-items:center;
+      background:#0d121c; border:3px solid rgba(255,255,255,.8); color:#fff;
+      font-family:'Teko',sans-serif; font-size:24px; letter-spacing:1px; z-index:3;
+    }
+    .wheel-label {
+      position:absolute; left:50%; top:50%; width:104px; margin-left:-52px;
+      font-family:'Teko',sans-serif; font-size:20px; font-weight:700; line-height:1;
+      text-transform:uppercase; letter-spacing:1px; color:#0b0f17;
+      text-shadow:0 1px 0 rgba(255,255,255,.35); pointer-events:none;
+    }
+    .wheel-hub { position:absolute; inset:0; border-radius:50%; pointer-events:none; z-index:2; }
+    .wheel-status { min-height:20px; font-size:13px; color:var(--muted); margin-top:12px; }
+    .wheel-status.ready { color:var(--accent2); }
+    .wheel-list { display:grid; gap:10px; }
+    .wheel-prize {
+      display:flex; align-items:center; gap:12px; padding:12px 14px;
+      background:#121824; border:1px solid #2a3448;
+    }
+    .wheel-prize .wp-icon { font-size:28px; line-height:1; }
+    .wheel-prize .wp-name { font-family:'Teko',sans-serif; font-size:23px; text-transform:uppercase; line-height:1; color:#fff; }
+    .wheel-prize .wp-desc { font-size:12px; color:var(--muted); margin-top:3px; }
+    .wheel-result-head { font-family:'Teko',sans-serif; font-size:34px; text-transform:uppercase; line-height:1; margin-bottom:10px; }
+    .wheel-result-head.win { color:var(--good); }
+    .wheel-result-head.bad { color:var(--bad); }
+    .wheel-actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
+    .wheel-pending { display:flex; flex-direction:column; gap:10px; }
+    .wheel-pending .btn { width:100%; }
+    .wheel-code {
+      font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:18px; letter-spacing:1px;
+      background:#0f141d; border:1px dashed #3a465f; padding:10px; color:#fff; user-select:all;
+    }
+    @media (max-width: 1100px) { .wheel-layout { grid-template-columns:1fr; } }
+
+    /* ---------- Mini games ---------- */
+    .mini-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+    .mini-card {
+      position:relative; overflow:hidden; background:linear-gradient(180deg,#1b2334,#121824);
+      border:1px solid var(--line); padding:20px; min-height:250px;
+      display:flex; flex-direction:column; gap:10px;
+    }
+    .mini-card::before {
+      content:''; position:absolute; inset:0; pointer-events:none;
+      background:radial-gradient(circle at 85% 0%, var(--mini-glow,rgba(245,166,35,0.22)), transparent 45%);
+    }
+    .mini-card > * { position:relative; z-index:1; }
+    .mini-icon { font-size:42px; line-height:1; }
+    .mini-card h3 { margin:0; font-family:'Teko',sans-serif; font-size:30px; text-transform:uppercase; line-height:1; }
+    .mini-card p { margin:0; color:var(--muted); font-size:13px; line-height:1.45; }
+    .mini-meta { font-size:12px; color:#cfd8ea; text-transform:uppercase; letter-spacing:1px; }
+    .mini-reward { margin-top:auto; border-top:1px solid #2b3549; padding-top:12px; font-size:13px; color:#cfd8ea; }
+    .mini-reward b { color:var(--accent2); }
+    .mini-status { font-size:12px; color:var(--muted); min-height:16px; }
+    .mini-status.won { color:var(--good); }
+    .mini-status.pending { color:var(--accent2); }
+    .mini-result-head { font-family:'Teko',sans-serif; font-size:30px; text-transform:uppercase; margin-bottom:10px; }
+    .mini-result-head.win { color:var(--good); }
+    .mini-result-head.loss { color:var(--bad); }
+    .mini-log { max-height:250px; overflow:auto; border:1px solid #2a3448; background:#0f141d; padding:10px; }
+    .mini-log .mini-row { padding:6px 4px; border-bottom:1px solid #1e2636; font-size:13px; color:#cfd8ea; }
+    .mini-log .mini-row:last-child { border-bottom:none; }
+    .mini-log .mini-row b { color:#fff; }
+    .reward-pack-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; max-height:55vh; overflow:auto; padding-right:4px; }
+    .reward-pack-card {
+      border:1px solid #34415a; background:#121824; padding:12px; cursor:pointer;
+      transition:transform .15s, border-color .15s;
+    }
+    .reward-pack-card:hover { transform:translateY(-2px); border-color:var(--accent); }
+    .reward-pack-card .rp-name { font-family:'Teko',sans-serif; font-size:22px; line-height:1; text-transform:uppercase; color:#fff; }
+    .reward-pack-card .rp-tier { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:1px; margin-top:5px; }
+    .reward-pack-card .rp-meta { font-size:12px; color:var(--accent2); margin-top:8px; }
+    @media (max-width: 1100px) { .mini-grid, .reward-pack-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media (max-width: 700px) { .mini-grid, .reward-pack-grid { grid-template-columns:1fr; } }
+
     /* ---------- Friends & trading ---------- */
     .fr-grid { display:grid; grid-template-columns: 360px 1fr; gap:20px; align-items:start; }
     .fr-panel { background:linear-gradient(180deg,#1a2030,#141925); border:1px solid var(--line); padding:18px; margin-bottom:20px; }
@@ -1595,9 +1692,11 @@
     <div class="xmas-banner">🎄 Merry Christmas! 🎅 <small id="xmasBannerText">Christmas Day bonus unlocked</small></div>
     <nav class="nav">
       <button class="active" data-view="packs">Pack Market</button>
+      <button data-view="mini">Mini Games</button>
       <button data-view="collection">My Collection <span class="count" id="navCount">0</span></button>
       <button data-view="lineup">My Lineup</button>
       <button data-view="play">Play Game</button>
+      <button data-view="wheel">Daily Wheel</button>
       <button data-view="friends">Friends <span class="count" id="navFriends"></span></button>
       <button data-view="market">Trade Market</button>
     </nav>
@@ -1893,6 +1992,68 @@
       </div>
     </section>
 
+    <!-- DAILY WHEEL VIEW -->
+    <section class="view" id="view-wheel">
+      <div class="section-head">
+        <div>
+          <h2>Daily <span>Wheel</span></h2>
+          <p>One free spin every day. Land on a reward and it is added right away.</p>
+        </div>
+        <div class="lineup-ovr-panel">
+          <div class="label">Next Spin</div>
+          <div class="big" id="wheelStatusTop">Ready</div>
+        </div>
+      </div>
+
+      <div class="wheel-layout">
+        <div class="wheel-panel">
+          <div class="wheel-wrap">
+            <div class="wheel-pointer"></div>
+            <div class="wheel-disc" id="wheelDisc"><div class="wheel-hub"></div><div id="wheelLabels"></div></div>
+          </div>
+          <button class="btn btn-primary" id="btnSpinWheel">Spin Daily Wheel</button>
+          <div class="wheel-status" id="wheelStatus">Your daily spin is ready.</div>
+        </div>
+
+        <div>
+          <div class="wheel-list" id="wheelPrizeList"></div>
+          <div class="play-panel" style="margin-top:18px;">
+            <h3>Rewards <span style="color:var(--accent);">Waiting</span></h3>
+            <div class="wheel-pending" id="wheelPending"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="play-panel" id="wheelResultPanel" style="display:none; margin-top:18px;">
+        <h3>Spin <span style="color:var(--accent);">Result</span></h3>
+        <div class="wheel-result-head" id="wheelResultHead"></div>
+        <div class="mini-log" id="wheelResultLog"></div>
+        <div class="wheel-actions" id="wheelResultActions"></div>
+      </div>
+    </section>
+
+    <!-- MINI GAMES VIEW -->
+    <section class="view" id="view-mini">
+      <div class="section-head">
+        <div>
+          <h2>Mini <span>Games</span></h2>
+          <p>Enter your starting five in a contest. Win a contest once to earn <b style="color:var(--accent2);">10,000,000 MT</b> plus a free pack from the market.</p>
+        </div>
+        <div class="lineup-ovr-panel">
+          <div class="label">Rewards Won</div>
+          <div class="big" id="miniRewardCount">0/3</div>
+        </div>
+      </div>
+
+      <div class="mini-grid" id="miniGamesGrid"></div>
+
+      <div class="play-panel" id="miniResultPanel" style="display:none; margin-top:18px;">
+        <h3>Contest <span style="color:var(--accent);">Result</span></h3>
+        <div class="mini-result-head" id="miniResultHead"></div>
+        <div class="mini-log" id="miniResultLog"></div>
+      </div>
+    </section>
+
     <!-- TRADE MARKET VIEW -->
     <section class="view" id="view-market">
       <div class="section-head">
@@ -2045,6 +2206,31 @@
       </div>
     </div>
   </div>
+  <!-- Mini-game pack reward modal -->
+  <div class="modal-back" id="miniRewardModal">
+    <div class="modal wide">
+      <h3>Choose Your <span>Free Pack</span></h3>
+      <p>Pick any pack from the market. It opens for free and the cards go straight to your collection.</p>
+      <div class="reward-pack-grid" id="miniRewardPackList"></div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="btnMiniRewardClose">Maybe Later</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Daily wheel free-card modal -->
+  <div class="modal-back" id="wheelCardModal">
+    <div class="modal wide">
+      <h3>Choose Your <span>Free Player</span></h3>
+      <p>Pick any player from the game. The card is added to your collection instantly.</p>
+      <input id="wheelCardSearch" class="input" placeholder="Search player, team, or tier..." style="width:100%; margin-bottom:12px;" />
+      <div class="reward-pack-grid" id="wheelCardList"></div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="btnWheelCardClose">Maybe Later</button>
+      </div>
+    </div>
+  </div>
+
   <script>
   // -----------------------------
   // DATA
@@ -3671,6 +3857,30 @@
   // STATE
   // -----------------------------
   const STORAGE_KEY = "myteam_hoops_v1";
+  const MINI_REWARD_MT = 10000000;
+  const WHEEL_REWARD_MT = 10000;
+  const WHEEL_PRIZES = [
+    { id: "pack", label: "FREE PACK", icon: "🎁", color: "#ff4fb8", desc: "Choose any pack from the market and it opens for free.", toast: "Free pack unlocked!" },
+    { id: "mt", label: "10K MT", icon: "🪙", color: "#f5c86e", desc: "10,000 MT added to your balance.", toast: "+10,000 MT!" },
+    { id: "lose", label: "LOSE ALL MT", icon: "💸", color: "#ff5f5f", desc: "Your MT balance was wiped clean.", toast: "Ouch — you lost all your MT.", bad: true },
+    { id: "friend", label: "ADD ME", icon: "🤝", color: "#7dffb2", desc: "Get your friend code so friends can add you.", toast: "Friend code prize unlocked!" },
+    { id: "card", label: "FREE CARD", icon: "⭐", color: "#4fd3ff", desc: "Choose any player card and add it to your collection.", toast: "Free card unlocked!" }
+  ];
+  let WHEEL_SPINNING = false;
+  let WHEEL_ROTATION = 0;
+  let WHEEL_LAST_RESULT = null;
+  let WHEEL_CARD_POOL = [];
+  let PACK_REWARD_SOURCE = null;
+  let PACK_REWARD_ID = null;
+  const MINI_GAMES = [
+    { id: "three", icon: "🎯", name: "Three-Point Contest", type: "three", baseOvr: 95,
+      desc: "Your best shooters launch threes from all five spots. Highest total wins." },
+    { id: "skills", icon: "⚡", name: "Skills Challenge", type: "skills", baseOvr: 94,
+      desc: "Handles, passing, and footwork against the clock. Lowest time wins." },
+    { id: "clutch", icon: "🔥", name: "Clutch Shootout", type: "clutch", baseOvr: 97,
+      desc: "Every starter gets late-game shots. Biggest clutch total wins." }
+  ];
+  let MINI_LAST_RESULT = null;
   let state = {
     mt: 10000,
     collection: [], // { uid, name, team, pos, tier, ovr }
@@ -3678,9 +3888,15 @@
     bench: [], // uids of bench players
     coach: null, // uid of coach card
     lastDaily: null,
+    lastWheel: null,
+    wheelPackReady: false,
+    wheelCardReady: false,
+    wheelPackClaimed: false,
+    wheelCardClaimed: false,
     nextId: 1,
     claimedPacks: {},
     redeemedCodes: {},
+    miniGames: {},
     record: { wins: 0, losses: 0, ties: 0 },
     aiRecords: {} // teamName -> {wins,losses,ties}
   };
@@ -3701,6 +3917,9 @@
         if (typeof state.nextId !== 'number') state.nextId = 1;
         if (!state.claimedPacks || typeof state.claimedPacks !== 'object') state.claimedPacks = {};
         if (!state.redeemedCodes || typeof state.redeemedCodes !== 'object') state.redeemedCodes = {};
+        if (!state.miniGames || typeof state.miniGames !== 'object') state.miniGames = {};
+        if (!state.wheelPackReady) state.wheelPackReady = false;
+        if (!state.wheelCardReady) state.wheelCardReady = false;
         if (!state.record || typeof state.record !== 'object') state.record = { wins: 0, losses: 0, ties: 0 };
         if (typeof state.record.wins !== 'number') state.record.wins = 0;
         if (typeof state.record.losses !== 'number') state.record.losses = 0;
@@ -3927,18 +4146,19 @@
 
   let lastPulls = [];
 
-  function openPack(packId) {
+  function openPack(packId, opts = {}) {
     const pack = PACKS.find(p => p.id === packId);
     if (!pack) return;
-    if (pack.oneTime && state.claimedPacks && state.claimedPacks[pack.id]) {
+    const free = !!opts.free;
+    if (!free && pack.oneTime && state.claimedPacks && state.claimedPacks[pack.id]) {
       toast("You've already claimed this pack.", "bad");
       return;
     }
-    if (!state.infiniteMT && state.mt < pack.price) {
+    if (!free && !state.infiniteMT && state.mt < pack.price) {
       toast("Not enough MT for that pack.", "bad");
       return;
     }
-    if (!state.infiniteMT) state.mt -= pack.price;
+    if (!free && !state.infiniteMT) state.mt -= pack.price;
     const pulls = [];
     if (Array.isArray(pack.fixedCards)) {
       for (const fc of pack.fixedCards) {
@@ -3999,7 +4219,7 @@
     if (tierIndex(best.tier) <= tierIndex("100 OVR")) {
       toast(`BIG PULL! ${best.name} (${best.ovr} ${best.tier})`, "good");
     } else {
-      toast(`Opened ${pack.name}. ${pulls.length} cards added.`, "good");
+      toast(free ? `Reward pack opened: ${pack.name}. ${pulls.length} cards added.` : `Opened ${pack.name}. ${pulls.length} cards added.`, "good");
     }
   }
 
@@ -5359,6 +5579,483 @@
 
 
   // -----------------------------
+  // DAILY WHEEL
+  // -----------------------------
+  function canSpinWheel() {
+    if (!state.lastWheel) return true;
+    const last = new Date(state.lastWheel);
+    return last.toDateString() !== new Date().toDateString();
+  }
+
+  function updateWheelButton() {
+    const btn = document.getElementById('btnSpinWheel');
+    if (!btn) return;
+    const ready = canSpinWheel();
+    btn.disabled = WHEEL_SPINNING || !ready;
+    btn.textContent = WHEEL_SPINNING ? 'Spinning...' : (ready ? 'Spin Daily Wheel' : 'Come Back Tomorrow');
+    const status = document.getElementById('wheelStatus');
+    if (status) {
+      status.textContent = WHEEL_SPINNING
+        ? 'Wheel is spinning...'
+        : (ready ? 'Your daily spin is ready.' : 'You already spun today. Come back tomorrow!');
+      status.classList.toggle('ready', ready && !WHEEL_SPINNING);
+    }
+    const top = document.getElementById('wheelStatusTop');
+    if (top) top.textContent = WHEEL_SPINNING ? 'Spinning' : (ready ? 'Ready' : 'Tomorrow');
+  }
+
+  function renderWheelLabels() {
+    const el = document.getElementById('wheelLabels');
+    if (!el) return;
+    el.innerHTML = WHEEL_PRIZES.map((p, i) => {
+      const a = i * 72 + 36;
+      return `<div class="wheel-label" style="transform:rotate(${a}deg) translateY(-118px) rotate(${-a}deg);">${p.icon}<br>${esc(p.label)}</div>`;
+    }).join('');
+  }
+
+  function renderWheelPrizeList() {
+    const el = document.getElementById('wheelPrizeList');
+    if (!el) return;
+    el.innerHTML = WHEEL_PRIZES.map(p => `
+      <div class="wheel-prize">
+        <div class="wp-icon">${p.icon}</div>
+        <div><div class="wp-name" style="color:${p.color};">${esc(p.label)}</div><div class="wp-desc">${esc(p.desc)}</div></div>
+      </div>
+    `).join('');
+  }
+
+  function renderWheelRewards() {
+    const el = document.getElementById('wheelPending');
+    if (!el) return;
+    const bits = [];
+    if (state.wheelPackReady) bits.push(`<button class="btn btn-primary" onclick="openWheelPackReward()">🎁 Choose Free Pack</button>`);
+    if (state.wheelCardReady) bits.push(`<button class="btn btn-secondary" onclick="openWheelCardModal()">⭐ Choose Free Player</button>`);
+    const code = state.online && state.online.friendCode;
+    if (code) bits.push(`<div class="wheel-code">${esc(code)}</div><button class="btn btn-ghost" onclick="showWheelFriendCode()">Copy Friend Code</button>`);
+    el.innerHTML = bits.length ? bits.join('') : `<div style="color:var(--muted); font-size:13px;">No reward waiting right now.</div>`;
+  }
+
+  function renderWheelResult(prize = WHEEL_LAST_RESULT) {
+    const panel = document.getElementById('wheelResultPanel');
+    if (!panel) return;
+    if (!prize && !state.wheelPackReady && !state.wheelCardReady) {
+      panel.style.display = 'none';
+      return;
+    }
+    panel.style.display = 'block';
+    const head = document.getElementById('wheelResultHead');
+    head.className = 'wheel-result-head ' + (prize && prize.bad ? 'bad' : 'win');
+    head.textContent = prize ? `${prize.icon} ${prize.label}` : 'Reward Waiting';
+    const lines = [];
+    if (prize) lines.push(`<div class="mini-row"><b>Result</b> — ${esc(prize.desc)}</div>`);
+    if (prize && prize.id === 'friend') {
+      const code = state.online && state.online.friendCode;
+      lines.push(code
+        ? `<div class="mini-row"><b>Your friend code</b> — <span class="wheel-code">${esc(code)}</span></div>`
+        : `<div class="mini-row"><b>Next step</b> — go online in the Friends tab to create your friend code.</div>`);
+    }
+    document.getElementById('wheelResultLog').innerHTML = lines.join('') || `<div class="mini-row">Choose your reward below.</div>`;
+
+    const actions = [];
+    if (state.wheelPackReady) actions.push(`<button class="btn btn-primary" onclick="openWheelPackReward()">Choose Free Pack</button>`);
+    if (state.wheelCardReady) actions.push(`<button class="btn btn-secondary" onclick="openWheelCardModal()">Choose Free Player</button>`);
+    if (prize && prize.id === 'friend') {
+      const code = state.online && state.online.friendCode;
+      actions.push(`<button class="btn btn-ghost" onclick="showWheelFriendCode()">${code ? 'Copy Friend Code' : 'Get My Friend Code'}</button>`);
+    }
+    document.getElementById('wheelResultActions').innerHTML = actions.join('');
+  }
+
+  function renderWheel() {
+    renderWheelLabels();
+    renderWheelPrizeList();
+    renderWheelRewards();
+    renderWheelResult();
+    updateWheelButton();
+  }
+
+  function applyWheelPrize(prize) {
+    if (prize.id === 'mt') {
+      if (!state.infiniteMT) state.mt = (Number(state.mt) || 0) + WHEEL_REWARD_MT;
+      else {
+        prize.desc = 'Creator mode already has unlimited MT, so this spin gave you bragging rights instead.';
+        prize.toast = '10K MT spin — you already have unlimited MT.';
+      }
+    } else if (prize.id === 'lose') {
+      if (!state.infiniteMT) state.mt = 0;
+      else {
+        prize.desc = 'Creator mode protected your MT balance.';
+        prize.toast = 'Creator mode protected your MT.';
+        prize.bad = false;
+      }
+    } else if (prize.id === 'pack') {
+      state.wheelPackReady = true;
+      state.wheelPackClaimed = false;
+    } else if (prize.id === 'card') {
+      state.wheelCardReady = true;
+      state.wheelCardClaimed = false;
+    }
+  }
+
+  function spinWheel() {
+    if (WHEEL_SPINNING || !canSpinWheel()) {
+      toast('You already spun today. Come back tomorrow!', 'bad');
+      return;
+    }
+    const picked = WHEEL_PRIZES[Math.floor(Math.random() * WHEEL_PRIZES.length)];
+    const prize = { ...picked };
+    WHEEL_SPINNING = true;
+    state.lastWheel = new Date().toISOString();
+    applyWheelPrize(prize);
+    saveState();
+    renderTop();
+    updateWheelButton();
+
+    const disc = document.getElementById('wheelDisc');
+    const panel = document.getElementById('wheelResultPanel');
+    if (panel) panel.style.display = 'none';
+    if (disc) {
+      const idx = WHEEL_PRIZES.indexOf(picked);
+      const center = idx * 72 + 36;
+      const target = (360 - center) % 360;
+      const current = WHEEL_ROTATION % 360;
+      const delta = (target - current + 360) % 360;
+      WHEEL_ROTATION += (360 * 6) + delta;
+      disc.style.transition = 'transform 4.2s cubic-bezier(.12,.72,.12,1)';
+      disc.style.transform = `rotate(${WHEEL_ROTATION}deg)`;
+    }
+    toast('Wheel spinning...', 'good');
+    setTimeout(() => {
+      WHEEL_SPINNING = false;
+      WHEEL_LAST_RESULT = prize;
+      updateWheelButton();
+      renderWheelRewards();
+      renderWheelResult(prize);
+      toast(prize.toast, prize.bad ? 'bad' : 'good');
+    }, 4300);
+  }
+
+  function openWheelPackReward() {
+    if (!state.wheelPackReady) {
+      toast('You do not have a free pack waiting.', 'bad');
+      return;
+    }
+    PACK_REWARD_SOURCE = 'wheel';
+    PACK_REWARD_ID = null;
+    showPackRewardModal();
+  }
+
+  function showWheelFriendCode() {
+    const code = state.online && state.online.friendCode;
+    if (!code) {
+      switchView('friends');
+      if (typeof openNickModal === 'function') openNickModal('new');
+      return;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(() => toast('Friend code copied!', 'good'), () => toast(code, 'good'));
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = code; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      ta.remove();
+      toast('Friend code copied!', 'good');
+    }
+  }
+
+  function openWheelCardModal() {
+    if (!state.wheelCardReady) {
+      toast('You do not have a free card waiting.', 'bad');
+      return;
+    }
+    renderWheelCardList();
+    const modal = document.getElementById('wheelCardModal');
+    if (modal) modal.classList.add('open');
+  }
+
+  function renderWheelCardList() {
+    const list = document.getElementById('wheelCardList');
+    if (!list) return;
+    const input = document.getElementById('wheelCardSearch');
+    const q = input ? input.value.trim().toLowerCase() : '';
+    WHEEL_CARD_POOL = PLAYER_POOL.filter(p =>
+      p[2] !== 'COACH' && p[3] !== 'Coach' &&
+      (!q || p[0].toLowerCase().includes(q) || p[1].toLowerCase().includes(q) || p[3].toLowerCase().includes(q))
+    );
+    list.innerHTML = WHEEL_CARD_POOL.map((p, i) => {
+      const [name, team, pos, tier, ovr] = p;
+      const t = TIERS[tier] || { color: '#fff' };
+      return `
+        <div class="reward-pack-card" onclick="claimWheelCard(${i})">
+          <div class="rp-name">${esc(name)}</div>
+          <div class="rp-tier" style="color:${t.color};">${ovr} OVR · ${esc(tier)}</div>
+          <div class="rp-meta">${esc(pos)} · ${esc(team)}</div>
+        </div>`;
+    }).join('') || `<div style="color:var(--muted);">No players match that search.</div>`;
+  }
+
+  function claimWheelCard(i) {
+    if (!state.wheelCardReady) return;
+    const p = WHEEL_CARD_POOL[i];
+    if (!p) return;
+    const [name, team, pos, tier, ovr] = p;
+    const card = { uid: uid(), name, team, pos, tier, ovr, set: tier };
+    state.collection.push(card);
+    lastPulls = [card];
+    state.wheelCardReady = false;
+    state.wheelCardClaimed = true;
+    const modal = document.getElementById('wheelCardModal');
+    if (modal) modal.classList.remove('open');
+    saveState();
+    renderTop();
+    renderReveal([card]);
+    renderCollection();
+    renderLineup();
+    renderWheel();
+    toast(`${name} added to your collection!`, 'good');
+    switchView('packs');
+  }
+
+  // -----------------------------
+  // MINI GAMES (local contests)
+  // -----------------------------
+  function miniGame(id) { return MINI_GAMES.find(g => g.id === id); }
+  function miniProgress(id) {
+    if (!state.miniGames) state.miniGames = {};
+    if (!state.miniGames[id] || typeof state.miniGames[id] !== 'object') state.miniGames[id] = {};
+    return state.miniGames[id];
+  }
+  function miniLineupReady() {
+    const cards = getUserLineupCards();
+    return cards.length === 5 && cards.every(Boolean);
+  }
+  function miniCoachBonus() {
+    if (!state.coach) return 0;
+    const c = state.collection.find(x => x.uid === state.coach);
+    if (!c) return 0;
+    return c.ovr >= 98 ? 2 : (c.ovr >= 95 ? 1 : 0);
+  }
+  function clampChance(n) { return Math.max(0.08, Math.min(0.88, n)); }
+
+  function simulateThreeContest(cards, aiOvr) {
+    const chances = cards.map(c => {
+      let p = 0.39 + (c.ovr - 90) * 0.010;
+      if (c.pos === 'PG' || c.pos === 'SG') p += 0.05;
+      if (["Silent Swish","Logo Range","S.A.O","100 OVR","Invincible","GOAT","GOD","Betty"].includes(c.tier)) p += 0.04;
+      return clampChance(p);
+    });
+    const aiChance = clampChance(0.39 + (aiOvr - 90) * 0.010);
+    let user = 0, ai = 0;
+    const log = [];
+    for (let round = 0; round < 5; round++) {
+      let uMade = 0, aMade = 0;
+      for (let i = 0; i < 5; i++) {
+        if (Math.random() < chances[i]) { user++; uMade++; }
+        if (Math.random() < aiChance) { ai++; aMade++; }
+      }
+      log.push(`<b>Round ${round + 1}</b> — You: ${uMade}/5 · AI: ${aMade}/5`);
+    }
+    log.push(`<b>Final</b> — You: ${user} threes · AI: ${ai} threes`);
+    return { user, ai, userLabel: `${user} threes`, aiLabel: `${ai} threes`, win: user > ai, tie: user === ai, log };
+  }
+
+  function simulateSkillsChallenge(cards, aiOvr) {
+    const ovr = teamOvr(cards) + miniCoachBonus();
+    const guards = cards.filter(c => c.pos === 'PG' || c.pos === 'SG').length;
+    const userTime = Math.max(16, 34 - (ovr - 80) * 0.16 - guards * 0.25 + (Math.random() * 2.4 - 1.2));
+    const aiTime = Math.max(16, 34 - (aiOvr - 80) * 0.16 + (Math.random() * 2.4 - 1.2));
+    const log = [
+      `<b>Gate work</b> — You ${Math.max(0, userTime * 0.18).toFixed(1)}s · AI ${Math.max(0, aiTime * 0.18).toFixed(1)}s`,
+      `<b>Passing</b> — You ${Math.max(0, userTime * 0.24).toFixed(1)}s · AI ${Math.max(0, aiTime * 0.24).toFixed(1)}s`,
+      `<b>Finish</b> — You ${Math.max(0, userTime * 0.58).toFixed(1)}s · AI ${Math.max(0, aiTime * 0.58).toFixed(1)}s`,
+      `<b>Final</b> — You: ${userTime.toFixed(1)}s · AI: ${aiTime.toFixed(1)}s`
+    ];
+    return { user: userTime, ai: aiTime, userLabel: `${userTime.toFixed(1)}s`, aiLabel: `${aiTime.toFixed(1)}s`, win: userTime < aiTime, tie: Math.abs(userTime - aiTime) < 0.05, log };
+  }
+
+  function simulateClutchShootout(cards, aiOvr) {
+    let user = 0, ai = 0;
+    const log = [];
+    for (const c of cards) {
+      let points = 0;
+      for (let i = 0; i < 3; i++) {
+        const three = Math.random() < 0.55;
+        const chance = clampChance(0.35 + (c.ovr - 90) * 0.009 + (three ? -0.04 : 0.02) + ((c.pos === 'PG' || c.pos === 'SG') ? 0.03 : 0));
+        if (Math.random() < chance) points += three ? 3 : 2;
+      }
+      user += points;
+      log.push(`<b>${esc(c.name)}</b> — ${points} clutch points`);
+    }
+    let aiPoints = 0;
+    for (let i = 0; i < 15; i++) {
+      const three = Math.random() < 0.5;
+      const chance = clampChance(0.35 + (aiOvr - 90) * 0.009 + (three ? -0.04 : 0.02));
+      if (Math.random() < chance) aiPoints += three ? 3 : 2;
+    }
+    ai = aiPoints;
+    log.push(`<b>AI Squad</b> — ${ai} clutch points`);
+    return { user, ai, userLabel: `${user} PTS`, aiLabel: `${ai} PTS`, win: user > ai, tie: user === ai, log };
+  }
+
+  function simulateMiniGame(g, cards) {
+    const aiOvr = Math.max(85, Math.min(112, g.baseOvr + Math.floor(Math.random() * 9) - 4));
+    let result;
+    if (g.type === 'three') result = simulateThreeContest(cards, aiOvr);
+    else if (g.type === 'skills') result = simulateSkillsChallenge(cards, aiOvr);
+    else result = simulateClutchShootout(cards, aiOvr);
+    result.aiOvr = aiOvr;
+    return result;
+  }
+
+  function enterMiniGame(id) {
+    const g = miniGame(id);
+    if (!g) return;
+    if (!miniLineupReady()) {
+      toast("Fill all 5 lineup spots before entering a contest.", "bad");
+      switchView('lineup');
+      return;
+    }
+    const cards = getUserLineupCards();
+    const result = simulateMiniGame(g, cards);
+    const prog = miniProgress(id);
+    prog.plays = (Number(prog.plays) || 0) + 1;
+    if (result.win) prog.wins = (Number(prog.wins) || 0) + 1;
+
+    let rewardText = 'No reward this time.';
+    if (result.win && !prog.paid) {
+      prog.paid = true;
+      prog.won = true;
+      prog.pendingPack = true;
+      if (!state.infiniteMT) state.mt = (Number(state.mt) || 0) + MINI_REWARD_MT;
+      rewardText = `Winner reward unlocked: +${fmt(MINI_REWARD_MT)} MT and a free pack!`;
+    } else if (result.win && prog.pendingPack) {
+      rewardText = 'Your winner reward is ready — choose your free pack.';
+    } else if (result.win) {
+      rewardText = 'Winner reward already claimed for this contest.';
+    }
+
+    MINI_LAST_RESULT = { game: g, result, rewardText };
+    saveState();
+    renderTop();
+    renderMiniGames();
+    toast(result.win ? `${g.name}: You win!` : `${g.name}: ${result.tie ? 'Tie game.' : 'You lost.'}`, result.win ? 'good' : 'bad');
+    if (result.win && prog.pendingPack) openMiniRewardModal(id);
+  }
+
+  function renderMiniGames() {
+    const grid = document.getElementById('miniGamesGrid');
+    if (!grid) return;
+    const countEl = document.getElementById('miniRewardCount');
+    const claimed = MINI_GAMES.filter(g => miniProgress(g.id).packClaimed).length;
+    if (countEl) countEl.textContent = `${claimed}/${MINI_GAMES.length}`;
+    grid.innerHTML = MINI_GAMES.map(g => {
+      const p = miniProgress(g.id);
+      const status = p.pendingPack
+        ? '<span class="mini-status pending">Free pack waiting to be claimed</span>'
+        : (p.packClaimed
+          ? '<span class="mini-status won">Reward claimed ✓</span>'
+          : (p.won ? '<span class="mini-status won">Winner ✓</span>' : '<span class="mini-status">Not won yet</span>'));
+      const btn = p.pendingPack
+        ? `<button class="btn btn-secondary" onclick="openMiniRewardModal('${g.id}')">Choose Free Pack</button>`
+        : `<button class="btn btn-primary" onclick="enterMiniGame('${g.id}')">Enter Contest</button>`;
+      return `
+        <div class="mini-card" style="--mini-glow:${g.type === 'three' ? 'rgba(60,200,255,.28)' : (g.type === 'skills' ? 'rgba(160,100,255,.28)' : 'rgba(255,90,60,.28)')};">
+          <div class="mini-icon">${g.icon}</div>
+          <h3>${esc(g.name)}</h3>
+          <p>${esc(g.desc)}</p>
+          <div class="mini-meta">AI OVR around ${g.baseOvr} · ${p.plays || 0} tries · ${p.wins || 0} wins</div>
+          <div class="mini-reward">First win pays <b>${fmt(MINI_REWARD_MT)} MT</b> + any market pack.</div>
+          ${status}
+          ${btn}
+        </div>`;
+    }).join('');
+    renderMiniResult();
+  }
+
+  function renderMiniResult() {
+    const panel = document.getElementById('miniResultPanel');
+    if (!panel) return;
+    if (!MINI_LAST_RESULT) { panel.style.display = 'none'; return; }
+    panel.style.display = 'block';
+    const { game, result, rewardText } = MINI_LAST_RESULT;
+    const head = document.getElementById('miniResultHead');
+    head.className = 'mini-result-head ' + (result.win ? 'win' : 'loss');
+    head.textContent = result.tie ? `${game.name}: Tie!` : `${game.name}: ${result.win ? 'You Win!' : 'You Lose'}`;
+    document.getElementById('miniResultLog').innerHTML = [
+      `<div class="mini-row"><b>Your lineup</b> — ${result.userLabel} · OVR ${teamOvr(getUserLineupCards())}</div>`,
+      `<div class="mini-row"><b>AI Squad</b> — ${result.aiLabel} · OVR ${result.aiOvr}</div>`,
+      `<div class="mini-row"><b>Reward</b> — ${esc(rewardText)}</div>`,
+      ...result.log.map(line => `<div class="mini-row">${line}</div>`)
+    ].join('');
+  }
+
+  function openMiniRewardModal(id) {
+    const p = miniProgress(id);
+    if (!p.pendingPack) {
+      toast("That contest does not have a pack waiting.", "bad");
+      return;
+    }
+    PACK_REWARD_SOURCE = 'mini';
+    PACK_REWARD_ID = id;
+    showPackRewardModal();
+  }
+
+  function showPackRewardModal() {
+    renderMiniRewardPackList();
+    const modal = document.getElementById('miniRewardModal');
+    if (modal) modal.classList.add('open');
+  }
+
+  function closePackRewardModal() {
+    PACK_REWARD_SOURCE = null;
+    PACK_REWARD_ID = null;
+    const modal = document.getElementById('miniRewardModal');
+    if (modal) modal.classList.remove('open');
+    renderMiniGames();
+    renderWheel();
+  }
+
+  function renderMiniRewardPackList() {
+    const list = document.getElementById('miniRewardPackList');
+    if (!list) return;
+    list.innerHTML = PACKS.map(p => `
+      <div class="reward-pack-card" onclick="claimRewardPack('${p.id}')">
+        <div class="rp-name">${esc(p.name)}</div>
+        <div class="rp-tier">${esc(p.tier)}</div>
+        <div class="rp-meta">${p.cards} cards · normally ${p.price === 0 ? 'FREE' : fmt(p.price) + ' MT'}</div>
+      </div>
+    `).join('');
+  }
+
+  function claimRewardPack(packId) {
+    const source = PACK_REWARD_SOURCE;
+    const id = PACK_REWARD_ID;
+    if (!source) return;
+    if (source === 'mini') {
+      if (!id) return;
+      const p = miniProgress(id);
+      if (!p.pendingPack) return;
+      p.pendingPack = false;
+      p.packClaimed = true;
+    } else if (source === 'wheel') {
+      if (!state.wheelPackReady) return;
+      state.wheelPackReady = false;
+      state.wheelPackClaimed = true;
+    } else {
+      return;
+    }
+    closePackRewardModal();
+    saveState();
+    openPack(packId, { free: true });
+    renderMiniGames();
+    renderWheel();
+    renderTop();
+    switchView('packs');
+  }
+
+  function claimMiniRewardPack(packId) { claimRewardPack(packId); }
+
+  // -----------------------------
   // TRADE MARKET (local)
   // -----------------------------
   let MARKET = { offerUid: null, wantKey: null };
@@ -5515,6 +6212,8 @@
     const el = document.getElementById('view-' + view);
     if (el) el.classList.add('active');
     if (view === 'play') renderGame();
+    if (view === 'wheel') renderWheel();
+    if (view === 'mini') renderMiniGames();
   }
 
   // -----------------------------
@@ -5650,6 +6349,8 @@
     renderCodesList();
     renderCollection();
     renderLineup();
+    renderWheel();
+    renderMiniGames();
     updateDailyButton();
 
     // nav
@@ -5684,6 +6385,18 @@
     document.getElementById('btnRefreshMarket').addEventListener('click', renderMarket);
     document.getElementById('marketSearch').addEventListener('input', renderMarket);
     document.getElementById('btnDoTrade').addEventListener('click', doMarketTrade);
+    document.getElementById('btnMiniRewardClose').addEventListener('click', closePackRewardModal);
+    document.getElementById('miniRewardModal').addEventListener('click', (e) => {
+      if (e.target.id === 'miniRewardModal') closePackRewardModal();
+    });
+    document.getElementById('btnSpinWheel').addEventListener('click', spinWheel);
+    document.getElementById('btnWheelCardClose').addEventListener('click', () => {
+      document.getElementById('wheelCardModal').classList.remove('open');
+    });
+    document.getElementById('wheelCardModal').addEventListener('click', (e) => {
+      if (e.target.id === 'wheelCardModal') e.currentTarget.classList.remove('open');
+    });
+    document.getElementById('wheelCardSearch').addEventListener('input', renderWheelCardList);
     document.getElementById('btnNewOpponent').addEventListener('click', () => {
       if (GAME.mode === 'friend') {
         toast("Friend mode uses your friend's lineup. Use VS AI for random opponents.", "bad");
