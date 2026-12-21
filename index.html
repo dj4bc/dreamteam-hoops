@@ -1157,6 +1157,35 @@
     .tier-coach .card-tier-badge { background: rgba(50,35,10,.65); border-color:#ffe2a0; color:#fff8e4; }
     .tier-coach .card-stats { background: rgba(40,28,8,.42); }
 
+    .tier-sao {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255,255,255,0.32), transparent 38%),
+        linear-gradient(170deg, #4d0030 0%, #b30066 26%, #ff4fb8 52%, #9c0059 78%, #2a0018 100%);
+      box-shadow: 0 0 0 3px rgba(255,120,205,0.75), 0 18px 44px rgba(255,30,150,0.55);
+      border-color: #ffc2ec;
+    }
+    .sao-bg { position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+    .sao-ball { position:absolute; font-size:21px; opacity:0.95; filter:drop-shadow(0 2px 4px rgba(0,0,0,0.55)); }
+    .sao-ball.b1 { left:5%; top:2%; }
+    .sao-ball.b2 { left:31%; top:-3%; }
+    .sao-ball.b3 { right:29%; top:-3%; }
+    .sao-ball.b4 { right:5%; top:2%; }
+    .sao-ball.b5 { right:-3%; top:42%; }
+    .sao-ball.b6 { right:-3%; bottom:34%; }
+    .sao-ball.b7 { right:5%; bottom:2%; }
+    .sao-ball.b8 { right:31%; bottom:-3%; }
+    .sao-ball.b9 { left:29%; bottom:-3%; }
+    .sao-ball.b10 { left:5%; bottom:2%; }
+    .sao-ball.b11 { left:-3%; bottom:34%; }
+    .sao-ball.b12 { left:-3%; top:42%; }
+    .sao-bg::after {
+      content:'S.A.O';
+      position:absolute; left:-10px; bottom:70px; font-size:50px; font-family:'Teko',sans-serif;
+      font-weight:700; letter-spacing:2px; color:rgba(255,240,250,0.18); transform:rotate(-16deg);
+    }
+    .tier-sao .card-tier-badge { background: rgba(70,0,45,0.7); border-color:#ffc2ec; color:#fff0fa; }
+    .tier-sao .card-stats { background: rgba(60,0,38,0.42); }
+
     /* Christmas Day theme */
     body.xmas {
       background:
@@ -1684,6 +1713,7 @@
           <option value="Underdog Gems">Underdog Gems</option>
           <option value="Wingspan Problems">Wingspan Problems</option>
           <option value="Coach">Coaches</option>
+          <option value="S.A.O">S.A.O (111 OVR)</option>
           <option value="GOAT">GOAT</option>
           <option value="Invincible">Invincible</option>
           <option value="Holiday">Holiday 🎄</option>
@@ -2069,9 +2099,10 @@
     "Iron Men": { color: "#aab7c4", class: "tier-iron", min: 95, max: 99, value: 22000 },
     "Underdog Gems": { color: "#9b59b6", class: "tier-underdog", min: 92, max: 99, value: 18000 },
     "Wingspan Problems": { color: "#76d7c4", class: "tier-wingspan", min: 95, max: 99, value: 24000 },
-    "Coach":            { color: "#f5c86e", class: "tier-coach",    min: 85, max: 99, value: 12000 }
+    "Coach":            { color: "#f5c86e", class: "tier-coach",    min: 85, max: 99, value: 12000 },
+    "S.A.O":            { color: "#ff4fb8", class: "tier-sao",      min: 108, max: 111, value: 50000 }
   };
-  const TIER_ORDER = ["Betty","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Coach","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze","Nothing But Net"];
+  const TIER_ORDER = ["Betty","S.A.O","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Coach","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze","Nothing But Net"];
 
   // Player headshots (Basketball-Reference). Used for card art.
   const PLAYER_PHOTOS = {
@@ -2626,6 +2657,22 @@
     ["Isaiah Thomas", "BOS", "PG", "Underdog Gems", 95],
     ["Duncan Robinson", "MIA", "SF", "Underdog Gems", 92],
     ["Luguentz Dort", "OKC", "SG", "Underdog Gems", 92],
+    // S.A.O (pink basketball mythology set)
+    ["Stephen Curry", "GSW", "PG", "S.A.O", 111],
+    ["Kobe Bryant", "LAL", "SG", "S.A.O", 111],
+    ["James Harden", "LAC", "SG", "S.A.O", 111],
+    ["Michael Jordan", "CHI", "SG", "S.A.O", 110],
+    ["LeBron James", "LAL", "SF", "S.A.O", 110],
+    ["Giannis Antetokounmpo", "MIL", "PF", "S.A.O", 110],
+    ["Nikola Jokic", "DEN", "C", "S.A.O", 110],
+    ["Luka Doncic", "DAL", "PG", "S.A.O", 110],
+    ["Shaquille O'Neal", "LAL", "C", "S.A.O", 109],
+    ["Magic Johnson", "LAL", "PG", "S.A.O", 109],
+    ["Larry Bird", "BOS", "SF", "S.A.O", 109],
+    ["Tim Duncan", "SAS", "PF", "S.A.O", 109],
+    ["Kevin Durant", "PHX", "SF", "S.A.O", 109],
+    ["Dwyane Wade", "MIA", "SG", "S.A.O", 108],
+    ["Kareem Abdul-Jabbar", "LAL", "C", "S.A.O", 109],
     // Coaches (legendary head coaches)
     ["Phil Jackson", "CHI", "COACH", "Coach", 99],
     ["Gregg Popovich", "SAS", "COACH", "Coach", 99],
@@ -3595,6 +3642,26 @@
       desc: "A special Betty pack. Three 111 OVR Betty cards guaranteed in every pack for 100,000,000 MT.",
       odds: { "Guaranteed": "3x 111 OVR Betty" },
       weights: { "Betty": 100 }
+    },
+    {
+      id: "sao",
+      name: "S.A.O Pack",
+      tier: "S.A.O",
+      color: "#ff4fb8",
+      artBg: "linear-gradient(160deg, #ffc2ec, #ff4fb8 45%, #4d0030)",
+      artPlayer: "Stephen Curry",
+      artImg: "https://cdn.nba.com/headshots/nba/latest/1040x760/201939.png",
+      price: 500000,
+      cards: 6,
+      desc: "Pink cards with basketballs around the border. Every pack guarantees 111 OVR Stephen Curry, 111 OVR Kobe Bryant, and 111 OVR James Harden, plus 3 more S.A.O legends.",
+      odds: { "3x 111 OVR": "Curry, Kobe, Harden", "3 more S.A.O": "Other S.A.O legends" },
+      fixedCards: [
+        { name: "Stephen Curry", team: "GSW", pos: "PG", tier: "S.A.O", ovr: 111, set: "S.A.O" },
+        { name: "Kobe Bryant", team: "LAL", pos: "SG", tier: "S.A.O", ovr: 111, set: "S.A.O" },
+        { name: "James Harden", team: "LAC", pos: "SG", tier: "S.A.O", ovr: 111, set: "S.A.O" }
+      ],
+      extraCards: 3,
+      weights: { "S.A.O": 100 }
     }
 
   ];
@@ -3730,7 +3797,7 @@
     const t = TIERS[tier];
     let ovr = base[4];
     // keep fixed special tiers stable
-    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Nothing But Net","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Coach"];
+    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Nothing But Net","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Coach","S.A.O"];
     if (!fixedTiers.includes(tier)) {
       const wiggle = Math.floor(Math.random() * 3) - 1; // -1,0,1
       ovr = Math.min(t.max, Math.max(t.min, base[4] + wiggle));
@@ -3779,6 +3846,7 @@
     if (tier === "Underdog Gems") card.set = "Underdog Gems";
     if (tier === "Wingspan Problems") card.set = "Wingspan Problems";
     if (tier === "Coach") card.set = "Coaches";
+    if (tier === "S.A.O") card.set = "S.A.O";
     return card;
   }
 
@@ -3872,8 +3940,10 @@
     const pulls = [];
     if (Array.isArray(pack.fixedCards)) {
       for (const fc of pack.fixedCards) {
-        pulls.push({ uid: uid(), name: fc.name, team: fc.team, pos: fc.pos, tier: fc.tier, ovr: fc.ovr });
+        pulls.push({ uid: uid(), name: fc.name, team: fc.team, pos: fc.pos, tier: fc.tier, ovr: fc.ovr, set: fc.set || fc.tier });
       }
+      const extras = Number(pack.extraCards) || 0;
+      for (let i = 0; i < extras; i++) pulls.push(rollCard(pack));
     } else {
       let count = pack.cards;
       // Specific guaranteed card (e.g. Kyrie Irving in Neon Handles)
@@ -4043,7 +4113,11 @@
       ? `<div class="underdog-bg"></div>`
       : c.tier === 'Wingspan Problems'
       ? `<div class="wingspan-bg"></div>`
-      : (c.tier === 'Coach' ? `<div class="coach-bg"></div>` : '');
+      : c.tier === 'Coach'
+      ? `<div class="coach-bg"></div>`
+      : (c.tier === 'S.A.O'
+      ? `<div class="sao-bg">${['b1','b2','b3','b4','b5','b6','b7','b8','b9','b10','b11','b12'].map(b => `<span class="sao-ball ${b}">🏀</span>`).join('')}</div>`
+      : '');
     return `
       <div class="player-card ${t.class} ${anim}" style="${delay}">
         ${goatBg}
