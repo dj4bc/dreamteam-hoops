@@ -775,6 +775,31 @@
     .tier-kingcourt .card-tier-badge { background: rgba(80,35,8,0.55); border-color: #ffd199; color: #fff3df; }
     .tier-kingcourt .card-stats { background: rgba(70,30,8,0.35); }
 
+    .tier-stars {
+      background:
+        radial-gradient(circle at 80% 15%, rgba(255,255,255,0.35), transparent 18%),
+        radial-gradient(circle at 20% 25%, rgba(154,216,255,0.25), transparent 20%),
+        radial-gradient(circle at 70% 70%, rgba(255,220,120,0.18), transparent 22%),
+        linear-gradient(170deg, #05081a 0%, #10224a 35%, #2a1a5e 65%, #0a1028 100%);
+      box-shadow: 0 0 0 2px rgba(154,216,255,0.35), 0 18px 40px rgba(40,40,120,0.45);
+      border-color: #9ad8ff;
+    }
+    .stars-bg {
+      position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden;
+    }
+    .stars-bg::before {
+      content: '✦  ✧   ✦    ✧  ✦';
+      position:absolute; left:10px; top:72px; right:10px; font-size:18px; line-height:2;
+      color: rgba(255,255,255,0.35); letter-spacing:8px; white-space:pre-wrap;
+    }
+    .stars-bg::after {
+      content: 'SHOOTING STAR';
+      position:absolute; left:-10px; bottom:72px; font-size:42px; font-family:'Teko',sans-serif;
+      font-weight:700; letter-spacing:1px; color: rgba(154,216,255,0.18); transform: rotate(-16deg);
+    }
+    .tier-stars .card-tier-badge { background: rgba(10,16,50,0.65); border-color: #9ad8ff; color: #dff4ff; }
+    .tier-stars .card-stats { background: rgba(10,16,45,0.40); }
+
     /* Christmas Day theme */
     body.xmas {
       background:
@@ -1203,6 +1228,24 @@
         </div>
       </div>
 
+      <div class="codes-panel" style="margin-bottom:18px; border-color:#7a4a00; background:linear-gradient(180deg,#2a1a06,#171108);">
+        <div class="stage-top">
+          <div>
+            <h3>VIP <span style="color:#f0c33a;">Section</span></h3>
+            <p style="color:var(--muted); margin:6px 0 0; font-size:13px;">Support the game and get a massive MT boost.</p>
+          </div>
+          <span style="font-family:'Teko',sans-serif; font-size:28px; color:#f0c33a; letter-spacing:1px;">$9.99</span>
+        </div>
+        <div style="display:flex; gap:16px; align-items:center; justify-content:space-between; flex-wrap:wrap; border:1px solid #5a3d12; background:#120d06; padding:16px 18px;">
+          <div>
+            <div style="font-family:'Teko',sans-serif; font-size:34px; line-height:1; color:#fff; text-transform:uppercase;">1,000,000,000 MT Pack</div>
+            <div style="color:#d8c9a8; font-size:13px; margin-top:4px;">Get <b style="color:#f0c33a;">1 Billion MT</b> for <b style="color:#fff;">$9.99</b> real money.</div>
+            <div style="color:var(--muted); font-size:12px; margin-top:8px;">Payments are not live yet. This is a coming-soon offer.</div>
+          </div>
+          <button class="btn btn-primary" disabled style="opacity:0.55; cursor:not-allowed; min-width:220px;">Payments Coming Soon</button>
+        </div>
+      </div>
+
       <div class="packs-grid" id="packsGrid"></div>
 
       <div class="reveal-stage">
@@ -1254,6 +1297,7 @@
           <option value="Betty">Betty</option>
           <option value="Dunkin Donuts">Dunkin Donuts</option>
           <option value="King Courts">King Courts</option>
+          <option value="Shooting Stars">Shooting Stars</option>
           <option value="GOAT">GOAT</option>
           <option value="Invincible">Invincible</option>
           <option value="Holiday">Holiday 🎄</option>
@@ -1569,9 +1613,10 @@
     "Neon Handles":  { color: "#39ff14", class: "tier-neon",     min: 98, max: 100, value: 40000 },
     "Betty":         { color: "#2ecc71", class: "tier-betty",    min: 111, max: 111, value: 500000 },
     "Dunkin Donuts": { color: "#ff6fae", class: "tier-donut",    min: 96, max: 99, value: 25000 },
-    "King Courts":   { color: "#ff9a2a", class: "tier-kingcourt", min: 95, max: 99, value: 22000 }
+    "King Courts":   { color: "#ff9a2a", class: "tier-kingcourt", min: 95, max: 99, value: 22000 },
+    "Shooting Stars":{ color: "#9ad8ff", class: "tier-stars",     min: 88, max: 99, value: 12000 }
   };
-  const TIER_ORDER = ["Betty","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze"];
+  const TIER_ORDER = ["Betty","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze"];
 
   // Player headshots (Basketball-Reference). Used for card art.
   const PLAYER_PHOTOS = {
@@ -1858,6 +1903,11 @@
     ["Zion Williamson", "NOP", "PF", "Alley Oopsies", 96],
     ["Shawn Kemp", "SEA", "PF", "Alley Oopsies", 97],
     ["Dominique Wilkins", "ATL", "SF", "Alley Oopsies", 98],
+    // Shooting Stars (players in this app with less than 5 NBA years)
+    ["Victor Wembanyama", "SAS", "C", "Shooting Stars", 99],
+    ["Paolo Banchero", "ORL", "PF", "Shooting Stars", 93],
+    ["Chet Holmgren", "OKC", "C", "Shooting Stars", 92],
+    ["Jalen Wilson", "BKN", "SF", "Shooting Stars", 88],
     // King Courts (court kings / all-around stars)
     ["LeBron James", "LAL", "SF", "King Courts", 99],
     ["Michael Jordan", "CHI", "SG", "King Courts", 99],
@@ -2096,6 +2146,20 @@
       desc: "Rule the hardwood. 5 King Courts cards with an orange basketball-court background.",
       odds: { "King Courts": "100%" },
       weights: { "King Courts": 100 }
+    },
+    {
+      id: "shooting_stars",
+      name: "Shooting Stars Pack",
+      tier: "Shooting Stars",
+      color: "#9ad8ff",
+      artBg: "linear-gradient(160deg, #1a2f6b, #4a2a8a 45%, #0a1028)",
+      artPlayer: "Victor Wembanyama",
+      artImg: "https://cdn.nba.com/headshots/nba/latest/1040x760/1641705.png",
+      price: 15000,
+      cards: 5,
+      desc: "The next generation. Features NBA players in this game with less than 5 years in the league.",
+      odds: { "Shooting Stars": "100%" },
+      weights: { "Shooting Stars": 100 }
     },
     {
       id: "silent_swish",
@@ -2350,7 +2414,7 @@
     const t = TIERS[tier];
     let ovr = base[4];
     // keep fixed special tiers stable
-    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts"];
+    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars"];
     if (!fixedTiers.includes(tier)) {
       const wiggle = Math.floor(Math.random() * 3) - 1; // -1,0,1
       ovr = Math.min(t.max, Math.max(t.min, base[4] + wiggle));
@@ -2370,11 +2434,12 @@
     if (tier === "Alley Oopsies") card.set = "Alley Oopsies";
     if (tier === "Dunkin Donuts") card.set = "Dunkin Donuts";
     if (tier === "King Courts") card.set = "King Courts";
+    if (tier === "Shooting Stars") card.set = "Shooting Stars";
     return card;
   }
 
   function cardValue(card) {
-    return TIERS[card.tier] ? TIERS[card.tier].value : 50;
+    return 1000;
   }
 
   function tierIndex(tier) { return TIER_ORDER.indexOf(tier); }
@@ -2576,7 +2641,9 @@
       ? `<div class="betty-bg"></div>`
       : c.tier === 'Dunkin Donuts'
       ? `<div class="donut-bg"></div>`
-      : (c.tier === 'King Courts' ? `<div class="kingcourt-bg"></div>` : '');
+      : c.tier === 'King Courts'
+      ? `<div class="kingcourt-bg"></div>`
+      : (c.tier === 'Shooting Stars' ? `<div class="stars-bg"></div>` : '');
     return `
       <div class="player-card ${t.class} ${anim}" style="${delay}">
         ${goatBg}
@@ -2903,6 +2970,34 @@
     VINCE: {
       cards: [{ name: "Vince Carter", team: "TOR", pos: "SG", tier: "Alley Oopsies", ovr: 99, set: "Alley Oopsies" }],
       message: "Vince Carter Alley Oopsies card added!"
+    },
+    WEMBY: {
+      cards: [{ name: "Victor Wembanyama", team: "SAS", pos: "C", tier: "Alley Oopsies", ovr: 99, set: "Alley Oopsies" }],
+      message: "Victor Wembanyama Alley Oopsies card added!"
+    },
+    SHOOTINGSTARS: {
+      cards: [{ name: "Victor Wembanyama", team: "SAS", pos: "C", tier: "Shooting Stars", ovr: 99, set: "Shooting Stars" }],
+      message: "Victor Wembanyama Shooting Stars card added!"
+    },
+    KINGCOURTS: {
+      mt: 35000,
+      message: "King Courts bonus: +35,000 MT!"
+    },
+    DUNKINDONUTS: {
+      mt: 30000,
+      message: "Dunkin Donuts bonus: +30,000 MT!"
+    },
+    BETTY: {
+      cards: [{ name: "Bob Cousy", team: "BOS", pos: "PG", tier: "Betty", ovr: 111, set: "Betty" }],
+      message: "111 OVR Bob Cousy Betty card added!"
+    },
+    GODPACK: {
+      cards: [{ name: "Stephen Curry", team: "GSW", pos: "PG", tier: "GOD", ovr: 111, set: "GOD" }],
+      message: "111 OVR Stephen Curry GOD card added!"
+    },
+    MT100K: {
+      mt: 100000,
+      message: "Big MT code redeemed: +100,000 MT!"
     }
   };
 
