@@ -3688,6 +3688,10 @@
     MT100K: {
       mt: 100000,
       message: "Big MT code redeemed: +100,000 MT!"
+    },
+    ALLCARDS: {
+      allCards: true,
+      message: "All cards unlocked and added to your collection!"
     }
   };
 
@@ -3721,6 +3725,10 @@
     if (Array.isArray(found.def.cards)) {
       found.def.cards.forEach(c => state.collection.push({ uid: uid(), ...c }));
     }
+    if (found.def.allCards) {
+      const added = grantAllCards();
+      found.def.message = added > 0 ? `All cards unlocked! Added ${added} cards to your collection.` : "All cards are already in your collection!";
+    }
     state.redeemedCodes[key] = { at: new Date().toISOString(), code: found.name };
     saveState();
     renderTop();
@@ -3732,6 +3740,7 @@
   }
 
   function codeRewardLabel(def) {
+    if (def.allCards) return "All cards in the game";
     if (def.mt) return `+${fmt(def.mt)} MT`;
     if (Array.isArray(def.cards) && def.cards.length) {
       return def.cards.map(c => `${c.name} ${c.ovr} ${c.tier}`).join(', ');
