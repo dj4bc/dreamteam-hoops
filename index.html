@@ -726,6 +726,30 @@
     .tier-betty .card-tier-badge { background: rgba(5,40,18,0.6); border-color: #7dffb0; color: #d8ffe8; }
     .tier-betty .card-stats { background: rgba(5,35,16,0.38); }
 
+    .tier-donut {
+      background:
+        radial-gradient(circle at 25% 20%, rgba(255,255,255,0.28), transparent 24%),
+        radial-gradient(circle at 78% 72%, rgba(255,110,20,0.35), transparent 28%),
+        linear-gradient(170deg, #ff8fc0 0%, #f05aa0 28%, #ff7a2f 58%, #7a2b0f 100%);
+      box-shadow: 0 0 0 2px rgba(255,200,220,0.45), 0 18px 40px rgba(180,60,100,0.40);
+      border-color: #ffd1e6;
+    }
+    .donut-bg {
+      position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden;
+    }
+    .donut-bg::before {
+      content: '🍩';
+      position:absolute; right:10px; top:66px; font-size:44px; opacity:0.35;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.35));
+    }
+    .donut-bg::after {
+      content: 'DUNKIN';
+      position:absolute; left:-10px; bottom:72px; font-size:48px; font-family:'Teko',sans-serif;
+      font-weight:700; letter-spacing:1px; color: rgba(255,255,255,0.18); transform: rotate(-16deg);
+    }
+    .tier-donut .card-tier-badge { background: rgba(90,20,50,0.55); border-color: #ffd1e6; color: #fff0f7; }
+    .tier-donut .card-stats { background: rgba(70,18,35,0.35); }
+
     /* Christmas Day theme */
     body.xmas {
       background:
@@ -1203,6 +1227,7 @@
           <option value="GOD">GOD 🌈 (111 OVR)</option>
           <option value="Neon Handles">Neon Handles</option>
           <option value="Betty">Betty</option>
+          <option value="Dunkin Donuts">Dunkin Donuts</option>
           <option value="GOAT">GOAT</option>
           <option value="Invincible">Invincible</option>
           <option value="Holiday">Holiday 🎄</option>
@@ -1516,9 +1541,10 @@
     "Alley Oopsies": { color: "#ffd166", class: "tier-alley",    min: 94, max: 99, value: 19000 },
     "GOD":           { color: "#ff8ad8", class: "tier-god",      min: 111, max: 111, value: 1000000 },
     "Neon Handles":  { color: "#39ff14", class: "tier-neon",     min: 98, max: 100, value: 40000 },
-    "Betty":         { color: "#2ecc71", class: "tier-betty",    min: 111, max: 111, value: 500000 }
+    "Betty":         { color: "#2ecc71", class: "tier-betty",    min: 111, max: 111, value: 500000 },
+    "Dunkin Donuts": { color: "#ff6fae", class: "tier-donut",    min: 96, max: 99, value: 25000 }
   };
-  const TIER_ORDER = ["Betty","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Alley Oopsies","Silent Swish","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze"];
+  const TIER_ORDER = ["Betty","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","Alley Oopsies","Silent Swish","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze"];
 
   // Player headshots (Basketball-Reference). Used for card art.
   const PLAYER_PHOTOS = {
@@ -1664,7 +1690,7 @@
   };
 
   function playerPhoto(name, card) {
-    if (card && (card.set === 'Dunk Dynasty' || card.set === 'Alley Oopsies' || card.set === 'Neon Handles') && DUNK_PHOTOS[name]) return DUNK_PHOTOS[name];
+    if (card && (card.set === 'Dunk Dynasty' || card.set === 'Alley Oopsies' || card.set === 'Neon Handles' || card.set === 'Dunkin Donuts') && DUNK_PHOTOS[name]) return DUNK_PHOTOS[name];
     return PLAYER_PHOTOS[name] || "";
   }
 
@@ -1802,6 +1828,19 @@
     ["Zion Williamson", "NOP", "PF", "Alley Oopsies", 96],
     ["Shawn Kemp", "SEA", "PF", "Alley Oopsies", 97],
     ["Dominique Wilkins", "ATL", "SF", "Alley Oopsies", 98],
+    // Dunkin Donuts (best dunkers)
+    ["Vince Carter", "TOR", "SG", "Dunkin Donuts", 99],
+    ["Zion Williamson", "NOP", "PF", "Dunkin Donuts", 98],
+    ["Ja Morant", "MEM", "PG", "Dunkin Donuts", 99],
+    ["Michael Jordan", "CHI", "SG", "Dunkin Donuts", 99],
+    ["Dominique Wilkins", "ATL", "SF", "Dunkin Donuts", 99],
+    ["LeBron James", "LAL", "SF", "Dunkin Donuts", 99],
+    ["Giannis Antetokounmpo", "MIL", "PF", "Dunkin Donuts", 99],
+    ["Blake Griffin", "LAC", "PF", "Dunkin Donuts", 97],
+    ["Aaron Gordon", "DEN", "PF", "Dunkin Donuts", 96],
+    ["Shawn Kemp", "SEA", "PF", "Dunkin Donuts", 98],
+    ["Anthony Edwards", "MIN", "SG", "Dunkin Donuts", 97],
+    ["Zach LaVine", "CHI", "SG", "Dunkin Donuts", 96],
     // Dark Matter
     ["LeBron James", "LAL", "SF", "Dark Matter", 99],
     ["Michael Jordan", "CHI", "SG", "Dark Matter", 99],
@@ -1976,6 +2015,20 @@
       desc: "A high-flying pack with 8 dunkers. Every card is a Dunk Dynasty card with dunk-themed photos.",
       odds: { "Dunk Dynasty": "100%" },
       weights: { "Dunk Dynasty": 100 }
+    },
+    {
+      id: "dunkin_donuts",
+      name: "Dunkin Donuts Pack",
+      tier: "Dunkin Donuts",
+      color: "#ff6fae",
+      artBg: "linear-gradient(160deg, #ff9fcb, #f05aa0 35%, #ff7a2f 70%, #7a2b0f)",
+      artPlayer: "Vince Carter",
+      artImg: "https://cdn.nba.com/headshots/nba/latest/1040x760/1713.png",
+      price: 30000,
+      cards: 8,
+      desc: "The best dunkers in hoops. 8 Dunkin Donuts cards featuring the nastiest posters and rim-rockers.",
+      odds: { "Dunkin Donuts": "100%" },
+      weights: { "Dunkin Donuts": 100 }
     },
     {
       id: "silent_swish",
@@ -2221,7 +2274,7 @@
     const t = TIERS[tier];
     let ovr = base[4];
     // keep fixed special tiers stable
-    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty"];
+    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts"];
     if (!fixedTiers.includes(tier)) {
       const wiggle = Math.floor(Math.random() * 3) - 1; // -1,0,1
       ovr = Math.min(t.max, Math.max(t.min, base[4] + wiggle));
@@ -2441,7 +2494,9 @@
       ? `<div class="god-bg"></div>`
       : c.tier === 'Neon Handles'
       ? `<div class="neon-bg"></div>`
-      : (c.tier === 'Betty' ? `<div class="betty-bg"></div>` : '');
+      : c.tier === 'Betty'
+      ? `<div class="betty-bg"></div>`
+      : (c.tier === 'Dunkin Donuts' ? `<div class="donut-bg"></div>` : '');
     return `
       <div class="player-card ${t.class} ${anim}" style="${delay}">
         ${goatBg}
