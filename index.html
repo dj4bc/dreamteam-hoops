@@ -1558,6 +1558,21 @@
     @media (max-width: 1100px) { .mini-grid, .reward-pack-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
     @media (max-width: 700px) { .mini-grid, .reward-pack-grid { grid-template-columns:1fr; } }
 
+    .mini-opponent-bar { margin-bottom:18px; }
+    .mini-opponent-bar .controls { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:8px; }
+    .mini-opponent-bar select { min-width:190px; }
+    .mini-friend-status { font-size:12px; color:var(--muted); margin-top:8px; min-height:16px; }
+    .mini-friend-status.ready { color:var(--accent2); }
+    .trivia-q-num { font-size:12px; letter-spacing:1.5px; text-transform:uppercase; color:var(--accent2); margin-bottom:8px; }
+    .trivia-question { font-size:20px; line-height:1.35; color:#fff; margin-bottom:14px; }
+    .trivia-options { display:grid; gap:8px; }
+    .trivia-option {
+      text-align:left; padding:12px 14px; background:#151c29; border:1px solid #34415a;
+      color:#dfe7f5; cursor:pointer; transition:border-color .15s, background .15s;
+    }
+    .trivia-option:hover { border-color:var(--accent); background:#1b2434; color:#fff; }
+    .trivia-status { margin-top:12px; font-size:13px; color:var(--muted); min-height:18px; }
+
     /* ---------- Friends & trading ---------- */
     .fr-grid { display:grid; grid-template-columns: 360px 1fr; gap:20px; align-items:start; }
     .fr-panel { background:linear-gradient(180deg,#1a2030,#141925); border:1px solid var(--line); padding:18px; margin-bottom:20px; }
@@ -2045,6 +2060,20 @@
         </div>
       </div>
 
+      <div class="play-panel mini-opponent-bar">
+        <h3>Contest <span style="color:var(--accent);">Opponent</span></h3>
+        <p>Play the lineup contests against AI, or load a friend's shared lineup. NBA Trivia is pass-and-play when you choose a friend.</p>
+        <div class="controls">
+          <select id="miniOpponentMode" class="input">
+            <option value="ai">VS AI</option>
+            <option value="friend">VS Friend</option>
+          </select>
+          <select id="miniFriendOpponent" class="input" style="display:none;"></select>
+          <button class="btn btn-secondary" id="btnMiniLoadFriend" style="display:none;">Load Friend</button>
+        </div>
+        <div class="mini-friend-status" id="miniFriendStatus"></div>
+      </div>
+
       <div class="mini-grid" id="miniGamesGrid"></div>
 
       <div class="play-panel" id="miniResultPanel" style="display:none; margin-top:18px;">
@@ -2227,6 +2256,20 @@
       <div class="reward-pack-grid" id="wheelCardList"></div>
       <div class="modal-actions">
         <button class="btn btn-ghost" id="btnWheelCardClose">Maybe Later</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NBA Trivia modal -->
+  <div class="modal-back" id="triviaModal">
+    <div class="modal wide">
+      <h3>NBA <span>Trivia</span></h3>
+      <div class="trivia-q-num" id="triviaProgress"></div>
+      <div class="trivia-question" id="triviaQuestion"></div>
+      <div class="trivia-options" id="triviaOptions"></div>
+      <div class="trivia-status" id="triviaStatus"></div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="btnTriviaCancel">Cancel</button>
       </div>
     </div>
   </div>
@@ -3878,8 +3921,24 @@
     { id: "skills", icon: "⚡", name: "Skills Challenge", type: "skills", baseOvr: 94,
       desc: "Handles, passing, and footwork against the clock. Lowest time wins." },
     { id: "clutch", icon: "🔥", name: "Clutch Shootout", type: "clutch", baseOvr: 97,
-      desc: "Every starter gets late-game shots. Biggest clutch total wins." }
+      desc: "Every starter gets late-game shots. Biggest clutch total wins." },
+    { id: "trivia", icon: "🧠", name: "NBA Trivia", type: "trivia", baseOvr: 90,
+      desc: "Answer 10 NBA questions. Play the AI or pass the device to a friend." }
   ];
+  const TRIVIA_QUESTIONS = [
+    { q: "Who won the 2024 NBA Finals?", options: ["Boston Celtics", "Dallas Mavericks", "Denver Nuggets", "Miami Heat"], answer: 0 },
+    { q: "Who is the NBA's all-time leading scorer?", options: ["Michael Jordan", "Kareem Abdul-Jabbar", "LeBron James", "Kobe Bryant"], answer: 2 },
+    { q: "How many NBA championships did Michael Jordan win?", options: ["4", "5", "6", "7"], answer: 2 },
+    { q: "Which team drafted Stephen Curry?", options: ["Golden State Warriors", "New York Knicks", "Chicago Bulls", "Philadelphia 76ers"], answer: 0 },
+    { q: "What number did Kobe Bryant wear in his second Lakers stint?", options: ["8", "23", "24", "33"], answer: 2 },
+    { q: "Who won the 2023 NBA Finals?", options: ["Denver Nuggets", "Golden State Warriors", "Boston Celtics", "Phoenix Suns"], answer: 0 },
+    { q: "Which player is nicknamed 'The Greek Freak'?", options: ["Nikola Jokic", "Giannis Antetokounmpo", "Luka Doncic", "Joel Embiid"], answer: 1 },
+    { q: "With which team did LeBron James win his first NBA title?", options: ["Cleveland Cavaliers", "Los Angeles Lakers", "Miami Heat", "Boston Celtics"], answer: 2 },
+    { q: "Who scored 81 points in a single NBA game?", options: ["Kobe Bryant", "Wilt Chamberlain", "Michael Jordan", "Kevin Durant"], answer: 0 },
+    { q: "Who won the 2020 NBA Finals in the bubble?", options: ["Los Angeles Lakers", "Miami Heat", "Milwaukee Bucks", "Toronto Raptors"], answer: 0 }
+  ];
+  const MINI = { mode: "ai", friendCode: "", friendName: "", friendTeam: null };
+  let TRIVIA = null;
   let MINI_LAST_RESULT = null;
   let state = {
     mt: 10000,
@@ -5897,8 +5956,12 @@
     return { user, ai, userLabel: `${user} PTS`, aiLabel: `${ai} PTS`, win: user > ai, tie: user === ai, log };
   }
 
-  function simulateMiniGame(g, cards) {
-    const aiOvr = Math.max(85, Math.min(112, g.baseOvr + Math.floor(Math.random() * 9) - 4));
+  function miniAiOvr(g) {
+    return Math.max(85, Math.min(112, g.baseOvr + Math.floor(Math.random() * 9) - 4));
+  }
+
+  function simulateMiniGame(g, cards, opponentCards = null) {
+    const aiOvr = opponentCards && opponentCards.length ? teamOvr(opponentCards) : miniAiOvr(g);
     let result;
     if (g.type === 'three') result = simulateThreeContest(cards, aiOvr);
     else if (g.type === 'skills') result = simulateSkillsChallenge(cards, aiOvr);
@@ -5907,17 +5970,8 @@
     return result;
   }
 
-  function enterMiniGame(id) {
-    const g = miniGame(id);
-    if (!g) return;
-    if (!miniLineupReady()) {
-      toast("Fill all 5 lineup spots before entering a contest.", "bad");
-      switchView('lineup');
-      return;
-    }
-    const cards = getUserLineupCards();
-    const result = simulateMiniGame(g, cards);
-    const prog = miniProgress(id);
+  function applyMiniResult(g, result) {
+    const prog = miniProgress(g.id);
     prog.plays = (Number(prog.plays) || 0) + 1;
     if (result.win) prog.wins = (Number(prog.wins) || 0) + 1;
 
@@ -5939,12 +5993,220 @@
     renderTop();
     renderMiniGames();
     toast(result.win ? `${g.name}: You win!` : `${g.name}: ${result.tie ? 'Tie game.' : 'You lost.'}`, result.win ? 'good' : 'bad');
-    if (result.win && prog.pendingPack) openMiniRewardModal(id);
+    if (result.win && prog.pendingPack) openMiniRewardModal(g.id);
+  }
+
+  function enterMiniGame(id) {
+    const g = miniGame(id);
+    if (!g) return;
+    if (!miniLineupReady()) {
+      toast("Fill all 5 lineup spots before entering a contest.", "bad");
+      switchView('lineup');
+      return;
+    }
+    if (g.type === 'trivia') {
+      startTrivia(g);
+      return;
+    }
+    if (MINI.mode === 'friend' && !MINI.friendTeam) {
+      toast("Load a friend's lineup first, or switch back to VS AI.", "bad");
+      return;
+    }
+    const cards = getUserLineupCards();
+    const opponentCards = MINI.mode === 'friend' ? MINI.friendTeam : null;
+    const result = simulateMiniGame(g, cards, opponentCards);
+    result.opponentLabel = opponentCards ? `${MINI.friendName}'s Squad` : 'AI Squad';
+    applyMiniResult(g, result);
+  }
+
+  function updateMiniControls() {
+    const modeSel = document.getElementById('miniOpponentMode');
+    const friendSel = document.getElementById('miniFriendOpponent');
+    const loadBtn = document.getElementById('btnMiniLoadFriend');
+    const status = document.getElementById('miniFriendStatus');
+    if (modeSel && modeSel.value !== MINI.mode) modeSel.value = MINI.mode;
+    const showFriend = MINI.mode === 'friend';
+    if (friendSel) friendSel.style.display = showFriend ? '' : 'none';
+    if (loadBtn) loadBtn.style.display = showFriend ? '' : 'none';
+    if (!status) return;
+    if (!showFriend) {
+      status.textContent = 'AI contests are ready.';
+      status.classList.remove('ready');
+    } else if (!isOnline()) {
+      status.textContent = 'Go online in the Friends tab to load a friend. Trivia still works pass-and-play.';
+      status.classList.remove('ready');
+    } else if (!MINI.friendTeam) {
+      status.textContent = MINI.friendName ? `Ready to load ${MINI.friendName}'s lineup.` : 'Pick a friend and load their lineup.';
+      status.classList.remove('ready');
+    } else {
+      status.textContent = `${MINI.friendName}'s lineup loaded (OVR ${teamOvr(MINI.friendTeam)}). NBA Trivia is pass-and-play.`;
+      status.classList.add('ready');
+    }
+  }
+
+  function populateMiniFriendSelect() {
+    const sel = document.getElementById('miniFriendOpponent');
+    if (!sel) return;
+    const current = sel.value;
+    const friends = (online && Array.isArray(online.friends)) ? online.friends : [];
+    sel.innerHTML = `<option value="">Select a friend...</option>` + friends.map(f =>
+      `<option value="${esc(f.code)}">${esc(f.nickname)} (${esc(f.code)})</option>`
+    ).join('');
+    if (friends.some(f => f.code === current)) sel.value = current;
+    updateMiniControls();
+  }
+
+  function setMiniOpponentMode(mode) {
+    MINI.mode = mode === 'friend' ? 'friend' : 'ai';
+    if (MINI.mode === 'friend' && isOnline()) {
+      try { populateMiniFriendSelect(); } catch (e) { updateMiniControls(); }
+    } else {
+      updateMiniControls();
+    }
+    renderMiniGames();
+  }
+
+  async function loadMiniFriendOpponent() {
+    const sel = document.getElementById('miniFriendOpponent');
+    const status = document.getElementById('miniFriendStatus');
+    const code = sel ? sel.value : '';
+    if (!isOnline()) {
+      if (status) status.textContent = "Go online and add friends first (Friends tab).";
+      toast("You're not online yet.", "bad");
+      return;
+    }
+    if (!code) {
+      if (status) status.textContent = "Pick a friend first.";
+      return;
+    }
+    if (status) status.textContent = "Loading friend's lineup...";
+    try {
+      const data = await api("GET", `/friends/${code}/cards`);
+      const team = buildFriendTeam(data.cards || []);
+      if (!team) {
+        if (status) status.textContent = `${data.nickname} doesn't have a full 5-position lineup shared yet.`;
+        toast("That friend doesn't have a full lineup shared yet.", "bad");
+        return;
+      }
+      MINI.friendCode = data.code;
+      MINI.friendName = data.nickname;
+      MINI.friendTeam = team;
+      updateMiniControls();
+      renderMiniGames();
+      toast(`${data.nickname}'s lineup ready for contests.`, "good");
+    } catch (e) {
+      if (status) status.textContent = e.message || "Could not load friend lineup.";
+      toast(e.message || "Could not load friend lineup.", "bad");
+    }
+  }
+
+  function startTrivia(g) {
+    const friendMode = MINI.mode === 'friend';
+    const oppName = friendMode ? (MINI.friendName || 'Friend') : 'AI Squad';
+    const aiOvr = friendMode
+      ? (MINI.friendTeam ? teamOvr(MINI.friendTeam) : g.baseOvr)
+      : miniAiOvr(g);
+    TRIVIA = {
+      game: g, mode: friendMode ? 'friend' : 'ai', oppName, aiOvr,
+      round: 0, userScore: 0, oppScore: 0, phase: 'user', locked: false, log: []
+    };
+    renderTriviaQuestion();
+    const modal = document.getElementById('triviaModal');
+    if (modal) modal.classList.add('open');
+  }
+
+  function renderTriviaQuestion() {
+    if (!TRIVIA) return;
+    const q = TRIVIA_QUESTIONS[TRIVIA.round];
+    const progress = document.getElementById('triviaProgress');
+    const question = document.getElementById('triviaQuestion');
+    const options = document.getElementById('triviaOptions');
+    const status = document.getElementById('triviaStatus');
+    if (progress) progress.textContent = `Question ${TRIVIA.round + 1} of ${TRIVIA_QUESTIONS.length} · You ${TRIVIA.userScore} — ${TRIVIA.oppName} ${TRIVIA.oppScore}`;
+    if (question) question.textContent = q.q;
+    if (options) {
+      options.innerHTML = q.options.map((o, i) =>
+        `<button class="trivia-option" onclick="selectTriviaAnswer(${i})">${String.fromCharCode(65 + i)}. ${esc(o)}</button>`
+      ).join('');
+    }
+    if (status) {
+      if (TRIVIA.phase === 'user') status.textContent = 'Your turn — pick an answer.';
+      else if (TRIVIA.phase === 'friend') status.textContent = `Pass the device to ${TRIVIA.oppName}. Your pick is hidden.`;
+      else status.textContent = 'Checking scores...';
+    }
+  }
+
+  function selectTriviaAnswer(i) {
+    if (!TRIVIA || TRIVIA.locked || (TRIVIA.phase !== 'user' && TRIVIA.phase !== 'friend')) return;
+    const q = TRIVIA_QUESTIONS[TRIVIA.round];
+    TRIVIA.locked = true;
+    if (TRIVIA.phase === 'user') {
+      const correct = i === q.answer;
+      if (correct) TRIVIA.userScore++;
+      TRIVIA.userPick = i;
+      if (TRIVIA.mode === 'ai') {
+        const chance = clampChance(0.40 + (TRIVIA.aiOvr - 85) * 0.012);
+        const oppCorrect = Math.random() < chance;
+        if (oppCorrect) TRIVIA.oppScore++;
+        TRIVIA.log.push(`<b>Q${TRIVIA.round + 1}</b> — You ${correct ? '✓' : '✗'} · ${esc(TRIVIA.oppName)} ${oppCorrect ? '✓' : '✗'}`);
+        TRIVIA.phase = 'result';
+        renderTriviaQuestion();
+        setTimeout(() => { if (TRIVIA) advanceTrivia(); }, 650);
+      } else {
+        TRIVIA.log.push(`<b>Q${TRIVIA.round + 1}</b> — You picked ${String.fromCharCode(65 + i)}. Pass to ${esc(TRIVIA.oppName)}.`);
+        TRIVIA.phase = 'friend';
+        TRIVIA.locked = false;
+        renderTriviaQuestion();
+      }
+      return;
+    }
+
+    const correct = i === q.answer;
+    if (correct) TRIVIA.oppScore++;
+    TRIVIA.log.push(`<b>Q${TRIVIA.round + 1}</b> — ${esc(TRIVIA.oppName)} ${correct ? '✓' : '✗'} · correct answer: ${String.fromCharCode(65 + q.answer)}`);
+    advanceTrivia();
+  }
+
+  function advanceTrivia() {
+    if (!TRIVIA) return;
+    if (TRIVIA.round + 1 >= TRIVIA_QUESTIONS.length) {
+      finishTrivia();
+      return;
+    }
+    TRIVIA.round++;
+    TRIVIA.phase = 'user';
+    TRIVIA.locked = false;
+    renderTriviaQuestion();
+  }
+
+  function closeTrivia() {
+    TRIVIA = null;
+    const modal = document.getElementById('triviaModal');
+    if (modal) modal.classList.remove('open');
+  }
+
+  function finishTrivia() {
+    if (!TRIVIA) return;
+    const g = TRIVIA.game;
+    const result = {
+      user: TRIVIA.userScore,
+      ai: TRIVIA.oppScore,
+      userLabel: `${TRIVIA.userScore} correct`,
+      aiLabel: `${TRIVIA.oppScore} correct`,
+      win: TRIVIA.userScore > TRIVIA.oppScore,
+      tie: TRIVIA.userScore === TRIVIA.oppScore,
+      aiOvr: TRIVIA.aiOvr,
+      opponentLabel: TRIVIA.mode === 'friend' ? TRIVIA.oppName : 'AI Squad',
+      log: TRIVIA.log.slice()
+    };
+    closeTrivia();
+    applyMiniResult(g, result);
   }
 
   function renderMiniGames() {
     const grid = document.getElementById('miniGamesGrid');
     if (!grid) return;
+    updateMiniControls();
     const countEl = document.getElementById('miniRewardCount');
     const claimed = MINI_GAMES.filter(g => miniProgress(g.id).packClaimed).length;
     if (countEl) countEl.textContent = `${claimed}/${MINI_GAMES.length}`;
@@ -5957,13 +6219,17 @@
           : (p.won ? '<span class="mini-status won">Winner ✓</span>' : '<span class="mini-status">Not won yet</span>'));
       const btn = p.pendingPack
         ? `<button class="btn btn-secondary" onclick="openMiniRewardModal('${g.id}')">Choose Free Pack</button>`
-        : `<button class="btn btn-primary" onclick="enterMiniGame('${g.id}')">Enter Contest</button>`;
+        : `<button class="btn btn-primary" onclick="enterMiniGame('${g.id}')">${g.type === 'trivia' ? 'Play Trivia' : 'Enter Contest'}</button>`;
+      const glow = g.type === 'three' ? 'rgba(60,200,255,.28)'
+        : (g.type === 'skills' ? 'rgba(160,100,255,.28)'
+        : (g.type === 'trivia' ? 'rgba(125,255,178,.28)' : 'rgba(255,90,60,.28)'));
+      const opp = MINI.mode === 'friend' ? (MINI.friendTeam ? `VS ${esc(MINI.friendName)}` : 'VS Friend') : 'VS AI';
       return `
-        <div class="mini-card" style="--mini-glow:${g.type === 'three' ? 'rgba(60,200,255,.28)' : (g.type === 'skills' ? 'rgba(160,100,255,.28)' : 'rgba(255,90,60,.28)')};">
+        <div class="mini-card" style="--mini-glow:${glow};">
           <div class="mini-icon">${g.icon}</div>
           <h3>${esc(g.name)}</h3>
           <p>${esc(g.desc)}</p>
-          <div class="mini-meta">AI OVR around ${g.baseOvr} · ${p.plays || 0} tries · ${p.wins || 0} wins</div>
+          <div class="mini-meta">${opp} · ${p.plays || 0} tries · ${p.wins || 0} wins</div>
           <div class="mini-reward">First win pays <b>${fmt(MINI_REWARD_MT)} MT</b> + any market pack.</div>
           ${status}
           ${btn}
@@ -5983,7 +6249,7 @@
     head.textContent = result.tie ? `${game.name}: Tie!` : `${game.name}: ${result.win ? 'You Win!' : 'You Lose'}`;
     document.getElementById('miniResultLog').innerHTML = [
       `<div class="mini-row"><b>Your lineup</b> — ${result.userLabel} · OVR ${teamOvr(getUserLineupCards())}</div>`,
-      `<div class="mini-row"><b>AI Squad</b> — ${result.aiLabel} · OVR ${result.aiOvr}</div>`,
+      `<div class="mini-row"><b>${esc(result.opponentLabel || 'AI Squad')}</b> — ${result.aiLabel} · OVR ${result.aiOvr}</div>`,
       `<div class="mini-row"><b>Reward</b> — ${esc(rewardText)}</div>`,
       ...result.log.map(line => `<div class="mini-row">${line}</div>`)
     ].join('');
@@ -6213,7 +6479,10 @@
     if (el) el.classList.add('active');
     if (view === 'play') renderGame();
     if (view === 'wheel') renderWheel();
-    if (view === 'mini') renderMiniGames();
+    if (view === 'mini') {
+      try { populateMiniFriendSelect(); } catch (e) {}
+      renderMiniGames();
+    }
   }
 
   // -----------------------------
@@ -6385,6 +6654,12 @@
     document.getElementById('btnRefreshMarket').addEventListener('click', renderMarket);
     document.getElementById('marketSearch').addEventListener('input', renderMarket);
     document.getElementById('btnDoTrade').addEventListener('click', doMarketTrade);
+    document.getElementById('miniOpponentMode').addEventListener('change', (e) => setMiniOpponentMode(e.target.value));
+    document.getElementById('btnMiniLoadFriend').addEventListener('click', loadMiniFriendOpponent);
+    document.getElementById('btnTriviaCancel').addEventListener('click', closeTrivia);
+    document.getElementById('triviaModal').addEventListener('click', (e) => {
+      if (e.target.id === 'triviaModal') closeTrivia();
+    });
     document.getElementById('btnMiniRewardClose').addEventListener('click', closePackRewardModal);
     document.getElementById('miniRewardModal').addEventListener('click', (e) => {
       if (e.target.id === 'miniRewardModal') closePackRewardModal();
@@ -6558,6 +6833,7 @@
     try {
       online = await api("GET", "/me");
       try { populateFriendOpponentSelect(); } catch (e) {}
+      try { populateMiniFriendSelect(); } catch (e) {}
       state.online.nickname = online.me.nickname;
       applyDeliveries(online.deliveries || []);
       renderFriends();
@@ -6808,6 +7084,7 @@
     document.querySelector('.nav button[data-view="friends"]').addEventListener('click', () => refreshOnline(false));
 
     renderFriends();
+    try { populateMiniFriendSelect(); } catch (e) {}
     if (isOnline()) {
       syncShowcase();
       refreshOnline();
