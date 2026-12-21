@@ -1144,6 +1144,19 @@
     .tier-wingspan .card-tier-badge { background: rgba(8,40,36,.65); border-color:#baf3e8; color:#effffb; }
     .tier-wingspan .card-stats { background: rgba(6,32,28,.42); }
 
+    .tier-coach {
+      background:
+        radial-gradient(circle at 75% 18%, rgba(255,235,180,.25), transparent 22%),
+        linear-gradient(170deg, #1a1408 0%, #5c4316 28%, #f5c86e 52%, #7a5620 78%, #120d05 100%);
+      box-shadow: 0 0 0 2px rgba(245,200,110,.35), 0 18px 40px rgba(90,60,15,.45);
+      border-color: #ffe2a0;
+    }
+    .coach-bg { position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+    .coach-bg::before { content:'📋'; position:absolute; right:10px; top:66px; font-size:40px; opacity:.28; }
+    .coach-bg::after { content:'HEAD COACH'; position:absolute; left:-10px; bottom:72px; font-size:44px; font-family:'Teko',sans-serif; font-weight:700; color:rgba(255,240,200,.16); transform:rotate(-16deg); }
+    .tier-coach .card-tier-badge { background: rgba(50,35,10,.65); border-color:#ffe2a0; color:#fff8e4; }
+    .tier-coach .card-stats { background: rgba(40,28,8,.42); }
+
     /* Christmas Day theme */
     body.xmas {
       background:
@@ -1670,6 +1683,7 @@
           <option value="Iron Men">Iron Men</option>
           <option value="Underdog Gems">Underdog Gems</option>
           <option value="Wingspan Problems">Wingspan Problems</option>
+          <option value="Coach">Coaches</option>
           <option value="GOAT">GOAT</option>
           <option value="Invincible">Invincible</option>
           <option value="Holiday">Holiday 🎄</option>
@@ -1722,6 +1736,10 @@
             <div class="slot" data-pos="SF"><div class="slot-pos">SF</div><div class="empty-label">Small Forward</div></div>
             <div class="slot" data-pos="PF"><div class="slot-pos">PF</div><div class="empty-label">Power Forward</div></div>
             <div class="slot" data-pos="C"><div class="slot-pos">C</div><div class="empty-label">Center</div></div>
+          </div>
+          <div style="margin-top:16px;">
+            <div style="font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:2px; margin-bottom:10px;">Head Coach</div>
+            <div class="lineup-slots" id="coachSlot" style="grid-template-columns:repeat(1,minmax(180px,320px)); min-height:auto;"></div>
           </div>
         </div>
         <div class="lineup-side">
@@ -2050,9 +2068,10 @@
     "Championship DNA": { color: "#f1c40f", class: "tier-champ", min: 97, max: 100, value: 30000 },
     "Iron Men": { color: "#aab7c4", class: "tier-iron", min: 95, max: 99, value: 22000 },
     "Underdog Gems": { color: "#9b59b6", class: "tier-underdog", min: 92, max: 99, value: 18000 },
-    "Wingspan Problems": { color: "#76d7c4", class: "tier-wingspan", min: 95, max: 99, value: 24000 }
+    "Wingspan Problems": { color: "#76d7c4", class: "tier-wingspan", min: 95, max: 99, value: 24000 },
+    "Coach":            { color: "#f5c86e", class: "tier-coach",    min: 85, max: 99, value: 12000 }
   };
-  const TIER_ORDER = ["Betty","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze","Nothing But Net"];
+  const TIER_ORDER = ["Betty","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Coach","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze","Nothing But Net"];
 
   // Player headshots (Basketball-Reference). Used for card art.
   const PLAYER_PHOTOS = {
@@ -2607,6 +2626,19 @@
     ["Isaiah Thomas", "BOS", "PG", "Underdog Gems", 95],
     ["Duncan Robinson", "MIA", "SF", "Underdog Gems", 92],
     ["Luguentz Dort", "OKC", "SG", "Underdog Gems", 92],
+    // Coaches (legendary head coaches)
+    ["Phil Jackson", "CHI", "COACH", "Coach", 99],
+    ["Gregg Popovich", "SAS", "COACH", "Coach", 99],
+    ["Pat Riley", "MIA", "COACH", "Coach", 98],
+    ["Red Auerbach", "BOS", "COACH", "Coach", 99],
+    ["Erik Spoelstra", "MIA", "COACH", "Coach", 97],
+    ["Steve Kerr", "GSW", "COACH", "Coach", 97],
+    ["Doc Rivers", "BOS", "COACH", "Coach", 95],
+    ["Tyronn Lue", "LAC", "COACH", "Coach", 96],
+    ["Larry Brown", "DET", "COACH", "Coach", 96],
+    ["Chuck Daly", "DET", "COACH", "Coach", 96],
+    ["Mike Krzyzewski", "USA", "COACH", "Coach", 98],
+    ["Rick Carlisle", "DAL", "COACH", "Coach", 95],
     // Wingspan Problems (long, disruptive two-way players)
     ["Victor Wembanyama", "SAS", "C", "Wingspan Problems", 99],
     ["Giannis Antetokounmpo", "MIL", "PF", "Wingspan Problems", 99],
@@ -3420,6 +3452,20 @@
       weights: { "Wingspan Problems": 100 }
     },
     {
+      id: "coaches",
+      name: "Coaches Pack",
+      tier: "Coach",
+      color: "#f5c86e",
+      artBg: "linear-gradient(160deg, #ffe7a8, #d39a32 45%, #2a1b06)",
+      artPlayer: "Phil Jackson",
+      artImg: "https://www.basketball-reference.com/req/202106291/images/headshots/jacksph01c.jpg",
+      price: 20000,
+      cards: 5,
+      desc: "Draw up the plays. 5 Coach cards featuring legendary NBA head coaches (not players). Assign one as your lineup coach.",
+      odds: { "Coach": "100%" },
+      weights: { "Coach": 100 }
+    },
+    {
       id: "silent_swish",
       name: "Silent Swish Pack",
       tier: "All-Time Shooters",
@@ -3561,6 +3607,7 @@
     collection: [], // { uid, name, team, pos, tier, ovr }
     lineup: { PG: null, SG: null, SF: null, PF: null, C: null }, // stores uid
     bench: [], // uids of bench players
+    coach: null, // uid of coach card
     lastDaily: null,
     nextId: 1,
     claimedPacks: {},
@@ -3580,6 +3627,7 @@
         if (!state.lineup) state.lineup = { PG: null, SG: null, SF: null, PF: null, C: null };
         if (!Array.isArray(state.bench)) state.bench = [];
         if (!Array.isArray(state.collection)) state.collection = [];
+        if (state.coach === undefined) state.coach = null;
         if (typeof state.mt !== 'number') state.mt = 10000;
         if (typeof state.nextId !== 'number') state.nextId = 1;
         if (!state.claimedPacks || typeof state.claimedPacks !== 'object') state.claimedPacks = {};
@@ -3590,6 +3638,7 @@
         if (typeof state.record.ties !== 'number') state.record.ties = 0;
         if (!state.aiRecords || typeof state.aiRecords !== 'object') state.aiRecords = {};
         const validIds = new Set(state.collection.map(c => c.uid));
+        if (state.coach && !validIds.has(state.coach)) state.coach = null;
         const starting = new Set(Object.values(state.lineup).filter(Boolean));
         const seenBench = new Set();
         state.bench = (state.bench || []).filter(uid => {
@@ -3681,7 +3730,7 @@
     const t = TIERS[tier];
     let ovr = base[4];
     // keep fixed special tiers stable
-    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Nothing But Net","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems"];
+    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Nothing But Net","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Coach"];
     if (!fixedTiers.includes(tier)) {
       const wiggle = Math.floor(Math.random() * 3) - 1; // -1,0,1
       ovr = Math.min(t.max, Math.max(t.min, base[4] + wiggle));
@@ -3729,6 +3778,7 @@
     if (tier === "Iron Men") card.set = "Iron Men";
     if (tier === "Underdog Gems") card.set = "Underdog Gems";
     if (tier === "Wingspan Problems") card.set = "Wingspan Problems";
+    if (tier === "Coach") card.set = "Coaches";
     return card;
   }
 
@@ -3991,7 +4041,9 @@
       ? `<div class="iron-bg"></div>`
       : c.tier === 'Underdog Gems'
       ? `<div class="underdog-bg"></div>`
-      : (c.tier === 'Wingspan Problems' ? `<div class="wingspan-bg"></div>` : '');
+      : c.tier === 'Wingspan Problems'
+      ? `<div class="wingspan-bg"></div>`
+      : (c.tier === 'Coach' ? `<div class="coach-bg"></div>` : '');
     return `
       <div class="player-card ${t.class} ${anim}" style="${delay}">
         ${goatBg}
@@ -4201,13 +4253,42 @@
     const filled = POSITIONS.filter(p => state.lineup[p]).length;
     if (!Array.isArray(state.bench)) state.bench = [];
     const benchCount = state.bench.filter(uid => state.collection.find(c => c.uid === uid)).length;
+    const coachCard = state.coach ? state.collection.find(c => c.uid === state.coach) : null;
     document.getElementById('lineupOvr').textContent = ovr > 0 ? ovr : '—';
     document.getElementById('lineupSummary').textContent = filled === 0
       ? "No players assigned yet."
-      : `${filled}/5 starters · ${benchCount} on bench${filled === 5 ? " · Lineup complete" : " · Fill all slots for a true team OVR"}`;
+      : `${filled}/5 starters · ${benchCount} on bench · Coach: ${coachCard ? coachCard.name : 'None'}${filled === 5 ? " · Lineup complete" : " · Fill all slots for a true team OVR"}`;
+
+    // coach slot
+    const coachSlot = document.getElementById('coachSlot');
+    if (coachSlot) {
+      if (!coachCard) {
+        coachSlot.innerHTML = `
+          <div class="slot" onclick="promptAssignCoach()">
+            <div class="slot-pos">COACH</div>
+            <div class="empty-label">Head Coach</div>
+            <div class="empty-label" style="font-size:11px; color:#59657d;">Click to assign a coach</div>
+          </div>`;
+      } else {
+        const t = TIERS[coachCard.tier] || TIERS.Coach;
+        coachSlot.innerHTML = `
+          <div class="slot filled">
+            <button class="slot-remove" title="Remove" onclick="removeCoach(event)">✕</button>
+            <div class="slot-pos">COACH</div>
+            <div class="slot-player">
+              <div class="slot-ovr" style="color:${t.color};">${coachCard.ovr}</div>
+              <div>
+                <div class="slot-name">${esc(coachCard.name)}</div>
+                <div class="slot-meta">${esc(coachCard.tier)} · ${esc(coachCard.team)} · ${esc(coachCard.pos)}</div>
+              </div>
+            </div>
+          </div>`;
+      }
+    }
 
     // bench + available cards
     const assigned = new Set(Object.values(state.lineup).filter(Boolean));
+    if (state.coach) assigned.add(state.coach);
     const benchSet = new Set(state.bench.filter(Boolean));
     const benchCards = state.bench.map(uid => state.collection.find(c => c.uid === uid)).filter(Boolean);
     const available = state.collection
@@ -4230,7 +4311,7 @@
               <div class="bench-name">${esc(c.name)}</div>
               <div class="bench-meta">${esc(c.pos)} · ${esc(c.team)} · ${esc(c.tier)}</div>
             </div>
-            <button class="card-mini-btn" style="padding:4px 8px; font-size:10px;" onclick="startFromBench('${c.uid}', event)">START</button>
+            <button class="card-mini-btn" style="padding:4px 8px; font-size:10px;" onclick="startFromBench('${c.uid}', event)">${c.tier === 'Coach' ? 'COACH' : 'START'}</button>
             <button class="card-mini-btn" style="padding:4px 8px; font-size:10px;" onclick="removeFromBench('${c.uid}', event)">REMOVE</button>
           </div>`;
       }).join('');
@@ -4248,7 +4329,7 @@
               <div class="bench-name">${esc(c.name)}</div>
               <div class="bench-meta">${esc(c.pos)} · ${esc(c.team)} · ${esc(c.tier)}</div>
             </div>
-            <button class="card-mini-btn" style="padding:4px 8px; font-size:10px;" onclick="addToLineupAuto('${c.uid}')">START</button>
+            <button class="card-mini-btn" style="padding:4px 8px; font-size:10px;" onclick="addToLineupAuto('${c.uid}')">${c.tier === 'Coach' ? 'COACH' : 'START'}</button>
             <button class="card-mini-btn" style="padding:4px 8px; font-size:10px;" onclick="addToBench('${c.uid}', event)">BENCH</button>
           </div>`;
       }).join('');
@@ -4263,7 +4344,8 @@
   function promptAssign(pos) {
     // Pick best available player that matches position, else best overall
     const assigned = new Set(Object.values(state.lineup).filter(Boolean));
-    const available = state.collection.filter(c => !assigned.has(c.uid));
+    if (state.coach) assigned.add(state.coach);
+    const available = state.collection.filter(c => !assigned.has(c.uid) && c.tier !== 'Coach' && c.pos !== 'COACH');
     if (available.length === 0) { toast("No available players. Open a pack first.", "bad"); return; }
     const match = available.filter(c => c.pos === pos).sort((a,b) => b.ovr - a.ovr)[0];
     const pick = match || available.sort((a,b) => b.ovr - a.ovr)[0];
@@ -4278,6 +4360,15 @@
   function addToLineupAuto(uid) {
     const card = state.collection.find(c => c.uid === uid);
     if (!card) return;
+    if (card.tier === 'Coach' || card.pos === 'COACH') {
+      if (state.coach === uid) { toast(`${card.name} is already your coach.`, "bad"); return; }
+      state.coach = uid;
+      if (Array.isArray(state.bench)) state.bench = state.bench.filter(id => id !== uid);
+      for (const p of POSITIONS) { if (state.lineup[p] === uid) state.lineup[p] = null; }
+      saveState(); renderTop(); renderLineup();
+      toast(`${card.name} assigned as Head Coach.`, "good");
+      return;
+    }
     // already in lineup?
     for (const p of POSITIONS) { if (state.lineup[p] === uid) { toast(`${card.name} is already in your lineup.`, "bad"); return; } }
     // prefer matching position if empty
@@ -4311,6 +4402,7 @@
     const card = state.collection.find(c => c.uid === uid);
     if (!card) return;
     if (!Array.isArray(state.bench)) state.bench = [];
+    if (card.tier === 'Coach' || card.pos === 'COACH') { toast(`${card.name} belongs in the Head Coach slot.`, "bad"); switchView('lineup'); return; }
     if (Object.values(state.lineup).includes(uid)) { toast(`${card.name} is already starting.`, "bad"); return; }
     if (state.bench.includes(uid)) { toast(`${card.name} is already on the bench.`, "bad"); return; }
     state.bench.push(uid);
@@ -4327,13 +4419,33 @@
   }
   function startFromBench(uid, e) { if (e) e.stopPropagation(); addToLineupAuto(uid); }
 
+  function promptAssignCoach() {
+    const assigned = new Set(Object.values(state.lineup).filter(Boolean));
+    if (state.coach) assigned.add(state.coach);
+    const coaches = state.collection
+      .filter(c => !assigned.has(c.uid) && (c.tier === 'Coach' || c.pos === 'COACH'))
+      .sort((a,b) => b.ovr - a.ovr || a.name.localeCompare(b.name));
+    if (coaches.length === 0) { toast('No coach cards available. Open a Coaches Pack first.', 'bad'); return; }
+    const pick = coaches[0];
+    state.coach = pick.uid;
+    if (Array.isArray(state.bench)) state.bench = state.bench.filter(id => id !== pick.uid);
+    saveState(); renderTop(); renderLineup();
+    toast(`${pick.name} assigned as Head Coach.`, 'good');
+  }
+  function removeCoach(e) {
+    if (e) e.stopPropagation();
+    state.coach = null;
+    saveState(); renderTop(); renderLineup();
+  }
+
   function clearLineup() {
     state.lineup = { PG:null, SG:null, SF:null, PF:null, C:null };
     state.bench = [];
+    state.coach = null;
     saveState();
     renderTop();
     renderLineup();
-    toast("Lineup and bench cleared.", "good");
+    toast("Lineup, coach, and bench cleared.", "good");
   }
   // -----------------------------
   // REDEEM CODES (local, one-time per save)
