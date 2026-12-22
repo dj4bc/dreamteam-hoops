@@ -397,7 +397,7 @@
     .codes-note { color: var(--muted); font-size: 12px; margin: 12px 0 0; }
 
     /* Player card */
-    .player-card {
+    .player-card {\n      cursor:pointer;
       width: 220px; min-height: 320px; border-radius: 10px; padding: 14px 14px 12px;
       position: relative; overflow: hidden; color: #fff;
       box-shadow: 0 16px 36px rgba(0,0,0,0.4);
@@ -1882,6 +1882,7 @@
     <div class="xmas-banner">🎄 Merry Christmas! 🎅 <small id="xmasBannerText">Christmas Day bonus unlocked</small></div>
     <nav class="nav">
       <button class="active" data-view="packs">Pack Market</button>
+      <button data-view="store">Daily Deals</button>
       <button data-view="mini">Mini Games</button>
       <button data-view="draft">Draft Run</button>
       <button data-view="collection">My Collection <span class="count" id="navCount">0</span></button>
@@ -1897,8 +1898,30 @@
       <button data-view="binder">Showcase Binder</button>
       <button data-view="index">Player Index</button>
       <button data-view="moments">Moments</button>
+      <button data-view="profile">Profile</button>
       <button data-view="history">Pack History</button>
     </nav>
+    <!-- STORE / DAILY DEALS VIEW -->
+    <section class="view" id="view-store">
+      <div class="section-head">
+        <div>
+          <h2>Daily <span>Deals</span></h2>
+          <p>Rotating daily offers. Refreshes every day. Grab deals before they reset.</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <div class="small-muted" id="storeRefreshNote">Refreshes daily</div>
+          <button class="btn btn-ghost" onclick="renderStore()">Refresh View</button>
+        </div>
+      </div>
+      <div class="progress-grid">
+        <div class="progress-card" style="grid-column:1/-1;">
+          <h3>Today's Deals</h3>
+          <div class="pc-sub">Limited-time offers (local save)</div>
+          <div id="storeDeals"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- PACKS VIEW -->
     <section class="view active" id="view-packs">
       <div class="section-head">
@@ -2552,6 +2575,29 @@
       </div>
     </section>
 
+    <!-- PROFILE / TROPHY CASE VIEW -->
+    <section class="view" id="view-profile">
+      <div class="section-head">
+        <div>
+          <h2>Profile <span>&amp; Trophy Case</span></h2>
+          <p>Your records, collection progress, best pulls, and featured showcase.</p>
+        </div>
+        <div class="lineup-ovr-panel">
+          <div class="label">Collection</div>
+          <div class="big" id="profileCompletionPct">0%</div>
+        </div>
+      </div>
+      <div class="progress-grid" id="profileStatsGrid"></div>
+      <div class="play-panel" style="margin-top:18px;">
+        <h3>Featured <span style="color:var(--accent);">Showcase</span></h3>
+        <div id="profileFeaturedCards" class="reveal-cards"></div>
+      </div>
+      <div class="play-panel" style="margin-top:18px;">
+        <h3>Best <span style="color:var(--accent);">Pulls</span></h3>
+        <div id="profileBestPulls" class="reveal-cards"></div>
+      </div>
+    </section>
+
     <!-- MOMENTS VIEW -->
     <section class="view" id="view-moments">
       <div class="section-head">
@@ -2659,6 +2705,21 @@
       <div class="pack-open-cards" id="packOpenCards"></div>
       <div class="modal-actions">
         <button class="btn btn-primary" id="btnFinishPackOpen">Done · Add to Latest Pulls</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card detail modal -->
+  <div class="modal-back" id="cardDetailModal">
+    <div class="modal wide">
+      <h3 id="cardDetailTitle">Card <span>Details</span></h3>
+      <div id="cardDetailBody" style="margin-top:10px;"></div>
+      <div id="cardCompareBody" style="margin-top:14px;"></div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="btnCloseCardDetail">Close</button>
+        <button class="btn btn-secondary" id="btnCompareCardA">Set Compare A</button>
+        <button class="btn btn-secondary" id="btnCompareCardB">Set Compare B</button>
+        <button class="btn btn-ghost" id="btnClearCompare">Clear Compare</button>
       </div>
     </div>
   </div>
@@ -4862,7 +4923,10 @@
     draftRun: null,
     featuredCards: {},
     auction: { day: null, listings: [] },
-    moments: { day: null, claimed: {}, progress: {} }
+    moments: { day: null, claimed: {}, progress: {} },
+    compareA: null,
+    compareB: null,
+    dailyDeals: { day: null, bought: {}, offers: [] }
   };
 
   function loadState() {
@@ -4889,6 +4953,11 @@
         if (!state.moments || typeof state.moments !== 'object') state.moments = { day: null, claimed: {}, progress: {} };
         if (!state.moments.claimed || typeof state.moments.claimed !== 'object') state.moments.claimed = {};
         if (!state.moments.progress || typeof state.moments.progress !== 'object') state.moments.progress = {};
+        if (state.compareA === undefined) state.compareA = null;
+        if (state.compareB === undefined) state.compareB = null;
+        if (!state.dailyDeals || typeof state.dailyDeals !== 'object') state.dailyDeals = { day: null, bought: {}, offers: [] };
+        if (!state.dailyDeals.bought || typeof state.dailyDeals.bought !== 'object') state.dailyDeals.bought = {};
+        if (!Array.isArray(state.dailyDeals.offers)) state.dailyDeals.offers = [];
         if (typeof state.nextId !== 'number') state.nextId = 1;
         if (!state.claimedPacks || typeof state.claimedPacks !== 'object') state.claimedPacks = {};
         if (!state.redeemedCodes || typeof state.redeemedCodes !== 'object') state.redeemedCodes = {};
@@ -5635,7 +5704,7 @@
       ? `<div class="sao-bg">${['b1','b2','b3','b4','b5','b6','b7','b8','b9','b10','b11','b12'].map(b => `<span class="sao-ball ${b}">🏀</span>`).join('')}</div>`
       : '');
     return `
-      <div class="player-card ${t.class} ${anim} ${locked ? 'locked-card' : ''}" style="${delay}">
+      <div class="player-card ${t.class} ${anim} ${locked ? 'locked-card' : ''}" style="${delay}" onclick="openCardDetail('${c.uid}')" role="button" tabindex="0">
         ${goatBg}
         ${lockBadge}
         <div class="card-top">
@@ -8477,6 +8546,256 @@
   }
 
   // -----------------------------
+  // CARD DETAILS / COMPARE
+  // -----------------------------
+  let currentDetailCardUid = null;
+
+  function getCardByUid(uid) {
+    if (!uid) return null;
+    return state.collection.find(function(c){ return c.uid === uid; }) || null;
+  }
+
+  function openCardDetail(uid) {
+    const c = getCardByUid(uid);
+    if (!c) return;
+    currentDetailCardUid = uid;
+    const modal = document.getElementById('cardDetailModal');
+    const title = document.getElementById('cardDetailTitle');
+    const body = document.getElementById('cardDetailBody');
+    if (title) title.innerHTML = 'Card <span>Details</span>';
+    if (body) {
+      const t = TIERS[c.tier] || { color:'#cfc6ff', min:c.ovr, max:c.ovr };
+      const stats = [
+        {k:'OFF', v: statFor(c,'O')},
+        {k:'DEF', v: statFor(c,'D')},
+        {k:'PLY', v: statFor(c,'P')},
+        {k:'ATH', v: statFor(c,'A')},
+        {k:'INS', v: statFor(c,'I')},
+        {k:'REB', v: statFor(c,'R')}
+      ];
+      body.innerHTML = '<div class="trade-sides" style="grid-template-columns: 320px 1fr; align-items:start;">'
+        + '<div>' + cardHTML(c, {showSell:false, source:'collection'}) + '</div>'
+        + '<div>'
+        + '<div style="display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px;">'
+        + statPill('Tier', c.tier)
+        + statPill('Overall', c.ovr)
+        + statPill('Position', c.pos)
+        + statPill('Team', c.team)
+        + statPill('Value', fmt(cardValue(c)) + ' MT')
+        + statPill('Locked', isCardLocked(c.uid) ? 'Yes' : 'No')
+        + '</div>'
+        + '<div style="margin-top:12px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px;">'
+        + stats.map(function(s){ return '<div class="qb-pill"><div class="qb-l">'+s.k+'</div><div class="qb-v">'+s.v+'</div></div>'; }).join('')
+        + '</div>'
+        + '<div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">'
+        + '<button class="btn btn-primary" onclick="addToLineupAuto(\''+c.uid+'\'); closeCardDetail();">Add to Lineup</button>'
+        + '<button class="btn btn-secondary" onclick="toggleFavorite(\''+c.uid+'\'); openCardDetail(\''+c.uid+'\');">Favorite/Unfavorite</button>'
+        + '<button class="btn btn-ghost" onclick="toggleCardLock(\''+c.uid+'\'); openCardDetail(\''+c.uid+'\');">'+(isCardLocked(c.uid)?'Unlock':'Lock')+'</button>'
+        + '<button class="btn btn-ghost" onclick="quickSell(\''+c.uid+'\',\'collection\'); closeCardDetail();">Quick Sell</button>'
+        + '</div>'
+        + '<div class="small-muted" style="margin-top:10px;">Tip: Set Compare A/B to compare this card with another.</div>'
+        + '</div></div>';
+    }
+    renderComparePanel();
+    if (modal) modal.classList.add('open');
+  }
+
+  function closeCardDetail() {
+    const modal = document.getElementById('cardDetailModal');
+    if (modal) modal.classList.remove('open');
+    currentDetailCardUid = null;
+  }
+
+  function statPill(label, value) {
+    return '<div style="background:#121722;border:1px solid #2a3448;padding:10px;"><div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;">'+esc(label)+'</div><div style="font-weight:700;color:#fff;margin-top:4px;">'+esc(String(value))+'</div></div>';
+  }
+
+  function setCompareSlot(which) {
+    if (!currentDetailCardUid) { toast('Open a card first.', 'bad'); return; }
+    if (which === 'A') state.compareA = currentDetailCardUid;
+    if (which === 'B') state.compareB = currentDetailCardUid;
+    saveState();
+    renderComparePanel();
+    toast('Compare '+which+' set.', 'good');
+  }
+  function clearCompareSlots() {
+    state.compareA = null;
+    state.compareB = null;
+    saveState();
+    renderComparePanel();
+  }
+
+  function compareStatRow(label, aVal, bVal, betterHigh) {
+    const aNum = Number(aVal) || 0;
+    const bNum = Number(bVal) || 0;
+    let aColor = '#fff', bColor = '#fff';
+    if (aNum !== bNum) {
+      const aBetter = betterHigh ? (aNum > bNum) : (aNum < bNum);
+      aColor = aBetter ? 'var(--good)' : '#ff8f8f';
+      bColor = aBetter ? '#ff8f8f' : 'var(--good)';
+    }
+    return '<tr><td style="padding:8px;border-bottom:1px solid #232b3a;color:var(--muted);">'+esc(label)+'</td>'
+      + '<td style="padding:8px;border-bottom:1px solid #232b3a;font-weight:700;color:'+aColor+';">'+esc(String(aVal))+'</td>'
+      + '<td style="padding:8px;border-bottom:1px solid #232b3a;font-weight:700;color:'+bColor+';">'+esc(String(bVal))+'</td></tr>';
+  }
+
+  function renderComparePanel() {
+    const wrap = document.getElementById('cardCompareBody');
+    if (!wrap) return;
+    const a = getCardByUid(state.compareA);
+    const b = getCardByUid(state.compareB);
+    if (!a && !b) { wrap.innerHTML = '<div class="small-muted">No compare cards selected.</div>'; return; }
+    function cardCol(c, slot) {
+      if (!c) return '<div class="fr-panel"><h3>Compare '+slot+'</h3><div class="fr-empty">No card selected</div></div>';
+      return '<div class="fr-panel"><h3>Compare '+slot+'</h3><div style="font-weight:700;color:#fff;">'+esc(c.name)+'</div><div class="small-muted">'+c.ovr+' OVR · '+esc(c.tier)+' · '+esc(c.pos)+' · '+esc(c.team)+'</div></div>';
+    }
+    const aStats = a ? {OFF:statFor(a,'O'),DEF:statFor(a,'D'),PLY:statFor(a,'P'),ATH:statFor(a,'A'),INS:statFor(a,'I'),REB:statFor(a,'R'),VAL:cardValue(a),OVR:a.ovr} : null;
+    const bStats = b ? {OFF:statFor(b,'O'),DEF:statFor(b,'D'),PLY:statFor(b,'P'),ATH:statFor(b,'A'),INS:statFor(b,'I'),REB:statFor(b,'R'),VAL:cardValue(b),OVR:b.ovr} : null;
+    wrap.innerHTML = '<div class="trade-sides" style="margin-bottom:10px;">'+cardCol(a,'A')+cardCol(b,'B')+'</div>'
+      + ((a && b) ? ('<div style="overflow:auto;"><table style="width:100%; border-collapse:collapse; background:#121722; border:1px solid #2a3448;">'
+      + '<thead><tr><th style="text-align:left;padding:8px;border-bottom:1px solid #232b3a;color:var(--muted);">Stat</th><th style="text-align:left;padding:8px;border-bottom:1px solid #232b3a;">A</th><th style="text-align:left;padding:8px;border-bottom:1px solid #232b3a;">B</th></tr></thead><tbody>'
+      + compareStatRow('OVR', aStats.OVR, bStats.OVR, true)
+      + compareStatRow('OFF', aStats.OFF, bStats.OFF, true)
+      + compareStatRow('DEF', aStats.DEF, bStats.DEF, true)
+      + compareStatRow('PLY', aStats.PLY, bStats.PLY, true)
+      + compareStatRow('ATH', aStats.ATH, bStats.ATH, true)
+      + compareStatRow('INS', aStats.INS, bStats.INS, true)
+      + compareStatRow('REB', aStats.REB, bStats.REB, true)
+      + compareStatRow('Value (MT)', aStats.VAL, bStats.VAL, true)
+      + '</tbody></table></div>') : '<div class="small-muted">Pick both Compare A and Compare B to see a stat comparison.</div>');
+  }
+
+  // -----------------------------
+  // DAILY DEALS / STORE
+  // -----------------------------
+  function dealsDayKey() { return new Date().toDateString(); }
+  function ensureDailyDeals() {
+    const day = dealsDayKey();
+    if (!state.dailyDeals || typeof state.dailyDeals !== 'object') state.dailyDeals = { day:null, bought:{}, offers:[] };
+    if (!state.dailyDeals.bought || typeof state.dailyDeals.bought !== 'object') state.dailyDeals.bought = {};
+    if (state.dailyDeals.day === day && Array.isArray(state.dailyDeals.offers) && state.dailyDeals.offers.length) return;
+
+    const packDeals = PACKS.filter(function(p){ return !p.oneTime && p.price > 0 && !p.fixedCards; }).slice();
+    const dealPack = packDeals[Math.floor(Math.random()*packDeals.length)] || PACKS[0];
+    const discount = [0.2,0.25,0.3,0.35][Math.floor(Math.random()*4)];
+    const salePrice = Math.max(500, Math.round((dealPack.price * (1-discount)) / 100) * 100);
+
+    const pool = PLAYER_POOL.filter(function(p){ return p[3] !== 'Coach' && p[3] !== 'Nothing But Net'; });
+    const featured = pool[Math.floor(Math.random()*pool.length)];
+    const featuredTier = featured[3];
+    const featuredOvr = featured[4];
+    const featuredPrice = Math.max(1000, Math.round((cardValue({tier:featuredTier, ovr:featuredOvr, name:featured[0]}) * 2.2) / 100) * 100);
+
+    const mtBundle = [5000, 7500, 10000, 12000][Math.floor(Math.random()*4)];
+
+    state.dailyDeals.day = day;
+    state.dailyDeals.bought = {};
+    state.dailyDeals.offers = [
+      { id:'deal_pack_'+day, type:'pack_discount', name: dealPack.name + ' Discount', desc: Math.round(discount*100)+'% off today only.', packId: dealPack.id, price: salePrice, originalPrice: dealPack.price },
+      { id:'deal_card_'+day, type:'featured_card', name: 'Featured Card: ' + featured[0], desc: featuredOvr+' OVR '+featuredTier+' '+featured[2]+' ('+featured[1]+')', card: {name:featured[0], team:featured[1], pos:featured[2], tier:featured[3], ovr:featured[4]}, price: featuredPrice },
+      { id:'deal_mt_'+day, type:'mt_bundle', name: 'MT Bundle', desc: 'A small daily MT grant (free claim).', mt: mtBundle, price: 0 }
+    ];
+    saveState();
+  }
+
+  function buyDailyDeal(id) {
+    ensureDailyDeals();
+    const deal = (state.dailyDeals.offers||[]).find(function(d){ return d.id === id; });
+    if (!deal) return;
+    if (state.dailyDeals.bought[id]) { toast('Deal already claimed today.', 'bad'); return; }
+
+    if (deal.type === 'pack_discount') {
+      const pack = PACKS.find(function(p){ return p.id === deal.packId; });
+      if (!pack) return;
+      if (!state.infiniteMT && state.mt < deal.price) { toast('Not enough MT.', 'bad'); return; }
+      if (!state.infiniteMT) state.mt -= deal.price;
+      state.dailyDeals.bought[id] = true;
+      saveState(); renderTop(); renderStore();
+      openPack(pack.id, {free:true});
+      toast('Daily deal opened: '+pack.name, 'good');
+      return;
+    }
+
+    if (deal.type === 'featured_card') {
+      if (!state.infiniteMT && state.mt < deal.price) { toast('Not enough MT.', 'bad'); return; }
+      if (!state.infiniteMT) state.mt -= deal.price;
+      const c = deal.card;
+      state.collection.push({ uid: uid(), name:c.name, team:c.team, pos:c.pos, tier:c.tier, ovr:c.ovr, set:c.tier });
+      state.dailyDeals.bought[id] = true;
+      saveState(); renderTop(); renderCollection(); renderStore(); renderProfile();
+      toast('Featured card purchased: '+c.name, 'good');
+      return;
+    }
+
+    if (deal.type === 'mt_bundle') {
+      if (!state.infiniteMT) state.mt += (deal.mt || 0);
+      state.dailyDeals.bought[id] = true;
+      saveState(); renderTop(); renderStore();
+      toast('Daily MT bundle claimed: +'+fmt(deal.mt||0)+' MT', 'good');
+      return;
+    }
+  }
+
+  function renderStore() {
+    ensureDailyDeals();
+    const el = document.getElementById('storeDeals');
+    const note = document.getElementById('storeRefreshNote');
+    if (note) note.textContent = 'Refreshes daily · ' + dealsDayKey();
+    if (!el) return;
+    const offers = state.dailyDeals.offers || [];
+    el.innerHTML = offers.map(function(d){
+      const bought = !!state.dailyDeals.bought[d.id];
+      const priceLabel = d.type === 'mt_bundle' ? '<span style="color:var(--accent2); font-weight:700;">FREE</span>' : ('<span class="coin">M</span>'+fmt(d.price)+' <small>MT</small>' + (d.originalPrice ? ' <span style="color:var(--muted); text-decoration:line-through; margin-left:6px;">'+fmt(d.originalPrice)+'</span>' : ''));
+      const btn = bought ? '<button class="btn btn-ghost" disabled>Claimed</button>' : '<button class="btn btn-primary" onclick="buyDailyDeal(\''+d.id+'\')">'+(d.type==='mt_bundle'?'Claim':'Buy')+'</button>';
+      return '<div class="auction-card" style="margin-bottom:12px;"><div style="display:flex; justify-content:space-between; gap:10px; align-items:flex-start;">'
+        + '<div><div style="font-weight:700; color:#fff;">'+esc(d.name)+'</div><div class="small-muted" style="margin-top:4px;">'+esc(d.desc || '')+'</div></div>'
+        + '<div style="text-align:right;">'+priceLabel+'<div style="margin-top:8px;">'+btn+'</div></div></div></div>';
+    }).join('') || '<div class="fr-empty">No deals available.</div>';
+  }
+
+  // -----------------------------
+  // PROFILE / TROPHY CASE
+  // -----------------------------
+  function renderProfile() {
+    const statsGrid = document.getElementById('profileStatsGrid');
+    const featuredEl = document.getElementById('profileFeaturedCards');
+    const bestEl = document.getElementById('profileBestPulls');
+    const pctEl = document.getElementById('profileCompletionPct');
+    if (!statsGrid) return;
+
+    const all = playerIndexCards();
+    const ownedMap = {};
+    for (let i=0;i<state.collection.length;i++){ const c=state.collection[i]; const k=c.name+'|'+c.tier; ownedMap[k]=(ownedMap[k]||0)+1; }
+    let ownedUnique = 0; for(let i=0;i<all.length;i++){ if((ownedMap[all[i].name+'|'+all[i].tier]||0)>0) ownedUnique++; }
+    const pct = all.length ? Math.round((ownedUnique/all.length)*100) : 0;
+    if (pctEl) pctEl.textContent = pct + '%';
+
+    const wins = (state.record&&state.record.wins)||0;
+    const losses = (state.record&&state.record.losses)||0;
+    const ties = (state.record&&state.record.ties)||0;
+    const games = wins+losses+ties;
+    const winPct = games ? Math.round((wins/games)*100) : 0;
+    const best = state.collection.slice().sort(function(a,b){ return (b.ovr-a.ovr) || (packRarityScore(b.tier)-packRarityScore(a.tier)); }).slice(0,6);
+    const featured = state.collection.filter(function(c){ return state.featuredCards && state.featuredCards[c.uid]; }).slice(0,8);
+    const packsOpened = Object.values(state.packStats||{}).reduce(function(sum,ps){ return sum + ((ps&&ps.opens)||0); }, 0);
+
+    const cards = [
+      { label:'Record', value: wins+'-'+losses+'-'+ties, sub:'Wins-Losses-Ties' },
+      { label:'Win Rate', value: winPct+'%', sub: games + ' games played' },
+      { label:'Collection', value: ownedUnique+'/'+all.length, sub:'Unique cards owned' },
+      { label:'Packs Opened', value: String(packsOpened), sub:'Tracked by pack history' },
+      { label:'MT Balance', value: fmt(state.mt||0), sub: state.infiniteMT ? 'Infinite MT mode' : 'Current balance' },
+      { label:'Favorites', value: String(Object.keys(state.favorites||{}).length), sub:'Cards favorited' }
+    ];
+    statsGrid.innerHTML = cards.map(function(c){
+      return '<div class="progress-card"><h3>'+esc(c.label)+'</h3><div style="font-family:\'Teko\',sans-serif;font-size:42px;line-height:1;color:#fff;">'+esc(c.value)+'</div><div class="pc-sub">'+esc(c.sub)+'</div></div>';
+    }).join('');
+
+    if (featuredEl) featuredEl.innerHTML = featured.length ? featured.map(function(c,i){ return cardHTML(c,{animate:false,delay:i*0.03,showSell:false,source:'collection'}); }).join('') : '<div class="reveal-empty"><div class="big">No Featured Cards</div><p>Open a card and use Feature, or feature from collection.</p></div>';
+    if (bestEl) bestEl.innerHTML = best.length ? best.map(function(c,i){ return cardHTML(c,{animate:false,delay:i*0.03,showSell:false,source:'collection'}); }).join('') : '<div class="reveal-empty"><div class="big">No Cards Yet</div><p>Open packs to build your trophy case.</p></div>';
+  }
+
+  // -----------------------------
   // NAV / INIT
   // -----------------------------
   function switchView(view) {
@@ -8501,6 +8820,8 @@
     if (view === 'binder') renderBinder();
     if (view === 'index') renderPlayerIndex();
     if (view === 'moments') { ensureMoments(); renderMoments(); }
+    if (view === 'store') renderStore();
+    if (view === 'profile') renderProfile();
   }
 
   // -----------------------------
@@ -8706,6 +9027,17 @@
       const evt = (el.tagName === 'SELECT') ? 'change' : 'input';
       el.addEventListener(evt, renderPlayerIndex);
     });
+
+    const cardDetailModal = document.getElementById('cardDetailModal');
+    if (cardDetailModal) cardDetailModal.addEventListener('click', function(e){ if (e.target === cardDetailModal) closeCardDetail(); });
+    const btnCloseCardDetail = document.getElementById('btnCloseCardDetail');
+    if (btnCloseCardDetail) btnCloseCardDetail.addEventListener('click', closeCardDetail);
+    const btnCompareCardA = document.getElementById('btnCompareCardA');
+    if (btnCompareCardA) btnCompareCardA.addEventListener('click', function(){ setCompareSlot('A'); });
+    const btnCompareCardB = document.getElementById('btnCompareCardB');
+    if (btnCompareCardB) btnCompareCardB.addEventListener('click', function(){ setCompareSlot('B'); });
+    const btnClearCompare = document.getElementById('btnClearCompare');
+    if (btnClearCompare) btnClearCompare.addEventListener('click', clearCompareSlots);
 
     // settings initial state
     const skip=document.getElementById('settingSkipPackOpen'); if(skip) skip.checked = !!(state.settings && state.settings.skipPackOpen);
