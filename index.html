@@ -5051,10 +5051,6 @@
     MT100K: {
       mt: 100000,
       message: "Big MT code redeemed: +100,000 MT!"
-    },
-    EVERYCARD: {
-      allCards: true,
-      message: "Every card unlocked and added to your collection!"
     }
   };
 
@@ -5085,18 +5081,6 @@
     }
 
     if (found.def.mt && !state.infiniteMT) state.mt = (Number(state.mt) || 0) + found.def.mt;
-    let addedAll = 0;
-    if (found.def.allCards) {
-      const existing = new Set(state.collection.map(c => c.name + '|' + c.tier + '|' + c.ovr + '|' + c.pos + '|' + c.team));
-      for (const p of PLAYER_POOL) {
-        const [name, team, pos, tier, ovr] = p;
-        const k = name + '|' + tier + '|' + ovr + '|' + pos + '|' + team;
-        if (existing.has(k)) continue;
-        state.collection.push({ uid: uid(), name, team, pos, tier, ovr });
-        existing.add(k);
-        addedAll++;
-      }
-    }
     if (Array.isArray(found.def.cards)) {
       found.def.cards.forEach(c => state.collection.push({ uid: uid(), ...c }));
     }
@@ -5107,14 +5091,10 @@
     renderLineup();
     renderCodesList();
     if (input) input.value = '';
-    const msg = found.def.allCards
-      ? (addedAll > 0 ? `Every card unlocked! ${addedAll} cards added to your collection.` : "Every card code redeemed (you already had all cards).")
-      : (found.def.message || "Code redeemed!");
-    toast(msg, "good");
+    toast(found.def.message || "Code redeemed!", "good");
   }
 
   function codeRewardLabel(def) {
-    if (def.allCards) return "All cards in the game";
     if (def.mt) return `+${fmt(def.mt)} MT`;
     if (Array.isArray(def.cards) && def.cards.length) {
       return def.cards.map(c => `${c.name} ${c.ovr} ${c.tier}`).join(', ');
