@@ -1196,6 +1196,19 @@
     .tier-sao .card-tier-badge { background: rgba(70,0,45,0.7); border-color:#ffc2ec; color:#fff0fa; }
     .tier-sao .card-stats { background: rgba(60,0,38,0.42); }
 
+    .tier-rolleys {
+      background:
+        radial-gradient(circle at 80% 15%, rgba(255,255,255,0.25), transparent 30%),
+        linear-gradient(170deg, #123b2a 0%, #2f8f67 35%, #66d19e 55%, #1d5f45 100%);
+      box-shadow: 0 0 0 2px rgba(102,209,158,.35), 0 16px 34px rgba(20,80,55,.4);
+      border-color: #b7f0d6;
+    }
+    .rolleys-bg { position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+    .rolleys-bg::before { content:'🧰'; position:absolute; right:12px; top:68px; font-size:34px; opacity:.35; }
+    .rolleys-bg::after { content:'ROLE PLAYER'; position:absolute; left:-12px; bottom:74px; font-size:34px; font-family:'Teko',sans-serif; font-weight:700; color:rgba(235,255,246,.16); transform:rotate(-16deg); letter-spacing:1px; }
+    .tier-rolleys .card-tier-badge { background: rgba(10,45,30,.65); border-color:#b7f0d6; color:#effff8; }
+    .tier-rolleys .card-stats { background: rgba(10,40,28,.42); }
+
     /* Christmas Day theme */
     body.xmas {
       background:
@@ -1878,6 +1891,7 @@
           <option value="Iron Men">Iron Men</option>
           <option value="Underdog Gems">Underdog Gems</option>
           <option value="Wingspan Problems">Wingspan Problems</option>
+          <option value="Rolleys">Rolleys</option>
           <option value="Coach">Coaches</option>
           <option value="S.A.O">S.A.O (111 OVR)</option>
           <option value="GOAT">GOAT</option>
@@ -2444,9 +2458,10 @@
     "Underdog Gems": { color: "#9b59b6", class: "tier-underdog", min: 92, max: 99, value: 18000 },
     "Wingspan Problems": { color: "#76d7c4", class: "tier-wingspan", min: 95, max: 99, value: 24000 },
     "Coach":            { color: "#f5c86e", class: "tier-coach",    min: 85, max: 99, value: 12000 },
-    "S.A.O":            { color: "#ff4fb8", class: "tier-sao",      min: 108, max: 111, value: 50000 }
+    "S.A.O":            { color: "#ff4fb8", class: "tier-sao",      min: 108, max: 111, value: 50000 },
+    "Rolleys":          { color: "#66d19e", class: "tier-rolleys",  min: 82, max: 90, value: 800 }
   };
-  const TIER_ORDER = ["Betty","S.A.O","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Coach","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze","Nothing But Net"];
+  const TIER_ORDER = ["Betty","S.A.O","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Coach","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze","Nothing But Net"];
 
   // Player headshots (Basketball-Reference). Used for card art.
   const PLAYER_PHOTOS = {
@@ -3003,6 +3018,27 @@
     ["Isaiah Thomas", "BOS", "PG", "Underdog Gems", 95],
     ["Duncan Robinson", "MIA", "SF", "Underdog Gems", 92],
     ["Luguentz Dort", "OKC", "SG", "Underdog Gems", 92],
+    // Rolleys (NBA role players)
+    ["Alex Caruso", "OKC", "SG", "Rolleys", 88],
+    ["Derrick White", "BOS", "SG", "Rolleys", 90],
+    ["Aaron Gordon", "DEN", "PF", "Rolleys", 87],
+    ["P.J. Tucker", "NYK", "PF", "Rolleys", 82],
+    ["Josh Hart", "NYK", "SF", "Rolleys", 86],
+    ["Naz Reid", "MIN", "C", "Rolleys", 88],
+    ["Donte DiVincenzo", "MIN", "SG", "Rolleys", 86],
+    ["T.J. McConnell", "IND", "PG", "Rolleys", 84],
+    ["Pat Connaughton", "CHA", "SG", "Rolleys", 82],
+    ["Bobby Portis", "MIL", "PF", "Rolleys", 86],
+    ["Dorian Finney-Smith", "HOU", "PF", "Rolleys", 84],
+    ["Kentavious Caldwell-Pope", "MEM", "SG", "Rolleys", 85],
+    ["Max Strus", "CLE", "SF", "Rolleys", 83],
+    ["Grayson Allen", "PHX", "SG", "Rolleys", 85],
+    ["Royce O'Neale", "PHX", "SF", "Rolleys", 83],
+    ["Kevon Looney", "NOP", "C", "Rolleys", 83],
+    ["Robert Horry", "SAS", "PF", "Rolleys", 86],
+    ["Shane Battier", "MIA", "SF", "Rolleys", 84],
+    ["Derek Fisher", "OKC", "PG", "Rolleys", 83],
+    ["Bruce Bowen", "SAS", "SF", "Rolleys", 85],
     // S.A.O (pink basketball mythology set)
     ["Stephen Curry", "GSW", "PG", "S.A.O", 111],
     ["Kobe Bryant", "LAL", "SG", "S.A.O", 111],
@@ -3860,6 +3896,20 @@
       weights: { "Coach": 100 }
     },
     {
+      id: "rolleys",
+      name: "Rolleys Pack",
+      tier: "Rolleys",
+      color: "#66d19e",
+      artBg: "linear-gradient(160deg, #c8f5df, #66d19e 45%, #0f3b2a)",
+      artPlayer: "Derrick White",
+      artImg: "https://cdn.nba.com/headshots/nba/latest/1040x760/1628401.png",
+      price: 9000,
+      cards: 10,
+      desc: "The glue guys. 10 cards in every pack featuring the NBA's best role players.",
+      odds: { "Rolleys": "100%" },
+      weights: { "Rolleys": 100 }
+    },
+    {
       id: "silent_swish",
       name: "Silent Swish Pack",
       tier: "All-Time Shooters",
@@ -4227,7 +4277,7 @@
     const t = TIERS[tier];
     let ovr = base[4];
     // keep fixed special tiers stable
-    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Nothing But Net","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Coach","S.A.O"];
+    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Nothing But Net","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Coach","S.A.O"];
     if (!fixedTiers.includes(tier)) {
       const wiggle = Math.floor(Math.random() * 3) - 1; // -1,0,1
       ovr = Math.min(t.max, Math.max(t.min, base[4] + wiggle));
@@ -4275,6 +4325,7 @@
     if (tier === "Iron Men") card.set = "Iron Men";
     if (tier === "Underdog Gems") card.set = "Underdog Gems";
     if (tier === "Wingspan Problems") card.set = "Wingspan Problems";
+    if (tier === "Rolleys") card.set = "Rolleys";
     if (tier === "Coach") card.set = "Coaches";
     if (tier === "S.A.O") card.set = "S.A.O";
     return card;
@@ -4582,6 +4633,8 @@
       ? `<div class="wingspan-bg"></div>`
       : c.tier === 'Coach'
       ? `<div class="coach-bg"></div>`
+      : c.tier === 'Rolleys'
+      ? `<div class="rolleys-bg"></div>`
       : (c.tier === 'S.A.O'
       ? `<div class="sao-bg">${['b1','b2','b3','b4','b5','b6','b7','b8','b9','b10','b11','b12'].map(b => `<span class="sao-ball ${b}">🏀</span>`).join('')}</div>`
       : '');
