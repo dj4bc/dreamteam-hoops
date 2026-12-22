@@ -5034,6 +5034,7 @@
     const lockBtn = opts.showAdd
       ? `<button class="card-mini-btn ${locked ? 'locked' : ''}" onclick="toggleCardLock('${c.uid}')">${locked ? '🔒 Unlock' : '🔓 Lock'}</button>`
       : '';
+    const favLabel = isFavorite(c.uid) ? '★ Unfavorite' : '☆ Favorite';
     const sellLabel = `Quick Sell <span style="opacity:.8;margin-left:4px;">${fmt(cardValue(c))}</span>`;
     const sellBtn = opts.showSell
       ? `<div class="card-actions">
