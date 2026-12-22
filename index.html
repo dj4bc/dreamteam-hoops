@@ -1209,6 +1209,32 @@
     .tier-rolleys .card-tier-badge { background: rgba(10,45,30,.65); border-color:#b7f0d6; color:#effff8; }
     .tier-rolleys .card-stats { background: rgba(10,40,28,.42); }
 
+    .tier-bigboys {
+      background:
+        radial-gradient(circle at 75% 15%, rgba(220,240,255,.35), transparent 30%),
+        linear-gradient(170deg, #081a2f 0%, #2b6fb3 42%, #a8d4ff 60%, #12385f 100%);
+      box-shadow: 0 0 0 2px rgba(127,179,255,.35), 0 16px 34px rgba(15,45,80,.45);
+      border-color: #d5ebff;
+    }
+    .bigboys-bg { position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+    .bigboys-bg::before { content:'📏'; position:absolute; right:12px; top:68px; font-size:34px; opacity:.4; }
+    .bigboys-bg::after { content:'BIG BOYS'; position:absolute; left:-10px; bottom:72px; font-size:42px; font-family:'Teko',sans-serif; font-weight:700; color:rgba(235,246,255,.16); transform:rotate(-16deg); letter-spacing:2px; }
+    .tier-bigboys .card-tier-badge { background: rgba(8,30,55,.72); border-color:#d5ebff; color:#f4faff; }
+    .tier-bigboys .card-stats { background: rgba(8,25,45,.45); }
+
+    .tier-springy {
+      background:
+        radial-gradient(circle at 80% 15%, rgba(255,255,255,.45), transparent 28%),
+        linear-gradient(165deg, #0f3ea8 0%, #ffffff 35%, #d92b2b 68%, #0a1d52 100%);
+      box-shadow: 0 0 0 2px rgba(255,255,255,.35), 0 16px 34px rgba(30,60,140,.35);
+      border-color: #f2f6ff;
+    }
+    .springy-bg { position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+    .springy-bg::before { content:'⬆️'; position:absolute; right:12px; top:68px; font-size:30px; opacity:.45; }
+    .springy-bg::after { content:'SPRINGY'; position:absolute; left:-10px; bottom:72px; font-size:42px; font-family:'Teko',sans-serif; font-weight:700; color:rgba(255,255,255,.2); transform:rotate(-16deg); letter-spacing:2px; text-shadow:0 0 10px rgba(0,0,0,.2); }
+    .tier-springy .card-tier-badge { background: rgba(10,25,70,.72); border-color:#f2f6ff; color:#ffffff; }
+    .tier-springy .card-stats { background: rgba(10,20,50,.42); }
+
     .tier-clutchgene { background: radial-gradient(circle at 80% 15%, rgba(255,120,120,.35), transparent 30%), linear-gradient(170deg,#12080a 0%,#8b1020 45%,#ff5a52 100%); box-shadow:0 0 0 2px rgba(255,59,48,.35),0 16px 34px rgba(90,10,20,.45); border-color:#ffb3ae; }
     .clutchgene-bg{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
     .clutchgene-bg::before{content:'0.1';position:absolute;right:12px;top:70px;font-size:54px;font-family:'Teko',sans-serif;font-weight:700;color:rgba(255,90,82,.35);}
@@ -1764,6 +1790,23 @@
     .tb-mt input { width:140px; }
     @media (max-width: 900px) { .fr-grid, .tb-cols, .trade-sides { grid-template-columns:1fr; } }
 
+    .draft-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:14px; }
+    .draft-pos { background:#121722; border:1px solid #2a3448; padding:12px; }
+    .draft-pos h4 { margin:0 0 8px; font-family:'Teko',sans-serif; font-size:28px; color:#fff; }
+    .draft-choice { display:block; width:100%; text-align:left; margin-bottom:8px; padding:10px; background:#1a2131; border:1px solid #2f3a52; color:#fff; cursor:pointer; }
+    .draft-choice:hover { border-color: var(--accent); }
+    .draft-choice.picked { border-color: var(--accent2); background:#17261f; box-shadow: inset 0 0 0 1px var(--accent2); }
+    .draft-choice .nm { font-weight:700; display:block; }
+    .draft-choice .meta { color:var(--muted); font-size:12px; }
+    .binder-card { background:linear-gradient(180deg,#1a2030,#141925); border:1px solid var(--line); padding:16px; }
+    .binder-card h4 { margin:0; font-family:'Teko',sans-serif; font-size:30px; line-height:1; }
+    .binder-missing { color:var(--muted); font-size:12px; margin-top:8px; max-height:90px; overflow:auto; }
+    .moment-row { border:1px solid #2a3448; background:#121722; padding:12px; margin-bottom:10px; }
+    .moment-row .top { display:flex; justify-content:space-between; gap:10px; align-items:flex-start; }
+    .auction-card { background:#121722; border:1px solid #2a3448; padding:12px; margin-bottom:10px; }
+    .small-muted { color:var(--muted); font-size:12px; }
+    @media (max-width: 900px) { .draft-grid { grid-template-columns:1fr; } }
+
     /* Responsive */
     @media (max-width: 1200px) {
       .packs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1840,6 +1883,7 @@
     <nav class="nav">
       <button class="active" data-view="packs">Pack Market</button>
       <button data-view="mini">Mini Games</button>
+      <button data-view="draft">Draft Run</button>
       <button data-view="collection">My Collection <span class="count" id="navCount">0</span></button>
       <button data-view="lineup">My Lineup</button>
       <button data-view="play">Play Game</button>
@@ -1849,6 +1893,11 @@
       <button data-view="season">Season Pass</button>
       <button data-view="friends">Friends <span class="count" id="navFriends"></span></button>
       <button data-view="market">Trade Market</button>
+      <button data-view="auction">Auction House</button>
+      <button data-view="binder">Showcase Binder</button>
+      <button data-view="index">Player Index</button>
+      <button data-view="moments">Moments</button>
+      <button data-view="history">Pack History</button>
     </nav>
     <!-- PACKS VIEW -->
     <section class="view active" id="view-packs">
@@ -2052,11 +2101,11 @@
           <option value="fav">Sort: Favorites</option>
         </select>
         <select class="filter-select" id="filterExtra">
-          <option value="all">Show: All Cards</option>
-          <option value="duplicates">Show: Duplicates</option>
-          <option value="locked">Show: Locked</option>
-          <option value="unlocked">Show: Unlocked</option>
-          <option value="favorites">Show: Favorites</option>
+          <option value="all">All Cards</option>
+          <option value="duplicates">Duplicates Only</option>
+          <option value="locked">Locked Only</option>
+          <option value="unlocked">Unlocked Only</option>
+          <option value="favorites">Favorites Only</option>
         </select>
       </div>
 
@@ -2076,6 +2125,7 @@
         </div>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
           <button class="btn btn-secondary" id="btnGoPlay">Play vs AI</button>
+          <button class="btn btn-ghost" onclick="shareLineupSummary()">Share Lineup</button>
           <button class="btn btn-ghost" id="btnClearLineup">Clear Lineup</button>
         </div>
       </div>
@@ -2256,6 +2306,36 @@
       </div>
     </section>
 
+
+    <!-- DRAFT RUN VIEW -->
+    <section class="view" id="view-draft">
+      <div class="section-head">
+        <div>
+          <h2>Draft <span>Run</span></h2>
+          <p>Draft a temporary 5-man lineup (pick 1 of 3 per position), then play a 3-game run for rewards.</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="startDraftRun()">Start New Draft Run</button>
+          <button class="btn btn-ghost" onclick="useDraftedLineup()">Use Drafted Lineup</button>
+        </div>
+      </div>
+      <div class="play-panel" style="margin-bottom:18px;">
+        <h3>Run <span style="color:var(--accent);">Status</span></h3>
+        <div id="draftStatus" style="color:#fff; font-size:14px;"></div>
+        <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-secondary" onclick="playDraftRunGame()">Play Draft Run Game</button>
+          <button class="btn btn-ghost" onclick="claimDraftRunReward()">Claim Run Reward</button>
+        </div>
+      </div>
+      <div class="play-panel" style="margin-bottom:18px;">
+        <h3>Draft <span style="color:var(--accent);">Picks</span></h3>
+        <div id="draftPicks"></div>
+      </div>
+      <div class="play-panel">
+        <h3>Drafted <span style="color:var(--accent);">Lineup</span></h3>
+        <div id="draftLineup"></div>
+      </div>
+    </section>
     <!-- MINI GAMES VIEW -->
     <section class="view" id="view-mini">
       <div class="section-head">
@@ -2376,6 +2456,136 @@
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+
+    <!-- AUCTION HOUSE VIEW -->
+    <section class="view" id="view-auction">
+      <div class="section-head">
+        <div>
+          <h2>Auction <span>House</span></h2>
+          <p>Local market with fluctuating prices. Buy listings or sell one of your cards for today’s market offer.</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-secondary" onclick="refreshAuctionHouse(true)">Refresh Market</button>
+        </div>
+      </div>
+      <div class="market-layout">
+        <div class="market-panel">
+          <h3>Buy <span style="color:var(--accent);">Listings</span></h3>
+          <input id="auctionSearch" class="search-input" placeholder="Search listings..." style="width:100%; margin-bottom:10px;" />
+          <div id="auctionBuyList" class="market-list"></div>
+        </div>
+        <div class="market-panel">
+          <h3>Sell <span style="color:var(--accent);">Your Card</span></h3>
+          <p style="color:var(--muted); font-size:13px; margin-top:0;">Select one of your cards to sell at a fluctuating market price.</p>
+          <input id="auctionSellSearch" class="search-input" placeholder="Search your cards..." style="width:100%; margin-bottom:10px;" />
+          <div id="auctionSellList" class="market-list"></div>
+          <div id="auctionSellStatus" style="margin-top:10px; color:var(--muted); font-size:13px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHOWCASE BINDER VIEW -->
+    <section class="view" id="view-binder">
+      <div class="section-head">
+        <div>
+          <h2>Showcase <span>Binder</span></h2>
+          <p>Track owned vs missing cards by set/tier. Feature cards in your showcase.</p>
+        </div>
+        <div class="lineup-ovr-panel">
+          <div class="label">Featured</div>
+          <div class="big" id="binderFeaturedCount">0</div>
+        </div>
+      </div>
+      <div class="play-panel" style="margin-bottom:18px;">
+        <h3>Featured <span style="color:var(--accent);">Showcase</span></h3>
+        <div id="binderFeatured" class="reveal-cards"></div>
+      </div>
+      <div class="play-panel">
+        <h3>Binder <span style="color:var(--accent);">Sets</span></h3>
+        <input id="binderSearch" class="search-input" placeholder="Search binder sets..." style="width:100%; max-width:360px; margin-bottom:12px;" />
+        <div id="binderGrid" class="sets-grid"></div>
+      </div>
+    </section>
+
+    <!-- PLAYER INDEX VIEW -->
+    <section class="view" id="view-index">
+      <div class="section-head">
+        <div>
+          <h2>Player <span>Index</span></h2>
+          <p>Browse every card in the game. Track owned vs missing and see completion by set.</p>
+        </div>
+        <div class="lineup-ovr-panel">
+          <div class="label">Completion</div>
+          <div class="big" id="indexCompletionPct">0%</div>
+        </div>
+      </div>
+      <div class="play-panel" style="margin-bottom:18px;">
+        <h3>Filters <span style="color:var(--accent);">&amp; Search</span></h3>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+          <input id="indexSearch" class="search-input" placeholder="Search player or team..." style="min-width:220px;" />
+          <select id="indexTier" class="filter-select"><option value="all">All Tiers/Sets</option></select>
+          <select id="indexPos" class="filter-select">
+            <option value="all">All Positions</option>
+            <option value="PG">PG</option><option value="SG">SG</option><option value="SF">SF</option>
+            <option value="PF">PF</option><option value="C">C</option>
+          </select>
+          <select id="indexTeam" class="filter-select"><option value="all">All Teams</option></select>
+          <select id="indexOwned" class="filter-select">
+            <option value="all">All Cards</option>
+            <option value="owned">Owned</option>
+            <option value="missing">Missing</option>
+            <option value="dupes">Owned (Duplicates)</option>
+          </select>
+        </div>
+        <div id="indexSummary" class="small-muted" style="margin-top:10px;"></div>
+      </div>
+      <div class="play-panel" style="margin-bottom:18px;">
+        <h3>Set <span style="color:var(--accent);">Completion</span></h3>
+        <div id="indexSetCompletion" class="sets-grid"></div>
+      </div>
+      <div class="play-panel">
+        <h3>Card <span style="color:var(--accent);">Catalog</span></h3>
+        <div id="indexList"></div>
+      </div>
+    </section>
+
+    <!-- MOMENTS VIEW -->
+    <section class="view" id="view-moments">
+      <div class="section-head">
+        <div>
+          <h2>Moments <span>Challenges</span></h2>
+          <p>Daily rotating challenges with bonus rewards. Complete them by playing and building your lineup.</p>
+        </div>
+        <div class="lineup-ovr-panel">
+          <div class="label">Completed</div>
+          <div class="big" id="momentsDoneCount">0/0</div>
+        </div>
+      </div>
+      <div class="progress-grid">
+        <div class="progress-card" style="grid-column:1/-1;">
+          <h3>Today's Moments</h3>
+          <div class="pc-sub">Refreshes daily</div>
+          <div id="momentsList"></div>
+        </div>
+      </div>
+    </section>
+    <!-- PACK HISTORY VIEW -->
+    <section class="view" id="view-history">
+      <div class="section-head">
+        <div>
+          <h2>Pack <span>History</span></h2>
+          <p>Track opens, recent pulls, and pity progress by pack. Pity grants a top-tier hit on non-fixed packs when the meter fills.</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-ghost" onclick="resetPackHistory()">Reset History</button>
+        </div>
+      </div>
+      <div class="play-panel">
+        <h3>Pity <span style="color:var(--accent);">Tracker</span></h3>
+        <div id="packHistoryList"></div>
       </div>
     </section>
 
@@ -2602,6 +2812,8 @@
     "Coach":            { color: "#f5c86e", class: "tier-coach",    min: 85, max: 99, value: 12000 },
     "S.A.O":            { color: "#ff4fb8", class: "tier-sao",      min: 108, max: 111, value: 50000 },
     "Rolleys":          { color: "#66d19e", class: "tier-rolleys",  min: 82, max: 90, value: 800 },
+    "Big Boys":         { color: "#7fb3ff", class: "tier-bigboys",   min: 88, max: 99, value: 3000 },
+    "Springy":          { color: "#ff4b4b", class: "tier-springy",   min: 90, max: 99, value: 3200 },
     "Clutch Gene":      { color: "#ff3b30", class: "tier-clutchgene", min: 90, max: 98, value: 3500 },
     "Glass Cleaners":   { color: "#9fd7ff", class: "tier-glass",      min: 88, max: 96, value: 2500 },
     "Sniper Scope":     { color: "#7CFF6B", class: "tier-sniper",     min: 90, max: 98, value: 3200 },
@@ -2613,7 +2825,7 @@
     "Bench Mob":        { color: "#ffe08a", class: "tier-benchmob",   min: 84, max: 93, value: 1400 },
     "Flashback Friday": { color: "#ff5fd2", class: "tier-flashback",  min: 92, max: 100, value: 4000 }
   };
-  const TIER_ORDER = ["Betty","S.A.O","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze","Nothing But Net"];
+  const TIER_ORDER = ["Betty","S.A.O","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze","Nothing But Net"];
 
   // Player headshots (Basketball-Reference). Used for card art.
     const PLAYER_PHOTOS = {
@@ -3594,7 +3806,35 @@
     ["Jevon Carter", "CHI", "PG", "Bronze", 69],
     ["Torrey Craig", "CHI", "SF", "Bronze", 69],
     ["Thanasis Antetokounmpo", "MIL", "PF", "Bronze", 68],
-    ["Gabe Vincent", "LAL", "PG", "Bronze", 68]
+    ["Gabe Vincent", "LAL", "PG", "Bronze", 68],
+
+    // Big Boys (NBA's tallest players ever / giants)
+    ["Gheorghe Muresan", "WSH", "C", "Big Boys", 92],
+    ["Manute Bol", "WSH", "C", "Big Boys", 90],
+    ["Tacko Fall", "CLE", "C", "Big Boys", 88],
+    ["Shawn Bradley", "DAL", "C", "Big Boys", 89],
+    ["Yao Ming", "HOU", "C", "Big Boys", 97],
+    ["Mark Eaton", "UTA", "C", "Big Boys", 93],
+    ["Rik Smits", "IND", "C", "Big Boys", 92],
+    ["Slavko Vranes", "POR", "C", "Big Boys", 88],
+    ["Boban Marjanovic", "HOU", "C", "Big Boys", 90],
+    ["Kristaps Porzingis", "BOS", "C", "Big Boys", 93],
+    ["Victor Wembanyama", "SAS", "C", "Big Boys", 99],
+    ["Bol Bol", "PHX", "C", "Big Boys", 89],
+
+    // Springy (best hops / high flyers)
+    ["Vince Carter", "TOR", "SG", "Springy", 99],
+    ["Zach LaVine", "CHI", "SG", "Springy", 96],
+    ["Aaron Gordon", "DEN", "PF", "Springy", 95],
+    ["Ja Morant", "MEM", "PG", "Springy", 98],
+    ["Zion Williamson", "NOP", "PF", "Springy", 97],
+    ["Anthony Edwards", "MIN", "SG", "Springy", 97],
+    ["Derrick Jones Jr.", "LAC", "SF", "Springy", 93],
+    ["Mac McClung", "ORL", "PG", "Springy", 92],
+    ["Jalen Green", "HOU", "SG", "Springy", 94],
+    ["Dominique Wilkins", "ATL", "SF", "Springy", 98],
+    ["Blake Griffin", "LAC", "PF", "Springy", 96],
+    ["Michael Jordan", "CHI", "SG", "Springy", 99]
   ];
 
   const PACKS = [
@@ -4276,6 +4516,101 @@
       weights: { "Flashback Friday": 100 }
     },
     {
+      id: "patrisha",
+      name: "Patrisha Pack",
+      tier: "Patrisha",
+      color: "#ff7fcf",
+      artBg: "linear-gradient(160deg, #ffd1ea, #ff6fbe 45%, #7a1f52)",
+      artPlayer: "Patrisha",
+      price: 20000,
+      cards: 12,
+      desc: "A pink Patrisha pack loaded with 12 cards and sweet pulls.",
+      odds: { "Pink Diamond": "5%", "Diamond": "15%", "Amethyst": "30%", "Gold": "50%" },
+      weights: { "Gold": 50, "Amethyst": 30, "Diamond": 15, "Pink Diamond": 5 }
+    },
+    {
+      id: "timmy_tam",
+      name: "Timmy Tam Pack",
+      tier: "Timmy Tam",
+      color: "#f4d23a",
+      artBg: "linear-gradient(160deg, #1e63d6, #f4d23a 45%, #0a2e6b)",
+      artPlayer: "Timmy Tam",
+      price: 18000,
+      cards: 8,
+      desc: "A blue and yellow Timmy Tam pack with 8 cards.",
+      odds: { "Amethyst": "10%", "Gold": "25%", "Silver": "30%", "Bronze": "35%" },
+      weights: { "Bronze": 35, "Silver": 30, "Gold": 25, "Amethyst": 10 }
+    },
+    {
+      id: "nba_all_day",
+      name: "NBA All Day Pack",
+      tier: "NBA All Day",
+      color: "#1e63d6",
+      artBg: "linear-gradient(160deg, #1e63d6, #ffffff 45%, #d92b2b)",
+      artPlayer: "LeBron James",
+      artImg: "https://cdn.nba.com/headshots/nba/latest/1040x760/2544.png",
+      price: 35000,
+      cards: 9,
+      desc: "NBA's most popular players in one pack. 9 cards with star-studded pulls.",
+      odds: { "Dark Matter": "2%", "Galaxy Opal": "8%", "Pink Diamond": "25%", "Diamond": "65%" },
+      weights: { "Diamond": 65, "Pink Diamond": 25, "Galaxy Opal": 8, "Dark Matter": 2 }
+    },
+    {
+      id: "floppers",
+      name: "The Floppers Pack",
+      tier: "Floppers",
+      color: "#ffd166",
+      artBg: "linear-gradient(160deg, #fff3a6, #ffb347 45%, #d94f2b)",
+      artPlayer: "Joel Embiid",
+      artImg: "https://cdn.nba.com/headshots/nba/latest/1040x760/203954.png",
+      price: 22000,
+      cards: 5,
+      desc: "The NBA's best floppers. 5 dramatic cards with Oscar-worthy contact.",
+      odds: { "Pink Diamond": "10%", "Diamond": "25%", "Amethyst": "30%", "Gold": "35%" },
+      weights: { "Gold": 35, "Amethyst": 30, "Diamond": 25, "Pink Diamond": 10 }
+    },
+    {
+      id: "overrated_players",
+      name: "Overrated Players Pack",
+      tier: "Overrated",
+      color: "#ff7fcf",
+      artBg: "linear-gradient(160deg, #ffc1e3, #ff6fb7 45%, #c94f8a)",
+      artPlayer: "Overrated Players",
+      price: 20000,
+      cards: 10,
+      desc: "The NBA's most overrated players. 10 cards in every pink pack.",
+      odds: { "Diamond": "10%", "Amethyst": "25%", "Gold": "30%", "Silver": "35%" },
+      weights: { "Silver": 35, "Gold": 30, "Amethyst": 25, "Diamond": 10 }
+    },
+    {
+      id: "big_boys",
+      name: "Big Boys Pack",
+      tier: "Big Boys",
+      color: "#7fb3ff",
+      artBg: "linear-gradient(160deg, #d8ecff, #6fa8e8 45%, #163d66)",
+      artPlayer: "Victor Wembanyama",
+      artImg: "https://cdn.nba.com/headshots/nba/latest/1040x760/1641705.png",
+      price: 28000,
+      cards: 9,
+      desc: "The NBA's tallest players ever. 9 Big Boys cards in every pack.",
+      odds: { "Big Boys": "100%" },
+      weights: { "Big Boys": 100 }
+    },
+    {
+      id: "springy",
+      name: "Springy Pack",
+      tier: "Springy",
+      color: "#1e63d6",
+      artBg: "linear-gradient(160deg, #1e63d6, #ffffff 45%, #d92b2b)",
+      artPlayer: "Vince Carter",
+      artImg: "https://cdn.nba.com/headshots/nba/latest/1040x760/1713.png",
+      price: 28000,
+      cards: 5,
+      desc: "NBA players with the best hops. 5 Springy high-flyer cards in every pack.",
+      odds: { "Springy": "100%" },
+      weights: { "Springy": 100 }
+    },
+    {
       id: "silent_swish",
       name: "Silent Swish Pack",
       tier: "All-Time Shooters",
@@ -4519,7 +4854,15 @@
     lastSold: [],
     achievements: {},
     loginStreak: { count: 0, lastClaim: null },
-    seasonMode: { active: false, game: 1, wins: 0, losses: 0, ties: 0, difficulty: 'Pro', completed: false, lastResult: '' }
+    seasonMode: { active: false, game: 1, wins: 0, losses: 0, ties: 0, difficulty: 'Pro', completed: false, lastResult: '' },
+    packStats: {},
+    saveUpdatedAt: null,
+    saveClientId: null,
+    cloudSaveAt: null,
+    draftRun: null,
+    featuredCards: {},
+    auction: { day: null, listings: [] },
+    moments: { day: null, claimed: {}, progress: {} }
   };
 
   function loadState() {
@@ -4535,6 +4878,17 @@
         if (!Array.isArray(state.collection)) state.collection = [];
         if (state.coach === undefined) state.coach = null;
         if (typeof state.mt !== 'number') state.mt = 10000;
+        if (!state.packStats || typeof state.packStats !== 'object') state.packStats = {};
+        if (state.saveUpdatedAt === undefined) state.saveUpdatedAt = Date.now();
+        if (!state.saveClientId) state.saveClientId = 'c_' + Math.random().toString(36).slice(2,10);
+        if (state.cloudSaveAt === undefined) state.cloudSaveAt = null;
+        if (state.draftRun === undefined) state.draftRun = null;
+        if (!state.featuredCards || typeof state.featuredCards !== 'object') state.featuredCards = {};
+        if (!state.auction || typeof state.auction !== 'object') state.auction = { day: null, listings: [] };
+        if (!Array.isArray(state.auction.listings)) state.auction.listings = [];
+        if (!state.moments || typeof state.moments !== 'object') state.moments = { day: null, claimed: {}, progress: {} };
+        if (!state.moments.claimed || typeof state.moments.claimed !== 'object') state.moments.claimed = {};
+        if (!state.moments.progress || typeof state.moments.progress !== 'object') state.moments.progress = {};
         if (typeof state.nextId !== 'number') state.nextId = 1;
         if (!state.claimedPacks || typeof state.claimedPacks !== 'object') state.claimedPacks = {};
         if (!state.redeemedCodes || typeof state.redeemedCodes !== 'object') state.redeemedCodes = {};
@@ -4659,7 +5013,7 @@
     const t = TIERS[tier];
     let ovr = base[4];
     // keep fixed special tiers stable
-    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Nothing But Net","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","S.A.O"];
+    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Nothing But Net","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","S.A.O"];
     if (!fixedTiers.includes(tier)) {
       const wiggle = Math.floor(Math.random() * 3) - 1; // -1,0,1
       ovr = Math.min(t.max, Math.max(t.min, base[4] + wiggle));
@@ -4718,6 +5072,8 @@
     if (tier === "World Hoops") card.set = "World Hoops";
     if (tier === "Bench Mob") card.set = "Bench Mob";
     if (tier === "Flashback Friday") card.set = "Flashback Friday";
+    if (tier === "Big Boys") card.set = "Big Boys";
+    if (tier === "Springy") card.set = "Springy";
     if (tier === "Coach") card.set = "Coaches";
     if (tier === "S.A.O") card.set = "S.A.O";
     return card;
@@ -4894,6 +5250,100 @@
   let PACK_OPEN_NAME = '';
 
 
+  function packRarityScore(tier) {
+    const order = ["Bronze","Silver","Gold","Emerald","Sapphire","Ruby","Amethyst","Diamond","Pink Diamond","Galaxy Opal","Dark Matter","100 OVR","Invincible","GOAT"];
+    const idx = order.indexOf(tier);
+    if (idx >= 0) return idx;
+    if (typeof TIER_ORDER !== 'undefined' && TIER_ORDER && TIER_ORDER[tier]) return 100 - TIER_ORDER[tier];
+    return 5;
+  }
+  function pityTierForPack(pack) {
+    if (!pack) return null;
+    if (pack.guaranteed) return pack.guaranteed;
+    if (pack.guaranteedCard && pack.guaranteedCard.tier) return pack.guaranteedCard.tier;
+    const keys = Object.keys(pack.weights || {});
+    if (!keys.length) return null;
+    let best = keys[0];
+    for (let i=0;i<keys.length;i++){ const k=keys[i]; if (packRarityScore(k) > packRarityScore(best)) best = k; }
+    return best;
+  }
+  function pityThresholdForPack(pack) {
+    const t = pityTierForPack(pack);
+    const score = packRarityScore(t);
+    if (score >= 13) return 20;
+    if (score >= 11) return 15;
+    if (score >= 9) return 10;
+    if (score >= 7) return 8;
+    return 6;
+  }
+  function ensurePackStats(packId) {
+    if (!state.packStats || typeof state.packStats !== 'object') state.packStats = {};
+    if (!state.packStats[packId]) state.packStats[packId] = { opens: 0, sinceTop: 0, bestTier: null, lastPulls: [] };
+    return state.packStats[packId];
+  }
+  function recordPackHistory(pack, pulls) {
+    const ps = ensurePackStats(pack.id);
+    ps.opens += 1;
+    ps.sinceTop += 1;
+    const sorted = pulls.slice().sort(function(a,b){ return (packRarityScore(b.tier)-packRarityScore(a.tier)) || ((b.ovr||0)-(a.ovr||0)); });
+    const top = sorted[0];
+    if (top) {
+      ps.lastPulls = pulls.slice(0,12).map(function(c){ return { name:c.name, tier:c.tier, ovr:c.ovr, pos:c.pos, uid:c.uid }; });
+      if (!ps.bestTier || packRarityScore(top.tier) > packRarityScore(ps.bestTier)) ps.bestTier = top.tier;
+      const target = pityTierForPack(pack);
+      if (target && packRarityScore(top.tier) >= packRarityScore(target)) ps.sinceTop = 0;
+    }
+  }
+  function renderPackHistory() {
+    const el = document.getElementById('packHistoryList');
+    if (!el) return;
+    const rows = PACKS.map(function(p){
+      const ps = (state.packStats && state.packStats[p.id]) || { opens:0, sinceTop:0, bestTier:null, lastPulls:[] };
+      const target = pityTierForPack(p);
+      const threshold = pityThresholdForPack(p);
+      const remain = Math.max(0, threshold - (ps.sinceTop||0));
+      const pct = Math.min(100, Math.round(((ps.sinceTop||0) / threshold) * 100));
+      const recent = (ps.lastPulls||[]).slice(0,6).map(function(x){ return esc(x.name)+' ('+esc(x.tier)+' '+x.ovr+')'; }).join(', ');
+      return '<div class="code-row" style="align-items:flex-start; display:block;">'
+        + '<div class="code-reward" style="font-size:12px;">'+esc(p.name)+' · Opens: '+(ps.opens||0)+' · Best: '+esc(ps.bestTier||'—')+'</div>'
+        + '<div style="color:var(--muted); font-size:12px; margin:4px 0;">Pity target: '+esc(target||'Top tier')+' · '+(ps.sinceTop||0)+'/'+threshold+' since top hit '+(remain===0 ? '· PITY READY' : '( '+remain+' to go )')+'</div>'
+        + '<div style="height:8px; background:#101521; border:1px solid #2a3348; border-radius:999px; overflow:hidden;"><div style="height:100%; width:'+pct+'%; background:linear-gradient(90deg,var(--accent),var(--gold));"></div></div>'
+        + '<div style="color:var(--muted); font-size:12px; margin-top:6px;">Recent: '+(recent || 'No pulls yet.')+'</div>'
+        + '</div>';
+    }).join('');
+    el.innerHTML = rows || '<div class="fr-empty">No pack history yet.</div>';
+  }
+  function resetPackHistory() {
+    if (!confirm('Reset pack history/pity stats? This does not remove cards.')) return;
+    state.packStats = {};
+    saveState(); renderPackHistory(); toast('Pack history reset.', 'good');
+  }
+
+  function shareLineupSummary() {
+    const cards = [];
+    for (let i=0;i<POSITIONS.length;i++){
+      const pos = POSITIONS[i];
+      const id = state.lineup[pos];
+      const c = id ? state.collection.find(function(x){ return x.uid===id; }) : null;
+      if (c) cards.push(pos + ': ' + c.name + ' (' + c.ovr + ' ' + c.tier + ')');
+      else cards.push(pos + ': —');
+    }
+    if (!cards.length) { toast('Add players to your lineup first.', 'bad'); return; }
+    const coach = state.coach ? state.collection.find(function(c){ return c.uid===state.coach; }) : null;
+    const lines = [];
+    lines.push('DREAMTEAM HOOPS LINEUP');
+    lines.push('OVR: ' + calcLineupOvr());
+    for(let i=0;i<cards.length;i++) lines.push(cards[i]);
+    if (coach) lines.push('Coach: ' + coach.name + ' (' + coach.ovr + ')');
+    lines.push('Record: ' + (((state.record&&state.record.wins)||0)) + '-' + (((state.record&&state.record.losses)||0)) + '-' + (((state.record&&state.record.ties)||0)));
+    const text = lines.join('\n');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){ toast('Lineup copied to clipboard!', 'good'); }).catch(function(){ prompt('Copy your lineup:', text); });
+    } else {
+      prompt('Copy your lineup:', text);
+    }
+  }
+
   function openPack(packId, opts = {}) {
     const pack = PACKS.find(p => p.id === packId);
     if (!pack) return;
@@ -4953,17 +5403,40 @@
         pulls.push(card);
       }
     }
+
+    // Pity safety net for non-fixed/non-guaranteed packs
+    try {
+      const ps = ensurePackStats(pack.id);
+      const target = pityTierForPack(pack);
+      const threshold = pityThresholdForPack(pack);
+      let hasTop = false;
+      for (let i=0;i<pulls.length;i++){ if (target && packRarityScore(pulls[i].tier) >= packRarityScore(target)) { hasTop = true; break; } }
+      const isFixed = Array.isArray(pack.fixedCards) || !!pack.guaranteed || !!pack.guaranteedCard;
+      if (!isFixed && target && !hasTop && ((ps.sinceTop || 0) + 1) >= threshold) {
+        const pool = playersByTier(target);
+        if (pool.length) {
+          const base = pool[Math.floor(Math.random()*pool.length)];
+          const idx = Math.floor(Math.random()*pulls.length);
+          pulls[idx] = { uid: uid(), name: base[0], team: base[1], pos: base[2], tier: base[3], ovr: base[4], set: base[3], pity:true };
+          toast('Pity hit! ' + base[0] + ' (' + target + ') guaranteed.', 'good');
+        }
+      }
+      recordPackHistory(pack, pulls);
+    } catch(e) { console.warn('pack history error', e); }
+
     state.collection.push(...pulls);
     if (pack.oneTime) {
       if (!state.claimedPacks) state.claimedPacks = {};
       state.claimedPacks[pack.id] = true;
     }
     trackProgress('packsOpened', 1);
+    trackMomentsOnPackOpen();
     saveState();
     renderTop();
     renderCollection();
     renderLineup();
     renderPacks();
+    renderPackHistory();
     showPackOpening(pack, pulls, free);
   }
 
@@ -5030,24 +5503,27 @@
     const delay = opts.delay ? `animation-delay:${opts.delay}s;` : '';
     const anim = opts.animate ? 'reveal-anim' : '';
     const locked = isCardLocked(c.uid);
+    const fav = isFavorite(c.uid);
+    const featured = !!(state.featuredCards && state.featuredCards[c.uid]);
     const lockBadge = locked ? `<div class="lock-badge" title="Locked">🔒</div>` : '';
-    const lockBtn = opts.showAdd
-      ? `<button class="card-mini-btn ${locked ? 'locked' : ''}" onclick="toggleCardLock('${c.uid}')">${locked ? '🔒 Unlock' : '🔓 Lock'}</button>`
-      : '';
+    const lockBtn = `<button class="card-mini-btn ${locked ? 'locked' : ''}" onclick="event.stopPropagation(); toggleCardLock('${c.uid}')">${locked ? '🔒 Unlock' : '🔓 Lock'}</button>`;
     const favLabel = isFavorite(c.uid) ? '★ Unfavorite' : '☆ Favorite';
     const sellLabel = `Quick Sell <span style="opacity:.8;margin-left:4px;">${fmt(cardValue(c))}</span>`;
+    const featureBtn = `<button class="card-mini-btn" onclick="event.stopPropagation(); toggleFeaturedCard('${c.uid}')">${featured ? 'Unfeature' : 'Feature'}</button>`;
     const sellBtn = opts.showSell
       ? `<div class="card-actions">
-           <button class="card-mini-btn" onclick="quickSell('${c.uid}', '${opts.source || 'collection'}')">${sellLabel}</button>
-           <button class="card-mini-btn" onclick="toggleFavorite('${c.uid}')">${favLabel}</button>
+           <button class="card-mini-btn" onclick="event.stopPropagation(); quickSell('${c.uid}', '${opts.source || 'collection'}')">${sellLabel}</button>
+           <button class="card-mini-btn" onclick="event.stopPropagation(); toggleFavorite('${c.uid}')">${favLabel}</button>
+           ${featureBtn}
            ${lockBtn}
          </div>`
       : '';
     const addBtn = opts.showAdd
       ? `<div class="card-actions">
-           <button class="card-mini-btn" onclick="addToLineupAuto('${c.uid}')">Add to Lineup</button>
-           <button class="card-mini-btn" onclick="quickSell('${c.uid}', 'collection')">Sell ${fmt(cardValue(c))}</button>
-           <button class="card-mini-btn" onclick="toggleFavorite('${c.uid}')">${favLabel}</button>
+           <button class="card-mini-btn" onclick="event.stopPropagation(); addToLineupAuto('${c.uid}')">Add to Lineup</button>
+           <button class="card-mini-btn" onclick="event.stopPropagation(); quickSell('${c.uid}', 'collection')">Sell ${fmt(cardValue(c))}</button>
+           <button class="card-mini-btn" onclick="event.stopPropagation(); toggleFavorite('${c.uid}')">${favLabel}</button>
+           ${featureBtn}
            ${lockBtn}
          </div>`
       : '';
@@ -5131,6 +5607,10 @@
       ? `<div class="coach-bg"></div>`
       : c.tier === 'Rolleys'
       ? `<div class="rolleys-bg"></div>`
+      : c.tier === 'Big Boys'
+      ? `<div class="bigboys-bg"></div>`
+      : c.tier === 'Springy'
+      ? `<div class="springy-bg"></div>`
       : c.tier === 'Clutch Gene'
       ? `<div class="clutchgene-bg"></div>`
       : c.tier === 'Glass Cleaners'
@@ -6725,12 +7205,27 @@
       }
     }
 
+    // Draft run progression
+    if (state.draftRun && state.draftRun.active && !state.draftRun.completed) {
+      if (GAME.homeScore > GAME.awayScore) state.draftRun.wins++;
+      else if (GAME.homeScore < GAME.awayScore) state.draftRun.losses++;
+      else state.draftRun.ties++;
+      state.draftRun.lastResult = resultText;
+      state.draftRun.game = Math.min(3, (state.draftRun.game||1) + 1);
+      const played = (state.draftRun.wins||0) + (state.draftRun.losses||0) + (state.draftRun.ties||0);
+      if (played >= 3) { state.draftRun.completed = true; state.draftRun.active = false; toast('Draft run complete! Claim your reward.', 'good'); }
+    }
+
+    if (typeof trackMomentsOnGameEnd === 'function') trackMomentsOnGameEnd();
+
     saveState();
     renderTop();
     renderBoxScore();
     renderGame();
     renderSeasonMode();
     renderAchievements();
+    if (typeof renderDraftRun === 'function') renderDraftRun();
+    if (typeof renderMoments === 'function') renderMoments();
   }
 
   function simQuarter() {
@@ -7605,6 +8100,383 @@
     toast(`Trade complete! ${offer.name} traded for ${newCard.name}.`, "good");
   }
   // -----------------------------
+  // DRAFT RUN / AUCTION / BINDER / MOMENTS
+  // -----------------------------
+  function draftPoolForPos(pos){
+    return PLAYER_POOL.filter(function(p){ return p[2] === pos && p[3] !== 'Coach'; }).slice();
+  }
+  function startDraftRun(){
+    const run = { id: uid(), active:true, completed:false, claimed:false, wins:0, losses:0, ties:0, game:1, picks:{}, choices:{}, lastResult:'' };
+    for (let i=0;i<POSITIONS.length;i++){
+      const pos = POSITIONS[i];
+      const pool = draftPoolForPos(pos).sort(function(){ return Math.random()-0.5; });
+      run.choices[pos] = pool.slice(0,3).map(function(p){ return { uid: uid(), name:p[0], team:p[1], pos:p[2], tier:p[3], ovr:p[4], set:p[3] }; });
+      run.picks[pos] = null;
+    }
+    state.draftRun = run;
+    saveState(); renderDraftRun();
+    toast('Draft run started! Pick one card for each position.', 'good');
+    switchView('draft');
+  }
+  function pickDraftCard(pos, cardUid){
+    const run = state.draftRun; if(!run || !run.active) return;
+    const opts = (run.choices && run.choices[pos]) || [];
+    let found = null; for(let i=0;i<opts.length;i++){ if(opts[i].uid===cardUid){ found=opts[i]; break; } }
+    if (!found) return;
+    run.picks[pos] = cardUid;
+    saveState(); renderDraftRun();
+  }
+  function draftedLineupCards(){
+    const run = state.draftRun; if(!run) return [];
+    const out = [];
+    for(let i=0;i<POSITIONS.length;i++){
+      const pos=POSITIONS[i];
+      const pick = run.picks && run.picks[pos];
+      const opts = (run.choices && run.choices[pos]) || [];
+      let c=null; for(let j=0;j<opts.length;j++){ if(opts[j].uid===pick){ c=opts[j]; break; } }
+      if(c) out.push(c);
+    }
+    return out;
+  }
+  function draftRunReady(){
+    const run = state.draftRun; if(!run) return false;
+    for(let i=0;i<POSITIONS.length;i++){ if(!(run.picks && run.picks[POSITIONS[i]])) return false; }
+    return true;
+  }
+  function renderDraftRun(){
+    const status=document.getElementById('draftStatus');
+    const picks=document.getElementById('draftPicks');
+    const lineup=document.getElementById('draftLineup');
+    if(!status||!picks||!lineup) return;
+    const run=state.draftRun;
+    if(!run){ status.innerHTML='No draft run yet. Start one to draft a temporary lineup.'; picks.innerHTML=''; lineup.innerHTML=''; return; }
+    status.innerHTML = '<b>Record:</b> '+run.wins+'-'+run.losses+'-'+run.ties+' · <b>Game:</b> '+Math.min(run.game||1,3)+'/3 · <b>Status:</b> '+(run.completed ? (run.claimed?'Completed (claimed)':'Completed (reward ready)') : (draftRunReady()?'Ready to play':'Draft in progress')) + (run.lastResult?('<div style="color:var(--muted);margin-top:6px;">Last: '+esc(run.lastResult)+'</div>'):'');
+    picks.innerHTML = '<div class="draft-grid">'+POSITIONS.map(function(pos){
+      const opts=(run.choices&&run.choices[pos])||[];
+      const picked=run.picks&&run.picks[pos];
+      return '<div class="draft-pos"><h4>'+pos+'</h4>' + (opts.map(function(c){
+        return '<button class="draft-choice '+(picked===c.uid?'picked':'')+'" onclick="pickDraftCard(\''+pos+'\',\''+c.uid+'\')">'
+          + '<span class="nm">'+esc(c.name)+'</span>'
+          + '<span class="meta">'+c.ovr+' OVR · '+esc(c.tier)+' · '+esc(c.team)+'</span></button>';
+      }).join('') || '<div class="small-muted">No options</div>') + '</div>';
+    }).join('')+'</div>';
+    const cards = draftedLineupCards();
+    lineup.innerHTML = cards.length ? ('<div class="team-box"><h4><span>Drafted Lineup</span><span class="ovr">'+teamOvr(cards)+'</span></h4>'+cards.map(function(c){
+      return '<div class="mini-player"><div class="mini-pos">'+esc(c.pos)+'</div><div class="mini-face">'+esc(initials(c.name))+'</div><div style="min-width:0;"><div class="mini-name">'+esc(c.name)+'</div><div class="mini-meta">'+esc(c.tier)+' · '+esc(c.team)+'</div></div><div class="mini-ovr">'+c.ovr+'</div></div>';
+    }).join('')+'</div>') : '<div class="small-muted">Pick all 5 positions to build your draft lineup.</div>';
+  }
+  function useDraftedLineup(){
+    const run=state.draftRun; if(!run || !draftRunReady()){ toast('Finish drafting all 5 positions first.', 'bad'); return; }
+    const cards = POSITIONS.map(function(pos){ const opts=run.choices[pos]||[]; for(let i=0;i<opts.length;i++){ if(opts[i].uid===run.picks[pos]) return opts[i]; } return null; }).filter(Boolean);
+    for(let i=0;i<cards.length;i++){ const c=cards[i]; let exists=false; for(let j=0;j<state.collection.length;j++){ if(state.collection[j].uid===c.uid){ exists=true; break; } } if(!exists) state.collection.push(Object.assign({},c,{draftTemp:true})); }
+    for(let i=0;i<POSITIONS.length;i++){ state.lineup[POSITIONS[i]] = cards[i].uid; }
+    saveState(); renderTop(); renderCollection(); renderLineup();
+    toast('Drafted lineup set as your active lineup.', 'good'); switchView('lineup');
+  }
+  function playDraftRunGame(){
+    const run=state.draftRun; if(!run){ toast('Start a draft run first.', 'bad'); return; }
+    if(!draftRunReady()){ toast('Pick all 5 draft positions first.', 'bad'); return; }
+    if(run.completed){ toast('Draft run is already complete. Claim reward or start a new run.', 'bad'); return; }
+    useDraftedLineup();
+    run.active = true;
+    saveState();
+    switchView('game');
+    startGame();
+  }
+  function claimDraftRunReward(){
+    const run=state.draftRun; if(!run || !run.completed || run.claimed){ toast('No draft reward to claim.', 'bad'); return; }
+    const reward = 5000 + (run.wins*5000) + (run.wins===3?10000:0);
+    if(!state.infiniteMT) state.mt += reward;
+    if(run.wins>=2) { state.wheelPackReady = true; }
+    run.claimed=true; saveState(); renderTop(); renderDraftRun();
+    toast('Draft run reward claimed: +'+fmt(reward)+' MT'+(run.wins>=2 ? ' + free pack reward' : '')+'.', 'good');
+  }
+
+  // Auction House
+  function auctionDayKey(){ return new Date().toDateString(); }
+  function ensureAuctionHouse(force){
+    const day = auctionDayKey();
+    if (!state.auction || typeof state.auction !== 'object') state.auction = {day:null,listings:[]};
+    if (!force && state.auction.day === day && Array.isArray(state.auction.listings) && state.auction.listings.length) return;
+    const pool = PLAYER_POOL.filter(function(p){ return p[3] !== 'Coach'; });
+    const listings = [];
+    for(let i=0;i<8;i++){
+      const base = pool[Math.floor(Math.random()*pool.length)];
+      const tier = base[3]; const ovr = base[4];
+      const baseVal = Math.max(500, (ovr-60)*450 + (packRarityScore(tier)*250));
+      const mult = 0.75 + Math.random()*0.9;
+      listings.push({ id: uid(), name:base[0], team:base[1], pos:base[2], tier:tier, ovr:ovr, set:tier, price: Math.round(baseVal*mult/50)*50 });
+    }
+    state.auction.day = day; state.auction.listings = listings; saveState();
+  }
+  function refreshAuctionHouse(manual){ ensureAuctionHouse(true); renderAuctionHouse(); if(manual) toast('Auction house refreshed.', 'good'); }
+  function auctionOfferForCard(c){
+    const base = cardValue(c); const rarity = packRarityScore(c.tier);
+    const digits = String(c.uid||'').replace(/\D/g,''); const seed = parseInt(digits.slice(-2) || '50', 10);
+    const swing = 0.7 + (seed/100) * 0.9;
+    return Math.max(250, Math.round((base * (0.8 + rarity*0.03) * swing) / 50) * 50);
+  }
+  function renderAuctionHouse(){
+    ensureAuctionHouse(false);
+    const buy = document.getElementById('auctionBuyList');
+    const sell = document.getElementById('auctionSellList');
+    const status = document.getElementById('auctionSellStatus');
+    if(!buy || !sell) return;
+    const q = (((document.getElementById('auctionSearch')||{}).value)||'').trim().toLowerCase();
+    const sq = (((document.getElementById('auctionSellSearch')||{}).value)||'').trim().toLowerCase();
+    const listings = (state.auction.listings||[]).filter(function(l){ return !q || (l.name+' '+l.team+' '+l.tier+' '+l.pos).toLowerCase().indexOf(q) !== -1; });
+    buy.innerHTML = listings.map(function(l){
+      return '<div class="auction-card"><div style="display:flex; justify-content:space-between; gap:10px; align-items:flex-start;"><div>'
+        + '<div style="font-weight:700;">'+esc(l.name)+' <span style="color:var(--muted); font-weight:500;">'+l.ovr+' OVR</span></div>'
+        + '<div class="small-muted">'+esc(l.tier)+' · '+esc(l.pos)+' · '+esc(l.team)+'</div></div>'
+        + '<button class="btn btn-primary" onclick="buyAuctionListing(\''+l.id+'\')">Buy '+fmt(l.price)+' MT</button></div></div>';
+    }).join('') || '<div class="fr-empty">No listings.</div>';
+    const owned = state.collection.slice().filter(function(c){ return !sq || (c.name+' '+c.team+' '+c.tier+' '+c.pos).toLowerCase().indexOf(sq)!==-1; }).sort(function(a,b){ return b.ovr-a.ovr; }).slice(0,60);
+    sell.innerHTML = owned.map(function(c){
+      const offer = auctionOfferForCard(c);
+      return '<div class="auction-card"><div style="display:flex; justify-content:space-between; gap:10px; align-items:flex-start;"><div>'
+        + '<div style="font-weight:700;">'+esc(c.name)+' <span style="color:var(--muted); font-weight:500;">'+c.ovr+' OVR</span></div>'
+        + '<div class="small-muted">'+esc(c.tier)+' · '+esc(c.pos)+' · '+esc(c.team)+' · Quick sell '+fmt(cardValue(c))+'</div></div>'
+        + '<button class="btn btn-secondary" onclick="sellCardToAuction(\''+c.uid+'\')">Sell '+fmt(offer)+' MT</button></div></div>';
+    }).join('') || '<div class="fr-empty">No matching cards.</div>';
+    if(status) status.textContent = 'Market refreshes daily. Today: ' + auctionDayKey();
+  }
+  function buyAuctionListing(id){
+    ensureAuctionHouse(false);
+    const listings = state.auction.listings||[];
+    let listing=null; for(let i=0;i<listings.length;i++){ if(listings[i].id===id){ listing=listings[i]; break; } }
+    if(!listing){ toast('Listing no longer available.', 'bad'); return; }
+    if(!state.infiniteMT && state.mt < listing.price){ toast('Not enough MT.', 'bad'); return; }
+    if(!state.infiniteMT) state.mt -= listing.price;
+    state.collection.push({ uid: uid(), name:listing.name, team:listing.team, pos:listing.pos, tier:listing.tier, ovr:listing.ovr, set:listing.set||listing.tier });
+    state.auction.listings = listings.filter(function(x){ return x.id!==id; });
+    saveState(); renderTop(); renderCollection(); renderAuctionHouse(); renderBinder();
+    toast('Bought '+listing.name+' for '+fmt(listing.price)+' MT.', 'good');
+  }
+  function sellCardToAuction(cardUid){
+    let idx=-1; for(let i=0;i<state.collection.length;i++){ if(state.collection[i].uid===cardUid){ idx=i; break; } }
+    if(idx < 0) return;
+    const card = state.collection[idx];
+    if(isCardLocked(card.uid)){ toast('Card is locked.', 'bad'); return; }
+    if(isCardInLineup(card.uid)){ toast('Remove card from lineup/bench first.', 'bad'); return; }
+    const offer = auctionOfferForCard(card);
+    if(!confirm('Sell '+card.name+' ('+card.ovr+' '+card.tier+') for '+fmt(offer)+' MT?')) return;
+    state.collection.splice(idx,1);
+    state.lastSold = [{card:Object.assign({},card), source:'auction', soldAt:Date.now(), value:offer}];
+    if(!state.infiniteMT) state.mt += offer;
+    saveState(); renderTop(); renderCollection(); renderLineup(); renderAuctionHouse(); renderBinder();
+    toast('Sold '+card.name+' for '+fmt(offer)+' MT.', 'good');
+  }
+
+  // Binder / Showcase
+  function binderSets(){
+    const sets = {};
+    for(let i=0;i<PLAYER_POOL.length;i++){
+      const p=PLAYER_POOL[i]; const tier=p[3];
+      if(!sets[tier]) sets[tier]=[];
+      sets[tier].push({name:p[0], team:p[1], pos:p[2], tier:p[3], ovr:p[4]});
+    }
+    const out=[]; for(const tier in sets){ out.push({tier:tier, cards:sets[tier]}); }
+    return out;
+  }
+  function toggleFeaturedCard(uid){
+    if(!state.featuredCards) state.featuredCards = {};
+    if(state.featuredCards[uid]) delete state.featuredCards[uid]; else state.featuredCards[uid] = true;
+    saveState(); renderBinder(); renderCollection(); renderReveal(lastPulls);
+  }
+  function renderBinder(){
+    const grid=document.getElementById('binderGrid');
+    const featuredEl=document.getElementById('binderFeatured');
+    const countEl=document.getElementById('binderFeaturedCount');
+    if(!grid||!featuredEl) return;
+    const q=(((document.getElementById('binderSearch')||{}).value)||'').trim().toLowerCase();
+    const featuredCards = state.collection.filter(function(c){ return state.featuredCards && state.featuredCards[c.uid]; }).slice(0,12);
+    if(countEl) countEl.textContent = String(featuredCards.length);
+    featuredEl.innerHTML = featuredCards.length ? featuredCards.map(function(c,i){ return cardHTML(c,{animate:false,delay:i*0.03,showSell:false,source:'collection'}); }).join('') : '<div class="reveal-empty"><div class="big">No Featured Cards</div><p>Feature cards from your collection using the Feature button.</p></div>';
+    const sets = binderSets().filter(function(s){ return !q || s.tier.toLowerCase().indexOf(q)!==-1; });
+    grid.innerHTML = sets.map(function(s){
+      const ownedNames = {};
+      for(let i=0;i<state.collection.length;i++){ const c=state.collection[i]; if(c.tier===s.tier) ownedNames[c.name]=true; }
+      let owned=0; const missing=[];
+      for(let i=0;i<s.cards.length;i++){ if(ownedNames[s.cards[i].name]) owned++; else missing.push(s.cards[i].name); }
+      const total=s.cards.length; const pct=total?Math.round((owned/total)*100):0;
+      return '<div class="binder-card"><div style="display:flex; justify-content:space-between; gap:10px; align-items:flex-start;"><div><h4>'+esc(s.tier)+'</h4><div class="small-muted">'+owned+'/'+total+' owned · '+pct+'%</div></div><div class="small-muted">'+(total-owned)+' missing</div></div>'
+        + '<div style="height:8px; background:#101521; border:1px solid #2a3348; border-radius:999px; overflow:hidden; margin-top:10px;"><div style="height:100%; width:'+pct+'%; background:linear-gradient(90deg,var(--accent),var(--gold));"></div></div>'
+        + '<div class="binder-missing">'+(missing.length ? ('Missing: '+missing.slice(0,10).map(esc).join(', ')+((total-owned)>10?'…':'')) : '<span style="color:var(--good);">Complete!</span>')+'</div></div>';
+    }).join('');
+  }
+
+  // Player Index (Pokedex)
+  function playerIndexCards() {
+    const seen = {};
+    const out = [];
+    for (let i=0;i<PLAYER_POOL.length;i++) {
+      const p = PLAYER_POOL[i];
+      const key = p[0] + '|' + p[3] + '|' + p[4] + '|' + p[2] + '|' + p[1];
+      if (seen[key]) continue;
+      seen[key] = true;
+      out.push({ name:p[0], team:p[1], pos:p[2], tier:p[3], ovr:p[4] });
+    }
+    return out;
+  }
+  function renderPlayerIndex() {
+    const list = document.getElementById('indexList');
+    const summary = document.getElementById('indexSummary');
+    const pctEl = document.getElementById('indexCompletionPct');
+    const setGrid = document.getElementById('indexSetCompletion');
+    const tierSel = document.getElementById('indexTier');
+    const teamSel = document.getElementById('indexTeam');
+    if (!list) return;
+
+    const all = playerIndexCards();
+    const ownedMap = {};
+    for (let i=0;i<state.collection.length;i++) {
+      const c = state.collection[i];
+      const k = c.name + '|' + c.tier;
+      ownedMap[k] = (ownedMap[k] || 0) + 1;
+    }
+
+    // populate filters once / refresh options
+    if (tierSel && tierSel.options.length <= 1) {
+      const tiers = [];
+      const seen = {};
+      for (let i=0;i<all.length;i++){ const t=all[i].tier; if(!seen[t]){ seen[t]=true; tiers.push(t);} }
+      tiers.sort(function(a,b){ return (TIER_ORDER.indexOf(a)===-1?999:TIER_ORDER.indexOf(a)) - (TIER_ORDER.indexOf(b)===-1?999:TIER_ORDER.indexOf(b)); });
+      tierSel.innerHTML = '<option value="all">All Tiers/Sets</option>' + tiers.map(function(t){ return '<option value="'+esc(t)+'">'+esc(t)+'</option>'; }).join('');
+    }
+    if (teamSel && teamSel.options.length <= 1) {
+      const teams = [];
+      const seen = {};
+      for (let i=0;i<all.length;i++){ const t=all[i].team; if(!seen[t]){ seen[t]=true; teams.push(t);} }
+      teams.sort();
+      teamSel.innerHTML = '<option value="all">All Teams</option>' + teams.map(function(t){ return '<option value="'+esc(t)+'">'+esc(t)+'</option>'; }).join('');
+    }
+
+    const q = (((document.getElementById('indexSearch')||{}).value)||'').trim().toLowerCase();
+    const tier = ((document.getElementById('indexTier')||{}).value) || 'all';
+    const pos = ((document.getElementById('indexPos')||{}).value) || 'all';
+    const team = ((document.getElementById('indexTeam')||{}).value) || 'all';
+    const ownedFilter = ((document.getElementById('indexOwned')||{}).value) || 'all';
+
+    let ownedUnique = 0;
+    for (let i=0;i<all.length;i++){ if ((ownedMap[all[i].name+'|'+all[i].tier]||0) > 0) ownedUnique++; }
+    const pct = all.length ? Math.round((ownedUnique / all.length) * 100) : 0;
+    if (pctEl) pctEl.textContent = pct + '%';
+
+    const filtered = all.filter(function(c){
+      if (tier !== 'all' && c.tier !== tier) return false;
+      if (pos !== 'all' && c.pos !== pos) return false;
+      if (team !== 'all' && c.team !== team) return false;
+      const count = ownedMap[c.name+'|'+c.tier] || 0;
+      if (ownedFilter === 'owned' && count <= 0) return false;
+      if (ownedFilter === 'missing' && count > 0) return false;
+      if (ownedFilter === 'dupes' && count <= 1) return false;
+      if (q && (c.name + ' ' + c.team + ' ' + c.tier + ' ' + c.pos).toLowerCase().indexOf(q) === -1) return false;
+      return true;
+    }).sort(function(a,b){
+      const ta = TIER_ORDER.indexOf(a.tier); const tb = TIER_ORDER.indexOf(b.tier);
+      return ((ta===-1?999:ta)-(tb===-1?999:tb)) || (b.ovr-a.ovr) || a.name.localeCompare(b.name);
+    });
+
+    if (summary) summary.textContent = ownedUnique + '/' + all.length + ' unique cards owned · Showing ' + filtered.length + ' cards';
+
+    // set completion (by tier/set)
+    if (setGrid) {
+      const sets = {};
+      for (let i=0;i<all.length;i++){ const c=all[i]; if(!sets[c.tier]) sets[c.tier]=[]; sets[c.tier].push(c); }
+      const rows = Object.keys(sets).map(function(tierName){
+        const cards=sets[tierName];
+        let own=0; for(let i=0;i<cards.length;i++){ if((ownedMap[cards[i].name+'|'+cards[i].tier]||0)>0) own++; }
+        return { tier:tierName, own:own, total:cards.length, pct: cards.length?Math.round((own/cards.length)*100):0 };
+      }).sort(function(a,b){
+        const ta=TIER_ORDER.indexOf(a.tier), tb=TIER_ORDER.indexOf(b.tier); return ((ta===-1?999:ta)-(tb===-1?999:tb));
+      }).filter(function(r){ return tier==='all' ? true : r.tier===tier; }).slice(0,30);
+      setGrid.innerHTML = rows.map(function(r){
+        return '<div class="binder-card"><div style="display:flex; justify-content:space-between; gap:10px; align-items:flex-start;"><div><h4>'+esc(r.tier)+'</h4><div class="small-muted">'+r.own+'/'+r.total+' owned · '+r.pct+'%</div></div><div class="small-muted">'+(r.total-r.own)+' missing</div></div>'
+          + '<div style="height:8px; background:#101521; border:1px solid #2a3348; border-radius:999px; overflow:hidden; margin-top:10px;"><div style="height:100%; width:'+r.pct+'%; background:linear-gradient(90deg,var(--accent),var(--gold));"></div></div></div>';
+      }).join('') || '<div class="small-muted">No sets to show.</div>';
+    }
+
+    const show = filtered.slice(0, 250);
+    list.innerHTML = show.map(function(c){
+      const count = ownedMap[c.name+'|'+c.tier] || 0;
+      const owned = count > 0;
+      return '<div class="auction-card" style="display:flex; justify-content:space-between; gap:10px; align-items:center;">'
+        + '<div style="display:flex; gap:10px; align-items:center; min-width:0;">'
+        + '<div class="mini-face" style="width:36px;height:36px;min-width:36px;">'+esc(initials(c.name))+'</div>'
+        + '<div style="min-width:0;"><div style="font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">'+esc(c.name)+' <span style="color:var(--muted); font-weight:500;">'+c.ovr+' OVR</span></div>'
+        + '<div class="small-muted">'+esc(c.tier)+' · '+esc(c.pos)+' · '+esc(c.team)+'</div></div></div>'
+        + '<div style="text-align:right;"><div style="font-weight:700; color:'+(owned?'var(--good)':'var(--muted)')+';">'+(owned ? ('Owned x'+count) : 'Missing')+'</div></div>'
+        + '</div>';
+    }).join('') || '<div class="fr-empty">No cards match those filters.</div>';
+    if (filtered.length > show.length) {
+      list.innerHTML += '<div class="small-muted" style="margin-top:8px;">Showing first '+show.length+' of '+filtered.length+' matches. Use filters to narrow results.</div>';
+    }
+  }
+
+  // Moments
+  function momentsDayKey(){ return new Date().toDateString(); }
+  function ensureMoments(){
+    const day = momentsDayKey();
+    if(!state.moments || typeof state.moments!=='object') state.moments={day:null,claimed:{},progress:{}};
+    if(state.moments.day !== day){
+      state.moments.day = day; state.moments.claimed = {};
+      state.moments.progress = { gamesWonToday:0, packsOpenedToday:0, score120:false };
+    }
+    if(!state.moments.claimed) state.moments.claimed={};
+    if(!state.moments.progress) state.moments.progress={gamesWonToday:0,packsOpenedToday:0,score120:false};
+  }
+  function momentsDefs(){
+    let hasRolley=false, hasFav=false;
+    const lineup = getUserLineupCards();
+    for(let i=0;i<lineup.length;i++){ const c=lineup[i]; if(!c) continue; if(c.tier==='Rolleys') hasRolley=true; if(isFavorite(c.uid)) hasFav=true; }
+    const p = (state.moments&&state.moments.progress)||{};
+    return [
+      { id:'m_win1', name:'Win a Game', desc:'Win 1 game today.', done: (p.gamesWonToday||0) >= 1, reward:3000 },
+      { id:'m_pack2', name:'Rip Packs', desc:'Open 2 packs today.', done: (p.packsOpenedToday||0) >= 2, reward:2500 },
+      { id:'m_rolley', name:'Role Player Respect', desc:'Have a Rolleys card in your starting lineup.', done: !!hasRolley, reward:2000 },
+      { id:'m_fav', name:'Fan Favorite', desc:'Use a favorite card in your starting lineup.', done: !!hasFav, reward:1500 },
+      { id:'m_score120', name:'Bucket Night', desc:'Score 120+ points in a game.', done: !!p.score120, reward:5000 }
+    ];
+  }
+  function renderMoments(){
+    ensureMoments();
+    const list=document.getElementById('momentsList');
+    const count=document.getElementById('momentsDoneCount');
+    if(!list) return;
+    const defs=momentsDefs();
+    let done=0; for(let i=0;i<defs.length;i++){ if(state.moments.claimed[defs[i].id]) done++; }
+    if(count) count.textContent = done+'/'+defs.length;
+    list.innerHTML = defs.map(function(d){
+      const claimed = !!state.moments.claimed[d.id];
+      const can = d.done && !claimed;
+      return '<div class="moment-row"><div class="top"><div><div style="font-weight:700;">'+esc(d.name)+'</div><div class="small-muted">'+esc(d.desc)+'</div></div>'
+        + '<div style="text-align:right;"><div style="color:var(--gold); font-weight:700;">'+fmt(d.reward)+' MT</div><button class="btn '+(claimed?'btn-ghost':'btn-primary')+'" '+((!can && !claimed)?'disabled':'')+' onclick="claimMoment(\''+d.id+'\')">'+(claimed?'Claimed':(d.done?'Claim':'Locked'))+'</button></div></div></div>';
+    }).join('');
+  }
+  function claimMoment(id){
+    ensureMoments();
+    const defs=momentsDefs(); let def=null; for(let i=0;i<defs.length;i++){ if(defs[i].id===id){ def=defs[i]; break; } }
+    if(!def || !def.done || state.moments.claimed[id]) return;
+    state.moments.claimed[id]=true;
+    if(!state.infiniteMT) state.mt += def.reward;
+    saveState(); renderTop(); renderMoments();
+    toast('Moment complete: '+def.name+' (+'+fmt(def.reward)+' MT)', 'good');
+  }
+  function trackMomentsOnGameEnd(){
+    ensureMoments();
+    const p = state.moments.progress;
+    if (GAME.homeScore > GAME.awayScore) p.gamesWonToday = (p.gamesWonToday||0)+1;
+    if (GAME.homeScore >= 120) p.score120 = true;
+    saveState(); renderMoments();
+  }
+  function trackMomentsOnPackOpen(){
+    ensureMoments();
+    state.moments.progress.packsOpenedToday = (state.moments.progress.packsOpenedToday||0)+1;
+    saveState(); renderMoments();
+  }
+
+  // -----------------------------
   // NAV / INIT
   // -----------------------------
   function switchView(view) {
@@ -7623,6 +8495,12 @@
     if (view === 'quests') renderQuests();
     if (view === 'sets') renderSets();
     if (view === 'season') renderSeason();
+    if (view === 'history') renderPackHistory();
+    if (view === 'draft') renderDraftRun();
+    if (view === 'auction') renderAuctionHouse();
+    if (view === 'binder') renderBinder();
+    if (view === 'index') renderPlayerIndex();
+    if (view === 'moments') { ensureMoments(); renderMoments(); }
   }
 
   // -----------------------------
@@ -7815,6 +8693,19 @@
       if (e.target.id === 'miniRewardModal') closePackRewardModal();
     });
     document.getElementById('btnSpinWheel').addEventListener('click', spinWheel);
+
+    const auctionSearch = document.getElementById('auctionSearch');
+    if (auctionSearch) auctionSearch.addEventListener('input', renderAuctionHouse);
+    const auctionSellSearch = document.getElementById('auctionSellSearch');
+    if (auctionSellSearch) auctionSellSearch.addEventListener('input', renderAuctionHouse);
+    const binderSearch = document.getElementById('binderSearch');
+    if (binderSearch) binderSearch.addEventListener('input', renderBinder);
+    ['indexSearch','indexTier','indexPos','indexTeam','indexOwned'].forEach(function(id){
+      const el = document.getElementById(id);
+      if (!el) return;
+      const evt = (el.tagName === 'SELECT') ? 'change' : 'input';
+      el.addEventListener(evt, renderPlayerIndex);
+    });
 
     // settings initial state
     const skip=document.getElementById('settingSkipPackOpen'); if(skip) skip.checked = !!(state.settings && state.settings.skipPackOpen);
@@ -8254,6 +9145,36 @@
     // Check for new friend requests and trades every 30 seconds while the tab is open.
     pollTimer = setInterval(() => { if (!document.hidden) refreshOnline(); }, 30000);
     showcaseTimer = setInterval(() => { if (showcaseDirty) syncShowcase(); }, SHOWCASE_SYNC_MS);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshOnline(); });
+  }
+  onlineInit();
+  </script>
+</body>
+</html>
+tElementById('tbWantFilter').addEventListener('input', renderTradeBuilder);
+    document.querySelector('.nav button[data-view="friends"]').addEventListener('click', () => refreshOnline(false));
+
+    renderFriends();
+    try { populateMiniFriendSelect(); } catch (e) {}
+    if (isOnline()) {
+      syncShowcase();
+      refreshOnline();
+    } else if (!state.onlineSkipped) {
+      openNickModal("new"); // first visit: ask for a nickname
+    }
+    // Check for new friend requests and trades every 30 seconds while the tab is open.
+    pollTimer = setInterval(() => { if (!document.hidden) refreshOnline(); }, 30000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshOnline(); });
+  }
+  onlineInit();
+  </script>
+</body>
+</html>
+else if (!state.onlineSkipped) {
+      openNickModal("new"); // first visit: ask for a nickname
+    }
+    // Check for new friend requests and trades every 30 seconds while the tab is open.
+    pollTimer = setInterval(() => { if (!document.hidden) refreshOnline(); }, 30000);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshOnline(); });
   }
   onlineInit();
