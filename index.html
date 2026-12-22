@@ -1186,6 +1186,20 @@
     .tier-sao .card-tier-badge { background: rgba(70,0,45,0.7); border-color:#ffc2ec; color:#fff0fa; }
     .tier-sao .card-stats { background: rgba(60,0,38,0.42); }
 
+    .tier-unreal {
+      background:
+        radial-gradient(circle at 50% 18%, rgba(255,255,255,0.45), transparent 35%),
+        linear-gradient(170deg, #1a1200 0%, #6b4a00 22%, #ffd36a 48%, #a06a00 74%, #1a1200 100%);
+      box-shadow: 0 0 0 3px rgba(255,211,106,0.85), 0 0 30px rgba(255,211,106,0.45), 0 18px 44px rgba(0,0,0,0.65);
+      border-color: #ffe8a6;
+    }
+    .unreal-bg { position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+    .unreal-bg::before { content:'1/1'; position:absolute; right:10px; top:74px; font-family:'Teko',sans-serif; font-size:34px; font-weight:700; color:rgba(255,248,220,.35); }
+    .unreal-bg::after { content:'SIGNED'; position:absolute; left:-8px; bottom:78px; font-size:42px; font-family:'Teko',sans-serif; font-weight:700; color:rgba(255,248,220,.18); transform:rotate(-16deg); letter-spacing:3px; }
+    .tier-unreal .card-tier-badge { background: rgba(60,40,0,.72); border-color:#ffe8a6; color:#fff8dc; }
+    .tier-unreal .card-stats { background: rgba(45,30,0,.45); }
+    .signed-stamp { display:inline-block; margin-top:4px; padding:2px 8px; border:1px solid rgba(255,232,166,.8); color:#fff2bf; font-size:10px; letter-spacing:1.5px; text-transform:uppercase; background:rgba(40,28,0,.45); }
+
     /* Christmas Day theme */
     body.xmas {
       background:
@@ -1869,6 +1883,7 @@
           <option value="Underdog Gems">Underdog Gems</option>
           <option value="Wingspan Problems">Wingspan Problems</option>
           <option value="Coach">Coaches</option>
+          <option value="Unrealested">Unrealested (1/1)</option>
           <option value="S.A.O">S.A.O (111 OVR)</option>
           <option value="GOAT">GOAT</option>
           <option value="Invincible">Invincible</option>
@@ -2422,9 +2437,10 @@
     "Underdog Gems": { color: "#9b59b6", class: "tier-underdog", min: 92, max: 99, value: 18000 },
     "Wingspan Problems": { color: "#76d7c4", class: "tier-wingspan", min: 95, max: 99, value: 24000 },
     "Coach":            { color: "#f5c86e", class: "tier-coach",    min: 85, max: 99, value: 12000 },
-    "S.A.O":            { color: "#ff4fb8", class: "tier-sao",      min: 108, max: 111, value: 50000 }
+    "S.A.O":            { color: "#ff4fb8", class: "tier-sao",      min: 108, max: 111, value: 50000 },
+    "Unrealested":      { color: "#ffd36a", class: "tier-unreal",   min: 120, max: 120, value: 1000000 }
   };
-  const TIER_ORDER = ["Betty","S.A.O","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Coach","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze","Nothing But Net"];
+  const TIER_ORDER = ["Unrealested","Betty","S.A.O","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Coach","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze","Nothing But Net"];
 
   // Player headshots (Basketball-Reference). Used for card art.
   const PLAYER_PHOTOS = {
@@ -2658,9 +2674,12 @@
     "Kyrie Irving": "https://cdn.nba.com/headshots/nba/latest/1040x760/202681.png"
   };
 
-  function playerPhoto(name, card) {
-    if (card && (card.set === 'Dunk Dynasty' || card.set === 'Alley Oopsies' || card.set === 'Neon Handles' || card.set === 'Dunkin Donuts' || card.set === 'King Courts') && DUNK_PHOTOS[name]) return DUNK_PHOTOS[name];
-    return PLAYER_PHOTOS[name] || "";
+    function playerPhoto(name, card) {
+    if (card && (card.tier === "S.A.O" || card.tier === "Unrealested")) return "https://cdn.nba.com/headshots/nba/latest/1040x760/201939.png";
+    if (PLAYER_PHOTOS[name]) return PLAYER_PHOTOS[name];
+    const base = String(name || '').replace(/\s*\(Signed.*\)$/,'').trim();
+    if (PLAYER_PHOTOS[base]) return PLAYER_PHOTOS[base];
+    return null;
   }
 
   // Player pool: [name, team, pos, tier, ovr]
@@ -2691,7 +2710,7 @@
     ["Luka Doncic", "DAL", "PG", "GOD", 111],
     ["Vince Carter", "TOR", "SG", "GOD", 111],
     // Neon Handles (elite ball-handlers)
-    ["Kyrie Irving", "BKN", "PG", "Neon Handles", 100],
+    ["Kyrie Irving", "DAL", "PG", "Neon Handles", 100],
     ["Stephen Curry", "GSW", "PG", "Neon Handles", 99],
     ["Damian Lillard", "MIL", "PG", "Neon Handles", 99],
     ["Ja Morant", "MEM", "PG", "Neon Handles", 98],
@@ -2699,7 +2718,7 @@
     ["LaMelo Ball", "CHA", "PG", "Neon Handles", 98],
     ["Steve Nash", "PHX", "PG", "Neon Handles", 99],
     // GOAT
-    ["Michael Jordan", "CHI", "SG", "GOAT", 102],
+    ["Michael Jordan", "WAS", "SG", "GOAT", 102],
     ["LeBron James", "LAL", "SF", "GOAT", 102],
     ["Kobe Bryant", "LAL", "SG", "GOAT", 102],
     ["Stephen Curry", "GSW", "PG", "GOAT", 102],
@@ -2726,11 +2745,11 @@
     ["Kobe Bryant", "LAL", "SG", "100 OVR", 100],
     ["Stephen Curry", "GSW", "PG", "100 OVR", 100],
     ["Kareem Abdul-Jabbar", "LAL", "C", "100 OVR", 100],
-    ["Shaquille O'Neal", "LAL", "C", "100 OVR", 100],
+    ["Shaquille O'Neal", "BOS", "C", "100 OVR", 100],
     ["Kevin Durant", "PHX", "SF", "100 OVR", 100],
     ["Giannis Antetokounmpo", "MIL", "PF", "100 OVR", 100],
     ["Nikola Jokic", "DEN", "C", "100 OVR", 100],
-    ["Luka Doncic", "DAL", "PG", "100 OVR", 100],
+    ["Luka Doncic", "LAL", "PG", "100 OVR", 100],
     // Holiday (Christmas-themed cards)
     ["Stephen Curry", "GSW", "PG", "Holiday", 99],
     ["LeBron James", "LAL", "SF", "Holiday", 99],
@@ -2772,7 +2791,7 @@
     ["Anthony Edwards", "MIN", "SG", "Dunk Dynasty", 96],
     ["Giannis Antetokounmpo", "MIL", "PF", "Dunk Dynasty", 99],
     ["LeBron James", "LAL", "SF", "Dunk Dynasty", 98],
-    ["Vince Carter", "TOR", "SG", "Dunk Dynasty", 99],
+    ["Vince Carter", "ATL", "SG", "Dunk Dynasty", 99],
     ["Zach LaVine", "CHI", "SG", "Dunk Dynasty", 94],
     ["Aaron Gordon", "DEN", "PF", "Dunk Dynasty", 93],
     ["Shawn Kemp", "SEA", "PF", "Dunk Dynasty", 97],
@@ -2788,7 +2807,7 @@
     ["LeBron James", "LAL", "SF", "Alley Oopsies", 99],
     ["Giannis Antetokounmpo", "MIL", "PF", "Alley Oopsies", 99],
     ["Blake Griffin", "LAC", "PF", "Alley Oopsies", 96],
-    ["DeAndre Jordan", "LAC", "C", "Alley Oopsies", 95],
+    ["DeAndre Jordan", "DEN", "C", "Alley Oopsies", 95],
     ["Tyson Chandler", "NYK", "C", "Alley Oopsies", 94],
     ["Amar'e Stoudemire", "PHX", "PF", "Alley Oopsies", 96],
     ["Dwight Howard", "ORL", "C", "Alley Oopsies", 97],
@@ -2802,8 +2821,8 @@
     ["Magic Johnson", "LAL", "PG", "Floor Generals", 99],
     ["Stephen Curry", "GSW", "PG", "Floor Generals", 99],
     ["Chris Paul", "PHX", "PG", "Floor Generals", 98],
-    ["Steve Nash", "PHX", "PG", "Floor Generals", 98],
-    ["Luka Doncic", "DAL", "PG", "Floor Generals", 99],
+    ["Steve Nash", "LAL", "PG", "Floor Generals", 98],
+    ["Luka Doncic", "LAL", "PG", "Floor Generals", 99],
     ["Tyrese Haliburton", "IND", "PG", "Floor Generals", 96],
     ["Trae Young", "ATL", "PG", "Floor Generals", 96],
     ["Penny Hardaway", "ORL", "PG", "Floor Generals", 97],
@@ -2814,7 +2833,7 @@
     // Ankle Breakers (nastiest handles)
     ["Kyrie Irving", "BKN", "PG", "Ankle Breakers", 99],
     ["Allen Iverson", "PHI", "SG", "Ankle Breakers", 99],
-    ["Jamal Crawford", "LAC", "SG", "Ankle Breakers", 96],
+    ["Jamal Crawford", "BKN", "SG", "Ankle Breakers", 96],
     ["Stephen Curry", "GSW", "PG", "Ankle Breakers", 99],
     ["James Harden", "PHI", "SG", "Ankle Breakers", 97],
     ["Luka Doncic", "DAL", "PG", "Ankle Breakers", 98],
@@ -2852,7 +2871,7 @@
     ["Jaylen Brown", "BOS", "SG", "Two-Way Kings", 96],
     // Transition Terrors (fast-break/open-court)
     ["Ja Morant", "MEM", "PG", "Transition Terrors", 98],
-    ["Russell Westbrook", "OKC", "PG", "Transition Terrors", 98],
+    ["Russell Westbrook", "DEN", "PG", "Transition Terrors", 98],
     ["Giannis Antetokounmpo", "MIL", "PF", "Transition Terrors", 99],
     ["LeBron James", "LAL", "SF", "Transition Terrors", 99],
     ["Anthony Edwards", "MIN", "SG", "Transition Terrors", 97],
@@ -2864,7 +2883,7 @@
     ["Tyrese Maxey", "PHI", "PG", "Transition Terrors", 95],
     ["Kobe Bryant", "LAL", "SG", "Transition Terrors", 99],
     // Midrange Masters (pure footwork and tough shots)
-    ["Michael Jordan", "CHI", "SG", "Midrange Masters", 99],
+    ["Michael Jordan", "WAS", "SG", "Midrange Masters", 99],
     ["Kobe Bryant", "LAL", "SG", "Midrange Masters", 99],
     ["Kevin Durant", "PHX", "SF", "Midrange Masters", 99],
     ["Dirk Nowitzki", "DAL", "PF", "Midrange Masters", 99],
@@ -2890,7 +2909,7 @@
     ["Jalen Brunson", "NYK", "PG", "Poster Patrol", 95],
     ["Paul George", "LAC", "SF", "Poster Patrol", 95],
     // Sixth Man Sparks (instant offense off the bench)
-    ["Jamal Crawford", "LAC", "SG", "Sixth Man Sparks", 96],
+    ["Jamal Crawford", "BKN", "SG", "Sixth Man Sparks", 96],
     ["Tyler Herro", "MIA", "SG", "Sixth Man Sparks", 94],
     ["Jordan Clarkson", "UTA", "SG", "Sixth Man Sparks", 93],
     ["Bobby Portis", "MIL", "PF", "Sixth Man Sparks", 92],
@@ -2925,7 +2944,7 @@
     ["Moses Malone", "PHI", "C", "Old School Hoops", 98],
     ["Oscar Robertson", "MIL", "PG", "Old School Hoops", 98],
     ["Jerry West", "LAL", "PG", "Old School Hoops", 97],
-    ["Hakeem Olajuwon", "HOU", "C", "Old School Hoops", 99],
+    ["Hakeem Olajuwon", "TOR", "C", "Old School Hoops", 99],
     ["Isiah Thomas", "DET", "PG", "Old School Hoops", 97],
     ["George Gervin", "SAS", "SG", "Old School Hoops", 96],
     // Rookie Rising (young rising stars)
@@ -2942,7 +2961,7 @@
     ["Brandon Miller", "CHA", "SF", "Rookie Rising", 91],
     ["Dereck Lively II", "DAL", "C", "Rookie Rising", 89],
     // Championship DNA (winners and Finals heroes)
-    ["Michael Jordan", "CHI", "SG", "Championship DNA", 100],
+    ["Michael Jordan", "WAS", "SG", "Championship DNA", 100],
     ["LeBron James", "MIA", "SF", "Championship DNA", 99],
     ["Kobe Bryant", "LAL", "SG", "Championship DNA", 99],
     ["Tim Duncan", "SAS", "PF", "Championship DNA", 99],
@@ -2985,16 +3004,18 @@
     ["Kobe Bryant", "LAL", "SG", "S.A.O", 111],
     ["James Harden", "LAC", "SG", "S.A.O", 111],
     ["Jalen Green", "PHX", "SG", "S.A.O", 111],
-    ["Michael Jordan", "CHI", "SG", "S.A.O", 110],
+    // Unrealested (1 of 1 signed)
+    ["Stephen Curry (Signed 1/1)", "GSW", "PG", "Unrealested", 120],
+    ["Michael Jordan", "WAS", "SG", "S.A.O", 110],
     ["LeBron James", "LAL", "SF", "S.A.O", 110],
     ["Giannis Antetokounmpo", "MIL", "PF", "S.A.O", 110],
     ["Nikola Jokic", "DEN", "C", "S.A.O", 110],
-    ["Luka Doncic", "DAL", "PG", "S.A.O", 110],
-    ["Shaquille O'Neal", "LAL", "C", "S.A.O", 109],
+    ["Luka Doncic", "LAL", "PG", "S.A.O", 110],
+    ["Shaquille O'Neal", "BOS", "C", "S.A.O", 109],
     ["Magic Johnson", "LAL", "PG", "S.A.O", 109],
     ["Larry Bird", "BOS", "SF", "S.A.O", 109],
     ["Tim Duncan", "SAS", "PF", "S.A.O", 109],
-    ["Kevin Durant", "PHX", "SF", "S.A.O", 109],
+    ["Kevin Durant", "HOU", "SF", "S.A.O", 109],
     ["Dwyane Wade", "MIA", "SG", "S.A.O", 108],
     ["Kareem Abdul-Jabbar", "LAL", "C", "S.A.O", 109],
     // Coaches (legendary head coaches)
@@ -3025,7 +3046,7 @@
     ["Mikal Bridges", "BKN", "SF", "Wingspan Problems", 95],
     // Logo Range (deepest shooters)
     ["Stephen Curry", "GSW", "PG", "Logo Range", 100],
-    ["Damian Lillard", "MIL", "PG", "Logo Range", 99],
+    ["Damian Lillard", "POR", "PG", "Logo Range", 99],
     ["Trae Young", "ATL", "PG", "Logo Range", 97],
     ["Sabrina Ionescu", "NYL", "PG", "Logo Range", 96],
     ["Klay Thompson", "GSW", "SG", "Logo Range", 96],
@@ -3039,7 +3060,7 @@
     // Triple-Double Club (all-around stat stuffers)
     ["Russell Westbrook", "OKC", "PG", "Triple-Double Club", 98],
     ["Nikola Jokic", "DEN", "C", "Triple-Double Club", 99],
-    ["Luka Doncic", "DAL", "PG", "Triple-Double Club", 99],
+    ["Luka Doncic", "LAL", "PG", "Triple-Double Club", 99],
     ["LeBron James", "LAL", "SF", "Triple-Double Club", 99],
     ["Magic Johnson", "LAL", "PG", "Triple-Double Club", 99],
     ["Oscar Robertson", "MIL", "PG", "Triple-Double Club", 98],
@@ -3050,7 +3071,7 @@
     ["Ben Simmons", "PHI", "PG", "Triple-Double Club", 96],
     ["LaMelo Ball", "CHA", "PG", "Triple-Double Club", 96],
     // Paint Beasts (dominant interior bigs)
-    ["Shaquille O'Neal", "LAL", "C", "Paint Beasts", 99],
+    ["Shaquille O'Neal", "BOS", "C", "Paint Beasts", 99],
     ["Joel Embiid", "PHI", "C", "Paint Beasts", 98],
     ["Giannis Antetokounmpo", "MIL", "PF", "Paint Beasts", 99],
     ["Nikola Jokic", "DEN", "C", "Paint Beasts", 99],
@@ -3078,7 +3099,7 @@
     // Nothing But Net (NBA's worst shooters - ironic theme)
     ["Ben Simmons", "BKN", "PG", "Nothing But Net", 96],
     ["Tony Allen", "MEM", "SG", "Nothing But Net", 96],
-    ["DeAndre Jordan", "LAC", "C", "Nothing But Net", 96],
+    ["DeAndre Jordan", "DEN", "C", "Nothing But Net", 96],
     ["Dwight Howard", "ORL", "C", "Nothing But Net", 96],
     ["Rajon Rondo", "BOS", "PG", "Nothing But Net", 96],
     ["Andre Drummond", "CHI", "C", "Nothing But Net", 96],
@@ -3132,7 +3153,7 @@
     ["Stephen Curry", "GSW", "PG", "Buzzer Beater", 99],
     ["Ray Allen", "BOS", "SG", "Buzzer Beater", 98],
     ["Reggie Miller", "IND", "SG", "Buzzer Beater", 98],
-    ["Michael Jordan", "CHI", "SG", "Buzzer Beater", 100],
+    ["Michael Jordan", "WAS", "SG", "Buzzer Beater", 100],
     ["Kobe Bryant", "LAL", "SG", "Buzzer Beater", 100],
     ["Kyrie Irving", "BKN", "PG", "Buzzer Beater", 98],
     ["Kawhi Leonard", "TOR", "SF", "Buzzer Beater", 97],
@@ -3951,7 +3972,7 @@
       desc: "Guaranteed 100 OVR Kyrie Irving plus four more neon handles cards from the game's best ball-handlers.",
       odds: { "Guaranteed": "1x 100 OVR Kyrie Irving", "Neon Handles": "4 more cards" },
       weights: { "Neon Handles": 100 },
-      guaranteedCard: { name: "Kyrie Irving", team: "BKN", pos: "PG", tier: "Neon Handles", ovr: 100, set: "Neon Handles" }
+      guaranteedCard: { name: "Kyrie Irving", team: "DAL", pos: "PG", tier: "Neon Handles", ovr: 100, set: "Neon Handles" }
     },
     {
       id: "betty",
@@ -3986,6 +4007,22 @@
       ],
       extraCards: 3,
       weights: { "S.A.O": 100 }
+    },
+    {
+      id: "unrealested",
+      name: "Unrealested Pack",
+      tier: "1 of 1 Signed",
+      color: "#ffd36a",
+      artBg: "linear-gradient(160deg, #fff2b0, #ffd36a 35%, #8a5a00 75%, #1a1200)",
+      artPlayer: "Stephen Curry (Signed 1/1)",
+      artImg: "https://cdn.nba.com/headshots/nba/latest/1040x760/201939.png",
+      price: 0,
+      cards: 1,
+      desc: "A free Unrealested pack. Contains a Signed Stephen Curry 1 of 1 (120 OVR).",
+      odds: { "Guaranteed": "1x Signed Stephen Curry 1/1" },
+      fixedCards: [
+        { name: "Stephen Curry (Signed 1/1)", team: "GSW", pos: "PG", tier: "Unrealested", ovr: 120, set: "Unrealested", signed: true, serial: "1/1" }
+      ]
     }
 
   ];
@@ -4204,7 +4241,7 @@
     const t = TIERS[tier];
     let ovr = base[4];
     // keep fixed special tiers stable
-    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Nothing But Net","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Coach","S.A.O"];
+    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Nothing But Net","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Coach","S.A.O","Unrealested"];
     if (!fixedTiers.includes(tier)) {
       const wiggle = Math.floor(Math.random() * 3) - 1; // -1,0,1
       ovr = Math.min(t.max, Math.max(t.min, base[4] + wiggle));
@@ -4348,7 +4385,10 @@
     const pulls = [];
     if (Array.isArray(pack.fixedCards)) {
       for (const fc of pack.fixedCards) {
-        pulls.push({ uid: uid(), name: fc.name, team: fc.team, pos: fc.pos, tier: fc.tier, ovr: fc.ovr, set: fc.set || fc.tier });
+        const card = { uid: uid(), name: fc.name, team: fc.team, pos: fc.pos, tier: fc.tier, ovr: fc.ovr, set: fc.set || fc.tier };
+        if (fc.signed) card.signed = true;
+        if (fc.serial) card.serial = fc.serial;
+        pulls.push(card);
       }
       const extras = Number(pack.extraCards) || 0;
       for (let i = 0; i < extras; i++) pulls.push(rollCard(pack));
@@ -4530,6 +4570,8 @@
       ? `<div class="wingspan-bg"></div>`
       : c.tier === 'Coach'
       ? `<div class="coach-bg"></div>`
+      : c.tier === 'Unrealested'
+      ? `<div class="unreal-bg"></div>`
       : (c.tier === 'S.A.O'
       ? `<div class="sao-bg">${['b1','b2','b3','b4','b5','b6','b7','b8','b9','b10','b11','b12'].map(b => `<span class="sao-ball ${b}">🏀</span>`).join('')}</div>`
       : '');
@@ -4550,6 +4592,7 @@
           </div>
         </div>
         <div class="card-name">${esc(c.name)}</div>
+        ${c.signed ? `<div class="signed-stamp">Signed ${esc(c.serial || '1/1')}</div>` : ''}
         <div class="card-team">${esc(c.team)}</div>
         <div class="card-stats">
           <div class="card-stat"><div class="sv">${statFor(c,'OFF')}</div><div class="sl">OFF</div></div>
@@ -4969,7 +5012,7 @@
       message: "Alley Oopsies bonus: +24,000 MT!"
     },
     GOAT: {
-      cards: [{ name: "Michael Jordan", team: "CHI", pos: "SG", tier: "GOAT", ovr: 102 }],
+      cards: [{ name: "Michael Jordan", team: "WAS", pos: "SG", tier: "GOAT", ovr: 102 }],
       message: "GOAT code redeemed: 102 OVR Michael Jordan added!"
     },
     SETH: {
@@ -4977,7 +5020,7 @@
       message: "100 OVR Seth Curry Silent Swish card added!"
     },
     VINCE: {
-      cards: [{ name: "Vince Carter", team: "TOR", pos: "SG", tier: "Alley Oopsies", ovr: 99, set: "Alley Oopsies" }],
+      cards: [{ name: "Vince Carter", team: "ATL", pos: "SG", tier: "Alley Oopsies", ovr: 99, set: "Alley Oopsies" }],
       message: "Vince Carter Alley Oopsies card added!"
     },
     WEMBY: {
@@ -6998,6 +7041,24 @@
     return added;
   }
 
+  function ensureUnrealestedGift() {
+    const has = state.collection.some(c => c.tier === 'Unrealested' && c.name === 'Stephen Curry (Signed 1/1)');
+    if (has) return false;
+    state.collection.push({
+      uid: uid(),
+      name: "Stephen Curry (Signed 1/1)",
+      team: "GSW",
+      pos: "PG",
+      tier: "Unrealested",
+      ovr: 120,
+      set: "Unrealested",
+      signed: true,
+      serial: "1/1"
+    });
+    saveState();
+    return true;
+  }
+
   function init() {
     loadState();
     // Creator-only perks (this local save only). New/fresh saves do NOT get these.
@@ -7036,6 +7097,8 @@
 
     xmasInit();
 
+    const gotUnreal = ensureUnrealestedGift();
+
     renderPacks();
     renderTop();
     renderReveal([]);
@@ -7046,6 +7109,7 @@
     renderMiniGames();
     renderProgressViews();
     updateDailyButton();
+    if (gotUnreal) toast("Unrealested Pack opened: Signed Stephen Curry 1/1 added to your collection!", "good");
 
     // nav
     document.querySelectorAll('.nav button[data-view]').forEach(btn => {
