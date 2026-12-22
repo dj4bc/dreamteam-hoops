@@ -4592,6 +4592,7 @@
   // -----------------------------
   function manualSave() {
     saveState();
+    if (typeof syncShowcase === 'function') syncShowcase(); // upload card list for friends now
     toast("Progress saved!", "good");
   }
 
@@ -7967,17 +7968,21 @@
   }
 
   // ---------- keep friends' view of my cards up to date ----------
+  // Saves only mark the card list as changed. It is uploaded every 5 minutes
+  // (if something changed) or straight away when the player clicks Save.
+  const SHOWCASE_SYNC_MS = 5 * 60 * 1000;
+  let showcaseDirty = false;
   function onlineAfterSave() {
     if (!isOnline()) return;
-    clearTimeout(showcaseTimer);
-    showcaseTimer = setTimeout(syncShowcase, 1500);
+    showcaseDirty = true;
   }
   async function syncShowcase() {
     if (!isOnline()) return;
+    showcaseDirty = false;
     try {
       const cards = state.collection.map(c => ({ uid: c.uid, name: c.name, team: c.team, pos: c.pos, tier: c.tier, ovr: c.ovr }));
       await api("PUT", "/me/showcase", { cards, lineupOvr: calcLineupOvr() });
-    } catch (e) { console.warn("showcase sync failed", e); }
+    } catch (e) { showcaseDirty = true; console.warn("showcase sync failed", e); }
   }
 
   // ---------- fetch friends/trades and collect delivered cards ----------
@@ -8247,17 +8252,7 @@
     }
     // Check for new friend requests and trades every 30 seconds while the tab is open.
     pollTimer = setInterval(() => { if (!document.hidden) refreshOnline(); }, 30000);
-    document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshOnline(); });
-  }
-  onlineInit();
-  </script>
-</body>
-</html>
-else if (!state.onlineSkipped) {
-      openNickModal("new"); // first visit: ask for a nickname
-    }
-    // Check for new friend requests and trades every 30 seconds while the tab is open.
-    pollTimer = setInterval(() => { if (!document.hidden) refreshOnline(); }, 30000);
+    showcaseTimer = setInterval(() => { if (showcaseDirty) syncShowcase(); }, SHOWCASE_SYNC_MS);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshOnline(); });
   }
   onlineInit();
