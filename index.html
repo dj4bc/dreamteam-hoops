@@ -360,6 +360,16 @@
     }
     .reveal-empty p { margin: 0; font-size: 14px; }
 
+    /* Pack opening modal */
+    .pack-open-modal { max-width: min(1180px, 96vw); width: min(1180px, 96vw); }
+    .pack-open-sub { color: var(--muted); font-size: 13px; margin: -4px 0 16px; }
+    .pack-open-cards {
+      display:flex; flex-wrap:wrap; gap:18px; justify-content:center; align-items:flex-start;
+      padding: 10px 4px 4px; max-height: min(68vh, 760px); overflow:auto;
+    }
+    .pack-open-cards .player-card { width: 210px; }
+    @media (max-width: 700px) { .pack-open-cards .player-card { width: min(260px, 100%); } }
+
     /* Codes list */
     .codes-panel {
       background: linear-gradient(180deg, #151a25, #10141d);
@@ -1795,7 +1805,7 @@
         <div class="stage-top">
           <div>
             <h3>Latest <span>Pulls</span></h3>
-            <p style="color:var(--muted); margin:6px 0 0; font-size:13px;">Your most recent pack opening. Quick sell cards you don't want for MT.</p>
+            <p style="color:var(--muted); margin:6px 0 0; font-size:13px;">Your most recent pack opening. Cards appear here after you finish the pack opening. Quick sell cards you don't want for MT.</p>
           </div>
           <button class="btn btn-ghost" id="btnClearReveal">Clear Board</button>
         </div>
@@ -2274,6 +2284,18 @@
   </div>
 
   <div class="toast-wrap" id="toastWrap"></div>
+
+  <!-- Pack opening modal -->
+  <div class="modal-back" id="packOpenModal">
+    <div class="modal pack-open-modal">
+      <h3 id="packOpenTitle">Pack <span>Opening</span></h3>
+      <p class="pack-open-sub" id="packOpenSub">Here are your pulls. Finish opening to move them to Latest Pulls.</p>
+      <div class="pack-open-cards" id="packOpenCards"></div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="btnFinishPackOpen">Done · Add to Latest Pulls</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Christmas modal -->
   <div class="modal-back" id="xmasModal">
@@ -4332,6 +4354,9 @@
   }
 
   let lastPulls = [];
+  let PACK_OPEN_PENDING = [];
+  let PACK_OPEN_NAME = '';
+
 
   function openPack(packId, opts = {}) {
     const pack = PACKS.find(p => p.id === packId);
@@ -4393,7 +4418,6 @@
       }
     }
     state.collection.push(...pulls);
-    lastPulls = pulls;
     if (pack.oneTime) {
       if (!state.claimedPacks) state.claimedPacks = {};
       state.claimedPacks[pack.id] = true;
@@ -4401,17 +4425,41 @@
     trackProgress('packsOpened', 1);
     saveState();
     renderTop();
-    renderReveal(pulls);
     renderCollection();
     renderLineup();
     renderPacks();
-    // hype toast for big pulls
-    const best = pulls.slice().sort((a,b) => b.ovr - a.ovr)[0];
-    if (tierIndex(best.tier) <= tierIndex("100 OVR")) {
+    showPackOpening(pack, pulls, free);
+  }
+
+  function showPackOpening(pack, pulls, free) {
+    PACK_OPEN_PENDING = Array.isArray(pulls) ? pulls.slice() : [];
+    PACK_OPEN_NAME = pack && pack.name ? pack.name : 'Pack';
+    const title = document.getElementById('packOpenTitle');
+    const sub = document.getElementById('packOpenSub');
+    const cards = document.getElementById('packOpenCards');
+    if (title) title.innerHTML = `${esc(PACK_OPEN_NAME)} <span>Opened</span>`;
+    if (sub) sub.textContent = `${PACK_OPEN_PENDING.length} card${PACK_OPEN_PENDING.length === 1 ? '' : 's'} pulled. Take a look, then add them to Latest Pulls.`;
+    if (cards) cards.innerHTML = PACK_OPEN_PENDING.map((c, i) => cardHTML(c, { animate: true, delay: i * 0.08 })).join('');
+    const modal = document.getElementById('packOpenModal');
+    if (modal) modal.classList.add('open');
+
+    const best = PACK_OPEN_PENDING.slice().sort((a,b) => b.ovr - a.ovr)[0];
+    if (best && tierIndex(best.tier) <= tierIndex("100 OVR")) {
       toast(`BIG PULL! ${best.name} (${best.ovr} ${best.tier})`, "good");
     } else {
-      toast(free ? `Reward pack opened: ${pack.name}. ${pulls.length} cards added.` : `Opened ${pack.name}. ${pulls.length} cards added.`, "good");
+      toast(free ? `Reward pack opened: ${PACK_OPEN_NAME}. ${PACK_OPEN_PENDING.length} cards added.` : `Opened ${PACK_OPEN_NAME}. ${PACK_OPEN_PENDING.length} cards added.`, "good");
     }
+  }
+
+  function finishPackOpening() {
+    const modal = document.getElementById('packOpenModal');
+    if (modal) modal.classList.remove('open');
+    if (PACK_OPEN_PENDING.length) {
+      lastPulls = PACK_OPEN_PENDING.slice();
+      renderReveal(lastPulls);
+    }
+    PACK_OPEN_PENDING = [];
+    PACK_OPEN_NAME = '';
   }
 
   function renderReveal(pulls) {
@@ -7066,6 +7114,10 @@
     // controls
     document.getElementById('btnDaily').addEventListener('click', claimDaily);
     document.getElementById('btnClearReveal').addEventListener('click', clearReveal);
+    document.getElementById('btnFinishPackOpen').addEventListener('click', finishPackOpening);
+    document.getElementById('packOpenModal').addEventListener('click', (e) => {
+      if (e.target.id === 'packOpenModal') finishPackOpening();
+    });
     document.getElementById('btnSellDupes').addEventListener('click', sellDuplicates);
     document.getElementById('btnClearLineup').addEventListener('click', clearLineup);
     document.getElementById('searchInput').addEventListener('input', renderCollection);
