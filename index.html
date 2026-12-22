@@ -1209,6 +1209,76 @@
     .tier-rolleys .card-tier-badge { background: rgba(10,45,30,.65); border-color:#b7f0d6; color:#effff8; }
     .tier-rolleys .card-stats { background: rgba(10,40,28,.42); }
 
+    .tier-clutchgene { background: radial-gradient(circle at 80% 15%, rgba(255,120,120,.35), transparent 30%), linear-gradient(170deg,#12080a 0%,#8b1020 45%,#ff5a52 100%); box-shadow:0 0 0 2px rgba(255,59,48,.35),0 16px 34px rgba(90,10,20,.45); border-color:#ffb3ae; }
+    .clutchgene-bg{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+    .clutchgene-bg::before{content:'0.1';position:absolute;right:12px;top:70px;font-size:54px;font-family:'Teko',sans-serif;font-weight:700;color:rgba(255,90,82,.35);}
+    .clutchgene-bg::after{content:'CLUTCH';position:absolute;left:-8px;bottom:72px;font-size:40px;font-family:'Teko',sans-serif;font-weight:700;color:rgba(255,220,220,.14);transform:rotate(-16deg);letter-spacing:2px;}
+    .tier-clutchgene .card-tier-badge{background:rgba(60,10,15,.72);border-color:#ffb3ae;color:#fff5f5;}
+    .tier-clutchgene .card-stats{background:rgba(50,10,14,.45);}
+
+    .tier-glass{background:radial-gradient(circle at 20% 15%, rgba(255,255,255,.35), transparent 28%), linear-gradient(170deg,#08131c 0%,#2e6f95 45%,#9fd7ff 100%); box-shadow:0 0 0 2px rgba(159,215,255,.35),0 16px 34px rgba(20,60,90,.45); border-color:#d8f1ff;}
+    .glass-bg{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+    .glass-bg::before{content:'🪟';position:absolute;right:10px;top:70px;font-size:34px;opacity:.35;}
+    .glass-bg::after{content:'BOARDS';position:absolute;left:-8px;bottom:72px;font-size:40px;font-family:'Teko',sans-serif;font-weight:700;color:rgba(225,245,255,.16);transform:rotate(-16deg);letter-spacing:2px;}
+    .tier-glass .card-tier-badge{background:rgba(8,35,55,.72);border-color:#d8f1ff;color:#f3fbff;}
+    .tier-glass .card-stats{background:rgba(8,30,45,.45);}
+
+    .tier-sniper{background:radial-gradient(circle at 75% 20%, rgba(220,255,200,.35), transparent 28%), linear-gradient(170deg,#07140a 0%,#1f7a3a 45%,#7CFF6B 100%); box-shadow:0 0 0 2px rgba(124,255,107,.35),0 16px 34px rgba(10,70,30,.45); border-color:#d7ffd0;}
+    .sniper-bg{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+    .sniper-bg::before{content:'◎';position:absolute;right:14px;top:68px;font-size:42px;color:rgba(220,255,210,.45);}
+    .sniper-bg::after{content:'SNIPER';position:absolute;left:-8px;bottom:72px;font-size:40px;font-family:'Teko',sans-serif;font-weight:700;color:rgba(220,255,220,.16);transform:rotate(-16deg);letter-spacing:2px;}
+    .tier-sniper .card-tier-badge{background:rgba(8,45,20,.72);border-color:#d7ffd0;color:#f4fff2;}
+    .tier-sniper .card-stats{background:rgba(8,40,18,.45);}
+
+    .tier-rimwreck{background:radial-gradient(circle at 75% 18%, rgba(255,220,160,.35), transparent 28%), linear-gradient(170deg,#2a1204 0%,#d85a12 45%,#ffb06a 100%); box-shadow:0 0 0 2px rgba(255,154,69,.35),0 16px 34px rgba(90,35,5,.45); border-color:#ffd2ad;}
+    .rimwreck-bg{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+    .rimwreck-bg::before{content:'💥';position:absolute;right:10px;top:68px;font-size:34px;opacity:.45;}
+    .rimwreck-bg::after{content:'RIM WRECK';position:absolute;left:-10px;bottom:72px;font-size:34px;font-family:'Teko',sans-serif;font-weight:700;color:rgba(255,235,220,.16);transform:rotate(-16deg);letter-spacing:1px;}
+    .tier-rimwreck .card-tier-badge{background:rgba(60,25,8,.72);border-color:#ffd2ad;color:#fff7f0;}
+    .tier-rimwreck .card-stats{background:rgba(55,22,8,.45);}
+
+    .tier-pointgods{background:radial-gradient(circle at 75% 18%, rgba(255,255,255,.28), transparent 28%), linear-gradient(170deg,#120a2a 0%,#5b3cc4 45%,#cbb7ff 100%); box-shadow:0 0 0 2px rgba(203,183,255,.35),0 16px 34px rgba(45,25,100,.45); border-color:#eadfff;}
+    .pointgods-bg{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+    .pointgods-bg::before{content:'⌖';position:absolute;right:14px;top:68px;font-size:40px;color:rgba(235,225,255,.4);}
+    .pointgods-bg::after{content:'POINT GOD';position:absolute;left:-10px;bottom:72px;font-size:34px;font-family:'Teko',sans-serif;font-weight:700;color:rgba(240,235,255,.16);transform:rotate(-16deg);letter-spacing:1px;}
+    .tier-pointgods .card-tier-badge{background:rgba(35,20,70,.72);border-color:#eadfff;color:#f8f5ff;}
+    .tier-pointgods .card-stats{background:rgba(30,18,60,.45);}
+
+    .tier-lockdown{background:radial-gradient(circle at 75% 18%, rgba(255,255,255,.2), transparent 28%), linear-gradient(170deg,#0f141a 0%,#4b5f73 45%,#b8cad8 100%); box-shadow:0 0 0 2px rgba(184,202,216,.35),0 16px 34px rgba(30,40,55,.45); border-color:#e1ebf2;}
+    .lockdown-bg{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+    .lockdown-bg::before{content:'🔒';position:absolute;right:12px;top:70px;font-size:32px;opacity:.45;}
+    .lockdown-bg::after{content:'LOCKDOWN';position:absolute;left:-10px;bottom:72px;font-size:34px;font-family:'Teko',sans-serif;font-weight:700;color:rgba(235,242,248,.16);transform:rotate(-16deg);letter-spacing:1px;}
+    .tier-lockdown .card-tier-badge{background:rgba(20,30,40,.72);border-color:#e1ebf2;color:#f7fbff;}
+    .tier-lockdown .card-stats{background:rgba(18,28,38,.45);}
+
+    .tier-vintage{background:radial-gradient(circle at 75% 18%, rgba(255,245,220,.3), transparent 28%), linear-gradient(170deg,#2a1a0d 0%,#9a6a3a 45%,#f0d7a8 100%); box-shadow:0 0 0 2px rgba(240,215,168,.35),0 16px 34px rgba(70,40,15,.45); border-color:#f8e8c8;}
+    .vintage-bg{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+    .vintage-bg::before{content:'📼';position:absolute;right:12px;top:70px;font-size:30px;opacity:.4;}
+    .vintage-bg::after{content:'VINTAGE';position:absolute;left:-8px;bottom:72px;font-size:40px;font-family:'Teko',sans-serif;font-weight:700;color:rgba(255,245,225,.16);transform:rotate(-16deg);letter-spacing:2px;}
+    .tier-vintage .card-tier-badge{background:rgba(55,35,15,.72);border-color:#f8e8c8;color:#fffaf0;}
+    .tier-vintage .card-stats{background:rgba(50,30,12,.45);}
+
+    .tier-world{background:radial-gradient(circle at 75% 18%, rgba(255,255,255,.28), transparent 28%), linear-gradient(170deg,#062033 0%,#1f8fb3 45%,#7ee7d8 100%); box-shadow:0 0 0 2px rgba(126,231,216,.35),0 16px 34px rgba(10,60,80,.45); border-color:#d6fff8;}
+    .world-bg{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+    .world-bg::before{content:'🌍';position:absolute;right:12px;top:68px;font-size:32px;opacity:.45;}
+    .world-bg::after{content:'WORLD';position:absolute;left:-8px;bottom:72px;font-size:40px;font-family:'Teko',sans-serif;font-weight:700;color:rgba(230,255,252,.16);transform:rotate(-16deg);letter-spacing:2px;}
+    .tier-world .card-tier-badge{background:rgba(5,40,60,.72);border-color:#d6fff8;color:#f3fffd;}
+    .tier-world .card-stats{background:rgba(5,35,50,.45);}
+
+    .tier-benchmob{background:radial-gradient(circle at 75% 18%, rgba(255,255,210,.35), transparent 28%), linear-gradient(170deg,#1a1405 0%,#c7921a 45%,#ffe08a 100%); box-shadow:0 0 0 2px rgba(255,224,138,.35),0 16px 34px rgba(80,55,5,.45); border-color:#fff0bf;}
+    .benchmob-bg{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+    .benchmob-bg::before{content:'⚡';position:absolute;right:12px;top:68px;font-size:32px;opacity:.45;}
+    .benchmob-bg::after{content:'BENCH MOB';position:absolute;left:-10px;bottom:72px;font-size:34px;font-family:'Teko',sans-serif;font-weight:700;color:rgba(255,248,220,.16);transform:rotate(-16deg);letter-spacing:1px;}
+    .tier-benchmob .card-tier-badge{background:rgba(55,40,8,.72);border-color:#fff0bf;color:#fffaf0;}
+    .tier-benchmob .card-stats{background:rgba(50,35,8,.45);}
+
+    .tier-flashback{background:radial-gradient(circle at 75% 18%, rgba(255,220,245,.3), transparent 28%), linear-gradient(170deg,#130a1f 0%,#7a2bd6 45%,#ff5fd2 100%); box-shadow:0 0 0 2px rgba(255,95,210,.35),0 16px 34px rgba(70,20,90,.45); border-color:#ffc9ef;}
+    .flashback-bg{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+    .flashback-bg::before{content:'⏪';position:absolute;right:12px;top:68px;font-size:30px;opacity:.45;}
+    .flashback-bg::after{content:'FLASHBACK';position:absolute;left:-10px;bottom:72px;font-size:34px;font-family:'Teko',sans-serif;font-weight:700;color:rgba(255,235,250,.16);transform:rotate(-16deg);letter-spacing:1px;}
+    .tier-flashback .card-tier-badge{background:rgba(45,12,60,.72);border-color:#ffc9ef;color:#fff6fc;}
+    .tier-flashback .card-stats{background:rgba(40,10,55,.45);}
+
     /* Christmas Day theme */
     body.xmas {
       background:
@@ -1892,6 +1962,16 @@
           <option value="Underdog Gems">Underdog Gems</option>
           <option value="Wingspan Problems">Wingspan Problems</option>
           <option value="Rolleys">Rolleys</option>
+          <option value="Clutch Gene">Clutch Gene</option>
+          <option value="Glass Cleaners">Glass Cleaners</option>
+          <option value="Sniper Scope">Sniper Scope</option>
+          <option value="Rim Wreckers">Rim Wreckers</option>
+          <option value="Point Gods">Point Gods</option>
+          <option value="Lockdown Lab">Lockdown Lab</option>
+          <option value="Vintage Vault">Vintage Vault</option>
+          <option value="World Hoops">World Hoops</option>
+          <option value="Bench Mob">Bench Mob</option>
+          <option value="Flashback Friday">Flashback Friday</option>
           <option value="Coach">Coaches</option>
           <option value="S.A.O">S.A.O (111 OVR)</option>
           <option value="GOAT">GOAT</option>
@@ -2459,9 +2539,19 @@
     "Wingspan Problems": { color: "#76d7c4", class: "tier-wingspan", min: 95, max: 99, value: 24000 },
     "Coach":            { color: "#f5c86e", class: "tier-coach",    min: 85, max: 99, value: 12000 },
     "S.A.O":            { color: "#ff4fb8", class: "tier-sao",      min: 108, max: 111, value: 50000 },
-    "Rolleys":          { color: "#66d19e", class: "tier-rolleys",  min: 82, max: 90, value: 800 }
+    "Rolleys":          { color: "#66d19e", class: "tier-rolleys",  min: 82, max: 90, value: 800 },
+    "Clutch Gene":      { color: "#ff3b30", class: "tier-clutchgene", min: 90, max: 98, value: 3500 },
+    "Glass Cleaners":   { color: "#9fd7ff", class: "tier-glass",      min: 88, max: 96, value: 2500 },
+    "Sniper Scope":     { color: "#7CFF6B", class: "tier-sniper",     min: 90, max: 98, value: 3200 },
+    "Rim Wreckers":     { color: "#ff9a45", class: "tier-rimwreck",   min: 90, max: 99, value: 3800 },
+    "Point Gods":       { color: "#cbb7ff", class: "tier-pointgods",  min: 92, max: 99, value: 3500 },
+    "Lockdown Lab":     { color: "#b8cad8", class: "tier-lockdown",   min: 88, max: 97, value: 2600 },
+    "Vintage Vault":    { color: "#f0d7a8", class: "tier-vintage",    min: 90, max: 99, value: 3200 },
+    "World Hoops":      { color: "#7ee7d8", class: "tier-world",      min: 88, max: 98, value: 2800 },
+    "Bench Mob":        { color: "#ffe08a", class: "tier-benchmob",   min: 84, max: 93, value: 1400 },
+    "Flashback Friday": { color: "#ff5fd2", class: "tier-flashback",  min: 92, max: 100, value: 4000 }
   };
-  const TIER_ORDER = ["Betty","S.A.O","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Coach","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze","Nothing But Net"];
+  const TIER_ORDER = ["Betty","S.A.O","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze","Nothing But Net"];
 
   // Player headshots (Basketball-Reference). Used for card art.
     const PLAYER_PHOTOS = {
@@ -2674,6 +2764,10 @@
     "Rick Carlisle": "https://www.basketball-reference.com/req/202106291/images/headshots/carliri01c.jpg",
     "Sabrina Ionescu": "https://ak-static.cms.nba.com/wp-content/uploads/headshots/wnba/1629477.png",
     "Caitlin Clark": "https://ak-static.cms.nba.com/wp-content/uploads/headshots/wnba/1642286.png",
+    "Buddy Hield": "https://cdn.nba.com/headshots/nba/latest/1040x760/1627741.png",
+    "Tracy McGrady": "https://www.basketball-reference.com/req/202106291/images/headshots/mcgratr01.jpg",
+    "Yao Ming": "https://www.basketball-reference.com/req/202106291/images/headshots/mingya01.jpg",
+    "Brandon Roy": "https://www.basketball-reference.com/req/202106291/images/headshots/roybr01.jpg",
     "Bruce Brown": "https://cdn.nba.com/headshots/nba/latest/1040x760/1628971.png",
     "Mike Brown": "https://www.basketball-reference.com/req/202106291/images/headshots/brownmi99c.jpg"
   };
@@ -3049,6 +3143,66 @@
     ["Shane Battier", "MIA", "SF", "Rolleys", 84],
     ["Derek Fisher", "OKC", "PG", "Rolleys", 83],
     ["Bruce Bowen", "SAS", "SF", "Rolleys", 85],
+    // Clutch Gene
+    ["Damian Lillard", "MIL", "PG", "Clutch Gene", 96],
+    ["Stephen Curry", "GSW", "PG", "Clutch Gene", 98],
+    ["Kyrie Irving", "DAL", "PG", "Clutch Gene", 96],
+    ["Ray Allen", "MIA", "SG", "Clutch Gene", 95],
+    ["Jalen Brunson", "NYK", "PG", "Clutch Gene", 94],
+    // Glass Cleaners
+    ["Dennis Rodman", "DAL", "PF", "Glass Cleaners", 95],
+    ["Rudy Gobert", "MIN", "C", "Glass Cleaners", 92],
+    ["Domantas Sabonis", "SAC", "C", "Glass Cleaners", 93],
+    ["Andre Drummond", "PHI", "C", "Glass Cleaners", 88],
+    ["DeAndre Jordan", "DEN", "C", "Glass Cleaners", 88],
+    // Sniper Scope
+    ["Klay Thompson", "DAL", "SG", "Sniper Scope", 92],
+    ["Stephen Curry", "GSW", "PG", "Sniper Scope", 98],
+    ["Ray Allen", "MIA", "SG", "Sniper Scope", 96],
+    ["Buddy Hield", "GSW", "SG", "Sniper Scope", 90],
+    ["Duncan Robinson", "MIA", "SF", "Sniper Scope", 90],
+    // Rim Wreckers
+    ["Zion Williamson", "NOP", "PF", "Rim Wreckers", 95],
+    ["Shaquille O'Neal", "BOS", "C", "Rim Wreckers", 99],
+    ["Blake Griffin", "BOS", "PF", "Rim Wreckers", 92],
+    ["Vince Carter", "ATL", "SG", "Rim Wreckers", 96],
+    ["Giannis Antetokounmpo", "MIL", "PF", "Rim Wreckers", 98],
+    // Point Gods
+    ["Magic Johnson", "LAL", "PG", "Point Gods", 99],
+    ["Chris Paul", "SAS", "PG", "Point Gods", 94],
+    ["Steve Nash", "LAL", "PG", "Point Gods", 96],
+    ["Tyrese Haliburton", "IND", "PG", "Point Gods", 95],
+    ["Luka Doncic", "LAL", "PG", "Point Gods", 98],
+    // Lockdown Lab
+    ["Jrue Holiday", "BOS", "PG", "Lockdown Lab", 92],
+    ["Kawhi Leonard", "LAC", "SF", "Lockdown Lab", 96],
+    ["Tony Allen", "NOP", "SG", "Lockdown Lab", 90],
+    ["Marcus Smart", "WAS", "PG", "Lockdown Lab", 88],
+    ["Ben Wallace", "DET", "C", "Lockdown Lab", 95],
+    // Vintage Vault
+    ["Michael Jordan", "WAS", "SG", "Vintage Vault", 99],
+    ["Larry Bird", "BOS", "SF", "Vintage Vault", 98],
+    ["Hakeem Olajuwon", "TOR", "C", "Vintage Vault", 98],
+    ["Kareem Abdul-Jabbar", "LAL", "C", "Vintage Vault", 99],
+    ["Julius Erving", "PHI", "SF", "Vintage Vault", 97],
+    // World Hoops
+    ["Nikola Jokic", "DEN", "C", "World Hoops", 98],
+    ["Luka Doncic", "LAL", "PG", "World Hoops", 98],
+    ["Giannis Antetokounmpo", "MIL", "PF", "World Hoops", 98],
+    ["Victor Wembanyama", "SAS", "C", "World Hoops", 96],
+    ["Shai Gilgeous-Alexander", "OKC", "PG", "World Hoops", 97],
+    // Bench Mob
+    ["Jordan Clarkson", "UTA", "SG", "Bench Mob", 86],
+    ["Immanuel Quickley", "TOR", "PG", "Bench Mob", 86],
+    ["Naz Reid", "MIN", "C", "Bench Mob", 88],
+    ["Bobby Portis", "MIL", "PF", "Bench Mob", 86],
+    ["Payton Pritchard", "BOS", "PG", "Bench Mob", 85],
+    // Flashback Friday
+    ["Derrick Rose", "MEM", "PG", "Flashback Friday", 95],
+    ["Tracy McGrady", "SAS", "SG", "Flashback Friday", 97],
+    ["Penny Hardaway", "MIA", "PG", "Flashback Friday", 96],
+    ["Yao Ming", "HOU", "C", "Flashback Friday", 96],
+    ["Brandon Roy", "MIN", "SG", "Flashback Friday", 94],
     // S.A.O (pink basketball mythology set)
     ["Stephen Curry", "GSW", "PG", "S.A.O", 111],
     ["Kobe Bryant", "LAL", "SG", "S.A.O", 111],
@@ -3920,6 +4074,146 @@
       weights: { "Rolleys": 100 }
     },
     {
+      id: "clutch_gene",
+      name: "Clutch Gene Pack",
+      tier: "Clutch Gene",
+      color: "#ff3b30",
+      artBg: "linear-gradient(160deg, #2a0a0d, #8b1020 45%, #12080a)",
+      artPlayer: "Damian Lillard",
+      artImg: "https://cdn.nba.com/headshots/nba/latest/1040x760/203081.png",
+      price: 28000,
+      cards: 5,
+      desc: "Buzzer-beaters and late-game killers. 5 Clutch Gene cards for players built for the biggest moments.",
+      odds: { "Clutch Gene": "100%" },
+      weights: { "Clutch Gene": 100 }
+    },
+    {
+      id: "glass_cleaners",
+      name: "Glass Cleaners Pack",
+      tier: "Glass Cleaners",
+      color: "#9fd7ff",
+      artBg: "linear-gradient(160deg, #9fd7ff, #2e6f95 45%, #08131c)",
+      artPlayer: "Dennis Rodman",
+      artImg: "https://www.basketball-reference.com/req/202106291/images/headshots/rodmade01.jpg",
+      price: 22000,
+      cards: 5,
+      desc: "Own the boards. 5 Glass Cleaners cards featuring elite rebounders and paint enforcers.",
+      odds: { "Glass Cleaners": "100%" },
+      weights: { "Glass Cleaners": 100 }
+    },
+    {
+      id: "sniper_scope",
+      name: "Sniper Scope Pack",
+      tier: "Sniper Scope",
+      color: "#7CFF6B",
+      artBg: "linear-gradient(160deg, #7CFF6B, #1f7a3a 45%, #07140a)",
+      artPlayer: "Klay Thompson",
+      artImg: "https://cdn.nba.com/headshots/nba/latest/1040x760/202691.png",
+      price: 26000,
+      cards: 5,
+      desc: "Locked on from deep. 5 Sniper Scope cards featuring pure shooters and 3-point threats.",
+      odds: { "Sniper Scope": "100%" },
+      weights: { "Sniper Scope": 100 }
+    },
+    {
+      id: "rim_wreckers",
+      name: "Rim Wreckers Pack",
+      tier: "Rim Wreckers",
+      color: "#ff9a45",
+      artBg: "linear-gradient(160deg, #ffb06a, #d85a12 45%, #2a1204)",
+      artPlayer: "Zion Williamson",
+      artImg: "https://cdn.nba.com/headshots/nba/latest/1040x760/1629627.png",
+      price: 30000,
+      cards: 5,
+      desc: "Above the rim violence. 5 Rim Wreckers cards featuring power dunkers and poster machines.",
+      odds: { "Rim Wreckers": "100%" },
+      weights: { "Rim Wreckers": 100 }
+    },
+    {
+      id: "point_gods",
+      name: "Point Gods Pack",
+      tier: "Point Gods",
+      color: "#cbb7ff",
+      artBg: "linear-gradient(160deg, #cbb7ff, #5b3cc4 45%, #120a2a)",
+      artPlayer: "Magic Johnson",
+      artImg: "https://www.basketball-reference.com/req/202106291/images/headshots/johnsma02.jpg",
+      price: 28000,
+      cards: 5,
+      desc: "Run the show. 5 Point Gods cards featuring elite floor generals and playmakers.",
+      odds: { "Point Gods": "100%" },
+      weights: { "Point Gods": 100 }
+    },
+    {
+      id: "lockdown_lab",
+      name: "Lockdown Lab Pack",
+      tier: "Lockdown Lab",
+      color: "#b8cad8",
+      artBg: "linear-gradient(160deg, #b8cad8, #4b5f73 45%, #0f141a)",
+      artPlayer: "Kawhi Leonard",
+      artImg: "https://cdn.nba.com/headshots/nba/latest/1040x760/202695.png",
+      price: 24000,
+      cards: 5,
+      desc: "No easy buckets. 5 Lockdown Lab cards featuring perimeter stoppers and defensive pests.",
+      odds: { "Lockdown Lab": "100%" },
+      weights: { "Lockdown Lab": 100 }
+    },
+    {
+      id: "vintage_vault",
+      name: "Vintage Vault Pack",
+      tier: "Vintage Vault",
+      color: "#f0d7a8",
+      artBg: "linear-gradient(160deg, #f0d7a8, #9a6a3a 45%, #2a1a0d)",
+      artPlayer: "Larry Bird",
+      artImg: "https://www.basketball-reference.com/req/202106291/images/headshots/birdla01.jpg",
+      price: 30000,
+      cards: 5,
+      desc: "Old-school greatness. 5 Vintage Vault cards featuring throwback legends and iconic stars.",
+      odds: { "Vintage Vault": "100%" },
+      weights: { "Vintage Vault": 100 }
+    },
+    {
+      id: "world_hoops",
+      name: "World Hoops Pack",
+      tier: "World Hoops",
+      color: "#7ee7d8",
+      artBg: "linear-gradient(160deg, #7ee7d8, #1f8fb3 45%, #062033)",
+      artPlayer: "Giannis Antetokounmpo",
+      artImg: "https://cdn.nba.com/headshots/nba/latest/1040x760/203507.png",
+      price: 28000,
+      cards: 5,
+      desc: "Global takeover. 5 World Hoops cards featuring international NBA stars.",
+      odds: { "World Hoops": "100%" },
+      weights: { "World Hoops": 100 }
+    },
+    {
+      id: "bench_mob",
+      name: "Bench Mob Pack",
+      tier: "Bench Mob",
+      color: "#ffe08a",
+      artBg: "linear-gradient(160deg, #ffe08a, #c7921a 45%, #1a1405)",
+      artPlayer: "Jordan Clarkson",
+      artImg: "https://cdn.nba.com/headshots/nba/latest/1040x760/203903.png",
+      price: 12000,
+      cards: 5,
+      desc: "Spark off the bench. 5 Bench Mob cards featuring sixth men and instant-energy role players.",
+      odds: { "Bench Mob": "100%" },
+      weights: { "Bench Mob": 100 }
+    },
+    {
+      id: "flashback_friday",
+      name: "Flashback Friday Pack",
+      tier: "Flashback Friday",
+      color: "#ff5fd2",
+      artBg: "linear-gradient(160deg, #ff9ae3, #7a2bd6 45%, #130a1f)",
+      artPlayer: "Derrick Rose",
+      artImg: "https://cdn.nba.com/headshots/nba/latest/1040x760/201565.png",
+      price: 32000,
+      cards: 5,
+      desc: "Rewind the tape. 5 Flashback Friday cards featuring iconic throwback versions of fan favorites.",
+      odds: { "Flashback Friday": "100%" },
+      weights: { "Flashback Friday": 100 }
+    },
+    {
       id: "silent_swish",
       name: "Silent Swish Pack",
       tier: "All-Time Shooters",
@@ -4287,7 +4581,7 @@
     const t = TIERS[tier];
     let ovr = base[4];
     // keep fixed special tiers stable
-    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Nothing But Net","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Coach","S.A.O"];
+    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Nothing But Net","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","S.A.O"];
     if (!fixedTiers.includes(tier)) {
       const wiggle = Math.floor(Math.random() * 3) - 1; // -1,0,1
       ovr = Math.min(t.max, Math.max(t.min, base[4] + wiggle));
@@ -4336,6 +4630,16 @@
     if (tier === "Underdog Gems") card.set = "Underdog Gems";
     if (tier === "Wingspan Problems") card.set = "Wingspan Problems";
     if (tier === "Rolleys") card.set = "Rolleys";
+    if (tier === "Clutch Gene") card.set = "Clutch Gene";
+    if (tier === "Glass Cleaners") card.set = "Glass Cleaners";
+    if (tier === "Sniper Scope") card.set = "Sniper Scope";
+    if (tier === "Rim Wreckers") card.set = "Rim Wreckers";
+    if (tier === "Point Gods") card.set = "Point Gods";
+    if (tier === "Lockdown Lab") card.set = "Lockdown Lab";
+    if (tier === "Vintage Vault") card.set = "Vintage Vault";
+    if (tier === "World Hoops") card.set = "World Hoops";
+    if (tier === "Bench Mob") card.set = "Bench Mob";
+    if (tier === "Flashback Friday") card.set = "Flashback Friday";
     if (tier === "Coach") card.set = "Coaches";
     if (tier === "S.A.O") card.set = "S.A.O";
     return card;
@@ -4645,6 +4949,26 @@
       ? `<div class="coach-bg"></div>`
       : c.tier === 'Rolleys'
       ? `<div class="rolleys-bg"></div>`
+      : c.tier === 'Clutch Gene'
+      ? `<div class="clutchgene-bg"></div>`
+      : c.tier === 'Glass Cleaners'
+      ? `<div class="glass-bg"></div>`
+      : c.tier === 'Sniper Scope'
+      ? `<div class="sniper-bg"></div>`
+      : c.tier === 'Rim Wreckers'
+      ? `<div class="rimwreck-bg"></div>`
+      : c.tier === 'Point Gods'
+      ? `<div class="pointgods-bg"></div>`
+      : c.tier === 'Lockdown Lab'
+      ? `<div class="lockdown-bg"></div>`
+      : c.tier === 'Vintage Vault'
+      ? `<div class="vintage-bg"></div>`
+      : c.tier === 'World Hoops'
+      ? `<div class="world-bg"></div>`
+      : c.tier === 'Bench Mob'
+      ? `<div class="benchmob-bg"></div>`
+      : c.tier === 'Flashback Friday'
+      ? `<div class="flashback-bg"></div>`
       : (c.tier === 'S.A.O'
       ? `<div class="sao-bg">${['b1','b2','b3','b4','b5','b6','b7','b8','b9','b10','b11','b12'].map(b => `<span class="sao-ball ${b}">🏀</span>`).join('')}</div>`
       : '');
