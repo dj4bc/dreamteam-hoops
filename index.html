@@ -1186,20 +1186,6 @@
     .tier-sao .card-tier-badge { background: rgba(70,0,45,0.7); border-color:#ffc2ec; color:#fff0fa; }
     .tier-sao .card-stats { background: rgba(60,0,38,0.42); }
 
-    .tier-unreal {
-      background:
-        radial-gradient(circle at 50% 18%, rgba(255,255,255,0.45), transparent 35%),
-        linear-gradient(170deg, #1a1200 0%, #6b4a00 22%, #ffd36a 48%, #a06a00 74%, #1a1200 100%);
-      box-shadow: 0 0 0 3px rgba(255,211,106,0.85), 0 0 30px rgba(255,211,106,0.45), 0 18px 44px rgba(0,0,0,0.65);
-      border-color: #ffe8a6;
-    }
-    .unreal-bg { position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
-    .unreal-bg::before { content:'1/1'; position:absolute; right:10px; top:74px; font-family:'Teko',sans-serif; font-size:34px; font-weight:700; color:rgba(255,248,220,.35); }
-    .unreal-bg::after { content:'SIGNED'; position:absolute; left:-8px; bottom:78px; font-size:42px; font-family:'Teko',sans-serif; font-weight:700; color:rgba(255,248,220,.18); transform:rotate(-16deg); letter-spacing:3px; }
-    .tier-unreal .card-tier-badge { background: rgba(60,40,0,.72); border-color:#ffe8a6; color:#fff8dc; }
-    .tier-unreal .card-stats { background: rgba(45,30,0,.45); }
-    .signed-stamp { display:inline-block; margin-top:4px; padding:2px 8px; border:1px solid rgba(255,232,166,.8); color:#fff2bf; font-size:10px; letter-spacing:1.5px; text-transform:uppercase; background:rgba(40,28,0,.45); }
-
     /* Christmas Day theme */
     body.xmas {
       background:
@@ -1883,7 +1869,6 @@
           <option value="Underdog Gems">Underdog Gems</option>
           <option value="Wingspan Problems">Wingspan Problems</option>
           <option value="Coach">Coaches</option>
-          <option value="Unrealested">Unrealested (1/1)</option>
           <option value="S.A.O">S.A.O (111 OVR)</option>
           <option value="GOAT">GOAT</option>
           <option value="Invincible">Invincible</option>
@@ -2437,10 +2422,9 @@
     "Underdog Gems": { color: "#9b59b6", class: "tier-underdog", min: 92, max: 99, value: 18000 },
     "Wingspan Problems": { color: "#76d7c4", class: "tier-wingspan", min: 95, max: 99, value: 24000 },
     "Coach":            { color: "#f5c86e", class: "tier-coach",    min: 85, max: 99, value: 12000 },
-    "S.A.O":            { color: "#ff4fb8", class: "tier-sao",      min: 108, max: 111, value: 50000 },
-    "Unrealested":      { color: "#ffd36a", class: "tier-unreal",   min: 120, max: 120, value: 1000000 }
+    "S.A.O":            { color: "#ff4fb8", class: "tier-sao",      min: 108, max: 111, value: 50000 }
   };
-  const TIER_ORDER = ["Unrealested","Betty","S.A.O","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Coach","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze","Nothing But Net"];
+  const TIER_ORDER = ["Betty","S.A.O","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Coach","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze","Nothing But Net"];
 
   // Player headshots (Basketball-Reference). Used for card art.
   const PLAYER_PHOTOS = {
@@ -2675,10 +2659,8 @@
   };
 
     function playerPhoto(name, card) {
-    if (card && (card.tier === "S.A.O" || card.tier === "Unrealested")) return "https://cdn.nba.com/headshots/nba/latest/1040x760/201939.png";
+    if (card && card.tier === "S.A.O") return "https://cdn.nba.com/headshots/nba/latest/1040x760/201939.png";
     if (PLAYER_PHOTOS[name]) return PLAYER_PHOTOS[name];
-    const base = String(name || '').replace(/\s*\(Signed.*\)$/,'').trim();
-    if (PLAYER_PHOTOS[base]) return PLAYER_PHOTOS[base];
     return null;
   }
 
@@ -3004,8 +2986,6 @@
     ["Kobe Bryant", "LAL", "SG", "S.A.O", 111],
     ["James Harden", "LAC", "SG", "S.A.O", 111],
     ["Jalen Green", "PHX", "SG", "S.A.O", 111],
-    // Unrealested (1 of 1 signed)
-    ["Stephen Curry (Signed 1/1)", "GSW", "PG", "Unrealested", 120],
     ["Michael Jordan", "WAS", "SG", "S.A.O", 110],
     ["LeBron James", "LAL", "SF", "S.A.O", 110],
     ["Giannis Antetokounmpo", "MIL", "PF", "S.A.O", 110],
@@ -4007,22 +3987,6 @@
       ],
       extraCards: 3,
       weights: { "S.A.O": 100 }
-    },
-    {
-      id: "unrealested",
-      name: "Unrealested Pack",
-      tier: "1 of 1 Signed",
-      color: "#ffd36a",
-      artBg: "linear-gradient(160deg, #fff2b0, #ffd36a 35%, #8a5a00 75%, #1a1200)",
-      artPlayer: "Stephen Curry (Signed 1/1)",
-      artImg: "https://cdn.nba.com/headshots/nba/latest/1040x760/201939.png",
-      price: 0,
-      cards: 1,
-      desc: "A free Unrealested pack. Contains a Signed Stephen Curry 1 of 1 (120 OVR).",
-      odds: { "Guaranteed": "1x Signed Stephen Curry 1/1" },
-      fixedCards: [
-        { name: "Stephen Curry (Signed 1/1)", team: "GSW", pos: "PG", tier: "Unrealested", ovr: 120, set: "Unrealested", signed: true, serial: "1/1" }
-      ]
     }
 
   ];
@@ -4241,7 +4205,7 @@
     const t = TIERS[tier];
     let ovr = base[4];
     // keep fixed special tiers stable
-    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Nothing But Net","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Coach","S.A.O","Unrealested"];
+    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Nothing But Net","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Coach","S.A.O"];
     if (!fixedTiers.includes(tier)) {
       const wiggle = Math.floor(Math.random() * 3) - 1; // -1,0,1
       ovr = Math.min(t.max, Math.max(t.min, base[4] + wiggle));
@@ -4471,7 +4435,7 @@
   // RENDER: CARD
   // -----------------------------
   function cardHTML(c, opts = {}) {
-    const t = TIERS[c.tier];
+    const t = TIERS[c.tier] || { color: "#cfc6ff", class: "tier-amethyst" };
     const delay = opts.delay ? `animation-delay:${opts.delay}s;` : '';
     const anim = opts.animate ? 'reveal-anim' : '';
     const locked = isCardLocked(c.uid);
@@ -4570,8 +4534,6 @@
       ? `<div class="wingspan-bg"></div>`
       : c.tier === 'Coach'
       ? `<div class="coach-bg"></div>`
-      : c.tier === 'Unrealested'
-      ? `<div class="unreal-bg"></div>`
       : (c.tier === 'S.A.O'
       ? `<div class="sao-bg">${['b1','b2','b3','b4','b5','b6','b7','b8','b9','b10','b11','b12'].map(b => `<span class="sao-ball ${b}">🏀</span>`).join('')}</div>`
       : '');
@@ -4592,7 +4554,6 @@
           </div>
         </div>
         <div class="card-name">${esc(c.name)}</div>
-        ${c.signed ? `<div class="signed-stamp">Signed ${esc(c.serial || '1/1')}</div>` : ''}
         <div class="card-team">${esc(c.team)}</div>
         <div class="card-stats">
           <div class="card-stat"><div class="sv">${statFor(c,'OFF')}</div><div class="sl">OFF</div></div>
@@ -7041,24 +7002,6 @@
     return added;
   }
 
-  function ensureUnrealestedGift() {
-    const has = state.collection.some(c => c.tier === 'Unrealested' && c.name === 'Stephen Curry (Signed 1/1)');
-    if (has) return false;
-    state.collection.push({
-      uid: uid(),
-      name: "Stephen Curry (Signed 1/1)",
-      team: "GSW",
-      pos: "PG",
-      tier: "Unrealested",
-      ovr: 120,
-      set: "Unrealested",
-      signed: true,
-      serial: "1/1"
-    });
-    saveState();
-    return true;
-  }
-
   function init() {
     loadState();
     // Creator-only perks (this local save only). New/fresh saves do NOT get these.
@@ -7097,8 +7040,6 @@
 
     xmasInit();
 
-    const gotUnreal = ensureUnrealestedGift();
-
     renderPacks();
     renderTop();
     renderReveal([]);
@@ -7109,7 +7050,6 @@
     renderMiniGames();
     renderProgressViews();
     updateDailyButton();
-    if (gotUnreal) toast("Unrealested Pack opened: Signed Stephen Curry 1/1 added to your collection!", "good");
 
     // nav
     document.querySelectorAll('.nav button[data-view]').forEach(btn => {
