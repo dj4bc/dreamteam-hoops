@@ -1965,6 +1965,7 @@
     <nav class="nav">
       <button class="active" data-view="packs">Pack Market</button>
       <button data-view="store">Daily Deals</button>
+      <button data-view="shop">Token Shop</button>
       <button data-view="exchange">Exchange</button>
       <button data-view="mini">Mini Games</button>
       <button data-view="draft">Draft Run</button>
@@ -1973,6 +1974,7 @@
       <button data-view="play">Play Game</button>
       <button data-view="wheel">Daily Wheel</button>
       <button data-view="quests">Quests</button>
+      <button data-view="bounties">Bounties</button>
       <button data-view="sets">Sets</button>
       <button data-view="season">Season Pass</button>
       <button data-view="friends">Friends <span class="count" id="navFriends"></span></button>
@@ -1988,6 +1990,27 @@
       <button data-view="suggestions">Suggestions</button>
       <button data-view="history">Pack History</button>
     </nav>
+    <!-- TOKEN SHOP VIEW -->
+    <section class="view" id="view-shop">
+      <div class="section-head">
+        <div>
+          <h2>Token <span>Shop</span></h2>
+          <p>Rotating offers for Exchange Tokens and MT. Refreshes daily with bonus weekly-style picks.</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <div class="small-muted" id="shopRefreshNote">Refreshes daily</div>
+          <button class="btn btn-ghost" onclick="renderTokenShop()">Refresh View</button>
+        </div>
+      </div>
+      <div class="progress-grid">
+        <div class="progress-card" style="grid-column:1/-1;">
+          <h3>Today's Shop</h3>
+          <div class="pc-sub">Limited-time offers (local save)</div>
+          <div id="tokenShopList"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- STORE / DAILY DEALS VIEW -->
     <section class="view" id="view-store">
       <div class="section-head">
@@ -2559,6 +2582,34 @@
       </div>
     </section>
 
+    <!-- BOUNTIES VIEW -->
+    <section class="view" id="view-bounties">
+      <div class="section-head">
+        <div>
+          <h2>Bounty <span>Board</span></h2>
+          <p>Extra daily and weekly bounties with specific goals. Claim rewards when completed.</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <div class="lineup-ovr-panel">
+            <div class="label">Reset</div>
+            <div class="big" id="bountyResetLabel">Daily/Weekly</div>
+          </div>
+        </div>
+      </div>
+      <div class="progress-grid">
+        <div class="progress-card">
+          <h3>Daily Bounties</h3>
+          <div class="pc-sub">Resets every day</div>
+          <div id="dailyBountyList"></div>
+        </div>
+        <div class="progress-card">
+          <h3>Weekly Bounties</h3>
+          <div class="pc-sub">Resets every Monday</div>
+          <div id="weeklyBountyList"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- SETS VIEW -->
     <section class="view" id="view-sets">
       <div class="section-head">
@@ -2830,6 +2881,60 @@
         </div>
       </div>
     </section>
+    <!-- BADGES / TITLES VIEW -->
+    <section class="view" id="view-badges">
+      <div class="section-head">
+        <div>
+          <h2>Badges <span>& Titles</span></h2>
+          <p>Unlock badges from milestones and equip a title to show on your profile.</p>
+        </div>
+        <div class="lineup-ovr-panel">
+          <div class="label">Equipped</div>
+          <div class="big" id="equippedTitleLabel" style="font-size:28px;">—</div>
+        </div>
+      </div>
+      <div class="progress-grid">
+        <div class="progress-card" style="grid-column:1/-1;">
+          <h3>Title</h3>
+          <div class="pc-sub">Choose from unlocked titles.</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:10px;">
+            <select id="titleSelect" class="filter-select" style="min-width:260px;"></select>
+            <button class="btn btn-primary" onclick="equipSelectedTitle()">Equip Title</button>
+          </div>
+        </div>
+        <div class="progress-card" style="grid-column:1/-1;">
+          <h3>Badges</h3>
+          <div class="pc-sub">Unlocked from collection, wins, trades, mini-games, and more.</div>
+          <div id="badgesList" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; margin-top:10px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GAME LOG VIEW -->
+    <section class="view" id="view-gamelog">
+      <div class="section-head">
+        <div>
+          <h2>Game <span>Log</span></h2>
+          <p>Recent games with scores and top performers. Open a box score to review details.</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-ghost" onclick="clearGameLog()">Clear Log</button>
+        </div>
+      </div>
+      <div class="progress-grid">
+        <div class="progress-card">
+          <h3>Recent Games</h3>
+          <div class="pc-sub">Latest 30 saved locally</div>
+          <div id="gameLogList"></div>
+        </div>
+        <div class="progress-card">
+          <h3>Box Score</h3>
+          <div class="pc-sub">Selected game details</div>
+          <div id="gameLogDetail" class="small-muted">Select a game to view details.</div>
+        </div>
+      </div>
+    </section>
+
     <!-- SUGGESTIONS VIEW -->
     <section class="view" id="view-suggestions">
       <div class="section-head">
@@ -5444,7 +5549,13 @@
     wishlist: { players: {}, tiers: {} },
     challenges: { day:null, claimed:{}, progress:{} },
     friendChallenges: { history: [] },
-    suggestions: []
+    suggestions: [],
+    gameHistory: [],
+    profileTitle: 'Rookie GM',
+    unlockedBadges: {},
+    tokenShop: { day:null, bought:{}, offers:[] },
+    bounties: { day:null, week:null, dailyClaimed:{}, weeklyClaimed:{}, progress:{} },
+    hotStreak: { activeUntil:0, multiplier:1, label:'' }
   };
 
   function loadState() {
@@ -5499,6 +5610,19 @@
         if (!state.friendChallenges || typeof state.friendChallenges !== 'object') state.friendChallenges = { history: [] };
         if (!Array.isArray(state.friendChallenges.history)) state.friendChallenges.history = [];
         if (!Array.isArray(state.suggestions)) state.suggestions = [];
+        if (!Array.isArray(state.gameHistory)) state.gameHistory = [];
+        if (typeof state.profileTitle !== 'string') state.profileTitle = 'Rookie GM';
+        if (!state.unlockedBadges || typeof state.unlockedBadges !== 'object') state.unlockedBadges = {};
+        if (!state.tokenShop || typeof state.tokenShop !== 'object') state.tokenShop = { day:null, bought:{}, offers:[] };
+        if (!state.tokenShop.bought || typeof state.tokenShop.bought !== 'object') state.tokenShop.bought = {};
+        if (!Array.isArray(state.tokenShop.offers)) state.tokenShop.offers = [];
+        if (!state.bounties || typeof state.bounties !== 'object') state.bounties = { day:null, week:null, dailyClaimed:{}, weeklyClaimed:{}, progress:{} };
+        if (!state.bounties.dailyClaimed || typeof state.bounties.dailyClaimed !== 'object') state.bounties.dailyClaimed = {};
+        if (!state.bounties.weeklyClaimed || typeof state.bounties.weeklyClaimed !== 'object') state.bounties.weeklyClaimed = {};
+        if (!state.bounties.progress || typeof state.bounties.progress !== 'object') state.bounties.progress = {};
+        if (!state.hotStreak || typeof state.hotStreak !== 'object') state.hotStreak = { activeUntil:0, multiplier:1, label:'', lastClaimDay:null };
+        if (typeof state.hotStreak.activeUntil !== 'number') state.hotStreak.activeUntil = 0;
+        if (typeof state.hotStreak.multiplier !== 'number') state.hotStreak.multiplier = 1;
         if (typeof state.nextId !== 'number') state.nextId = 1;
         if (!state.claimedPacks || typeof state.claimedPacks !== 'object') state.claimedPacks = {};
         if (!state.redeemedCodes || typeof state.redeemedCodes !== 'object') state.redeemedCodes = {};
@@ -6148,6 +6272,7 @@
     trackProgress('packsOpened', count);
     for (let i=0;i<count;i++) trackMomentsOnPackOpen();
     if (typeof trackEventsOnPackOpen === 'function') { for (let i=0;i<count;i++) trackEventsOnPackOpen(); }
+    if (typeof trackBountyPackOpen === 'function') trackBountyPackOpen(pulls);
     saveState();
     renderTop();
     renderCollection();
@@ -8154,15 +8279,17 @@
     // rewards
     const diff = (state.seasonMode && state.seasonMode.difficulty) || 'Pro';
     const mult = { 'Rookie': 0.8, 'Pro': 1, 'All-Star': 1.3, 'Hall of Fame': 1.7 }[diff] || 1;
-    const winBonus = Math.round(1500 * mult);
+    const streakMult = (typeof hotStreakMultiplier === 'function') ? hotStreakMultiplier() : 1;
+    const winBonus = Math.round(1500 * mult * streakMult);
     const loseBonus = Math.round(250 * mult);
     let resultText = '';
     if (GAME.homeScore > GAME.awayScore) {
       state.record.wins += 1; aiRec.losses += 1;
       if (!state.infiniteMT) state.mt += winBonus;
       trackProgress('gameWins', 1);
-      addPbp(`Win bonus: +${fmt(winBonus)} MT (${diff}).`, 'end');
-      toast(state.infiniteMT ? "You won!" : `You won! +${fmt(winBonus)} MT`, "good");
+      if (streakMult > 1) addXp(50); // small hot streak XP bonus
+      addPbp(`Win bonus: +${fmt(winBonus)} MT (${diff}${streakMult>1?' · Hot Streak x'+streakMult:''}).`, 'end');
+      toast(state.infiniteMT ? "You won!" : `You won! +${fmt(winBonus)} MT${streakMult>1?' (Hot Streak!)':''}`, "good");
       resultText = `W ${GAME.homeScore}-${GAME.awayScore} vs ${GAME.awayName}`;
       playSfx('win');
     } else if (GAME.homeScore < GAME.awayScore) {
@@ -8205,10 +8332,14 @@
       if (played >= 3) { state.draftRun.completed = true; state.draftRun.active = false; toast('Draft run complete! Claim your reward.', 'good'); }
     }
 
+    try { if (typeof recordGameHistory === 'function') recordGameHistory(); } catch(e){ console.warn('game history failed', e); }
+    try { if (typeof trackBountyGameEnd === 'function') trackBountyGameEnd(GAME.homeScore, GAME.awayScore, getUserLineupCards()); } catch(e){}
     if (typeof trackMomentsOnGameEnd === 'function') trackMomentsOnGameEnd();
     if (typeof trackEventsOnGameEnd === 'function') trackEventsOnGameEnd();
+    try { if (typeof trackEventsOnWin === 'function' && GAME.homeScore > GAME.awayScore) trackEventsOnWin(getUserLineupCards()); } catch(e){}
     if (typeof trackChallengesOnGameEnd === 'function') trackChallengesOnGameEnd();
     if (typeof trackPvpSeasonGameEnd === 'function') trackPvpSeasonGameEnd();
+    try { if (typeof evaluateBadges === 'function') evaluateBadges(true); } catch(e){}
 
     saveState();
     renderTop();
@@ -8220,6 +8351,10 @@
     if (typeof renderMoments === 'function') renderMoments();
     if (typeof renderEvents === 'function') renderEvents();
     if (typeof renderPvpSeason === 'function') renderPvpSeason();
+    if (typeof renderBounties === 'function') renderBounties();
+    if (typeof renderGameLog === 'function') renderGameLog();
+    if (typeof renderBadges === 'function') renderBadges();
+    if (typeof renderProfile === 'function') renderProfile();
   }
 
   function simQuarter() {
@@ -10395,6 +10530,366 @@
   }
 
   // -----------------------------
+  // TOKEN SHOP
+  // -----------------------------
+  function shopDayKey(){ return new Date().toDateString(); }
+  function ensureTokenShop() {
+    const day = shopDayKey();
+    if (!state.tokenShop || typeof state.tokenShop !== 'object') state.tokenShop = {day:null,bought:{},offers:[]};
+    if (!state.tokenShop.bought || typeof state.tokenShop.bought !== 'object') state.tokenShop.bought = {};
+    if (state.tokenShop.day === day && Array.isArray(state.tokenShop.offers) && state.tokenShop.offers.length) return;
+    const pool = PLAYER_POOL.filter(p => p[3] !== 'Coach' && p[3] !== 'Nothing But Net');
+    const featured = pool[Math.floor(Math.random()*pool.length)];
+    state.tokenShop.day = day;
+    state.tokenShop.bought = {};
+    state.tokenShop.offers = [
+      { id:'ts_pack_'+day, type:'premium_pack', name:'Premium Pack (Token)', desc:'Open a 5-card premium pack.', costTokens:25, costMt:0 },
+      { id:'ts_diamond_'+day, type:'random_diamond', name:'Random Diamond+ Pick', desc:'Guaranteed Diamond/Pink Diamond/Galaxy Opal/Dark Matter card.', costTokens:40, costMt:0 },
+      { id:'ts_xp_'+day, type:'xp_boost', name:'Coach XP Boost', desc:'Gain +500 XP instantly.', costTokens:15, costMt:0 },
+      { id:'ts_wheel_'+day, type:'wheel_spin', name:'Bonus Wheel Spin', desc:'Get one extra Daily Wheel spin right now.', costTokens:20, costMt:0 },
+      { id:'ts_featured_'+day, type:'featured_card', name:'Featured Card: '+featured[0], desc:`${featured[4]} OVR ${featured[3]} ${featured[2]} (${featured[1]})`, costTokens:35, costMt:0, card:{name:featured[0],team:featured[1],pos:featured[2],tier:featured[3],ovr:featured[4]} },
+      { id:'ts_mt_'+day, type:'mt_bundle', name:'MT Bundle', desc:'Trade tokens for 10,000 MT.', costTokens:18, costMt:0, mt:10000 }
+    ];
+    saveState();
+  }
+  function renderTokenShop() {
+    ensureTokenShop();
+    const el = document.getElementById('tokenShopList');
+    const note = document.getElementById('shopRefreshNote');
+    if (note) note.textContent = 'Refreshes daily · ' + shopDayKey() + ' · Tokens: ' + fmt(state.exchangeTokens||0);
+    if (!el) return;
+    const offers = state.tokenShop.offers || [];
+    const streak = hotStreakStatus();
+    const streakHtml = `
+      <div class="auction-card" style="margin-bottom:12px; border-color:#7a4a00; background:linear-gradient(180deg,#2a1a06,#171108);">
+        <div style="display:flex; justify-content:space-between; gap:10px; align-items:flex-start; flex-wrap:wrap;">
+          <div>
+            <div style="font-weight:700; color:var(--gold);">Flash Boost: Hot Streak</div>
+            <div class="small-muted" style="margin-top:4px;">Activate a 30-minute boost: +50% MT/XP from game wins. Once per day.</div>
+            <div class="small-muted" style="margin-top:4px;">Status: ${streak.active ? `<span style="color:var(--good);">Active (${streak.remaining} left)</span>` : (streak.claimedToday ? 'Used today' : 'Ready')}</div>
+          </div>
+          <button class="btn btn-primary" ${(!streak.active && !streak.claimedToday) ? '' : 'disabled'} onclick="activateHotStreak()">${streak.active ? 'Active' : (streak.claimedToday ? 'Claimed' : 'Activate')}</button>
+        </div>
+      </div>`;
+    el.innerHTML = streakHtml + offers.map(function(d){
+      const bought = !!state.tokenShop.bought[d.id];
+      const can = (state.exchangeTokens||0) >= (d.costTokens||0) && (state.infiniteMT || (state.mt||0) >= (d.costMt||0));
+      const costLabel = `${d.costTokens||0} Tokens` + (d.costMt ? ` + ${fmt(d.costMt)} MT` : '');
+      return '<div class="auction-card" style="margin-bottom:12px;"><div style="display:flex; justify-content:space-between; gap:10px; align-items:flex-start;">'
+        + '<div><div style="font-weight:700; color:#fff;">'+esc(d.name)+'</div><div class="small-muted" style="margin-top:4px;">'+esc(d.desc || '')+'</div></div>'
+        + '<div style="text-align:right;"><div style="color:var(--gold); font-weight:700;">'+esc(costLabel)+'</div><div style="margin-top:8px;">'
+        + (bought ? '<button class="btn btn-ghost" disabled>Claimed</button>' : `<button class="btn btn-primary" ${can?'':'disabled'} onclick="buyTokenShopOffer('${d.id}')">Buy</button>`)
+        + '</div></div></div></div>';
+    }).join('');
+  }
+  function buyTokenShopOffer(id) {
+    ensureTokenShop();
+    const d = (state.tokenShop.offers||[]).find(x=>x.id===id);
+    if (!d) return;
+    if (state.tokenShop.bought[id]) { toast('Already claimed today.', 'bad'); return; }
+    if ((state.exchangeTokens||0) < (d.costTokens||0)) { toast('Not enough Exchange Tokens.', 'bad'); return; }
+    if (!state.infiniteMT && (state.mt||0) < (d.costMt||0)) { toast('Not enough MT.', 'bad'); return; }
+    state.exchangeTokens = (state.exchangeTokens||0) - (d.costTokens||0);
+    if (!state.infiniteMT) state.mt -= (d.costMt||0);
+    if (d.type === 'premium_pack') {
+      grantRandomPackByWeights('Token Shop Premium Pack',{Amethyst:45,Diamond:35,'Pink Diamond':18,'Galaxy Opal':2},5);
+    } else if (d.type === 'random_diamond') {
+      grantRandomTierCard(['Diamond','Pink Diamond','Galaxy Opal','Dark Matter'], [60,28,10,2], 'Token Shop Pick');
+    } else if (d.type === 'xp_boost') {
+      addXp(500);
+    } else if (d.type === 'wheel_spin') {
+      state.lastWheel = null; // grant an extra spin
+      renderWheel();
+    } else if (d.type === 'featured_card' && d.card) {
+      const c = d.card; state.collection.push({uid:uid(), name:c.name, team:c.team, pos:c.pos, tier:c.tier, ovr:c.ovr, set:c.tier});
+    } else if (d.type === 'mt_bundle') {
+      if (!state.infiniteMT) state.mt += (d.mt||0);
+    }
+    state.tokenShop.bought[id] = true;
+    saveState();
+    renderTop(); renderCollection(); renderExchange(); renderTokenShop(); renderProfile(); renderWheel();
+    toast('Token Shop purchase complete: ' + d.name, 'good');
+  }
+
+  // -----------------------------
+  // FLASH BOOST / HOT STREAK
+  // -----------------------------
+  function hotStreakStatus() {
+    const now = Date.now();
+    const hs = state.hotStreak || {};
+    const active = (hs.activeUntil||0) > now;
+    const claimedToday = hs.lastClaimDay === new Date().toDateString();
+    const remainingMs = Math.max(0, (hs.activeUntil||0) - now);
+    const mins = Math.ceil(remainingMs/60000);
+    return { active, claimedToday, remaining: mins + 'm', multiplier: active ? (hs.multiplier||1.5) : 1 };
+  }
+  function activateHotStreak() {
+    if (!state.hotStreak) state.hotStreak = {activeUntil:0,multiplier:1,label:'',lastClaimDay:null};
+    const st = hotStreakStatus();
+    if (st.active) { toast('Hot Streak is already active.', 'bad'); return; }
+    if (st.claimedToday) { toast('Hot Streak already used today.', 'bad'); return; }
+    state.hotStreak.activeUntil = Date.now() + (30*60*1000);
+    state.hotStreak.multiplier = 1.5;
+    state.hotStreak.lastClaimDay = new Date().toDateString();
+    state.hotStreak.label = 'Hot Streak';
+    saveState();
+    renderTokenShop();
+    toast('Hot Streak activated! +50% win MT/XP for 30 minutes.', 'good');
+  }
+  function hotStreakMultiplier() {
+    const st = hotStreakStatus();
+    return st.active ? 1.5 : 1;
+  }
+
+  // -----------------------------
+  // BOUNTY BOARD
+  // -----------------------------
+  function bountyDayKey(){ return new Date().toDateString(); }
+  function ensureBounties() {
+    if (!state.bounties || typeof state.bounties !== 'object') state.bounties = { day:null, week:null, dailyClaimed:{}, weeklyClaimed:{}, progress:{} };
+    const day = bountyDayKey();
+    const week = weekKey();
+    if (state.bounties.day !== day) {
+      state.bounties.day = day;
+      state.bounties.dailyClaimed = {};
+      state.bounties.progress = Object.assign({}, state.bounties.progress || {}, { d_wins:0, d_packs:0, d_miniWins:0, d_score120:false, d_auction:false });
+    }
+    if (state.bounties.week !== week) {
+      state.bounties.week = week;
+      state.bounties.weeklyClaimed = {};
+      state.bounties.progress = Object.assign({}, state.bounties.progress || {}, { w_wins:0, w_games:0, w_silverWin:false, w_pull90:false, w_tokens:0 });
+    }
+    if (!state.bounties.dailyClaimed) state.bounties.dailyClaimed = {};
+    if (!state.bounties.weeklyClaimed) state.bounties.weeklyClaimed = {};
+    if (!state.bounties.progress) state.bounties.progress = {};
+  }
+  function bountyDefs() {
+    ensureBounties();
+    const p = state.bounties.progress || {};
+    return {
+      daily: [
+        { id:'bd_win1', name:'Get a Win', desc:'Win 1 game today.', done:(p.d_wins||0)>=1, progress:`${Math.min(1,p.d_wins||0)}/1`, reward:{mt:2500,xp:100} },
+        { id:'bd_pack2', name:'Pack Opener', desc:'Open 2 packs today.', done:(p.d_packs||0)>=2, progress:`${Math.min(2,p.d_packs||0)}/2`, reward:{tokens:8} },
+        { id:'bd_mini1', name:'Mini Winner', desc:'Win 1 mini-game today.', done:(p.d_miniWins||0)>=1, progress:`${Math.min(1,p.d_miniWins||0)}/1`, reward:{mt:2000} },
+        { id:'bd_120', name:'Score 120+', desc:'Score 120+ points in a game.', done:!!p.d_score120, progress:p.d_score120?'1/1':'0/1', reward:{tokens:10, xp:100} },
+      ],
+      weekly: [
+        { id:'bw_wins5', name:'Weekly Winner', desc:'Win 5 games this week.', done:(p.w_wins||0)>=5, progress:`${Math.min(5,p.w_wins||0)}/5`, reward:{mt:12000,xp:400} },
+        { id:'bw_silver', name:'Budget Ballers+', desc:'Win a game using only Silver/Gold starters.', done:!!p.w_silverWin, progress:p.w_silverWin?'1/1':'0/1', reward:{pack:'premium'} },
+        { id:'bw_pull90', name:'90+ Pull', desc:'Pull a 90+ OVR card from any pack.', done:!!p.w_pull90, progress:p.w_pull90?'1/1':'0/1', reward:{tokens:15} },
+        { id:'bw_games8', name:'Hoop Marathon', desc:'Play 8 games this week.', done:(p.w_games||0)>=8, progress:`${Math.min(8,p.w_games||0)}/8`, reward:{mt:8000,tokens:10} },
+      ]
+    };
+  }
+  function renderBounties() {
+    ensureBounties();
+    const defs = bountyDefs();
+    const dayEl = document.getElementById('dailyBountyList');
+    const wkEl = document.getElementById('weeklyBountyList');
+    const reset = document.getElementById('bountyResetLabel');
+    if (reset) reset.textContent = 'D/W';
+    const renderList = (el, list, claimedMap, kind) => {
+      if (!el) return;
+      el.innerHTML = list.map(b => {
+        const claimed = !!(claimedMap && claimedMap[b.id]);
+        const reward = [b.reward.mt?fmt(b.reward.mt)+' MT':'', b.reward.tokens?b.reward.tokens+' Tokens':'', b.reward.xp?b.reward.xp+' XP':'', b.reward.pack?'Premium Pack':''].filter(Boolean).join(' · ');
+        return `<div class="quest-row"><div style="display:flex; justify-content:space-between; gap:10px; align-items:flex-start;"><div>
+          <div style="font-weight:700;">${esc(b.name)}</div><div class="small-muted">${esc(b.desc)}</div><div class="small-muted">Reward: ${esc(reward)}</div></div>
+          <div style="text-align:right;"><div style="font-weight:700; color:${b.done?'var(--good)':'var(--muted)'};">${esc(b.progress)}</div>
+          <button class="btn ${claimed?'btn-ghost':'btn-primary'}" ${(!b.done||claimed)?'disabled':''} onclick="claimBounty('${kind}','${b.id}')">${claimed?'Claimed':(b.done?'Claim':'Locked')}</button></div></div></div>`;
+      }).join('');
+    };
+    renderList(dayEl, defs.daily, state.bounties.dailyClaimed, 'daily');
+    renderList(wkEl, defs.weekly, state.bounties.weeklyClaimed, 'weekly');
+  }
+  function claimBounty(kind, id) {
+    ensureBounties();
+    const defs = bountyDefs();
+    const list = kind === 'weekly' ? defs.weekly : defs.daily;
+    const b = list.find(x=>x.id===id);
+    const claimedMap = kind === 'weekly' ? state.bounties.weeklyClaimed : state.bounties.dailyClaimed;
+    if (!b || !b.done || claimedMap[id]) return;
+    claimedMap[id] = true;
+    if (b.reward.mt && !state.infiniteMT) state.mt += b.reward.mt;
+    if (b.reward.tokens) state.exchangeTokens = (state.exchangeTokens||0) + b.reward.tokens;
+    if (b.reward.xp) addXp(b.reward.xp);
+    if (b.reward.pack === 'premium') grantRandomPackByWeights('Bounty Premium Pack',{Amethyst:45,Diamond:35,'Pink Diamond':18,'Galaxy Opal':2},5);
+    saveState(); renderTop(); renderBounties(); renderExchange(); renderProfile();
+    toast('Bounty claimed: ' + b.name, 'good');
+  }
+  function trackBountyPackOpen(pulls) {
+    ensureBounties();
+    state.bounties.progress.d_packs = (state.bounties.progress.d_packs||0) + 1;
+    if ((pulls||[]).some(c => (c.ovr||0) >= 90)) state.bounties.progress.w_pull90 = true;
+  }
+  function trackBountyGameEnd(homeScore, awayScore, lineupCards) {
+    ensureBounties();
+    const p = state.bounties.progress;
+    p.w_games = (p.w_games||0) + 1;
+    if (homeScore > awayScore) { p.d_wins = (p.d_wins||0)+1; p.w_wins = (p.w_wins||0)+1; }
+    if ((homeScore||0) >= 120) p.d_score120 = true;
+    const starters = (lineupCards||[]).filter(Boolean);
+    if (starters.length === 5 && starters.every(c => c.tier === 'Silver' || c.tier === 'Gold') && homeScore > awayScore) p.w_silverWin = true;
+  }
+  function trackBountyMiniWin() { ensureBounties(); state.bounties.progress.d_miniWins = (state.bounties.progress.d_miniWins||0)+1; }
+  function trackBountyAuction() { ensureBounties(); state.bounties.progress.d_auction = true; }
+
+  // -----------------------------
+  // BADGES / TITLES
+  // -----------------------------
+  function badgeDefs() {
+    const games = (((state.record && state.record.wins)||0) + ((state.record && state.record.losses)||0) + ((state.record && state.record.ties)||0));
+    const wins = (state.record && state.record.wins) || 0;
+    const cards = (state.collection||[]).length;
+    const unique = new Set((state.collection||[]).map(c=>c.name+'|'+c.tier)).size;
+    const minis = (state.miniGames ? Object.values(state.miniGames).reduce((s,g)=>s+((g&&g.wins)||0),0) : 0);
+    const packs = Object.values(state.packStats||{}).reduce((s,ps)=>s+((ps&&ps.opens)||0),0);
+    const tokens = state.exchangeTokens || 0;
+    return [
+      { id:'first_win', name:'First Win', desc:'Win 1 game.', unlocked: wins>=1, title:'Rookie Baller' },
+      { id:'ten_wins', name:'Double Digits', desc:'Win 10 games.', unlocked: wins>=10, title:'Certified Hooper' },
+      { id:'collector_25', name:'Collector', desc:'Own 25 cards.', unlocked: cards>=25, title:'Card Collector' },
+      { id:'collector_100', name:'Stacked', desc:'Own 100 cards.', unlocked: cards>=100, title:'Stacked Deck' },
+      { id:'unique_50', name:'Set Hunter', desc:'Own 50 unique cards.', unlocked: unique>=50, title:'Set Hunter' },
+      { id:'mini_3', name:'Mini Champ', desc:'Win 3 mini-games.', unlocked: minis>=3, title:'Mini Champ' },
+      { id:'packs_10', name:'Pack Ripper', desc:'Open 10 packs.', unlocked: packs>=10, title:'Pack Ripper' },
+      { id:'tokens_20', name:'Trader Mindset', desc:'Hold 20+ exchange tokens.', unlocked: tokens>=20 || (state.exchangeTokensEarned||0)>=20, title:'Market Mover' },
+      { id:'games_25', name:'Grinder', desc:'Play 25 games.', unlocked: games>=25, title:'Grinder' }
+    ];
+  }
+  function evaluateBadges(showToast) {
+    if (!state.unlockedBadges) state.unlockedBadges = {};
+    let unlockedNow = 0;
+    for (const b of badgeDefs()) {
+      if (b.unlocked && !state.unlockedBadges[b.id]) {
+        state.unlockedBadges[b.id] = { at: Date.now(), title:b.title, name:b.name };
+        unlockedNow++;
+      }
+    }
+    if (unlockedNow && showToast) toast(`Unlocked ${unlockedNow} new badge${unlockedNow>1?'s':''}!`, 'good');
+    if (unlockedNow) saveState();
+  }
+  function unlockedTitles() {
+    const titles = new Set(['Rookie GM']);
+    for (const b of badgeDefs()) if (state.unlockedBadges && state.unlockedBadges[b.id]) titles.add(b.title);
+    if (state.profileTitle) titles.add(state.profileTitle);
+    return Array.from(titles);
+  }
+  function renderBadges() {
+    evaluateBadges(false);
+    const list = document.getElementById('badgesList');
+    const sel = document.getElementById('titleSelect');
+    const eq = document.getElementById('equippedTitleLabel');
+    const titles = unlockedTitles();
+    if (eq) eq.textContent = state.profileTitle || 'Rookie GM';
+    if (sel) sel.innerHTML = titles.map(t=>`<option value="${esc(t)}" ${t===(state.profileTitle||'Rookie GM')?'selected':''}>${esc(t)}</option>`).join('');
+    if (!list) return;
+    list.innerHTML = badgeDefs().map(b => {
+      const got = !!(state.unlockedBadges && state.unlockedBadges[b.id]);
+      return `<div class="auction-card" style="border-color:${got?'#5a4515':'#2a3448'}; background:${got?'#1b160d':'#121824'};">
+        <div style="display:flex; justify-content:space-between; gap:8px; align-items:flex-start;">
+          <div><div style="font-weight:700; color:${got?'var(--gold)':'#fff'};">${got?'🏅 ':'🔒 '}${esc(b.name)}</div><div class="small-muted" style="margin-top:4px;">${esc(b.desc)}</div></div>
+          <div class="small-muted">${got?'Unlocked':'Locked'}</div>
+        </div>
+        <div class="small-muted" style="margin-top:8px;">Title: ${esc(b.title)}</div>
+      </div>`;
+    }).join('');
+  }
+  function equipSelectedTitle() {
+    const sel = document.getElementById('titleSelect');
+    if (!sel) return;
+    state.profileTitle = sel.value || 'Rookie GM';
+    saveState(); renderBadges(); renderProfile();
+    toast('Title equipped: ' + state.profileTitle, 'good');
+  }
+
+  // -----------------------------
+  // GAME LOG / BOX SCORE ARCHIVE
+  // -----------------------------
+  function snapshotBoxScoreForGame() {
+    const homeCards = getUserLineupCards().filter(Boolean);
+    const awayCards = (GAME.away || []).filter(Boolean);
+    const makeSide = (cards, side) => cards.map(c => {
+      const s = (GAME.stats && GAME.stats[side] && GAME.stats[side][c.uid]) ? GAME.stats[side][c.uid] : emptyStatLine();
+      return { name:c.name, pos:c.pos, ovr:c.ovr, tier:c.tier, team:c.team, ...s };
+    });
+    const home = makeSide(homeCards, 'home');
+    const away = makeSide(awayCards, 'away');
+    const topHome = home.slice().sort((a,b)=>b.pts-a.pts)[0];
+    const topAway = away.slice().sort((a,b)=>b.pts-a.pts)[0];
+    return { home, away, topHome, topAway };
+  }
+  function recordGameHistory() {
+    if (!Array.isArray(state.gameHistory)) state.gameHistory = [];
+    const snap = snapshotBoxScoreForGame();
+    const entry = {
+      id: uid(),
+      at: Date.now(),
+      mode: GAME.mode || 'ai',
+      awayName: GAME.awayName || 'CPU Squad',
+      homeScore: GAME.homeScore || 0,
+      awayScore: GAME.awayScore || 0,
+      result: GAME.homeScore > GAME.awayScore ? 'W' : (GAME.homeScore < GAME.awayScore ? 'L' : 'T'),
+      topHome: snap.topHome ? { name:snap.topHome.name, pts:snap.topHome.pts, reb:snap.topHome.reb, ast:snap.topHome.ast } : null,
+      topAway: snap.topAway ? { name:snap.topAway.name, pts:snap.topAway.pts, reb:snap.topAway.reb, ast:snap.topAway.ast } : null,
+      box: { home: snap.home, away: snap.away, awayName: GAME.awayName || 'CPU Squad' }
+    };
+    state.gameHistory.unshift(entry);
+    state.gameHistory = state.gameHistory.slice(0,30);
+  }
+  function renderGameLog() {
+    const list = document.getElementById('gameLogList');
+    const detail = document.getElementById('gameLogDetail');
+    if (!list) return;
+    const games = Array.isArray(state.gameHistory) ? state.gameHistory : [];
+    list.innerHTML = games.length ? games.map(g => {
+      const color = g.result==='W'?'var(--good)':(g.result==='L'?'var(--bad)':'var(--gold)');
+      return `<div class="market-item" style="cursor:pointer;" onclick="showGameLogDetail('${g.id}')">
+        <div style="display:flex; justify-content:space-between; gap:8px; align-items:flex-start;">
+          <div>
+            <div class="market-item-name"><span style="color:${color}; font-weight:800;">${g.result}</span> ${g.homeScore}-${g.awayScore} vs ${esc(g.awayName||'CPU')}</div>
+            <div class="market-item-sub">${new Date(g.at).toLocaleString()} · ${esc(g.mode||'ai')}</div>
+            <div class="market-item-sub">Top: ${esc((g.topHome && g.topHome.name) || '—')} (${(g.topHome && g.topHome.pts) || 0} PTS)</div>
+          </div>
+          <button class="btn btn-ghost" style="padding:4px 8px; font-size:10px;" onclick="event.stopPropagation(); showGameLogDetail('${g.id}')">View</button>
+        </div>
+      </div>`;
+    }).join('') : '<div class="fr-empty">No games saved yet. Play a game to build your history.</div>';
+    if (detail && !games.length) detail.innerHTML = '<div class="small-muted">No games yet.</div>';
+  }
+  function boxRows(rows) {
+    return (rows||[]).map(s => `<tr>
+      <td class="name-cell"><span class="pos">${esc(s.pos||'')}</span>${esc(s.name||'')}</td>
+      <td>${s.pts||0}</td><td>${s.reb||0}</td><td>${s.ast||0}</td><td>${s.stl||0}</td><td>${s.blk||0}</td><td>${s.tov||0}</td>
+      <td>${s.fgm||0}/${s.fga||0}</td><td class="pct">${pct(s.fgm||0,s.fga||0)}</td>
+      <td>${s.tpm||0}/${s.tpa||0}</td><td class="pct">${pct(s.tpm||0,s.tpa||0)}</td>
+      <td>${s.ftm||0}/${s.fta||0}</td><td class="pct">${pct(s.ftm||0,s.fta||0)}</td>
+    </tr>`).join('');
+  }
+  function showGameLogDetail(id) {
+    const g = (state.gameHistory||[]).find(x=>x.id===id);
+    const el = document.getElementById('gameLogDetail');
+    if (!g || !el) return;
+    const renderTeam = (title, rows) => {
+      const totals = (rows||[]).reduce((acc,s)=>{ for(const k of ['pts','reb','ast','stl','blk','tov','fgm','fga','tpm','tpa','ftm','fta']) acc[k]=(acc[k]||0)+(s[k]||0); return acc; },{});
+      return `<div class="box-team" style="margin-bottom:10px;"><h4><span>${esc(title)}</span><span class="tag">${totals.pts||0} PTS</span></h4>
+        <table class="box-table"><thead><tr><th>Player</th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th><th>TO</th><th>FG</th><th>FG%</th><th>3PT</th><th>3P%</th><th>FT</th><th>FT%</th></tr></thead>
+        <tbody>${boxRows(rows)}<tr class="totals"><td class="name-cell">TEAM TOTALS</td><td>${totals.pts||0}</td><td>${totals.reb||0}</td><td>${totals.ast||0}</td><td>${totals.stl||0}</td><td>${totals.blk||0}</td><td>${totals.tov||0}</td><td>${totals.fgm||0}/${totals.fga||0}</td><td class="pct">${pct(totals.fgm||0,totals.fga||0)}</td><td>${totals.tpm||0}/${totals.tpa||0}</td><td class="pct">${pct(totals.tpm||0,totals.tpa||0)}</td><td>${totals.ftm||0}/${totals.fta||0}</td><td class="pct">${pct(totals.ftm||0,totals.fta||0)}</td></tr></tbody></table></div>`;
+    };
+    el.innerHTML = `<div style="margin-bottom:8px; font-weight:700;">${g.result} ${g.homeScore}-${g.awayScore} vs ${esc(g.awayName||'CPU')}</div>
+      <div class="small-muted" style="margin-bottom:10px;">${new Date(g.at).toLocaleString()}</div>
+      ${renderTeam('Your Lineup', (g.box&&g.box.home)||[])}
+      ${renderTeam((g.box && g.box.awayName) || g.awayName || 'Opponent', (g.box&&g.box.away)||[])}`;
+  }
+  function clearGameLog() {
+    if (!Array.isArray(state.gameHistory) || !state.gameHistory.length) { toast('No game history to clear.', 'bad'); return; }
+    if (!confirm('Clear saved game history?')) return;
+    state.gameHistory = []; saveState(); renderGameLog();
+    const detail = document.getElementById('gameLogDetail'); if (detail) detail.innerHTML = '<div class="small-muted">No games yet.</div>';
+    toast('Game log cleared.', 'good');
+  }
+
+  // -----------------------------
   // PROFILE / TROPHY CASE
   // -----------------------------
   function renderSuggestions() {
@@ -10462,6 +10957,7 @@
   }
 
   function renderProfile() {
+    evaluateBadges(false);
     const statsGrid = document.getElementById('profileStatsGrid');
     const featuredEl = document.getElementById('profileFeaturedCards');
     const bestEl = document.getElementById('profileBestPulls');
@@ -10470,30 +10966,34 @@
 
     const all = playerIndexCards();
     const ownedMap = {};
-    for (let i=0;i<state.collection.length;i++){ const c=state.collection[i]; const k=c.name+'|'+c.tier; ownedMap[k]=(ownedMap[k]||0)+1; }
-    let ownedUnique = 0; for(let i=0;i<all.length;i++){ if((ownedMap[all[i].name+'|'+all[i].tier]||0)>0) ownedUnique++; }
+    for (let i=0;i<state.collection.length;i++){ const c=state.collection[i]; ownedMap[c.name+'|'+c.tier]=true; }
+    let ownedUnique = 0; for(let i=0;i<all.length;i++){ if(ownedMap[all[i].name+'|'+all[i].tier]) ownedUnique++; }
     const pct = all.length ? Math.round((ownedUnique/all.length)*100) : 0;
     if (pctEl) pctEl.textContent = pct + '%';
+    const profileHead = document.querySelector('#view-profile .section-head p');
+    if (profileHead) profileHead.textContent = `Your stats and trophy case. Title: ${state.profileTitle || 'Rookie GM'}`;
 
-    const wins = (state.record&&state.record.wins)||0;
-    const losses = (state.record&&state.record.losses)||0;
-    const ties = (state.record&&state.record.ties)||0;
-    const games = wins+losses+ties;
+    const featured = state.collection.filter(function(c){ return state.featuredCards && state.featuredCards[c.uid]; }).slice(0,6);
+    const best = state.collection.slice().sort(function(a,b){ return (packRarityScore(b.tier)-packRarityScore(a.tier)) || (b.ovr-a.ovr); }).slice(0,6);
+
+    const wins = (state.record && state.record.wins) || 0;
+    const losses = (state.record && state.record.losses) || 0;
+    const ties = (state.record && state.record.ties) || 0;
+    const games = wins + losses + ties;
     const winPct = games ? Math.round((wins/games)*100) : 0;
-    const best = state.collection.slice().sort(function(a,b){ return (b.ovr-a.ovr) || (packRarityScore(b.tier)-packRarityScore(a.tier)); }).slice(0,6);
-    const featured = state.collection.filter(function(c){ return state.featuredCards && state.featuredCards[c.uid]; }).slice(0,8);
     const packsOpened = Object.values(state.packStats||{}).reduce(function(sum,ps){ return sum + ((ps&&ps.opens)||0); }, 0);
+    const streak = hotStreakStatus();
 
     const cards = [
+      { label:'Title', value: state.profileTitle || 'Rookie GM', sub: streak.active ? `Hot Streak active (${streak.remaining})` : 'Equip in Badges tab' },
       { label:'Record', value: wins+'-'+losses+'-'+ties, sub:'Wins-Losses-Ties' },
       { label:'Win Rate', value: winPct+'%', sub: games + ' games played' },
       { label:'Collection', value: ownedUnique+'/'+all.length, sub:'Unique cards owned' },
       { label:'Packs Opened', value: String(packsOpened), sub:'Tracked by pack history' },
-      { label:'MT Balance', value: fmt(state.mt||0), sub: state.infiniteMT ? 'Infinite MT mode' : 'Current balance' },
-      { label:'Favorites', value: String(Object.keys(state.favorites||{}).length), sub:'Cards favorited' }
+      { label:'MT Balance', value: fmt(state.mt||0), sub: state.infiniteMT ? 'Infinite MT mode' : 'Current balance' }
     ];
     statsGrid.innerHTML = cards.map(function(c){
-      return '<div class="progress-card"><h3>'+esc(c.label)+'</h3><div style="font-family:\'Teko\',sans-serif;font-size:42px;line-height:1;color:#fff;">'+esc(c.value)+'</div><div class="pc-sub">'+esc(c.sub)+'</div></div>';
+      return '<div class="progress-card"><h3>'+esc(c.label)+'</h3><div style="font-family:\'Teko\',sans-serif;font-size:42px;line-height:1;color:#fff;">'+esc(String(c.value))+'</div><div class="pc-sub">'+esc(c.sub)+'</div></div>';
     }).join('');
 
     if (featuredEl) featuredEl.innerHTML = featured.length ? featured.map(function(c,i){ return cardHTML(c,{animate:false,delay:i*0.03,showSell:false,source:'collection'}); }).join('') : '<div class="reveal-empty"><div class="big">No Featured Cards</div><p>Open a card and use Feature, or feature from collection.</p></div>';
@@ -10526,7 +11026,11 @@
     if (view === 'index') renderPlayerIndex();
     if (view === 'moments') { ensureMoments(); renderMoments(); }
     if (view === 'store') renderStore();
-    if (view === 'profile') renderProfile();
+    if (view === 'shop') renderTokenShop();
+    if (view === 'bounties') renderBounties();
+    if (view === 'profile') { evaluateBadges(); renderProfile(); }
+    if (view === 'badges') { evaluateBadges(); renderBadges(); }
+    if (view === 'gamelog') renderGameLog();
     if (view === 'exchange') renderExchange();
     if (view === 'events') { renderEvents(); startEventsCountdownTicker(); }
     if (view === 'challenges') { ensureChallenges(); renderChallenges(); }
