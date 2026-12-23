@@ -1235,6 +1235,32 @@
     .tier-springy .card-tier-badge { background: rgba(10,25,70,.72); border-color:#f2f6ff; color:#ffffff; }
     .tier-springy .card-stats { background: rgba(10,20,50,.42); }
 
+    .tier-clutchcity {
+      background:
+        radial-gradient(circle at 80% 15%, rgba(255,225,150,.35), transparent 30%),
+        linear-gradient(160deg, #d4a017 0%, #7a0f1e 55%, #2a070b 100%);
+      box-shadow: 0 0 0 2px rgba(212,160,23,.35), 0 16px 34px rgba(60,10,20,.45);
+      border-color: #f2d37a;
+    }
+    .clutchcity-bg { position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+    .clutchcity-bg::before { content:'⏱️'; position:absolute; right:12px; top:68px; font-size:30px; opacity:.45; }
+    .clutchcity-bg::after { content:'CLUTCH CITY'; position:absolute; left:-10px; bottom:72px; font-size:34px; font-family:'Teko',sans-serif; font-weight:700; color:rgba(255,240,210,.16); transform:rotate(-16deg); letter-spacing:1px; }
+    .tier-clutchcity .card-tier-badge { background: rgba(55,10,15,.72); border-color:#f2d37a; color:#fff8e6; }
+    .tier-clutchcity .card-stats { background: rgba(45,8,12,.45); }
+
+    .tier-skywalkers {
+      background:
+        radial-gradient(circle at 75% 15%, rgba(255,255,255,.35), transparent 30%),
+        linear-gradient(160deg, #4fc3f7 0%, #0d47a1 55%, #081a33 100%);
+      box-shadow: 0 0 0 2px rgba(79,195,247,.35), 0 16px 34px rgba(10,35,80,.45);
+      border-color: #bde9ff;
+    }
+    .skywalkers-bg { position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+    .skywalkers-bg::before { content:'✈️'; position:absolute; right:12px; top:68px; font-size:28px; opacity:.45; }
+    .skywalkers-bg::after { content:'SKYWALKERS'; position:absolute; left:-10px; bottom:72px; font-size:36px; font-family:'Teko',sans-serif; font-weight:700; color:rgba(235,248,255,.16); transform:rotate(-16deg); letter-spacing:1px; }
+    .tier-skywalkers .card-tier-badge { background: rgba(5,25,60,.72); border-color:#bde9ff; color:#f2fbff; }
+    .tier-skywalkers .card-stats { background: rgba(5,20,45,.45); }
+
     .tier-clutchgene { background: radial-gradient(circle at 80% 15%, rgba(255,120,120,.35), transparent 30%), linear-gradient(170deg,#12080a 0%,#8b1020 45%,#ff5a52 100%); box-shadow:0 0 0 2px rgba(255,59,48,.35),0 16px 34px rgba(90,10,20,.45); border-color:#ffb3ae; }
     .clutchgene-bg{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
     .clutchgene-bg::before{content:'0.1';position:absolute;right:12px;top:70px;font-size:54px;font-family:'Teko',sans-serif;font-weight:700;color:rgba(255,90,82,.35);}
@@ -5927,6 +5953,10 @@
       ? `<div class="bigboys-bg"></div>`
       : c.tier === 'Springy'
       ? `<div class="springy-bg"></div>`
+      : c.tier === 'Clutch City'
+      ? `<div class="clutchcity-bg"></div>`
+      : c.tier === 'Skywalkers'
+      ? `<div class="skywalkers-bg"></div>`
       : c.tier === 'Clutch Gene'
       ? `<div class="clutchgene-bg"></div>`
       : c.tier === 'Glass Cleaners'
