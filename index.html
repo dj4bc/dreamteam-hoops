@@ -1883,6 +1883,7 @@
     <nav class="nav">
       <button class="active" data-view="packs">Pack Market</button>
       <button data-view="store">Daily Deals</button>
+      <button data-view="exchange">Exchange</button>
       <button data-view="mini">Mini Games</button>
       <button data-view="draft">Draft Run</button>
       <button data-view="collection">My Collection <span class="count" id="navCount">0</span></button>
@@ -1897,7 +1898,9 @@
       <button data-view="auction">Auction House</button>
       <button data-view="binder">Showcase Binder</button>
       <button data-view="index">Player Index</button>
+      <button data-view="events">Events</button>
       <button data-view="moments">Moments</button>
+      <button data-view="pvp">PvP Season</button>
       <button data-view="profile">Profile</button>
       <button data-view="history">Pack History</button>
     </nav>
@@ -2146,11 +2149,18 @@
           <h2>My <span>Lineup</span></h2>
           <p>Build your starting five and bench. Click a slot to assign a starter, or use START/BENCH on the right.</p>
         </div>
-        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
           <button class="btn btn-secondary" id="btnGoPlay">Play vs AI</button>
           <button class="btn btn-ghost" onclick="shareLineupSummary()">Share Lineup</button>
           <button class="btn btn-ghost" id="btnClearLineup">Clear Lineup</button>
+          <select id="playstyleSelect" class="filter-select" style="min-width:220px;">
+            <option value="balanced">Playstyle: Balanced</option>
+            <option value="pace">Playstyle: Pace & Space</option>
+            <option value="lockdown">Playstyle: Lockdown Defense</option>
+            <option value="inside">Playstyle: Inside Heavy</option>
+          </select>
         </div>
+        <div id="lineupChemistry" class="small-muted" style="margin-top:10px;"></div>
       </div>
 
       <div class="lineup-layout">
@@ -2357,6 +2367,36 @@
       <div class="play-panel">
         <h3>Drafted <span style="color:var(--accent);">Lineup</span></h3>
         <div id="draftLineup"></div>
+      </div>
+    </section>
+
+    <!-- EXCHANGE VIEW -->
+    <section class="view" id="view-exchange">
+      <div class="section-head">
+        <div>
+          <h2>Trade-In <span>Exchange</span></h2>
+          <p>Convert extra cards into Exchange Tokens, then spend tokens on rewards. Locked and lined-up cards are protected.</p>
+        </div>
+        <div class="lineup-ovr-panel">
+          <div class="label">Tokens</div>
+          <div class="big" id="exchangeTokenCount">0</div>
+        </div>
+      </div>
+      <div class="market-layout">
+        <div class="market-panel">
+          <h3>Convert <span style="color:var(--accent);">Cards</span></h3>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+            <button class="btn btn-secondary" onclick="convertDuplicateCards()">Convert Duplicates (Keep 1)</button>
+            <button class="btn btn-ghost" onclick="renderExchange()">Refresh</button>
+          </div>
+          <input id="exchangeSearch" class="search-input" placeholder="Search your cards..." style="width:100%; margin-bottom:10px;" />
+          <div id="exchangeCardList" class="market-list"></div>
+        </div>
+        <div class="market-panel">
+          <h3>Spend <span style="color:var(--accent);">Tokens</span></h3>
+          <div id="exchangeRewards"></div>
+          <div id="exchangeStatus" class="small-muted" style="margin-top:10px;"></div>
+        </div>
       </div>
     </section>
     <!-- MINI GAMES VIEW -->
@@ -2575,6 +2615,47 @@
       </div>
     </section>
 
+
+    <!-- EVENTS VIEW -->
+    <section class="view" id="view-events">
+      <div class="section-head">
+        <div>
+          <h2>Limited-Time <span>Events</span></h2>
+          <p>Weekly themed events with objectives and rewards. Progress updates as you play.</p>
+        </div>
+        <div class="lineup-ovr-panel">
+          <div class="label">This Week</div>
+          <div class="big" id="eventWeekLabel">—</div>
+        </div>
+      </div>
+      <div class="progress-grid">
+        <div class="progress-card" style="grid-column:1/-1;">
+          <h3 id="eventName">Event</h3>
+          <div class="pc-sub" id="eventDesc"></div>
+          <div id="eventObjectives"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PVP SEASON VIEW -->
+    <section class="view" id="view-pvp">
+      <div class="section-head">
+        <div>
+          <h2>PvP <span>Season</span></h2>
+          <p>Weekly async season. Play ranked games against season opponents, earn points, and optionally submit your score online.</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="playPvpSeasonGame()">Play Ranked Game</button>
+          <button class="btn btn-secondary" onclick="submitPvpSeasonScore()">Submit Score Online</button>
+          <button class="btn btn-ghost" onclick="loadOnlineLeaderboard()">Load Leaderboard</button>
+        </div>
+      </div>
+      <div class="progress-grid" id="pvpSeasonStats"></div>
+      <div class="play-panel" style="margin-top:18px;">
+        <h3>Leaderboard <span style="color:var(--accent);">(Online/Local)</span></h3>
+        <div id="pvpLeaderboard" class="small-muted">No leaderboard loaded yet.</div>
+      </div>
+    </section>
     <!-- PROFILE / TROPHY CASE VIEW -->
     <section class="view" id="view-profile">
       <div class="section-head">
@@ -4926,7 +5007,13 @@
     moments: { day: null, claimed: {}, progress: {} },
     compareA: null,
     compareB: null,
-    dailyDeals: { day: null, bought: {}, offers: [] }
+    dailyDeals: { day: null, bought: {}, offers: [] },
+    exchangeTokens: 0,
+    events: { week: null, claimed: {}, progress: {} },
+    playstyle: 'balanced',
+    onlineLeaderboard: { submittedAt: null, lastRank: null, seasonWeek: null, wins: 0 },
+    pvpSeason: { week:null, games:0, wins:0, losses:0, ties:0, points:0, streak:0, bestStreak:0, lastResult:'' },
+    _pvpPending: false
   };
 
   function loadState() {
@@ -4958,6 +5045,14 @@
         if (!state.dailyDeals || typeof state.dailyDeals !== 'object') state.dailyDeals = { day: null, bought: {}, offers: [] };
         if (!state.dailyDeals.bought || typeof state.dailyDeals.bought !== 'object') state.dailyDeals.bought = {};
         if (!Array.isArray(state.dailyDeals.offers)) state.dailyDeals.offers = [];
+        if (typeof state.exchangeTokens !== 'number') state.exchangeTokens = 0;
+        if (!state.events || typeof state.events !== 'object') state.events = { week: null, claimed: {}, progress: {} };
+        if (!state.events.claimed || typeof state.events.claimed !== 'object') state.events.claimed = {};
+        if (!state.events.progress || typeof state.events.progress !== 'object') state.events.progress = {};
+        if (!state.playstyle) state.playstyle = 'balanced';
+        if (!state.onlineLeaderboard || typeof state.onlineLeaderboard !== 'object') state.onlineLeaderboard = { submittedAt:null, lastRank:null, seasonWeek:null, wins:0 };
+        if (!state.pvpSeason || typeof state.pvpSeason !== 'object') state.pvpSeason = { week:null, games:0, wins:0, losses:0, ties:0, points:0, streak:0, bestStreak:0, lastResult:'' };
+        if (typeof state._pvpPending !== 'boolean') state._pvpPending = false;
         if (typeof state.nextId !== 'number') state.nextId = 1;
         if (!state.claimedPacks || typeof state.claimedPacks !== 'object') state.claimedPacks = {};
         if (!state.redeemedCodes || typeof state.redeemedCodes !== 'object') state.redeemedCodes = {};
@@ -5500,6 +5595,7 @@
     }
     trackProgress('packsOpened', 1);
     trackMomentsOnPackOpen();
+    if (typeof trackEventsOnPackOpen === 'function') trackEventsOnPackOpen();
     saveState();
     renderTop();
     renderCollection();
@@ -5940,6 +6036,10 @@
     document.getElementById('lineupSummary').textContent = filled === 0
       ? "No players assigned yet."
       : `${filled}/5 starters · ${benchCount} on bench · Coach: ${coachCard ? coachCard.name : 'None'}${filled === 5 ? " · Lineup complete" : " · Fill all slots for a true team OVR"}`;
+    const chem = document.getElementById('lineupChemistry');
+    if (chem) chem.textContent = chemistrySummary() + ' · ' + gameBoostSummary();
+    const ps = document.getElementById('playstyleSelect');
+    if (ps && ps.value !== (state.playstyle || 'balanced')) ps.value = state.playstyle || 'balanced';
 
     // coach slot
     const coachSlot = document.getElementById('coachSlot');
@@ -6625,10 +6725,40 @@
   function teamChemistryBonus(cards) {
     const valid = cards.filter(Boolean);
     if (!valid.length) return 0;
-    const counts = {};
-    for (const c of valid) counts[c.team] = (counts[c.team] || 0) + 1;
-    const best = Math.max(0, ...Object.values(counts));
-    return (best >= 4 ? 3 : (best >= 3 ? 2 : (best >= 2 ? 1 : 0))) + coachBoost();
+    const teamCounts = {};
+    const tierCounts = {};
+    for (const c of valid) {
+      teamCounts[c.team] = (teamCounts[c.team] || 0) + 1;
+      tierCounts[c.tier] = (tierCounts[c.tier] || 0) + 1;
+    }
+    const bestTeam = Math.max(0, ...Object.values(teamCounts));
+    const bestSet = Math.max(0, ...Object.values(tierCounts));
+    let bonus = (bestTeam >= 4 ? 3 : (bestTeam >= 3 ? 2 : (bestTeam >= 2 ? 1 : 0)));
+    bonus += (bestSet >= 3 ? 2 : (bestSet >= 2 ? 1 : 0));
+    bonus += coachBoost();
+    return bonus;
+  }
+
+  function playstyleConfig(style) {
+    const map = {
+      balanced: { label:'Balanced', off:0, def:0, three:0, tov:0, pace:0 },
+      pace:     { label:'Pace & Space', off:1.2, def:-0.6, three:0.08, tov:0.01, pace:1 },
+      lockdown: { label:'Lockdown Defense', off:-0.6, def:1.5, three:-0.02, tov:-0.005, pace:0 },
+      inside:   { label:'Inside Heavy', off:0.8, def:0.4, three:-0.06, tov:-0.01, pace:0 }
+    };
+    return map[style] || map.balanced;
+  }
+  function getPlaystyle() { return playstyleConfig(state.playstyle || 'balanced'); }
+
+  function chemistrySummary() {
+    const cards = getUserLineupCards().filter(Boolean);
+    if (!cards.length) return 'No lineup chemistry yet.';
+    const teamCounts = {}; const tierCounts = {};
+    for (const c of cards) { teamCounts[c.team]=(teamCounts[c.team]||0)+1; tierCounts[c.tier]=(tierCounts[c.tier]||0)+1; }
+    const topTeam = Object.entries(teamCounts).sort((a,b)=>b[1]-a[1])[0];
+    const topSet = Object.entries(tierCounts).sort((a,b)=>b[1]-a[1])[0];
+    const ps = getPlaystyle();
+    return 'Chemistry +'+teamChemistryBonus(cards)+' · Top Team: '+(topTeam?topTeam[0]+' ('+topTeam[1]+')':'—')+' · Top Set: '+(topSet?topSet[0]+' ('+topSet[1]+')':'—')+' · Playstyle: '+ps.label;
   }
 
   function benchBoostValue() {
@@ -6644,14 +6774,16 @@
   function effectiveUserOvr() {
     const cards = getUserLineupCards();
     const base = teamOvr(cards);
-    return Math.max(50, Math.round(base + teamChemistryBonus(cards) + benchBoostValue()));
+    const ps = getPlaystyle();
+    return Math.max(50, Math.round(base + teamChemistryBonus(cards) + benchBoostValue() + (ps.off * 0.5) + (ps.def * 0.3)));
   }
 
   function gameBoostSummary() {
     const chem = teamChemistryBonus(getUserLineupCards());
     const bench = benchBoostValue();
+    const ps = getPlaystyle();
     const fmtNum = n => `${n >= 0 ? '+' : ''}${Number(n).toFixed(n % 1 ? 1 : 0)}`;
-    return `Chemistry ${fmtNum(chem)} · Bench ${fmtNum(bench)} · Effective OVR ${effectiveUserOvr()}`;
+    return `Chemistry ${fmtNum(chem)} · Bench ${fmtNum(bench)} · Playstyle ${ps.label} · Effective OVR ${effectiveUserOvr()}`;
   }
 
   function makeAiCardFromPool(p) {
@@ -7055,12 +7187,15 @@
     const sLine = statLine(offSide, scorer.uid);
     const dLine = statLine(defSide, defender.uid);
     const otherName = offenseIsHome ? GAME.awayName : 'your squad';
+    const ps = getPlaystyle();
+    const offStyle = offenseIsHome ? ps : {off:0,def:0,three:0,tov:0};
+    const defStyle = offenseIsHome ? {off:0,def:0,three:0,tov:0} : ps;
 
-    // outcome probabilities influenced by OVR
-    const baseScore = 0.44 + (diff * 0.006); // ~44% baseline
-    const threeChance = 0.34 + ((scorer.pos === 'PG' || scorer.pos === 'SG') ? 0.06 : 0);
+    // outcome probabilities influenced by OVR + playstyle
+    const baseScore = 0.44 + (diff * 0.006) + (offStyle.off * 0.01) - (defStyle.def * 0.008);
+    const threeChance = Math.max(0.15, Math.min(0.6, 0.34 + ((scorer.pos === 'PG' || scorer.pos === 'SG') ? 0.06 : 0) + offStyle.three));
     const foulChance = 0.10;
-    const toChance = 0.11 - (diff * 0.002);
+    const toChance = Math.max(0.04, 0.11 - (diff * 0.002) - (offStyle.tov) + (defStyle.def * 0.002));
     const roll = Math.random();
 
     let points = 0;
@@ -7286,6 +7421,8 @@
     }
 
     if (typeof trackMomentsOnGameEnd === 'function') trackMomentsOnGameEnd();
+    if (typeof trackEventsOnGameEnd === 'function') trackEventsOnGameEnd();
+    if (typeof trackPvpSeasonGameEnd === 'function') trackPvpSeasonGameEnd();
 
     saveState();
     renderTop();
@@ -7295,6 +7432,8 @@
     renderAchievements();
     if (typeof renderDraftRun === 'function') renderDraftRun();
     if (typeof renderMoments === 'function') renderMoments();
+    if (typeof renderEvents === 'function') renderEvents();
+    if (typeof renderPvpSeason === 'function') renderPvpSeason();
   }
 
   function simQuarter() {
@@ -8483,6 +8622,308 @@
     }
   }
 
+  // Exchange
+  function tokenValueForCard(card) {
+    const rarity = Math.max(0, packRarityScore(card.tier));
+    const base = Math.max(1, Math.round((card.ovr || 70) / 20 + rarity / 3));
+    return Math.min(200, base);
+  }
+  function isCardProtected(uid) {
+    if (isCardLocked(uid)) return true;
+    if (state.lineup && Object.values(state.lineup).includes(uid)) return true;
+    if (Array.isArray(state.bench) && state.bench.includes(uid)) return true;
+    if (state.coach === uid) return true;
+    return false;
+  }
+  function renderExchange() {
+    const list = document.getElementById('exchangeCardList');
+    const rewards = document.getElementById('exchangeRewards');
+    const tokensEl = document.getElementById('exchangeTokenCount');
+    const status = document.getElementById('exchangeStatus');
+    if (tokensEl) tokensEl.textContent = String(state.exchangeTokens || 0);
+    if (!list || !rewards) return;
+    const q = (((document.getElementById('exchangeSearch')||{}).value)||'').trim().toLowerCase();
+    const cards = state.collection.slice()
+      .filter(c => !q || (c.name+' '+c.team+' '+c.tier+' '+c.pos).toLowerCase().includes(q))
+      .sort((a,b)=> b.ovr-a.ovr || (packRarityScore(b.tier)-packRarityScore(a.tier)))
+      .slice(0, 80);
+    list.innerHTML = cards.map(c => {
+      const protectedCard = isCardProtected(c.uid);
+      const val = tokenValueForCard(c);
+      return '<div class="auction-card" style="display:flex; justify-content:space-between; gap:10px; align-items:center;">'
+        + '<div><div style="font-weight:700;">'+esc(c.name)+' <span style="color:var(--muted); font-weight:500;">'+c.ovr+' OVR</span></div>'
+        + '<div class="small-muted">'+esc(c.tier)+' · '+esc(c.pos)+' · '+esc(c.team)+'</div></div>'
+        + '<div style="text-align:right;"><div class="small-muted">'+val+' tokens</div><button class="btn btn-ghost" '+(protectedCard?'disabled':'')+' onclick="convertCardToTokens(\''+c.uid+'\')">'+(protectedCard?'Protected':'Convert')+'</button></div></div>';
+    }).join('') || '<div class="fr-empty">No cards found.</div>';
+
+    const rewardDefs = [
+      { id:'ex_bronze_pack', name:'Bronze/Silver Value Pack', cost:10, desc:'Open a quick value pack (3 cards).', action:function(){ grantRandomPackByWeights('Exchange Value Pack',{Silver:55,Gold:35,Amethyst:10},3); } },
+      { id:'ex_premium_pack', name:'Premium Pack Reward', cost:30, desc:'Open a premium pack (5 cards).', action:function(){ grantRandomPackByWeights('Exchange Premium Pack',{Amethyst:45,Diamond:35,'Pink Diamond':18,'Galaxy Opal':2},5); } },
+      { id:'ex_featured', name:'Featured Random High OVR', cost:45, desc:'Get a random Diamond+ player card.', action:function(){ grantRandomTierCard(['Diamond','Pink Diamond','Galaxy Opal','Dark Matter'], [60,28,10,2], 'Exchange Featured'); } }
+    ];
+    rewards.innerHTML = rewardDefs.map(r => {
+      const can = (state.exchangeTokens||0) >= r.cost;
+      return '<div class="auction-card" style="margin-bottom:10px;"><div style="display:flex; justify-content:space-between; gap:10px; align-items:flex-start;">'
+        + '<div><div style="font-weight:700;">'+esc(r.name)+'</div><div class="small-muted">'+esc(r.desc)+'</div></div>'
+        + '<div style="text-align:right;"><div style="font-weight:700; color:var(--gold);">'+r.cost+' tokens</div><button class="btn btn-primary" '+(can?'':'disabled')+' onclick="buyExchangeReward(\''+r.id+'\')">Redeem</button></div></div></div>';
+    }).join('');
+    if (status) status.textContent = 'Tip: Use “Convert Duplicates (Keep 1)” to clean up your collection fast.';
+  }
+  function convertCardToTokens(uid) {
+    const idx = state.collection.findIndex(c => c.uid === uid);
+    if (idx < 0) return;
+    const c = state.collection[idx];
+    if (isCardProtected(uid)) { toast('That card is protected (locked/lineup/coach).', 'bad'); return; }
+    const val = tokenValueForCard(c);
+    state.collection.splice(idx,1);
+    removeUidEverywhere(uid);
+    state.exchangeTokens = (state.exchangeTokens || 0) + val;
+    saveState();
+    renderTop(); renderCollection(); renderLineup(); renderExchange(); renderProfile();
+    toast('Converted '+c.name+' into '+val+' tokens.', 'good');
+  }
+  function convertDuplicateCards() {
+    const groups = {};
+    for (const c of state.collection) {
+      const key = c.name+'|'+c.tier+'|'+c.ovr+'|'+c.pos+'|'+c.team;
+      if (!groups[key]) groups[key] = [];
+      groups[key].push(c);
+    }
+    const toSell = [];
+    for (const k of Object.keys(groups)) {
+      const g = groups[k].slice().sort((a,b)=> (isCardProtected(a.uid)?0:1) - (isCardProtected(b.uid)?0:1)); // keep protected first
+      // keep one (prefer protected), convert extras that are unprotected
+      for (let i=1;i<g.length;i++) if (!isCardProtected(g[i].uid)) toSell.push(g[i]);
+    }
+    if (!toSell.length) { toast('No unprotected duplicates to convert.', 'bad'); return; }
+    let gained = 0;
+    const ids = new Set(toSell.map(c=>c.uid));
+    state.collection = state.collection.filter(c => {
+      if (ids.has(c.uid)) { gained += tokenValueForCard(c); return false; }
+      return true;
+    });
+    ids.forEach(removeUidEverywhere);
+    state.exchangeTokens = (state.exchangeTokens||0) + gained;
+    saveState();
+    renderTop(); renderCollection(); renderLineup(); renderExchange(); renderProfile();
+    toast('Converted '+toSell.length+' duplicate(s) into '+gained+' tokens.', 'good');
+  }
+  function removeUidEverywhere(uid) {
+    if (state.lineup) Object.keys(state.lineup).forEach(pos => { if (state.lineup[pos] === uid) state.lineup[pos] = null; });
+    if (Array.isArray(state.bench)) state.bench = state.bench.filter(id => id !== uid);
+    if (state.coach === uid) state.coach = null;
+    if (state.featuredCards && state.featuredCards[uid]) delete state.featuredCards[uid];
+    if (state.favorites && state.favorites[uid]) delete state.favorites[uid];
+    if (state.lockedCards && state.lockedCards[uid]) delete state.lockedCards[uid];
+  }
+  function grantRandomPackByWeights(name, weights, count) {
+    const pulls = [];
+    for (let i=0;i<count;i++) pulls.push(rollCard({weights}));
+    state.collection.push(...pulls);
+    saveState();
+    showPackOpening({name:name}, pulls, true);
+    renderTop(); renderCollection(); renderLineup(); renderProfile();
+  }
+  function grantRandomTierCard(tiers, weightsArr, label) {
+    const weights = {}; for (let i=0;i<tiers.length;i++) weights[tiers[i]] = weightsArr[i];
+    const card = rollCard({weights});
+    state.collection.push(card);
+    saveState();
+    showPackOpening({name:label}, [card], true);
+    renderTop(); renderCollection(); renderLineup(); renderProfile();
+  }
+  function buyExchangeReward(id) {
+    const defs = {
+      ex_bronze_pack: {cost:10, run:function(){ grantRandomPackByWeights('Exchange Value Pack',{Silver:55,Gold:35,Amethyst:10},3); }},
+      ex_premium_pack:{cost:30, run:function(){ grantRandomPackByWeights('Exchange Premium Pack',{Amethyst:45,Diamond:35,'Pink Diamond':18,'Galaxy Opal':2},5); }},
+      ex_featured:    {cost:45, run:function(){ grantRandomTierCard(['Diamond','Pink Diamond','Galaxy Opal','Dark Matter'], [60,28,10,2], 'Exchange Featured'); }}
+    };
+    const d = defs[id];
+    if (!d) return;
+    if ((state.exchangeTokens||0) < d.cost) { toast('Not enough tokens.', 'bad'); return; }
+    state.exchangeTokens -= d.cost;
+    saveState(); renderExchange();
+    d.run();
+  }
+
+  // Events (weekly)
+  function weekKey() {
+    const d = new Date();
+    const onejan = new Date(d.getFullYear(),0,1);
+    const week = Math.ceil((((d - onejan) / 86400000) + onejan.getDay()+1)/7);
+    return d.getFullYear()+'-W'+week;
+  }
+  function ensureEvents() {
+    const wk = weekKey();
+    if (!state.events || typeof state.events !== 'object') state.events = {week:null, claimed:{}, progress:{}};
+    if (state.events.week !== wk) {
+      state.events.week = wk;
+      state.events.claimed = {};
+      state.events.progress = { wins:0, packs:0, springyScore:false, bigBoysWin:false };
+    }
+    if (!state.events.claimed) state.events.claimed = {};
+    if (!state.events.progress) state.events.progress = { wins:0, packs:0, springyScore:false, bigBoysWin:false };
+  }
+  function eventDefs() {
+    ensureEvents();
+    const p = state.events.progress || {};
+    const lineup = getUserLineupCards().filter(Boolean);
+    const hasSpringy = lineup.some(c => c && c.tier === 'Springy');
+    const hasBigBoys = lineup.some(c => c && c.tier === 'Big Boys');
+    return {
+      name: 'High Flyers Week',
+      desc: 'Theme: athletic finishes and big performances. Build around Springy / Big Boys cards for bonus objectives.',
+      objectives: [
+        { id:'ev_win2', name:'Win 2 Games', desc:'Win 2 games this week.', done:(p.wins||0)>=2, rewardMt:4000, rewardTokens:10 },
+        { id:'ev_open3', name:'Open 3 Packs', desc:'Open 3 packs this week.', done:(p.packs||0)>=3, rewardMt:3000, rewardTokens:8 },
+        { id:'ev_springy', name:'Springy Spotlight', desc:'Score 110+ in a game with a Springy card in your lineup.', done: !!p.springyScore && hasSpringy, rewardMt:5000, rewardTokens:12 },
+        { id:'ev_bigboys', name:'Big Boys Win', desc:'Win a game with a Big Boys card in your lineup.', done: !!p.bigBoysWin && hasBigBoys, rewardMt:3500, rewardTokens:8 }
+      ]
+    };
+  }
+  function renderEvents() {
+    ensureEvents();
+    const defs = eventDefs();
+    const name = document.getElementById('eventName');
+    const desc = document.getElementById('eventDesc');
+    const list = document.getElementById('eventObjectives');
+    const wk = document.getElementById('eventWeekLabel');
+    if (wk) wk.textContent = state.events.week || weekKey();
+    if (name) name.textContent = defs.name;
+    if (desc) desc.textContent = defs.desc;
+    if (!list) return;
+    list.innerHTML = defs.objectives.map(o => {
+      const claimed = !!state.events.claimed[o.id];
+      const can = o.done && !claimed;
+      return '<div class="moment-row"><div class="top"><div><div style="font-weight:700;">'+esc(o.name)+'</div><div class="small-muted">'+esc(o.desc)+'</div></div>'
+        + '<div style="text-align:right;"><div style="color:var(--gold); font-weight:700;">'+fmt(o.rewardMt)+' MT + '+o.rewardTokens+' Tokens</div>'
+        + '<button class="btn '+(claimed?'btn-ghost':'btn-primary')+'" '+((!can && !claimed)?'disabled':'')+' onclick="claimEventReward(\''+o.id+'\')">'+(claimed?'Claimed':(o.done?'Claim':'Locked'))+'</button></div></div></div>';
+    }).join('');
+  }
+  function claimEventReward(id) {
+    ensureEvents();
+    const defs = eventDefs().objectives;
+    const o = defs.find(x=>x.id===id);
+    if (!o || !o.done || state.events.claimed[id]) return;
+    state.events.claimed[id] = true;
+    if (!state.infiniteMT) state.mt += o.rewardMt;
+    state.exchangeTokens = (state.exchangeTokens||0) + o.rewardTokens;
+    saveState(); renderTop(); renderEvents(); renderExchange(); renderProfile();
+    toast('Event reward claimed: '+o.name, 'good');
+  }
+  function trackEventsOnGameEnd() {
+    ensureEvents();
+    const p = state.events.progress;
+    const lineup = getUserLineupCards().filter(Boolean);
+    const hasSpringy = lineup.some(c => c.tier === 'Springy');
+    const hasBigBoys = lineup.some(c => c.tier === 'Big Boys');
+    if (GAME.homeScore > GAME.awayScore) {
+      p.wins = (p.wins||0) + 1;
+      if (hasBigBoys) p.bigBoysWin = true;
+    }
+    if (GAME.homeScore >= 110 && hasSpringy) p.springyScore = true;
+    saveState(); renderEvents();
+  }
+  function trackEventsOnPackOpen() {
+    ensureEvents();
+    state.events.progress.packs = (state.events.progress.packs||0) + 1;
+    saveState(); renderEvents();
+  }
+
+  // PvP Season (async local + optional online submit/load)
+  function pvpWeekKey(){ return weekKey(); }
+  function ensurePvpSeason() {
+    const wk = pvpWeekKey();
+    if (!state.pvpSeason || typeof state.pvpSeason !== 'object') {
+      state.pvpSeason = { week:wk, games:0, wins:0, losses:0, ties:0, points:0, streak:0, bestStreak:0, lastResult:'' };
+    }
+    if (state.pvpSeason.week !== wk) {
+      state.pvpSeason = { week:wk, games:0, wins:0, losses:0, ties:0, points:0, streak:0, bestStreak:0, lastResult:'' };
+    }
+  }
+  function renderPvpSeason() {
+    ensurePvpSeason();
+    const s = state.pvpSeason;
+    const el = document.getElementById('pvpSeasonStats');
+    if (!el) return;
+    const cards = [
+      {label:'Season Week', value:s.week, sub:'Weekly reset'},
+      {label:'Rank Points', value:String(s.points||0), sub:'Win +3 · Tie +1'},
+      {label:'Record', value:(s.wins||0)+'-'+(s.losses||0)+'-'+(s.ties||0), sub:(s.games||0)+' ranked games'},
+      {label:'Streak', value:String(s.streak||0), sub:'Best '+(s.bestStreak||0)}
+    ];
+    el.innerHTML = cards.map(c=>'<div class="progress-card"><h3>'+esc(c.label)+'</h3><div style="font-family:\'Teko\',sans-serif;font-size:42px;line-height:1;color:#fff;">'+esc(String(c.value))+'</div><div class="pc-sub">'+esc(c.sub)+'</div>'+(c.label==='Record'&&s.lastResult?'<div class="small-muted" style="margin-top:8px;">Last: '+esc(s.lastResult)+'</div>':'')+'</div>').join('');
+  }
+  function playPvpSeasonGame() {
+    ensurePvpSeason();
+    // Start a normal AI game but mark as PvP season game
+    state._pvpPending = true;
+    saveState();
+    switchView('play');
+    startGame();
+  }
+  function trackPvpSeasonGameEnd() {
+    if (!state._pvpPending) return;
+    ensurePvpSeason();
+    const s = state.pvpSeason;
+    s.games = (s.games||0) + 1;
+    if (GAME.homeScore > GAME.awayScore) { s.wins++; s.points = (s.points||0)+3; s.streak = (s.streak||0)+1; }
+    else if (GAME.homeScore < GAME.awayScore) { s.losses++; s.streak = 0; }
+    else { s.ties++; s.points = (s.points||0)+1; s.streak = 0; }
+    s.bestStreak = Math.max(s.bestStreak||0, s.streak||0);
+    s.lastResult = GAME.homeScore + '-' + GAME.awayScore + ' vs ' + (GAME.awayName || 'Opponent');
+    state._pvpPending = false;
+    saveState();
+    renderPvpSeason();
+  }
+  async function submitPvpSeasonScore() {
+    ensurePvpSeason();
+    if (!isOnline()) { toast('Go online (Friends tab) to submit score.', 'bad'); return; }
+    try {
+      const payload = { week: state.pvpSeason.week, points: state.pvpSeason.points||0, wins: state.pvpSeason.wins||0, losses: state.pvpSeason.losses||0, ties: state.pvpSeason.ties||0, ovr: calcLineupOvr(), name: (state.online && state.online.nickname) || 'Player' };
+      await api('POST', '/leaderboard/submit', payload);
+      toast('Season score submitted online.', 'good');
+      loadOnlineLeaderboard();
+    } catch (e) {
+      // backend may not exist yet; keep local
+      const board = JSON.parse(localStorage.getItem('myteam_pvp_board_local_v1') || '[]');
+      const row = { week: state.pvpSeason.week, points: state.pvpSeason.points||0, wins: state.pvpSeason.wins||0, losses: state.pvpSeason.losses||0, ties: state.pvpSeason.ties||0, ovr: calcLineupOvr(), name: (state.online && state.online.nickname) || 'You', at: Date.now() };
+      const idx = board.findIndex(r => r.name === row.name && r.week === row.week);
+      if (idx >= 0) board[idx] = row; else board.push(row);
+      board.sort((a,b)=> (b.points-a.points) || (b.wins-a.wins) || (b.ovr-a.ovr));
+      localStorage.setItem('myteam_pvp_board_local_v1', JSON.stringify(board.slice(0,50)));
+      toast('Online leaderboard unavailable; saved to local leaderboard.', 'bad');
+      renderLocalLeaderboard();
+    }
+  }
+  async function loadOnlineLeaderboard() {
+    ensurePvpSeason();
+    try {
+      if (!isOnline()) throw new Error('offline');
+      const data = await api('GET', '/leaderboard?week=' + encodeURIComponent(state.pvpSeason.week));
+      const rows = Array.isArray(data) ? data : (data && data.rows) || [];
+      const el = document.getElementById('pvpLeaderboard');
+      if (!el) return;
+      if (!rows.length) { el.innerHTML = '<div class="fr-empty">No online scores yet.</div>'; return; }
+      el.innerHTML = renderLeaderboardRows(rows);
+    } catch (e) {
+      renderLocalLeaderboard();
+    }
+  }
+  function renderLocalLeaderboard() {
+    const el = document.getElementById('pvpLeaderboard');
+    if (!el) return;
+    const rows = JSON.parse(localStorage.getItem('myteam_pvp_board_local_v1') || '[]').filter(r => r.week === pvpWeekKey());
+    if (!rows.length) { el.innerHTML = '<div class="fr-empty">No local season scores yet. Play ranked games and submit score.</div>'; return; }
+    el.innerHTML = '<div class="small-muted" style="margin-bottom:8px;">Showing local fallback leaderboard (backend endpoint not available).</div>' + renderLeaderboardRows(rows);
+  }
+  function renderLeaderboardRows(rows) {
+    return '<div style="overflow:auto;"><table style="width:100%; border-collapse:collapse; background:#121722; border:1px solid #2a3448;">'
+      + '<thead><tr><th style="text-align:left;padding:8px;border-bottom:1px solid #232b3a;">#</th><th style="text-align:left;padding:8px;border-bottom:1px solid #232b3a;">Player</th><th style="text-align:left;padding:8px;border-bottom:1px solid #232b3a;">Pts</th><th style="text-align:left;padding:8px;border-bottom:1px solid #232b3a;">Record</th><th style="text-align:left;padding:8px;border-bottom:1px solid #232b3a;">OVR</th></tr></thead><tbody>'
+      + rows.slice(0,20).map((r,i)=>'<tr><td style="padding:8px;border-bottom:1px solid #232b3a;">'+(i+1)+'</td><td style="padding:8px;border-bottom:1px solid #232b3a;">'+esc(r.name||'Player')+'</td><td style="padding:8px;border-bottom:1px solid #232b3a; font-weight:700;">'+(r.points||0)+'</td><td style="padding:8px;border-bottom:1px solid #232b3a;">'+(r.wins||0)+'-'+(r.losses||0)+'-'+(r.ties||0)+'</td><td style="padding:8px;border-bottom:1px solid #232b3a;">'+(r.ovr||0)+'</td></tr>').join('')
+      + '</tbody></table></div>';
+  }
+
   // Moments
   function momentsDayKey(){ return new Date().toDateString(); }
   function ensureMoments(){
@@ -8822,6 +9263,9 @@
     if (view === 'moments') { ensureMoments(); renderMoments(); }
     if (view === 'store') renderStore();
     if (view === 'profile') renderProfile();
+    if (view === 'exchange') renderExchange();
+    if (view === 'events') renderEvents();
+    if (view === 'pvp') { ensurePvpSeason(); renderPvpSeason(); }
   }
 
   // -----------------------------
@@ -9038,6 +9482,19 @@
     if (btnCompareCardB) btnCompareCardB.addEventListener('click', function(){ setCompareSlot('B'); });
     const btnClearCompare = document.getElementById('btnClearCompare');
     if (btnClearCompare) btnClearCompare.addEventListener('click', clearCompareSlots);
+
+    const playstyleSelect = document.getElementById('playstyleSelect');
+    if (playstyleSelect) {
+      playstyleSelect.value = state.playstyle || 'balanced';
+      playstyleSelect.addEventListener('change', function(e){
+        state.playstyle = e.target.value || 'balanced';
+        saveState();
+        renderLineup();
+        toast('Playstyle set to ' + getPlaystyle().label + '.', 'good');
+      });
+    }
+    const exchangeSearch = document.getElementById('exchangeSearch');
+    if (exchangeSearch) exchangeSearch.addEventListener('input', renderExchange);
 
     // settings initial state
     const skip=document.getElementById('settingSkipPackOpen'); if(skip) skip.checked = !!(state.settings && state.settings.skipPackOpen);
