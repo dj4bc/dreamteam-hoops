@@ -1977,10 +1977,12 @@
       <button data-view="shop">Token Shop</button>
       <button data-view="exchange">Exchange</button>
       <button data-view="mini">Mini Games</button>
+      <button data-view="drills">Drills</button>
       <button data-view="draft">Draft Run</button>
       <button data-view="collection">My Collection <span class="count" id="navCount">0</span></button>
       <button data-view="lineup">My Lineup</button>
       <button data-view="play">Play Game</button>
+      <button data-view="campaign">Campaign</button>
       <button data-view="wheel">Daily Wheel</button>
       <button data-view="quests">Quests</button>
       <button data-view="bounties">Bounties</button>
@@ -1995,6 +1997,8 @@
       <button data-view="challenges">Challenges</button>
       <button data-view="moments">Moments</button>
       <button data-view="pvp">PvP Season</button>
+      <button data-view="badges">Badges</button>
+      <button data-view="cosmetics">Cosmetics</button>
       <button data-view="profile">Profile</button>
       <button data-view="suggestions">Suggestions</button>
       <button data-view="history">Pack History</button>
@@ -2078,6 +2082,7 @@
         <input class="search-input" id="packSearchInput" type="text" placeholder="Search packs by name, tier, or player..." style="min-width:240px; flex:1; max-width:460px;" />
         <div class="small-muted" id="packSearchCount"></div>
       </div>
+      <div class="small-muted" id="rerollTokenLabel" style="margin:-6px 0 12px 0;"></div>
       <div class="packs-grid" id="packsGrid"></div>
 
       <div class="reveal-stage">
@@ -2538,6 +2543,43 @@
         </div>
       </div>
     </section>
+    <!-- CAMPAIGN VIEW -->
+    <section class="view" id="view-campaign">
+      <div class="section-head">
+        <div>
+          <h2>Campaign <span>Mode</span></h2>
+          <p>Beat themed CPU stages on a progression map. Win games to advance and claim one-time stage rewards.</p>
+        </div>
+        <div class="lineup-ovr-panel">
+          <div class="label">Stage</div>
+          <div class="big" id="campaignStageLabel">1</div>
+        </div>
+      </div>
+      <div class="progress-grid">
+        <div class="progress-card" style="grid-column:1/-1;">
+          <h3>Campaign Map</h3>
+          <div class="pc-sub">Win a normal game while a stage is active to clear it (higher stages expect stronger lineups).</div>
+          <div id="campaignList" style="margin-top:10px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DRILLS VIEW -->
+    <section class="view" id="view-drills">
+      <div class="section-head">
+        <div>
+          <h2>Training <span>Drills</span></h2>
+          <p>Quick skill drills with score tiers. Play once per day per drill and claim rewards.</p>
+        </div>
+        <div class="small-muted" id="drillsDayLabel"></div>
+      </div>
+      <div class="mini-grid" id="drillsGrid"></div>
+      <div class="play-panel" id="drillResultPanel" style="display:none; margin-top:18px;">
+        <h3>Drill <span style="color:var(--accent);">Result</span></h3>
+        <div id="drillResultBody"></div>
+      </div>
+    </section>
+
     <!-- MINI GAMES VIEW -->
     <section class="view" id="view-mini">
       <div class="section-head">
@@ -2895,6 +2937,37 @@
         </div>
       </div>
     </section>
+    <!-- COSMETICS VIEW -->
+    <section class="view" id="view-cosmetics">
+      <div class="section-head">
+        <div>
+          <h2>Cosmetics <span>& Showcase</span></h2>
+          <p>Unlock profile banners and card frames from milestones. Equip them to customize your profile/showcase look.</p>
+        </div>
+        <div class="lineup-ovr-panel">
+          <div class="label">Frame</div>
+          <div class="big" id="equippedFrameLabel" style="font-size:24px;">Default</div>
+        </div>
+      </div>
+      <div class="progress-grid">
+        <div class="progress-card" style="grid-column:1/-1;">
+          <h3>Equipped</h3>
+          <div class="pc-sub">Preview and equip unlocked cosmetics.</div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:10px;">
+            <select id="bannerSelect" class="filter-select" style="min-width:220px;"></select>
+            <select id="frameSelect" class="filter-select" style="min-width:220px;"></select>
+            <button class="btn btn-primary" onclick="equipSelectedCosmetics()">Equip</button>
+          </div>
+          <div id="cosmeticsPreview" style="margin-top:12px;"></div>
+        </div>
+        <div class="progress-card" style="grid-column:1/-1;">
+          <h3>Unlocks</h3>
+          <div class="pc-sub">Earn more by playing, collecting, and ranking up.</div>
+          <div id="cosmeticsUnlockList" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; margin-top:10px;"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- BADGES / TITLES VIEW -->
     <section class="view" id="view-badges">
       <div class="section-head">
@@ -3028,6 +3101,14 @@
             <button class="btn btn-secondary" id="btnCopyCode">Copy Code</button>
           </div>
           <div class="fr-panel">
+            <h3>Cloud Save <span style="color:var(--accent);">(Beta)</span></h3>
+            <div class="small-muted" id="cloudSaveStatus" style="margin-bottom:10px;">Cloud save uses the online API when available. If your server doesn't support saves yet, this stays local-only.</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-ghost" onclick="syncCloudSaveNow()">Sync Now</button>
+              <button class="btn btn-ghost" onclick="restoreCloudSaveNow()">Restore from Cloud</button>
+            </div>
+          </div>
+          <div class="fr-panel">
             <h3>Add a Friend</h3>
             <div class="fr-inline">
               <input class="fr-input" id="addFriendCode" placeholder="HOOP-AB12CD" maxlength="14" autocomplete="off" />
@@ -3083,8 +3164,10 @@
       <h3 id="packOpenTitle">Pack <span>Opening</span></h3>
       <p class="pack-open-sub" id="packOpenSub">Here are your pulls. Finish opening to move them to Latest Pulls.</p>
       <div class="pack-open-cards" id="packOpenCards"></div>
+      <div class="small-muted" id="packOpenRerollNote" style="margin-top:10px;"></div>
       <div class="modal-actions">
         <button class="btn btn-ghost" id="btnRevealAllPack">Reveal All</button>
+        <button class="btn btn-secondary" id="btnRerollLastPackPull">Reroll Last Pull (1 token)</button>
         <button class="btn btn-primary" id="btnFinishPackOpen">Done · Add to Latest Pulls</button>
       </div>
     </div>
@@ -5596,7 +5679,13 @@
     unlockedBadges: {},
     tokenShop: { day:null, bought:{}, offers:[] },
     bounties: { day:null, week:null, dailyClaimed:{}, weeklyClaimed:{}, progress:{} },
-    hotStreak: { activeUntil:0, multiplier:1, label:'' }
+    hotStreak: { activeUntil:0, multiplier:1, label:'' },
+    rerollTokens: 0,
+    campaign: { stage: 1, wins: 0, completed: {}, lastRewardDay: null },
+    cosmetics: { equippedBanner: 'default', equippedFrame: 'default', unlocked: { banners:['default'], frames:['default'] } },
+    drills: { day: null, scores: {}, claimed: {} },
+    pvpClaims: { week:null, claimed:{} },
+    cloud: { lastPushAt:null, lastPullAt:null, lastError:'' }
   };
 
   function loadState() {
@@ -5664,6 +5753,23 @@
         if (!state.hotStreak || typeof state.hotStreak !== 'object') state.hotStreak = { activeUntil:0, multiplier:1, label:'', lastClaimDay:null };
         if (typeof state.hotStreak.activeUntil !== 'number') state.hotStreak.activeUntil = 0;
         if (typeof state.hotStreak.multiplier !== 'number') state.hotStreak.multiplier = 1;
+        if (typeof state.rerollTokens !== 'number') state.rerollTokens = 0;
+        if (!state.campaign || typeof state.campaign !== 'object') state.campaign = { stage:1, wins:0, completed:{}, lastRewardDay:null };
+        if (!state.campaign.completed || typeof state.campaign.completed !== 'object') state.campaign.completed = {};
+        if (typeof state.campaign.stage !== 'number') state.campaign.stage = 1;
+        if (typeof state.campaign.wins !== 'number') state.campaign.wins = 0;
+        if (!state.cosmetics || typeof state.cosmetics !== 'object') state.cosmetics = { equippedBanner:'default', equippedFrame:'default', unlocked:{banners:['default'],frames:['default']} };
+        if (!state.cosmetics.unlocked) state.cosmetics.unlocked = {banners:['default'],frames:['default']};
+        if (!Array.isArray(state.cosmetics.unlocked.banners)) state.cosmetics.unlocked.banners = ['default'];
+        if (!Array.isArray(state.cosmetics.unlocked.frames)) state.cosmetics.unlocked.frames = ['default'];
+        if (!state.cosmetics.equippedBanner) state.cosmetics.equippedBanner = 'default';
+        if (!state.cosmetics.equippedFrame) state.cosmetics.equippedFrame = 'default';
+        if (!state.drills || typeof state.drills !== 'object') state.drills = { day:null, scores:{}, claimed:{} };
+        if (!state.drills.scores || typeof state.drills.scores !== 'object') state.drills.scores = {};
+        if (!state.drills.claimed || typeof state.drills.claimed !== 'object') state.drills.claimed = {};
+        if (!state.pvpClaims || typeof state.pvpClaims !== 'object') state.pvpClaims = { week:null, claimed:{} };
+        if (!state.pvpClaims.claimed || typeof state.pvpClaims.claimed !== 'object') state.pvpClaims.claimed = {};
+        if (!state.cloud || typeof state.cloud !== 'object') state.cloud = { lastPushAt:null, lastPullAt:null, lastError:'' };
         if (typeof state.nextId !== 'number') state.nextId = 1;
         if (!state.claimedPacks || typeof state.claimedPacks !== 'object') state.claimedPacks = {};
         if (!state.redeemedCodes || typeof state.redeemedCodes !== 'object') state.redeemedCodes = {};
@@ -6011,6 +6117,8 @@
     });
     const countEl = document.getElementById('packSearchCount');
     if (countEl) countEl.textContent = q ? `Showing ${filtered.length} of ${PACKS.length} packs` : `${PACKS.length} packs`;
+    const rerollEl = document.getElementById('rerollTokenLabel');
+    if (rerollEl) rerollEl.textContent = `Reroll Tokens: ${state.rerollTokens||0} (use after opening a pack to reroll the last pull) · Duplicate Protection: selling duplicates can grant reroll tokens.`;
     if (!filtered.length) {
       grid.innerHTML = `<div class="reveal-empty" style="grid-column:1/-1;"><div class="big">No Packs Found</div><p>Try a different pack name, tier, or player.</p></div>`;
       return;
@@ -6419,6 +6527,28 @@
     PACK_OPEN_NAME = '';
     PACK_OPEN_COUNT = 1;
     PACK_OPEN_SUMMARY = null;
+    renderPacks();
+  }
+
+  function rerollLastPackPull() {
+    if (!PACK_OPEN_PENDING.length) { toast('No pack pulls to reroll.', 'bad'); return; }
+    if ((state.rerollTokens||0) <= 0) { toast('No reroll tokens. Sell duplicate cards to earn them.', 'bad'); return; }
+    const idx = PACK_OPEN_PENDING.length - 1;
+    const oldCard = PACK_OPEN_PENDING[idx];
+    const sameTier = PLAYER_POOL.filter(p => p[3] === oldCard.tier && p[3] !== 'Coach');
+    const pool = sameTier.length ? sameTier : PLAYER_POOL.filter(p => p[3] !== 'Coach');
+    const p = pool[Math.floor(Math.random()*pool.length)];
+    const rerolled = { uid: uid(), name:p[0], team:p[1], pos:p[2], tier:p[3], ovr:p[4], set:p[3] };
+    PACK_OPEN_PENDING[idx] = rerolled;
+    const cIdx = state.collection.findIndex(c => c.uid === oldCard.uid);
+    if (cIdx >= 0) state.collection[cIdx] = rerolled;
+    const lpIdx = lastPulls.findIndex(c => c.uid === oldCard.uid);
+    if (lpIdx >= 0) lastPulls[lpIdx] = rerolled;
+    state.rerollTokens -= 1;
+    saveState();
+    renderTop(); renderCollection(); renderReveal(lastPulls); renderPacks(); renderProfile();
+    showPackOpening({name: PACK_OPEN_NAME || 'Pack'}, PACK_OPEN_PENDING, false, PACK_OPEN_COUNT || 1);
+    toast(`Rerolled ${oldCard.name} into ${rerolled.name} (same tier).`, 'good');
   }
 
   function renderReveal(pulls) {
@@ -6768,7 +6898,9 @@
       if (had) { lastPulls = lastPulls.filter(c => c.uid !== uid); renderReveal(lastPulls); }
     }
     trackProgress('cardsSold', 1);
-    toast(`Sold ${card.name} for ${fmt(value)} MT.`, "good");
+    const dupLeft = state.collection.some(c => c.name===card.name && c.tier===card.tier);
+    if (dupLeft && Math.random() < 0.20) { state.rerollTokens = (state.rerollTokens||0) + 1; toast(`Sold ${card.name} for ${fmt(value)} MT. +1 Reroll Token!`, "good"); }
+    else toast(`Sold ${card.name} for ${fmt(value)} MT.`, "good");
   }
 
   function sellDuplicates() {
@@ -7616,11 +7748,12 @@
     const topSet = Object.entries(tierCounts).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))[0] || null;
     const bestTeam = Math.max(0, ...Object.values(teamCounts));
     const bestSet = Math.max(0, ...Object.values(tierCounts));
-    const teamBonus = (bestTeam >= 4 ? 3 : (bestTeam >= 3 ? 2 : (bestTeam >= 2 ? 1 : 0)));
+    // Franchise chemistry: 2/3/5 same real NBA team gives a lineup bonus
+    const franchiseBonus = (bestTeam >= 5 ? 4 : (bestTeam >= 3 ? 2 : (bestTeam >= 2 ? 1 : 0)));
     const setBonus = (bestSet >= 3 ? 2 : (bestSet >= 2 ? 1 : 0));
     const coach = coachBoost();
-    const total = teamBonus + setBonus + coach;
-    return { topTeam, topSet, teamBonus, setBonus, coachBonus: coach, total, teamCounts, tierCounts };
+    const total = franchiseBonus + setBonus + coach;
+    return { topTeam, topSet, teamBonus: franchiseBonus, franchiseBonus, setBonus, coachBonus: coach, total, teamCounts, tierCounts };
   }
 
   function chemistrySummary() {
@@ -7628,7 +7761,7 @@
     if (!cards.length) return 'No lineup chemistry yet.';
     const b = lineupChemistryBreakdown(cards);
     const ps = getPlaystyle();
-    return 'Chemistry +' + b.total + ' (Team +' + b.teamBonus + ', Set +' + b.setBonus + ', Coach +' + b.coachBonus + ') · Top Team: ' + (b.topTeam ? b.topTeam[0]+' ('+b.topTeam[1]+')' : '—') + ' · Top Set: ' + (b.topSet ? b.topSet[0]+' ('+b.topSet[1]+')' : '—') + ' · Playstyle: ' + ps.label;
+    return 'Chemistry +' + b.total + ' (Franchise +' + b.franchiseBonus + ', Set +' + b.setBonus + ', Coach +' + b.coachBonus + ') · Top Team: ' + (b.topTeam ? b.topTeam[0]+' ('+b.topTeam[1]+')' : '—') + ' · Top Set: ' + (b.topSet ? b.topSet[0]+' ('+b.topSet[1]+')' : '—') + ' · Playstyle: ' + ps.label;
   }
 
   function cardPlaystyleFitScore(card) {
@@ -8392,6 +8525,7 @@
     try { if (typeof trackEventsOnWin === 'function' && GAME.homeScore > GAME.awayScore) trackEventsOnWin(getUserLineupCards()); } catch(e){}
     if (typeof trackChallengesOnGameEnd === 'function') trackChallengesOnGameEnd();
     if (typeof trackPvpSeasonGameEnd === 'function') trackPvpSeasonGameEnd();
+    try { if (typeof maybeCompleteCampaignOnGameEnd === 'function') maybeCompleteCampaignOnGameEnd(); } catch(e){}
     try { if (typeof evaluateBadges === 'function') evaluateBadges(true); } catch(e){}
 
     saveState();
@@ -9752,6 +9886,56 @@
     if (state.coach === uid) return true;
     return false;
   }
+  function craftingContracts() {
+    return [
+      { id:'craft_5gold', name:'5 Golds → Amethyst+', desc:'Trade 5 Gold cards for 1 random Amethyst+ card.', need:{Gold:5}, reward:{type:'random_tier', tiers:['Amethyst','Diamond','Pink Diamond'], weights:[75,22,3], label:'Crafted Amethyst+'} },
+      { id:'craft_3diamond', name:'3 Diamonds → Premium Pack', desc:'Trade 3 Diamond cards for a premium 5-card pack.', need:{Diamond:3}, reward:{type:'pack_premium'} },
+      { id:'craft_2pink', name:'2 Pink Diamonds → 15 Tokens', desc:'Trade 2 Pink Diamond cards for Exchange Tokens.', need:{'Pink Diamond':2}, reward:{type:'tokens', amount:15} },
+      { id:'craft_3same', name:'3 Same-Tier (Any) → 5 Tokens', desc:'Trade any 3 cards of the same tier for 5 tokens (auto-picks eligible tier).', need:{AnySameTier:3}, reward:{type:'tokens', amount:5} }
+    ];
+  }
+  function contractAvailableCount(contract) {
+    const byTier = {};
+    for (const c of state.collection) { if (isCardProtected(c.uid)) continue; byTier[c.tier] = (byTier[c.tier]||0)+1; }
+    if (contract.need.AnySameTier) return Math.max(0, ...Object.values(byTier), 0);
+    let ok = Infinity;
+    for (const [tier, n] of Object.entries(contract.need)) ok = Math.min(ok, Math.floor((byTier[tier]||0) / n));
+    return Number.isFinite(ok) ? ok : 0;
+  }
+  function runCraftingContract(id) {
+    const contract = craftingContracts().find(c=>c.id===id);
+    if (!contract) return;
+    let toRemove = [];
+    if (contract.need.AnySameTier) {
+      const byTier = {};
+      for (const c of state.collection) { if (isCardProtected(c.uid)) continue; if (!byTier[c.tier]) byTier[c.tier] = []; byTier[c.tier].push(c); }
+      const tier = Object.keys(byTier).sort((a,b)=> (byTier[b].length-byTier[a].length))[0];
+      if (!tier || byTier[tier].length < contract.need.AnySameTier) { toast('Not enough same-tier unprotected cards.', 'bad'); return; }
+      toRemove = byTier[tier].slice(0, contract.need.AnySameTier).map(c=>c.uid);
+    } else {
+      const need = {...contract.need};
+      for (const c of state.collection) {
+        if (isCardProtected(c.uid)) continue;
+        if ((need[c.tier]||0) > 0) { toRemove.push(c.uid); need[c.tier]--; }
+      }
+      if (Object.values(need).some(v=>v>0)) { toast('Not enough eligible cards for that contract.', 'bad'); return; }
+    }
+    const removeSet = new Set(toRemove);
+    const removed = state.collection.filter(c=>removeSet.has(c.uid));
+    if (removed.length !== toRemove.length) { toast('Could not complete contract.', 'bad'); return; }
+    state.collection = state.collection.filter(c=>!removeSet.has(c.uid));
+    for (const uid of toRemove) removeUidEverywhere(uid);
+    // reward
+    if (contract.reward.type === 'random_tier') {
+      grantRandomTierCard(contract.reward.tiers, contract.reward.weights, contract.reward.label);
+    } else if (contract.reward.type === 'pack_premium') {
+      grantRandomPackByWeights('Crafted Premium Pack',{Amethyst:45,Diamond:35,'Pink Diamond':18,'Galaxy Opal':2},5);
+    } else if (contract.reward.type === 'tokens') {
+      state.exchangeTokens = (state.exchangeTokens||0) + contract.reward.amount;
+    }
+    saveState(); renderTop(); renderCollection(); renderLineup(); renderExchange(); renderProfile(); renderPacks();
+    toast(`Contract complete: ${contract.name}`, 'good');
+  }
   function renderExchange() {
     const list = document.getElementById('exchangeCardList');
     const rewards = document.getElementById('exchangeRewards');
@@ -9784,7 +9968,17 @@
         + '<div><div style="font-weight:700;">'+esc(r.name)+'</div><div class="small-muted">'+esc(r.desc)+'</div></div>'
         + '<div style="text-align:right;"><div style="font-weight:700; color:var(--gold);">'+r.cost+' tokens</div><button class="btn btn-primary" '+(can?'':'disabled')+' onclick="buyExchangeReward(\''+r.id+'\')">Redeem</button></div></div></div>';
     }).join('');
-    if (status) status.textContent = 'Tip: Use “Convert Duplicates (Keep 1)” to clean up your collection fast.';
+    const contractsEl = document.getElementById('craftingContracts');
+    if (contractsEl) {
+      contractsEl.innerHTML = craftingContracts().map(c => {
+        const avail = contractAvailableCount(c);
+        return `<div class="auction-card" style="margin-bottom:10px;"><div style="display:flex; justify-content:space-between; gap:10px; align-items:flex-start;">
+          <div><div style="font-weight:700;">${esc(c.name)}</div><div class="small-muted">${esc(c.desc)}</div><div class="small-muted">Eligible now: ${avail}</div></div>
+          <div><button class="btn btn-secondary" ${avail>0?'':'disabled'} onclick="runCraftingContract('${c.id}')">Craft</button></div>
+        </div></div>`;
+      }).join('');
+    }
+    if (status) status.textContent = 'Tip: Use “Convert Duplicates (Keep 1)” to clean up your collection fast. Locked/lineup cards are protected from contracts.';
   }
   function convertCardToTokens(uid) {
     const idx = state.collection.findIndex(c => c.uid === uid);
@@ -10229,8 +10423,36 @@
       state.pvpSeason = { week:wk, games:0, wins:0, losses:0, ties:0, points:0, streak:0, bestStreak:0, lastResult:'' };
     }
   }
-  function renderPvpSeason() {
+  function pvpRewardDefs(){
+    return [
+      { id:'pvp_3', pts:3, name:'Bronze Rank', reward:{mt:2000}, title:null },
+      { id:'pvp_9', pts:9, name:'Silver Rank', reward:{mt:5000, tokens:5}, title:null },
+      { id:'pvp_15', pts:15, name:'Gold Rank', reward:{pack:'premium'}, title:'Ranked Grinder' },
+      { id:'pvp_24', pts:24, name:'Diamond Rank', reward:{mt:12000, reroll:1}, title:'PvP Diamond' }
+    ];
+  }
+  function ensurePvpClaims(){
     ensurePvpSeason();
+    if (!state.pvpClaims || typeof state.pvpClaims !== 'object') state.pvpClaims = {week:null, claimed:{}};
+    if (state.pvpClaims.week !== state.pvpSeason.week) { state.pvpClaims.week = state.pvpSeason.week; state.pvpClaims.claimed = {}; }
+    if (!state.pvpClaims.claimed) state.pvpClaims.claimed = {};
+  }
+  function claimPvpReward(id){
+    ensurePvpClaims();
+    const def = pvpRewardDefs().find(x=>x.id===id); if(!def) return;
+    if ((state.pvpSeason.points||0) < def.pts) { toast('Not enough rank points yet.', 'bad'); return; }
+    if (state.pvpClaims.claimed[id]) return;
+    state.pvpClaims.claimed[id] = true;
+    if (def.reward.mt && !state.infiniteMT) state.mt += def.reward.mt;
+    if (def.reward.tokens) state.exchangeTokens = (state.exchangeTokens||0) + def.reward.tokens;
+    if (def.reward.reroll) state.rerollTokens = (state.rerollTokens||0) + def.reward.reroll;
+    if (def.reward.pack==='premium') grantRandomPackByWeights('PvP Season Pack',{Amethyst:45,Diamond:35,'Pink Diamond':18,'Galaxy Opal':2},5);
+    if (def.title) { state.profileTitle = def.title; }
+    saveState(); renderTop(); renderPvpSeason(); renderExchange(); renderProfile(); renderBadges(); renderPacks();
+    toast('PvP reward claimed: ' + def.name, 'good');
+  }
+  function renderPvpSeason() {
+    ensurePvpClaims();
     const s = state.pvpSeason;
     const el = document.getElementById('pvpSeasonStats');
     if (!el) return;
@@ -10240,7 +10462,14 @@
       {label:'Record', value:(s.wins||0)+'-'+(s.losses||0)+'-'+(s.ties||0), sub:(s.games||0)+' ranked games'},
       {label:'Streak', value:String(s.streak||0), sub:'Best '+(s.bestStreak||0)}
     ];
-    el.innerHTML = cards.map(c=>'<div class="progress-card"><h3>'+esc(c.label)+'</h3><div style="font-family:\'Teko\',sans-serif;font-size:42px;line-height:1;color:#fff;">'+esc(String(c.value))+'</div><div class="pc-sub">'+esc(c.sub)+'</div>'+(c.label==='Record'&&s.lastResult?'<div class="small-muted" style="margin-top:8px;">Last: '+esc(s.lastResult)+'</div>':'')+'</div>').join('');
+    const rewards = pvpRewardDefs().map(r=>{
+      const claimed = !!state.pvpClaims.claimed[r.id];
+      const unlocked = (s.points||0) >= r.pts;
+      const rewardTxt = [r.reward.mt?fmt(r.reward.mt)+' MT':'', r.reward.tokens?r.reward.tokens+' Tokens':'', r.reward.reroll?'+1 Reroll':'', r.reward.pack?'Premium Pack':'', r.title?'Title':''].filter(Boolean).join(' · ');
+      return `<div class="auction-card" style="margin-bottom:8px;"><div style="display:flex; justify-content:space-between; gap:10px; align-items:center;"><div><div style="font-weight:700;">${esc(r.name)} <span class="small-muted">(${r.pts} pts)</span></div><div class="small-muted">${esc(rewardTxt)}</div></div><button class="btn ${claimed?'btn-ghost':'btn-primary'}" ${(!unlocked||claimed)?'disabled':''} onclick="claimPvpReward('${r.id}')">${claimed?'Claimed':(unlocked?'Claim':'Locked')}</button></div></div>`;
+    }).join('');
+    el.innerHTML = cards.map(c=>'<div class="progress-card"><h3>'+esc(c.label)+'</h3><div style="font-family:\'Teko\',sans-serif;font-size:42px;line-height:1;color:#fff;">'+esc(String(c.value))+'</div><div class="pc-sub">'+esc(c.sub)+'</div>'+(c.label==='Record'&&s.lastResult?'<div class="small-muted" style="margin-top:8px;">Last: '+esc(s.lastResult)+'</div>':'')+'</div>').join('')
+      + `<div class="progress-card" style="grid-column:1/-1;"><h3>Rank Rewards</h3><div class="pc-sub">Seasonal ranked rewards (local). Claim when you hit point tiers.</div><div style="margin-top:10px;">${rewards}</div></div>`;
   }
   function playPvpSeasonGame() {
     ensurePvpSeason();
@@ -11009,6 +11238,307 @@
     }
   }
 
+  // -----------------------------
+  // CAMPAIGN MODE
+  // -----------------------------
+  function campaignDefs() {
+    return [
+      { id:'c1', stage:1, name:'Rookie Gym', opp:'Rookie Runners', reqOvr:72, reward:{mt:2500, xp:120}, desc:'Warm-up game against a rookie squad.' },
+      { id:'c2', stage:2, name:'City Park', opp:'Park Ballers', reqOvr:76, reward:{tokens:8, xp:150}, desc:'Street-style hoopers with pace.' },
+      { id:'c3', stage:3, name:'Metro Arena', opp:'Metro Defenders', reqOvr:80, reward:{mt:5000, xp:180}, desc:'A balanced team that plays tough defense.' },
+      { id:'c4', stage:4, name:'All-Star Court', opp:'All-Star Select', reqOvr:84, reward:{pack:'premium', xp:220}, desc:'High-skill opponents with shot makers.' },
+      { id:'c5', stage:5, name:'Legends Hall', opp:'Legends United', reqOvr:88, reward:{mt:10000, tokens:10, xp:300}, desc:'Legendary lineup. Bring your best five.' },
+      { id:'c6', stage:6, name:'Championship Night', opp:'Dynasty Squad', reqOvr:92, reward:{pack:'premium', reroll:1, xp:500}, desc:'Final stage. Win to clear the campaign map.' }
+    ];
+  }
+  function ensureCampaign() {
+    if (!state.campaign || typeof state.campaign !== 'object') state.campaign = { stage:1, wins:0, completed:{}, lastRewardDay:null };
+    if (!state.campaign.completed) state.campaign.completed = {};
+    if (typeof state.campaign.stage !== 'number') state.campaign.stage = 1;
+  }
+  function renderCampaign() {
+    ensureCampaign();
+    const list = document.getElementById('campaignList');
+    const label = document.getElementById('campaignStageLabel');
+    if (label) label.textContent = String(state.campaign.stage || 1);
+    if (!list) return;
+    const defs = campaignDefs();
+    const current = state.campaign.stage || 1;
+    list.innerHTML = defs.map(d => {
+      const done = !!state.campaign.completed[d.id];
+      const active = d.stage === current && !done;
+      const locked = d.stage > current && !done;
+      const reward = [d.reward.mt?fmt(d.reward.mt)+' MT':'', d.reward.tokens?d.reward.tokens+' Tokens':'', d.reward.xp?d.reward.xp+' XP':'', d.reward.pack?'Premium Pack':'', d.reward.reroll?'+1 Reroll Token':''].filter(Boolean).join(' · ');
+      return `<div class="auction-card" style="margin-bottom:10px; border-color:${active?'#8a6320':'#2a3448'}; background:${active?'#1e1608':'#121824'};">
+        <div style="display:flex; justify-content:space-between; gap:10px; align-items:flex-start; flex-wrap:wrap;">
+          <div>
+            <div style="font-weight:700; color:${done?'var(--good)':(active?'var(--gold)':'#fff')};">Stage ${d.stage}: ${esc(d.name)} ${done?'✅':(locked?'🔒':'')}</div>
+            <div class="small-muted">Opponent: ${esc(d.opp)} · Suggested OVR ${d.reqOvr}+</div>
+            <div class="small-muted" style="margin-top:4px;">${esc(d.desc)}</div>
+            <div class="small-muted" style="margin-top:4px;">Reward: ${esc(reward)}</div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn ${active?'btn-primary':'btn-ghost'}" ${locked||done?'disabled':''} onclick="startCampaignStage('${d.id}')">${done?'Completed':(active?'Play Stage':'Locked')}</button>
+            ${done ? `<button class="btn btn-ghost" disabled>Claimed</button>` : ''}
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+  function startCampaignStage(id) {
+    ensureCampaign();
+    const def = campaignDefs().find(x=>x.id===id);
+    if (!def) return;
+    if (def.stage !== state.campaign.stage) { toast('Clear earlier stages first.', 'bad'); return; }
+    state.campaign.activeStageId = id;
+    saveState();
+    switchView('play');
+    startGame();
+    toast(`Campaign Stage ${def.stage}: beat ${def.opp}!`, 'good');
+  }
+  function maybeCompleteCampaignOnGameEnd() {
+    ensureCampaign();
+    const id = state.campaign.activeStageId;
+    if (!id) return;
+    const def = campaignDefs().find(x=>x.id===id);
+    if (!def) { state.campaign.activeStageId = null; return; }
+    if (GAME.homeScore <= GAME.awayScore) { toast(`Campaign stage not cleared. Beat ${def.opp} to advance.`, 'bad'); return; }
+    if (state.campaign.completed[id]) { state.campaign.activeStageId = null; return; }
+    const lineupOvr = Math.round(teamOvr(getUserLineupCards().filter(Boolean)));
+    if (lineupOvr < (def.reqOvr - 4)) {
+      toast(`Win recorded, but stage requires stronger squad (suggested ${def.reqOvr}+ OVR). Stage cleared anyway for fun!`, 'good');
+    }
+    state.campaign.completed[id] = true;
+    state.campaign.wins = (state.campaign.wins||0) + 1;
+    state.campaign.stage = Math.min(campaignDefs().length + 1, (state.campaign.stage||1) + 1);
+    state.campaign.activeStageId = null;
+    if (def.reward.mt && !state.infiniteMT) state.mt += def.reward.mt;
+    if (def.reward.tokens) state.exchangeTokens = (state.exchangeTokens||0) + def.reward.tokens;
+    if (def.reward.xp) addXp(def.reward.xp);
+    if (def.reward.reroll) state.rerollTokens = (state.rerollTokens||0) + def.reward.reroll;
+    if (def.reward.pack === 'premium') grantRandomPackByWeights('Campaign Premium Pack',{Amethyst:45,Diamond:35,'Pink Diamond':18,'Galaxy Opal':2},5);
+    toast(`Campaign Stage ${def.stage} cleared!`, 'good');
+  }
+
+  // -----------------------------
+  // TRAINING DRILLS
+  // -----------------------------
+  function drillDayKey(){ return new Date().toDateString(); }
+  function ensureDrills(){
+    if (!state.drills || typeof state.drills !== 'object') state.drills = { day:null, scores:{}, claimed:{} };
+    const day = drillDayKey();
+    if (state.drills.day !== day) { state.drills.day = day; state.drills.scores = {}; state.drills.claimed = {}; }
+    if (!state.drills.scores) state.drills.scores = {};
+    if (!state.drills.claimed) state.drills.claimed = {};
+  }
+  function drillDefs(){
+    return [
+      { id:'shooting', name:'Shooting Drill', icon:'🎯', desc:'Pick the hot zone and hit shots under pressure.' },
+      { id:'defense', name:'Defense Drill', icon:'🛡️', desc:'Read the offense and choose the right stop.' },
+      { id:'playmaking', name:'Playmaking Drill', icon:'🧠', desc:'Make the right pass/read for assists.' }
+    ];
+  }
+  function renderDrills(){
+    ensureDrills();
+    const grid = document.getElementById('drillsGrid');
+    const day = document.getElementById('drillsDayLabel');
+    if (day) day.textContent = 'Resets daily · ' + drillDayKey();
+    if (!grid) return;
+    grid.innerHTML = drillDefs().map(d => {
+      const score = (state.drills.scores||{})[d.id];
+      const claimed = !!(state.drills.claimed||{})[d.id];
+      return `<div class="mini-game" style="cursor:default;">
+        <div class="mini-icon">${d.icon}</div>
+        <div class="mini-name">${d.name}</div>
+        <div class="mini-desc">${d.desc}</div>
+        <div class="mini-reward">Score tiers: <span>MT / XP / Tokens</span></div>
+        <div class="mini-desc" style="margin-top:8px;">Best today: <b style="color:#fff;">${typeof score==='number'?score+'/10':'/10'}</b> ${claimed?'<span style="color:var(--good);">· Claimed</span>':''}</div>
+        <button class="btn btn-primary" style="margin-top:10px;" onclick="playDrill('${d.id}')" ${claimed?'disabled':''}>${claimed?'Completed':'Play Drill'}</button>
+      </div>`;
+    }).join('');
+  }
+  function playDrill(id){
+    ensureDrills();
+    if (state.drills.claimed[id]) { toast('Drill already completed today.', 'bad'); return; }
+    let score = 0;
+    let details = [];
+    if (id === 'shooting') {
+      const zones = ['Left Corner','Wing','Top','Wing','Right Corner'];
+      const hot = zones[Math.floor(Math.random()*zones.length)];
+      const pick = prompt(`Shooting Drill: Hot zone is ${hot}. Choose a zone (Left Corner / Wing / Top / Right Corner):`, hot) || hot;
+      let base = 5 + Math.floor(Math.random()*4); // 5-8
+      if (pick.trim().toLowerCase() === hot.toLowerCase()) base += 2;
+      if (getPlaystyle().label.toLowerCase().includes('pace')) base += 0;
+      score = Math.max(0, Math.min(10, base));
+      details.push(`Hot zone: ${hot}`);
+      details.push(`Your pick: ${pick}`);
+    } else if (id === 'defense') {
+      const plays = ['Paint Drive','Pick and Roll','Corner Three','Midrange Iso'];
+      const answer = { 'Paint Drive':'Protect Paint','Pick and Roll':'Switch','Corner Three':'Close Out','Midrange Iso':'Contest'}; 
+      let correct = 0;
+      for (let i=0;i<3;i++){
+        const p = plays[Math.floor(Math.random()*plays.length)];
+        const pick = prompt(`Defense Drill ${i+1}/3: Offense runs "${p}". Choose: Protect Paint / Switch / Close Out / Contest`, answer[p]) || '';
+        if (pick.trim().toLowerCase() === answer[p].toLowerCase()) correct++;
+        details.push(`${p} → ${pick || 'No answer'} (${answer[p]})`);
+      }
+      score = Math.max(0, Math.min(10, 4 + correct*2 + Math.floor(Math.random()*2)));
+    } else {
+      const scenarios = [
+        { q:'2-on-1 fast break, corner shooter open?', a:'Kick to Corner' },
+        { q:'Big man has deep seal?', a:'Dump Inside' },
+        { q:'Defense doubles you at top?', a:'Swing Pass' }
+      ];
+      let correct=0;
+      scenarios.forEach((s,i)=>{
+        const pick = prompt(`Playmaking Drill ${i+1}/3: ${s.q} (Answer: ${s.a} / Force Shot / Reset)`, s.a) || '';
+        if (pick.trim().toLowerCase() === s.a.toLowerCase()) correct++;
+        details.push(`${s.q} → ${pick || 'No answer'}`);
+      });
+      score = Math.max(0, Math.min(10, 3 + correct*2 + Math.floor(Math.random()*2)));
+    }
+    state.drills.scores[id] = score;
+    state.drills.claimed[id] = true;
+    const reward = score >= 9 ? {mt:3000,xp:180,tokens:6} : score >= 7 ? {mt:1800,xp:120,tokens:3} : {mt:900,xp:70,tokens:1};
+    if (!state.infiniteMT) state.mt += reward.mt;
+    addXp(reward.xp);
+    state.exchangeTokens = (state.exchangeTokens||0) + reward.tokens;
+    saveState(); renderTop(); renderDrills(); renderProfile(); renderExchange();
+    const panel = document.getElementById('drillResultPanel');
+    const body = document.getElementById('drillResultBody');
+    if (panel) panel.style.display = 'block';
+    const drillName = (drillDefs().find(x=>x.id===id) || {}).name || 'Drill';
+    if (body) body.innerHTML = `<div style="font-weight:700; color:var(--gold); margin-bottom:6px;">${esc(drillName)} Score: ${score}/10</div>
+      <div class="small-muted">Reward: ${fmt(reward.mt)} MT · ${reward.xp} XP · ${reward.tokens} Tokens</div>
+      <div class="small-muted" style="margin-top:8px;">${details.map(d=>esc(d)).join('<br>')}</div>`;
+    toast(`Drill complete: ${score}/10`, 'good');
+  }
+
+  // -----------------------------
+  // COSMETICS / SHOWCASE UPGRADES
+  // -----------------------------
+  function cosmeticDefs(){
+    return {
+      banners: [
+        { id:'default', name:'Default Banner', unlock:'Always unlocked', unlocked:()=>true, style:'linear-gradient(135deg,#1b2333,#0f1520)' },
+        { id:'gold', name:'Gold Banner', unlock:'Win 10 games', unlocked:()=> ((state.record && state.record.wins) || 0) >= 10, style:'linear-gradient(135deg,#6a4a00,#d7a52b)' },
+        { id:'neon', name:'Neon Banner', unlock:'Open 10 packs', unlocked:()=> Object.values(state.packStats||{}).reduce((s,ps)=>s+((ps&&ps.opens)||0),0) >= 10, style:'linear-gradient(135deg,#003d2f,#00c98b)' },
+        { id:'champion', name:'Champion Banner', unlock:'Clear Campaign Stage 4', unlocked:()=> !!((state.campaign && state.campaign.completed && state.campaign.completed.c4)), style:'linear-gradient(135deg,#3a0d12,#c22a2a)' }
+      ],
+      frames: [
+        { id:'default', name:'Default Frame', unlock:'Always unlocked', unlocked:()=>true, border:'#2a3448' },
+        { id:'silver', name:'Silver Frame', unlock:'Own 25 cards', unlocked:()=> (state.collection||[]).length >= 25, border:'#9fb0c7' },
+        { id:'gold', name:'Gold Frame', unlock:'Win 15 games', unlocked:()=> ((state.record && state.record.wins) || 0) >= 15, border:'#e0b84f' },
+        { id:'diamond', name:'Diamond Frame', unlock:'Reach 300 PvP points in a week', unlocked:()=> ((state.pvpSeason && state.pvpSeason.points) || 0) >= 15, border:'#6ad8ff' }
+      ]
+    };
+  }
+  function ensureCosmetics(){
+    if (!state.cosmetics || typeof state.cosmetics !== 'object') state.cosmetics = { equippedBanner:'default', equippedFrame:'default', unlocked:{banners:['default'],frames:['default']} };
+    if (!state.cosmetics.unlocked) state.cosmetics.unlocked = {banners:['default'],frames:['default']};
+    const defs = cosmeticDefs();
+    for (const b of defs.banners) if (b.unlocked() && !state.cosmetics.unlocked.banners.includes(b.id)) state.cosmetics.unlocked.banners.push(b.id);
+    for (const f of defs.frames) if (f.unlocked() && !state.cosmetics.unlocked.frames.includes(f.id)) state.cosmetics.unlocked.frames.push(f.id);
+  }
+  function renderCosmetics(){
+    ensureCosmetics();
+    const defs = cosmeticDefs();
+    const bSel = document.getElementById('bannerSelect');
+    const fSel = document.getElementById('frameSelect');
+    const prev = document.getElementById('cosmeticsPreview');
+    const list = document.getElementById('cosmeticsUnlockList');
+    const frameLbl = document.getElementById('equippedFrameLabel');
+    const eqFrame = defs.frames.find(f=>f.id===state.cosmetics.equippedFrame);
+    if (frameLbl) frameLbl.textContent = ((eqFrame && eqFrame.name) || 'Default').replace(' Frame','');
+    if (bSel) bSel.innerHTML = defs.banners.filter(b=>state.cosmetics.unlocked.banners.includes(b.id)).map(b=>`<option value="${b.id}" ${state.cosmetics.equippedBanner===b.id?'selected':''}>${esc(b.name)}</option>`).join('');
+    if (fSel) fSel.innerHTML = defs.frames.filter(f=>state.cosmetics.unlocked.frames.includes(f.id)).map(f=>`<option value="${f.id}" ${state.cosmetics.equippedFrame===f.id?'selected':''}>${esc(f.name)}</option>`).join('');
+    const b = defs.banners.find(x=>x.id===state.cosmetics.equippedBanner) || defs.banners[0];
+    const f = defs.frames.find(x=>x.id===state.cosmetics.equippedFrame) || defs.frames[0];
+    if (prev) prev.innerHTML = `<div style="border:2px solid ${f.border}; background:${b.style}; padding:16px; border-radius:10px; min-height:90px;">
+      <div style="font-family:'Teko',sans-serif; font-size:34px; line-height:1; color:#fff;">${esc((state.online && state.online.nickname) || 'Your Profile')}</div>
+      <div class="small-muted" style="color:rgba(255,255,255,.8);">Banner: ${esc(b.name)} · Frame: ${esc(f.name)}</div>
+    </div>`;
+    if (list) list.innerHTML = [...defs.banners.map(x=>({...x,kind:'Banner'})), ...defs.frames.map(x=>({...x,kind:'Frame'}))].map(x=>{
+      const unlocked = x.kind==='Banner' ? state.cosmetics.unlocked.banners.includes(x.id) : state.cosmetics.unlocked.frames.includes(x.id);
+      return `<div class="auction-card" style="border-color:${unlocked?'#6a5a2a':'#2a3448'};">
+        <div style="font-weight:700;">${unlocked?'✅':'🔒'} ${esc(x.name)}</div>
+        <div class="small-muted">${esc(x.kind)} · ${esc(x.unlock)}</div>
+      </div>`;
+    }).join('');
+  }
+  function equipSelectedCosmetics(){
+    ensureCosmetics();
+    const b = (document.getElementById('bannerSelect')||{}).value;
+    const f = (document.getElementById('frameSelect')||{}).value;
+    if (b) state.cosmetics.equippedBanner = b;
+    if (f) state.cosmetics.equippedFrame = f;
+    saveState(); renderCosmetics(); renderProfile();
+    toast('Cosmetics equipped.', 'good');
+  }
+
+  // -----------------------------
+  // CLOUD SAVE (frontend-only, graceful fallback)
+  // -----------------------------
+  function cloudStatus(msg) {
+    const el = document.getElementById('cloudSaveStatus');
+    if (el) el.textContent = msg;
+  }
+  function buildCloudPayload() {
+    const copy = JSON.parse(JSON.stringify(state));
+    // keep local auth token in local state, but it's okay to include; backend may ignore.
+    copy.saveUpdatedAt = Date.now();
+    if (!copy.saveClientId) copy.saveClientId = (state.saveClientId = (state.saveClientId || ('client_' + Math.random().toString(36).slice(2,10))));
+    return { save: copy, updatedAt: copy.saveUpdatedAt, version: 1, clientId: copy.saveClientId };
+  }
+  async function syncCloudSaveNow() {
+    if (!isOnline()) { toast('Go online in Friends first.', 'bad'); cloudStatus('Cloud save unavailable: not online.'); return; }
+    cloudStatus('Syncing save to cloud...');
+    try {
+      const payload = buildCloudPayload();
+      await api('PUT', '/me/save', payload);
+      state.cloud = state.cloud || {lastPushAt:null,lastPullAt:null,lastError:''};
+      state.cloud.lastPushAt = Date.now();
+      state.cloud.lastError = '';
+      saveState();
+      cloudStatus('Cloud save synced at ' + new Date(state.cloud.lastPushAt).toLocaleString() + '.');
+      toast('Cloud save synced.', 'good');
+    } catch (e) {
+      const msg = (e && e.message) ? e.message : 'Cloud save failed.';
+      state.cloud = state.cloud || {lastPushAt:null,lastPullAt:null,lastError:''};
+      state.cloud.lastError = msg;
+      saveState();
+      cloudStatus('Cloud save not available yet (' + msg + '). Your local save still works.');
+      toast('Cloud save endpoint not available yet. Local save is still safe.', 'bad');
+    }
+  }
+  async function restoreCloudSaveNow() {
+    if (!isOnline()) { toast('Go online in Friends first.', 'bad'); cloudStatus('Cloud restore unavailable: not online.'); return; }
+    if (!confirm('Restore cloud save into this browser? This will replace your local progress with the cloud copy.')) return;
+    cloudStatus('Checking cloud save...');
+    try {
+      const data = await api('GET', '/me/save');
+      const remote = data && (data.save || data.state || data.data);
+      if (!remote || typeof remote !== 'object') { toast('No cloud save found.', 'bad'); cloudStatus('No cloud save found for this account.'); return; }
+      const keepOnline = state.online ? { ...state.online } : null;
+      state = { ...state, ...remote };
+      if (keepOnline && keepOnline.token) state.online = { ...(state.online||{}), ...keepOnline };
+      state.cloud = state.cloud || {lastPushAt:null,lastPullAt:null,lastError:''};
+      state.cloud.lastPullAt = Date.now();
+      state.cloud.lastError = '';
+      saveState();
+      renderAll();
+      cloudStatus('Cloud save restored at ' + new Date(state.cloud.lastPullAt).toLocaleString() + '.');
+      toast('Cloud save restored.', 'good');
+    } catch (e) {
+      const msg = (e && e.message) ? e.message : 'Cloud restore failed.';
+      state.cloud = state.cloud || {lastPushAt:null,lastPullAt:null,lastError:''};
+      state.cloud.lastError = msg;
+      saveState();
+      cloudStatus('Cloud restore not available yet (' + msg + '). Backend /me/save endpoint is required.');
+      toast('Cloud restore endpoint not available yet.', 'bad');
+    }
+  }
+
   function renderProfile() {
     evaluateBadges(false);
     const statsGrid = document.getElementById('profileStatsGrid');
@@ -11064,11 +11594,13 @@
     const el = document.getElementById('view-' + view);
     if (el) el.classList.add('active');
     if (view === 'play') renderGame();
+    if (view === 'campaign') renderCampaign();
     if (view === 'wheel') renderWheel();
     if (view === 'mini') {
       try { populateMiniFriendSelect(); } catch (e) {}
       renderMiniGames();
     }
+    if (view === 'drills') renderDrills();
     if (view === 'quests') renderQuests();
     if (view === 'sets') renderSets();
     if (view === 'season') renderSeason();
@@ -11085,10 +11617,12 @@
     if (view === 'badges') { evaluateBadges(); renderBadges(); }
     if (view === 'gamelog') renderGameLog();
     if (view === 'exchange') renderExchange();
+    if (view === 'shop') renderTokenShop();
     if (view === 'events') { renderEvents(); startEventsCountdownTicker(); }
     if (view === 'challenges') { ensureChallenges(); renderChallenges(); }
     if (view === 'suggestions') renderSuggestions();
     if (view === 'pvp') { ensurePvpSeason(); renderPvpSeason(); }
+    if (view === 'cosmetics') { ensureCosmetics(); renderCosmetics(); }
   }
 
   // -----------------------------
@@ -11245,6 +11779,8 @@
     document.getElementById('btnDaily').addEventListener('click', claimDaily);
     document.getElementById('btnClearReveal').addEventListener('click', clearReveal);
     document.getElementById('btnFinishPackOpen').addEventListener('click', finishPackOpening);
+    const rerollBtn = document.getElementById('btnRerollLastPackPull');
+    if (rerollBtn) rerollBtn.addEventListener('click', rerollLastPackPull);
     const revealAllBtn = document.getElementById('btnRevealAllPack');
     if (revealAllBtn) revealAllBtn.addEventListener('click', skipPackRevealAnimations);
     document.getElementById('packOpenModal').addEventListener('click', (e) => {
