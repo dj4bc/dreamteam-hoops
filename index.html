@@ -2608,6 +2608,7 @@
             <option value="missing">Missing</option>
             <option value="dupes">Owned (Duplicates)</option>
           </select>
+          <button class="btn btn-ghost" onclick="toggleWishlistTierFilter()">Wishlist Tier</button>
         </div>
         <div id="indexSummary" class="small-muted" style="margin-top:10px;"></div>
       </div>
@@ -2617,6 +2618,7 @@
       </div>
       <div class="play-panel">
         <h3>Card <span style="color:var(--accent);">Catalog</span></h3>
+        <div class="small-muted" style="margin-bottom:10px;">Tip: click ☆ in a row to add a card to your wishlist.</div>
         <div id="indexList"></div>
       </div>
     </section>
@@ -2771,6 +2773,18 @@
           <div class="fr-panel">
             <h3>Recent Trades</h3>
             <div id="tradesRecent" class="trade-history"></div>
+          </div>
+
+          <div class="fr-panel">
+            <h3>Direct Friend <span style="color:var(--accent);">Challenges</span></h3>
+            <p class="small-muted" style="margin-bottom:10px;">Async local sim against a friend's saved lineup (uses online friend card data when available).</p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px;">
+              <select id="friendChallengeSelect" class="filter-select" style="min-width:240px;"><option value="">Select a friend...</option></select>
+              <button class="btn btn-primary" onclick="challengeSelectedFriend()">Challenge Friend</button>
+              <button class="btn btn-ghost" onclick="renderFriendChallenges()">Refresh</button>
+            </div>
+            <div id="friendChallengeResult" class="small-muted" style="margin-bottom:10px;">No challenge played yet.</div>
+            <div id="friendChallengeHistory"></div>
           </div>
         </div>
       </div>
@@ -5502,7 +5516,10 @@
       const threshold = pityThresholdForPack(p);
       const remain = Math.max(0, threshold - (ps.sinceTop||0));
       const pct = Math.min(100, Math.round(((ps.sinceTop||0) / threshold) * 100));
-      const recent = (ps.lastPulls||[]).slice(0,6).map(function(x){ return esc(x.name)+' ('+esc(x.tier)+' '+x.ovr+')'; }).join(', ');
+      const recent = (ps.lastPulls||[]).slice(0,6).map(function(x){
+        const hit = isWishlistedCard(x.name, x.tier);
+        return (hit ? '★ ' : '') + esc(x.name)+' ('+esc(x.tier)+' '+x.ovr+')' + (hit ? ' [WISHLIST]' : '');
+      }).join(', ');
       return '<div class="code-row" style="align-items:flex-start; display:block;">'
         + '<div class="code-reward" style="font-size:12px;">'+esc(p.name)+' · Opens: '+(ps.opens||0)+' · Best: '+esc(ps.bestTier||'—')+'</div>'
         + '<div style="color:var(--muted); font-size:12px; margin:4px 0;">Pity target: '+esc(target||'Top tier')+' · '+(ps.sinceTop||0)+'/'+threshold+' since top hit '+(remain===0 ? '· PITY READY' : '( '+remain+' to go )')+'</div>'
@@ -5714,6 +5731,27 @@
     showPackOpening(pack, pulls, free);
   }
 
+  // Wishlist
+  function wishlistCardKey(name,tier){ return (name||'')+'|'+(tier||''); }
+  function isWishlistedCard(name,tier){ return !!(state.wishlist && state.wishlist.players && state.wishlist.players[wishlistCardKey(name,tier)]); }
+  function toggleWishlistCard(name,tier){
+    if (!state.wishlist) state.wishlist = {players:{},tiers:{}};
+    if (!state.wishlist.players) state.wishlist.players = {};
+    const k = wishlistCardKey(name,tier);
+    if (state.wishlist.players[k]) delete state.wishlist.players[k]; else state.wishlist.players[k] = {name,tier, at:Date.now()};
+    saveState(); renderPlayerIndex();
+    toast((state.wishlist.players[k]?'Added to':'Removed from')+' wishlist: '+name, 'good');
+  }
+  function toggleWishlistTierFilter(){
+    const sel = document.getElementById('indexTier');
+    if (!sel) return;
+    // cycle common wishlist mode by storing in dataset
+    const on = sel.dataset.wishlistOnly === '1';
+    sel.dataset.wishlistOnly = on ? '0' : '1';
+    toast(on ? 'Wishlist tier filter off.' : 'Wishlist filter on (shows wishlisted cards).', 'good');
+    renderPlayerIndex();
+  }
+
   function showPackOpening(pack, pulls, free) {
     PACK_OPEN_PENDING = Array.isArray(pulls) ? pulls.slice() : [];
     PACK_OPEN_NAME = pack && pack.name ? pack.name : 'Pack';
@@ -5736,7 +5774,10 @@
     const cards = document.getElementById('packOpenCards');
     if (title) title.innerHTML = `${esc(PACK_OPEN_NAME)} <span>Opened</span>`;
     if (sub) sub.textContent = `${PACK_OPEN_PENDING.length} card${PACK_OPEN_PENDING.length === 1 ? '' : 's'} pulled. Take a look, then add them to Latest Pulls.`;
-    if (cards) cards.innerHTML = PACK_OPEN_PENDING.map((c, i) => cardHTML(c, { animate: true, delay: i * 0.08 })).join('');
+    if (cards) cards.innerHTML = PACK_OPEN_PENDING.map((c, i) => {
+      const wish = isWishlistedCard(c.name, c.tier);
+      return '<div style="position:relative;">' + (wish ? '<div style="position:absolute; top:8px; right:8px; z-index:9; background:#2b1f00; border:1px solid var(--gold); color:var(--gold); font-size:10px; padding:3px 6px; font-weight:700;">WISHLIST HIT</div>' : '') + cardHTML(c, { animate: true, delay: i * 0.08 }) + '</div>';
+    }).join('');
     const modal = document.getElementById('packOpenModal');
     if (modal) modal.classList.add('open');
   }
@@ -8774,18 +8815,25 @@
       }).join('') || '<div class="small-muted">No sets to show.</div>';
     }
 
-    const show = filtered.slice(0, 250);
+    const wishlistOnly = !!(document.getElementById('indexTier') && document.getElementById('indexTier').dataset.wishlistOnly === '1');
+    let filtered2 = filtered;
+    if (wishlistOnly) filtered2 = filtered.filter(function(c){ return isWishlistedCard(c.name,c.tier); });
+    const show = filtered2.slice(0, 250);
     list.innerHTML = show.map(function(c){
       const count = ownedMap[c.name+'|'+c.tier] || 0;
       const owned = count > 0;
+      const wished = isWishlistedCard(c.name,c.tier);
       return '<div class="auction-card" style="display:flex; justify-content:space-between; gap:10px; align-items:center;">'
         + '<div style="display:flex; gap:10px; align-items:center; min-width:0;">'
         + '<div class="mini-face" style="width:36px;height:36px;min-width:36px;">'+esc(initials(c.name))+'</div>'
-        + '<div style="min-width:0;"><div style="font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">'+esc(c.name)+' <span style="color:var(--muted); font-weight:500;">'+c.ovr+' OVR</span></div>'
+        + '<div style="min-width:0;"><div style="font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">'+esc(c.name)+' <span style="color:var(--muted); font-weight:500;">'+c.ovr+' OVR</span> '+(wished?'<span style="color:var(--gold);">★ Wishlist</span>':'')+'</div>'
         + '<div class="small-muted">'+esc(c.tier)+' · '+esc(c.pos)+' · '+esc(c.team)+'</div></div></div>'
-        + '<div style="text-align:right;"><div style="font-weight:700; color:'+(owned?'var(--good)':'var(--muted)')+';">'+(owned ? ('Owned x'+count) : 'Missing')+'</div></div>'
+        + '<div style="text-align:right;"><button class="btn btn-ghost" style="padding:6px 10px; margin-bottom:6px;" onclick="toggleWishlistCard(decodeURIComponent(\''+encodeURIComponent(c.name)+'\'),decodeURIComponent(\''+encodeURIComponent(c.tier)+'\'))">'+(wished?'★':'☆')+'</button><div style="font-weight:700; color:'+(owned?'var(--good)':'var(--muted)')+';">'+(owned ? ('Owned x'+count) : 'Missing')+'</div></div>'
         + '</div>';
     }).join('') || '<div class="fr-empty">No cards match those filters.</div>';
+    if (filtered2.length > show.length) {
+      list.innerHTML += '<div class="small-muted" style="margin-top:8px;">Showing first '+show.length+' of '+filtered2.length+' matches. Use filters to narrow results.</div>';
+    }
     if (filtered.length > show.length) {
       list.innerHTML += '<div class="small-muted" style="margin-top:8px;">Showing first '+show.length+' of '+filtered.length+' matches. Use filters to narrow results.</div>';
     }
@@ -9053,6 +9101,77 @@
     if ((state.playstyle||'balanced') !== 'pace') p.noPaceWin = true;
     saveState(); renderChallenges();
   }
+
+  // Friend Direct Challenges (async local sim)
+  function renderFriendChallenges() {
+    const sel = document.getElementById('friendChallengeSelect');
+    const hist = document.getElementById('friendChallengeHistory');
+    if (sel) {
+      const friends = (online && online.friends) ? online.friends : [];
+      const cur = sel.value;
+      sel.innerHTML = '<option value="">Select a friend...</option>' + friends.map(f => `<option value="${esc(f.code)}">${esc(f.nickname)} (${esc(f.code)}) · OVR ${f.lineupOvr || '—'}</option>`).join('');
+      if (cur) sel.value = cur;
+    }
+    if (!hist) return;
+    const rows = (state.friendChallenges && Array.isArray(state.friendChallenges.history)) ? state.friendChallenges.history : [];
+    if (!rows.length) { hist.innerHTML = '<div class="fr-empty">No friend challenges yet.</div>'; return; }
+    hist.innerHTML = rows.slice(0,10).map(r => {
+      const cls = r.result==='W' ? 'color:var(--good);' : (r.result==='L' ? 'color:#ff8f8f;' : 'color:var(--gold);');
+      return '<div class="fr-row"><div class="who"><div class="nick" style="font-size:13px;">vs '+esc(r.friendName||'Friend')+' <span style="'+cls+' font-weight:700;">'+esc(r.result)+'</span></div><div class="meta" style="text-transform:none;">'+esc(r.score||'')+' · '+esc(r.when||'')+'</div></div></div>';
+    }).join('');
+  }
+
+  async function challengeSelectedFriend() {
+    const sel = document.getElementById('friendChallengeSelect');
+    const code = sel ? sel.value : '';
+    const out = document.getElementById('friendChallengeResult');
+    if (!code) { toast('Select a friend first.', 'bad'); return; }
+    if (!lineupIsFull()) { toast('Set a full 5-player lineup before challenging.', 'bad'); switchView('lineup'); return; }
+    try {
+      let friend = null;
+      try { friend = await api('GET', `/friends/${code}/cards`); } catch(e) { friend = null; }
+      const friendName = (friend && friend.nickname) || ((online&&online.friends||[]).find(f=>f.code===code)||{}).nickname || 'Friend';
+      let away = [];
+      if (friend && Array.isArray(friend.cards) && friend.cards.length) {
+        // build a top-5 by OVR from friend's showcased cards
+        const pool = friend.cards.slice().sort((a,b)=>(b.ovr||0)-(a.ovr||0));
+        const used = new Set();
+        for (const pos of POSITIONS) {
+          let pick = pool.find(c => c.pos===pos && !used.has(c.uid));
+          if (!pick) pick = pool.find(c => !used.has(c.uid));
+          if (pick) { used.add(pick.uid); away.push({ uid:'fc_'+pick.uid, name:pick.name, team:pick.team, pos:pos, tier:pick.tier||'Gold', ovr:pick.ovr||75 }); }
+        }
+      }
+      if (away.length < 5) away = makeAIOpponent();
+      const home = getUserLineupCards().filter(Boolean).map(c=>({uid:c.uid,name:c.name,team:c.team,pos:c.pos,tier:c.tier,ovr:c.ovr}));
+      // quick async sim (score based on OVR + randomness)
+      const homeOvr = teamOvr(home) + teamChemistryBonus(home);
+      const awayOvr = teamOvr(away);
+      let hs = 0, as = 0;
+      for (let q=0;q<4;q++){
+        hs += Math.max(18, Math.round(24 + (homeOvr-awayOvr)*0.35 + (Math.random()*16-8)));
+        as += Math.max(18, Math.round(24 + (awayOvr-homeOvr)*0.35 + (Math.random()*16-8)));
+      }
+      if (hs === as) hs += (Math.random()<0.5?-1:1) * (1+Math.floor(Math.random()*3));
+      const result = hs>as ? 'W' : (hs<as ? 'L' : 'T');
+      const rec = { at: Date.now(), when: new Date().toLocaleString(), friendCode: code, friendName, score: hs+'-'+as, result, homeOvr, awayOvr };
+      if (!state.friendChallenges) state.friendChallenges = {history:[]};
+      if (!Array.isArray(state.friendChallenges.history)) state.friendChallenges.history = [];
+      state.friendChallenges.history.unshift(rec);
+      state.friendChallenges.history = state.friendChallenges.history.slice(0,20);
+      // small reward
+      let reward = 0;
+      if (result==='W') reward = 1500; else if (result==='T') reward = 500; else reward = 250;
+      if (!state.infiniteMT) state.mt += reward;
+      if (result==='W') state.xp = (state.xp||0) + 25;
+      saveState(); renderTop(); renderFriendChallenges(); renderProfile();
+      if (out) out.innerHTML = '<span style="color:#fff; font-weight:700;">Result:</span> '+esc(homeName()||'Your Squad')+' '+hs+' - '+as+' '+esc(friendName)+' <span style="font-weight:700; color:'+(result==='W'?'var(--good)':result==='L'?'#ff8f8f':'var(--gold)')+';">'+result+'</span> · Reward +'+fmt(reward)+' MT';
+      toast(`Friend challenge ${result==='W'?'won':'finished'}: ${hs}-${as} vs ${friendName}`, result==='W'?'good':'');
+    } catch (e) {
+      toast((e && e.message) || 'Could not run friend challenge.', 'bad');
+    }
+  }
+  function homeName(){ return 'My Squad'; }
 
   // PvP Season (async local + optional online submit/load)
   function pvpWeekKey(){ return weekKey(); }
@@ -10016,6 +10135,7 @@
       return `<div class="fr-row"><div class="who"><div class="nick" style="font-size:13px;">${esc(other)} · <span class="st-${t.status}">${label}</span></div>
         <div class="meta" style="text-transform:none;">${summary}</div></div></div>`;
     }).join("") : `<div class="fr-empty">No trades yet.</div>`;
+    renderFriendChallenges();
   }
 
   // ---------- friend actions ----------
