@@ -2152,6 +2152,7 @@
         <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
           <button class="btn btn-secondary" id="btnGoPlay">Play vs AI</button>
           <button class="btn btn-ghost" onclick="shareLineupSummary()">Share Lineup</button>
+          <button class="btn btn-ghost" onclick="openPresetsModal()">Presets</button>
           <button class="btn btn-ghost" id="btnClearLineup">Clear Lineup</button>
           <select id="playstyleSelect" class="filter-select" style="min-width:220px;">
             <option value="balanced">Playstyle: Balanced</option>
@@ -2802,6 +2803,20 @@
         <button class="btn btn-secondary" id="btnCompareCardB">Set Compare B</button>
         <button class="btn btn-ghost" id="btnClearCompare">Clear Compare</button>
       </div>
+    </div>
+  </div>
+
+  <!-- Lineup Presets modal -->
+  <div class="modal-back" id="presetsModal">
+    <div class="modal wide">
+      <h3>Lineup <span>Presets</span></h3>
+      <p class="small-muted" style="margin-top:6px;">Save and load full squad setups (starters, bench, coach, playstyle).</p>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+        <input id="presetNameInput" class="search-input" placeholder="Preset name (e.g. Big Boys)" style="min-width:220px; flex:1;" />
+        <button class="btn btn-primary" onclick="saveLineupPreset()">Save Current</button>
+        <button class="btn btn-ghost" onclick="closePresetsModal()">Close</button>
+      </div>
+      <div id="presetsList" style="margin-top:12px;"></div>
     </div>
   </div>
 
@@ -5013,7 +5028,12 @@
     playstyle: 'balanced',
     onlineLeaderboard: { submittedAt: null, lastRank: null, seasonWeek: null, wins: 0 },
     pvpSeason: { week:null, games:0, wins:0, losses:0, ties:0, points:0, streak:0, bestStreak:0, lastResult:'' },
-    _pvpPending: false
+    _pvpPending: false,
+    lineupPresets: {},
+    collectionSelection: {},
+    wishlist: { players: {}, tiers: {} },
+    challenges: { day:null, claimed:{}, progress:{} },
+    friendChallenges: { history: [] }
   };
 
   function loadState() {
@@ -5053,6 +5073,16 @@
         if (!state.onlineLeaderboard || typeof state.onlineLeaderboard !== 'object') state.onlineLeaderboard = { submittedAt:null, lastRank:null, seasonWeek:null, wins:0 };
         if (!state.pvpSeason || typeof state.pvpSeason !== 'object') state.pvpSeason = { week:null, games:0, wins:0, losses:0, ties:0, points:0, streak:0, bestStreak:0, lastResult:'' };
         if (typeof state._pvpPending !== 'boolean') state._pvpPending = false;
+        if (!state.lineupPresets || typeof state.lineupPresets !== 'object') state.lineupPresets = {};
+        if (!state.collectionSelection || typeof state.collectionSelection !== 'object') state.collectionSelection = {};
+        if (!state.wishlist || typeof state.wishlist !== 'object') state.wishlist = { players:{}, tiers:{} };
+        if (!state.wishlist.players || typeof state.wishlist.players !== 'object') state.wishlist.players = {};
+        if (!state.wishlist.tiers || typeof state.wishlist.tiers !== 'object') state.wishlist.tiers = {};
+        if (!state.challenges || typeof state.challenges !== 'object') state.challenges = { day:null, claimed:{}, progress:{} };
+        if (!state.challenges.claimed || typeof state.challenges.claimed !== 'object') state.challenges.claimed = {};
+        if (!state.challenges.progress || typeof state.challenges.progress !== 'object') state.challenges.progress = {};
+        if (!state.friendChallenges || typeof state.friendChallenges !== 'object') state.friendChallenges = { history: [] };
+        if (!Array.isArray(state.friendChallenges.history)) state.friendChallenges.history = [];
         if (typeof state.nextId !== 'number') state.nextId = 1;
         if (!state.claimedPacks || typeof state.claimedPacks !== 'object') state.claimedPacks = {};
         if (!state.redeemedCodes || typeof state.redeemedCodes !== 'object') state.redeemedCodes = {};
@@ -5481,6 +5511,80 @@
     if (!confirm('Reset pack history/pity stats? This does not remove cards.')) return;
     state.packStats = {};
     saveState(); renderPackHistory(); toast('Pack history reset.', 'good');
+  }
+
+  // -----------------------------
+  // LINEUP PRESETS
+  // -----------------------------
+  function openPresetsModal() {
+    renderPresetsList();
+    const m = document.getElementById('presetsModal');
+    if (m) m.classList.add('open');
+  }
+  function closePresetsModal() {
+    const m = document.getElementById('presetsModal');
+    if (m) m.classList.remove('open');
+  }
+  function saveLineupPreset() {
+    const inp = document.getElementById('presetNameInput');
+    const name = (inp ? inp.value : '').trim() || ('Preset ' + (Object.keys(state.lineupPresets||{}).length + 1));
+    const key = name.toLowerCase();
+    if (!state.lineupPresets) state.lineupPresets = {};
+    state.lineupPresets[key] = {
+      name,
+      savedAt: Date.now(),
+      lineup: { ...(state.lineup || {PG:null,SG:null,SF:null,PF:null,C:null}) },
+      bench: Array.isArray(state.bench) ? state.bench.slice(0,5) : [],
+      coach: state.coach || null,
+      playstyle: state.playstyle || 'balanced'
+    };
+    saveState();
+    if (inp) inp.value = '';
+    renderPresetsList();
+    toast('Preset saved: ' + name, 'good');
+  }
+  function applyLineupPreset(key) {
+    const p = state.lineupPresets && state.lineupPresets[key];
+    if (!p) return;
+    const owns = (uid) => !uid || state.collection.some(c => c.uid === uid);
+    const lineup = { PG:null, SG:null, SF:null, PF:null, C:null };
+    for (const pos of POSITIONS) {
+      const uid = p.lineup && p.lineup[pos];
+      lineup[pos] = owns(uid) ? uid : null;
+    }
+    state.lineup = lineup;
+    state.bench = Array.isArray(p.bench) ? p.bench.filter(owns).slice(0,5) : [];
+    state.coach = owns(p.coach) ? p.coach : null;
+    state.playstyle = p.playstyle || 'balanced';
+    saveState();
+    renderLineup();
+    renderTop();
+    closePresetsModal();
+    toast('Loaded preset: ' + p.name, 'good');
+  }
+  function deleteLineupPreset(key) {
+    if (!state.lineupPresets || !state.lineupPresets[key]) return;
+    const name = state.lineupPresets[key].name || key;
+    delete state.lineupPresets[key];
+    saveState();
+    renderPresetsList();
+    toast('Deleted preset: ' + name, 'good');
+  }
+  function renderPresetsList() {
+    const el = document.getElementById('presetsList');
+    if (!el) return;
+    const entries = Object.entries(state.lineupPresets || {}).sort((a,b)=> (b[1].savedAt||0)-(a[1].savedAt||0));
+    if (!entries.length) {
+      el.innerHTML = '<div class="fr-empty">No presets saved yet. Set your lineup and click "Save Current".</div>';
+      return;
+    }
+    el.innerHTML = entries.map(([key,p]) => {
+      const filled = POSITIONS.filter(pos => p.lineup && p.lineup[pos]).length;
+      const bench = Array.isArray(p.bench) ? p.bench.length : 0;
+      return '<div class="auction-card" style="margin-bottom:10px; display:flex; justify-content:space-between; gap:10px; align-items:center;">'
+        + '<div><div style="font-weight:700; color:#fff;">'+esc(p.name||key)+'</div><div class="small-muted">'+filled+'/5 starters · '+bench+' bench · '+esc(p.playstyle||'balanced')+'</div></div>'
+        + '<div style="display:flex; gap:8px; flex-wrap:wrap;"><button class="btn btn-primary" onclick="applyLineupPreset(\''+esc(key).replace(/'/g,"\\'")+'\')">Load</button><button class="btn btn-ghost" onclick="deleteLineupPreset(\''+esc(key).replace(/'/g,"\\'")+'\')">Delete</button></div></div>';
+    }).join('');
   }
 
   function shareLineupSummary() {
@@ -9482,6 +9586,9 @@
     if (btnCompareCardB) btnCompareCardB.addEventListener('click', function(){ setCompareSlot('B'); });
     const btnClearCompare = document.getElementById('btnClearCompare');
     if (btnClearCompare) btnClearCompare.addEventListener('click', clearCompareSlots);
+
+    const presetsModal = document.getElementById('presetsModal');
+    if (presetsModal) presetsModal.addEventListener('click', function(e){ if (e.target === presetsModal) closePresetsModal(); });
 
     const playstyleSelect = document.getElementById('playstyleSelect');
     if (playstyleSelect) {
