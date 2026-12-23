@@ -1899,6 +1899,7 @@
       <button data-view="binder">Showcase Binder</button>
       <button data-view="index">Player Index</button>
       <button data-view="events">Events</button>
+      <button data-view="challenges">Challenges</button>
       <button data-view="moments">Moments</button>
       <button data-view="pvp">PvP Season</button>
       <button data-view="profile">Profile</button>
@@ -7589,6 +7590,7 @@
 
     if (typeof trackMomentsOnGameEnd === 'function') trackMomentsOnGameEnd();
     if (typeof trackEventsOnGameEnd === 'function') trackEventsOnGameEnd();
+    if (typeof trackChallengesOnGameEnd === 'function') trackChallengesOnGameEnd();
     if (typeof trackPvpSeasonGameEnd === 'function') trackPvpSeasonGameEnd();
 
     saveState();
@@ -8997,6 +8999,61 @@
     saveState(); renderEvents();
   }
 
+  // Rule Challenges
+  function challengesDayKey(){ return new Date().toDateString(); }
+  function ensureChallenges(){
+    const day = challengesDayKey();
+    if (!state.challenges || typeof state.challenges !== 'object') state.challenges = { day:null, claimed:{}, progress:{} };
+    if (state.challenges.day !== day) { state.challenges.day = day; state.challenges.claimed = {}; state.challenges.progress = {}; }
+    if (!state.challenges.claimed) state.challenges.claimed = {};
+    if (!state.challenges.progress) state.challenges.progress = {};
+  }
+  function activeChallengeDefs(){
+    ensureChallenges();
+    const p = state.challenges.progress || {};
+    return [
+      { id:'ch_silver_gold', name:'Budget Ballers', desc:'Win a game using only Silver/Gold starters.', rewardMt:6000, rewardTokens:10, done:!!p.silverGoldWin },
+      { id:'ch_big_boys2', name:'Twin Towers Energy', desc:'Win a game with 2+ Big Boys cards in your lineup.', rewardMt:5000, rewardTokens:8, done:!!p.bigBoys2Win },
+      { id:'ch_no_pace', name:'Half-Court Master', desc:'Win a game without using Pace & Space playstyle.', rewardMt:4000, rewardTokens:8, done:!!p.noPaceWin }
+    ];
+  }
+  function renderChallenges(){
+    ensureChallenges();
+    const list = document.getElementById('challengesList');
+    const count = document.getElementById('challengesDoneCount');
+    const sub = document.getElementById('challengesSub');
+    const defs = activeChallengeDefs();
+    if (sub) sub.textContent = 'Refreshes daily · ' + challengesDayKey();
+    if (count) count.textContent = defs.filter(d=>d.done).length + '/' + defs.length;
+    if (!list) return;
+    list.innerHTML = defs.map(d=>{
+      const claimed = !!state.challenges.claimed[d.id];
+      return '<div class="moment-row"><div class="top"><div><div style="font-weight:700;">'+esc(d.name)+'</div><div class="small-muted">'+esc(d.desc)+'</div></div>'
+        + '<div style="text-align:right;"><div style="color:var(--gold); font-weight:700;">'+fmt(d.rewardMt)+' MT + '+d.rewardTokens+' Tokens</div>'
+        + '<button class="btn '+(claimed?'btn-ghost':'btn-primary')+'" '+((!d.done && !claimed)?'disabled':'')+' onclick="claimChallengeReward(\''+d.id+'\')">'+(claimed?'Claimed':(d.done?'Claim':'Locked'))+'</button></div></div></div>';
+    }).join('');
+  }
+  function claimChallengeReward(id){
+    ensureChallenges();
+    const d = activeChallengeDefs().find(x=>x.id===id);
+    if (!d || !d.done || state.challenges.claimed[id]) return;
+    state.challenges.claimed[id] = true;
+    if (!state.infiniteMT) state.mt += d.rewardMt;
+    state.exchangeTokens = (state.exchangeTokens||0) + d.rewardTokens;
+    saveState(); renderTop(); renderChallenges(); renderExchange(); renderProfile();
+    toast('Challenge reward claimed: '+d.name, 'good');
+  }
+  function trackChallengesOnGameEnd(){
+    ensureChallenges();
+    if (GAME.homeScore <= GAME.awayScore) return;
+    const cards = getUserLineupCards().filter(Boolean);
+    const p = state.challenges.progress;
+    if (cards.length===5 && cards.every(c => c.tier==='Silver' || c.tier==='Gold')) p.silverGoldWin = true;
+    if (cards.filter(c=>c.tier==='Big Boys').length >= 2) p.bigBoys2Win = true;
+    if ((state.playstyle||'balanced') !== 'pace') p.noPaceWin = true;
+    saveState(); renderChallenges();
+  }
+
   // PvP Season (async local + optional online submit/load)
   function pvpWeekKey(){ return weekKey(); }
   function ensurePvpSeason() {
@@ -9432,6 +9489,7 @@
     if (view === 'profile') renderProfile();
     if (view === 'exchange') renderExchange();
     if (view === 'events') renderEvents();
+    if (view === 'challenges') { ensureChallenges(); renderChallenges(); }
     if (view === 'pvp') { ensurePvpSeason(); renderPvpSeason(); }
   }
 
