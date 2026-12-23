@@ -1985,6 +1985,7 @@
       <button data-view="moments">Moments</button>
       <button data-view="pvp">PvP Season</button>
       <button data-view="profile">Profile</button>
+      <button data-view="suggestions">Suggestions</button>
       <button data-view="history">Pack History</button>
     </nav>
     <!-- STORE / DAILY DEALS VIEW -->
@@ -2248,6 +2249,8 @@
         </div>
         <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
           <button class="btn btn-secondary" id="btnGoPlay">Play vs AI</button>
+          <button class="btn btn-primary" id="btnAutoLineup">Auto Best Lineup</button>
+          <button class="btn btn-ghost" onclick="suggestLineupSwaps()">Suggested Swaps</button>
           <button class="btn btn-ghost" onclick="shareLineupSummary()">Share Lineup</button>
           <button class="btn btn-ghost" onclick="openPresetsModal()">Presets</button>
           <button class="btn btn-ghost" id="btnClearLineup">Clear Lineup</button>
@@ -2259,6 +2262,7 @@
           </select>
         </div>
         <div id="lineupChemistry" class="small-muted" style="margin-top:10px;"></div>
+        <div id="lineupSuggestions" class="small-muted" style="margin-top:8px; border:1px solid #263043; background:#10151d; padding:10px; display:none;"></div>
       </div>
 
       <div class="lineup-layout">
@@ -2626,7 +2630,7 @@
       <div class="section-head">
         <div>
           <h2>Auction <span>House</span></h2>
-          <p>Local market with fluctuating prices. Buy listings or sell one of your cards for today’s market offer.</p>
+          <p>Local market with fluctuating prices. Buy listings, sell cards, track price guides, and place buy orders.</p>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button class="btn btn-secondary" onclick="refreshAuctionHouse(true)">Refresh Market</button>
@@ -2637,13 +2641,33 @@
           <h3>Buy <span style="color:var(--accent);">Listings</span></h3>
           <input id="auctionSearch" class="search-input" placeholder="Search listings..." style="width:100%; margin-bottom:10px;" />
           <div id="auctionBuyList" class="market-list"></div>
+          <div style="margin-top:14px; border-top:1px solid #263043; padding-top:12px;">
+            <h4 style="margin:0 0 8px; font-family:'Teko',sans-serif; font-size:24px; text-transform:uppercase;">Buy Orders / <span style="color:var(--accent);">Watchlist</span></h4>
+            <div style="display:grid; gap:8px; margin-bottom:10px;">
+              <input id="buyOrderName" class="search-input" placeholder="Player name (e.g. LeBron James)" />
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <input id="buyOrderTier" class="search-input" placeholder="Tier (optional)" style="flex:1; min-width:140px;" />
+                <input id="buyOrderMax" class="search-input" placeholder="Max MT" type="number" min="1" style="width:140px;" />
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="btn btn-primary" onclick="placeBuyOrder()">Place Buy Order</button>
+                <button class="btn btn-ghost" onclick="addWatchFromInputs()">Add Watch</button>
+              </div>
+            </div>
+            <div id="auctionBuyOrders"></div>
+            <div id="auctionWatchlist" style="margin-top:10px;"></div>
+          </div>
         </div>
         <div class="market-panel">
           <h3>Sell <span style="color:var(--accent);">Your Card</span></h3>
-          <p style="color:var(--muted); font-size:13px; margin-top:0;">Select one of your cards to sell at a fluctuating market price.</p>
+          <p style="color:var(--muted); font-size:13px; margin-top:0;">Select one of your cards to sell. Price guide uses local recent sales and listing averages.</p>
           <input id="auctionSellSearch" class="search-input" placeholder="Search your cards..." style="width:100%; margin-bottom:10px;" />
           <div id="auctionSellList" class="market-list"></div>
           <div id="auctionSellStatus" style="margin-top:10px; color:var(--muted); font-size:13px;"></div>
+          <div style="margin-top:14px; border-top:1px solid #263043; padding-top:12px;">
+            <h4 style="margin:0 0 8px; font-family:'Teko',sans-serif; font-size:24px; text-transform:uppercase;">Recent <span style="color:var(--accent);">Sales</span></h4>
+            <div id="auctionRecentSales" class="market-list"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -2720,18 +2744,25 @@
     <section class="view" id="view-events">
       <div class="section-head">
         <div>
-          <h2>Limited-Time <span>Events</span></h2>
-          <p>Weekly themed events with objectives and rewards. Progress updates as you play.</p>
+          <h2>Live Events <span>Calendar</span></h2>
+          <p>Rotating weekly events with countdowns, objectives, and a reward track. Progress updates as you play.</p>
         </div>
         <div class="lineup-ovr-panel">
-          <div class="label">This Week</div>
-          <div class="big" id="eventWeekLabel">—</div>
+          <div class="label">Resets In</div>
+          <div class="big" id="eventCountdown">—</div>
         </div>
       </div>
       <div class="progress-grid">
         <div class="progress-card" style="grid-column:1/-1;">
-          <h3 id="eventName">Event</h3>
-          <div class="pc-sub" id="eventDesc"></div>
+          <div style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; align-items:flex-start;">
+            <div>
+              <h3 id="eventName">Event</h3>
+              <div class="pc-sub" id="eventDesc"></div>
+            </div>
+            <div class="small-muted" id="eventWeekLabel">—</div>
+          </div>
+          <div id="eventCalendar" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px; margin:14px 0;"></div>
+          <div id="eventRewardTrack" style="margin:10px 0 16px;"></div>
           <div id="eventObjectives"></div>
         </div>
       </div>
@@ -2799,6 +2830,43 @@
         </div>
       </div>
     </section>
+    <!-- SUGGESTIONS VIEW -->
+    <section class="view" id="view-suggestions">
+      <div class="section-head">
+        <div>
+          <h2>Player <span>Suggestions</span></h2>
+          <p>Suggest cards, packs, features, or upgrades you want added. Save ideas locally and copy a ready-to-send message for the creator.</p>
+        </div>
+      </div>
+      <div class="market-layout">
+        <div class="market-panel">
+          <h3>Submit <span style="color:var(--accent);">Suggestion</span></h3>
+          <div style="display:grid; gap:10px;">
+            <input id="suggestionName" class="search-input" placeholder="Your name (optional)" />
+            <select id="suggestionType" class="filter-select">
+              <option value="Feature">Feature</option>
+              <option value="Upgrade">Upgrade</option>
+              <option value="New Pack">New Pack</option>
+              <option value="New Card">New Card</option>
+              <option value="Bug Fix">Bug Fix</option>
+              <option value="Other">Other</option>
+            </select>
+            <textarea id="suggestionText" class="search-input" placeholder="What should be added or upgraded?" style="min-height:140px; resize:vertical; padding-top:10px;"></textarea>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-primary" onclick="submitSuggestion()">Save Suggestion</button>
+              <button class="btn btn-secondary" onclick="copySuggestionsSummary()">Copy All Suggestions</button>
+              <button class="btn btn-ghost" onclick="clearSuggestions()">Clear Saved</button>
+            </div>
+            <div id="suggestionStatus" class="small-muted"></div>
+          </div>
+        </div>
+        <div class="market-panel">
+          <h3>Saved <span style="color:var(--accent);">Ideas</span></h3>
+          <div id="suggestionsList" class="market-list"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- PACK HISTORY VIEW -->
     <section class="view" id="view-history">
       <div class="section-head">
@@ -2897,6 +2965,7 @@
       <p class="pack-open-sub" id="packOpenSub">Here are your pulls. Finish opening to move them to Latest Pulls.</p>
       <div class="pack-open-cards" id="packOpenCards"></div>
       <div class="modal-actions">
+        <button class="btn btn-ghost" id="btnRevealAllPack">Reveal All</button>
         <button class="btn btn-primary" id="btnFinishPackOpen">Done · Add to Latest Pulls</button>
       </div>
     </div>
@@ -5359,7 +5428,7 @@
     cloudSaveAt: null,
     draftRun: null,
     featuredCards: {},
-    auction: { day: null, listings: [] },
+    auction: { day: null, listings: [], watchlist: [], buyOrders: [], recentSales: [], salesHistory: [] },
     moments: { day: null, claimed: {}, progress: {} },
     compareA: null,
     compareB: null,
@@ -5374,7 +5443,8 @@
     collectionSelection: {},
     wishlist: { players: {}, tiers: {} },
     challenges: { day:null, claimed:{}, progress:{} },
-    friendChallenges: { history: [] }
+    friendChallenges: { history: [] },
+    suggestions: []
   };
 
   function loadState() {
@@ -5396,8 +5466,12 @@
         if (state.cloudSaveAt === undefined) state.cloudSaveAt = null;
         if (state.draftRun === undefined) state.draftRun = null;
         if (!state.featuredCards || typeof state.featuredCards !== 'object') state.featuredCards = {};
-        if (!state.auction || typeof state.auction !== 'object') state.auction = { day: null, listings: [] };
+        if (!state.auction || typeof state.auction !== 'object') state.auction = { day: null, listings: [], watchlist: [], buyOrders: [], recentSales: [], salesHistory: [] };
         if (!Array.isArray(state.auction.listings)) state.auction.listings = [];
+        if (!Array.isArray(state.auction.watchlist)) state.auction.watchlist = [];
+        if (!Array.isArray(state.auction.buyOrders)) state.auction.buyOrders = [];
+        if (!Array.isArray(state.auction.recentSales)) state.auction.recentSales = [];
+        if (!Array.isArray(state.auction.salesHistory)) state.auction.salesHistory = [];
         if (!state.moments || typeof state.moments !== 'object') state.moments = { day: null, claimed: {}, progress: {} };
         if (!state.moments.claimed || typeof state.moments.claimed !== 'object') state.moments.claimed = {};
         if (!state.moments.progress || typeof state.moments.progress !== 'object') state.moments.progress = {};
@@ -5424,6 +5498,7 @@
         if (!state.challenges.progress || typeof state.challenges.progress !== 'object') state.challenges.progress = {};
         if (!state.friendChallenges || typeof state.friendChallenges !== 'object') state.friendChallenges = { history: [] };
         if (!Array.isArray(state.friendChallenges.history)) state.friendChallenges.history = [];
+        if (!Array.isArray(state.suggestions)) state.suggestions = [];
         if (typeof state.nextId !== 'number') state.nextId = 1;
         if (!state.claimedPacks || typeof state.claimedPacks !== 'object') state.claimedPacks = {};
         if (!state.redeemedCodes || typeof state.redeemedCodes !== 'object') state.redeemedCodes = {};
@@ -5769,6 +5844,7 @@
       const priceLabel = p.price === 0 ? `<span style="color:var(--accent2);">FREE</span>` : `<span class="coin">M</span>${fmt(p.price)} <small>MT</small>`;
       const btnLabel = claimed ? 'Claimed' : (p.price === 0 ? 'Claim Pack' : 'Open Pack');
       const disabled = claimed ? 'disabled' : '';
+      const multi = (!p.oneTime && p.price > 0 && !claimed);
       return `
         <div class="pack-card" style="${claimed ? 'opacity:0.72;' : ''}">
           <div class="glow" style="background:${p.color};"></div>
@@ -5782,9 +5858,13 @@
           <div class="pack-desc">${esc(p.desc)}</div>
           <div class="pack-meta">
             <div class="pack-price">${priceLabel}</div>
-            <button class="btn btn-primary" ${disabled} onclick="openPack('${p.id}')">${btnLabel}</button>
+            <div style="display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end;">
+              <button class="btn btn-primary" ${disabled} onclick="openPack('${p.id}')">${btnLabel}</button>
+              ${multi ? `<button class="btn btn-secondary" onclick="openPack('${p.id}',{count:5})">x5</button>
+              <button class="btn btn-secondary" onclick="openPack('${p.id}',{count:10})">x10</button>` : ''}
+            </div>
           </div>
-          <div class="pack-odds"><span>${p.cards} cards</span> &nbsp;·&nbsp; ${odds}</div>
+          <div class="pack-odds"><span>${p.cards} cards</span> &nbsp;·&nbsp; ${odds}${multi ? ` &nbsp;·&nbsp; <span>x5 ${fmt(p.price*5)}</span> / <span>x10 ${fmt(p.price*10)}</span>` : ''}</div>
         </div>
       `;
     }).join('');
@@ -5793,6 +5873,8 @@
   let lastPulls = [];
   let PACK_OPEN_PENDING = [];
   let PACK_OPEN_NAME = '';
+  let PACK_OPEN_COUNT = 1;
+  let PACK_OPEN_SUMMARY = null;
 
 
   function packRarityScore(tier) {
@@ -5970,97 +6052,109 @@
     const pack = PACKS.find(p => p.id === packId);
     if (!pack) return;
     const free = !!opts.free;
+    const count = Math.max(1, Math.min(10, Number(opts.count) || 1));
+    if (count > 1 && (pack.oneTime || Array.isArray(pack.fixedCards))) {
+      toast('This pack can only be opened one at a time.', 'bad');
+      return;
+    }
     if (!free && pack.oneTime && state.claimedPacks && state.claimedPacks[pack.id]) {
       toast("You've already claimed this pack.", "bad");
       return;
     }
-    if (!free && !state.infiniteMT && state.mt < pack.price) {
-      toast("Not enough MT for that pack.", "bad");
+    const totalCost = free ? 0 : (pack.price * count);
+    if (!free && !state.infiniteMT && state.mt < totalCost) {
+      toast(`Not enough MT for ${count}x ${pack.name}. Need ${fmt(totalCost)} MT.`, "bad");
       return;
     }
-    if (!free && !state.infiniteMT) state.mt -= pack.price;
+    if (!free && !state.infiniteMT) state.mt -= totalCost;
+
     const pulls = [];
-    if (Array.isArray(pack.fixedCards)) {
-      for (const fc of pack.fixedCards) {
-        const card = { uid: uid(), name: fc.name, team: fc.team, pos: fc.pos, tier: fc.tier, ovr: fc.ovr, set: fc.set || fc.tier };
-        if (fc.signed) card.signed = true;
-        if (fc.serial) card.serial = fc.serial;
-        pulls.push(card);
+    for (let openN = 0; openN < count; openN++) {
+      const packPulls = [];
+      if (Array.isArray(pack.fixedCards)) {
+        for (const fc of pack.fixedCards) {
+          const card = { uid: uid(), name: fc.name, team: fc.team, pos: fc.pos, tier: fc.tier, ovr: fc.ovr, set: fc.set || fc.tier };
+          if (fc.signed) card.signed = true;
+          if (fc.serial) card.serial = fc.serial;
+          packPulls.push(card);
+        }
+        const extras = Number(pack.extraCards) || 0;
+        for (let i = 0; i < extras; i++) packPulls.push(rollCard(pack));
+      } else {
+        let n = pack.cards;
+        // Specific guaranteed card (e.g. Kyrie Irving in Neon Handles)
+        if (pack.guaranteedCard) {
+          const gc = pack.guaranteedCard;
+          packPulls.push({ uid: uid(), name: gc.name, team: gc.team, pos: gc.pos, tier: gc.tier, ovr: gc.ovr, set: gc.set || gc.tier });
+          n--;
+        }
+        // Guaranteed packs: the first card always comes from the guaranteed tier
+        if (pack.guaranteed) {
+          packPulls.push(rollCard({ weights: { [pack.guaranteed]: 1 } }));
+          n--;
+        }
+        // Rare card chance (e.g. Seth Curry 1 in 25 packs)
+        let forceRare = false;
+        if (pack.rareChance && pack.rareChance.name && pack.rareChance.odds) {
+          forceRare = Math.floor(Math.random() * pack.rareChance.odds) === 0;
+        }
+        for (let i = 0; i < n; i++) {
+          if (forceRare && i === 0 && pack.id === 'silent_swish') {
+            const base = PLAYER_POOL.find(p => p[0] === pack.rareChance.name && p[3] === 'Silent Swish');
+            if (base) {
+              packPulls.push({ uid: uid(), name: base[0], team: base[1], pos: base[2], tier: base[3], ovr: base[4], set: 'Silent Swish', rare: true });
+              continue;
+            }
+          }
+          let card = rollCard(pack);
+          // keep Seth Curry as the rarest in Silent Swish pack unless forceRare hit
+          if (pack.id === 'silent_swish' && card.name === 'Seth Curry' && !forceRare) {
+            const nonSeth = PLAYER_POOL.filter(p => p[3] === 'Silent Swish' && p[0] !== 'Seth Curry');
+            const b = nonSeth[Math.floor(Math.random() * nonSeth.length)];
+            card = { uid: uid(), name: b[0], team: b[1], pos: b[2], tier: b[3], ovr: b[4], set: 'Silent Swish' };
+          }
+          packPulls.push(card);
+        }
       }
-      const extras = Number(pack.extraCards) || 0;
-      for (let i = 0; i < extras; i++) pulls.push(rollCard(pack));
-    } else {
-      let count = pack.cards;
-      // Specific guaranteed card (e.g. Kyrie Irving in Neon Handles)
-      if (pack.guaranteedCard) {
-        const gc = pack.guaranteedCard;
-        pulls.push({ uid: uid(), name: gc.name, team: gc.team, pos: gc.pos, tier: gc.tier, ovr: gc.ovr, set: gc.set || gc.tier });
-        count--;
-      }
-      // Guaranteed packs: the first card always comes from the guaranteed tier
-      if (pack.guaranteed) {
-        pulls.push(rollCard({ weights: { [pack.guaranteed]: 1 } }));
-        count--;
-      }
-      // Rare card chance (e.g. Seth Curry 1 in 25 packs)
-      let forceRare = false;
-      if (pack.rareChance && pack.rareChance.name && pack.rareChance.odds) {
-        forceRare = Math.floor(Math.random() * pack.rareChance.odds) === 0;
-      }
-      for (let i = 0; i < count; i++) {
-        if (forceRare && i === 0 && pack.id === 'silent_swish') {
-          const base = PLAYER_POOL.find(p => p[0] === pack.rareChance.name && p[3] === 'Silent Swish');
-          if (base) {
-            pulls.push({ uid: uid(), name: base[0], team: base[1], pos: base[2], tier: base[3], ovr: base[4], set: 'Silent Swish', rare: true });
-            continue;
+
+      // Pity safety net for non-fixed/non-guaranteed packs
+      try {
+        const ps = ensurePackStats(pack.id);
+        const target = pityTierForPack(pack);
+        const threshold = pityThresholdForPack(pack);
+        let hasTop = false;
+        for (let i=0;i<packPulls.length;i++){ if (target && packRarityScore(packPulls[i].tier) >= packRarityScore(target)) { hasTop = true; break; } }
+        const isFixed = Array.isArray(pack.fixedCards) || !!pack.guaranteed || !!pack.guaranteedCard;
+        if (!isFixed && target && !hasTop && ((ps.sinceTop || 0) + 1) >= threshold) {
+          const pool = playersByTier(target);
+          if (pool.length) {
+            const base = pool[Math.floor(Math.random()*pool.length)];
+            const idx = Math.floor(Math.random()*packPulls.length);
+            packPulls[idx] = { uid: uid(), name: base[0], team: base[1], pos: base[2], tier: base[3], ovr: base[4], set: base[3], pity:true };
+            toast('Pity hit! ' + base[0] + ' (' + target + ') guaranteed.', 'good');
           }
         }
-        let card = rollCard(pack);
-        // keep Seth Curry as the rarest in Silent Swish pack unless forceRare hit
-        if (pack.id === 'silent_swish' && card.name === 'Seth Curry' && !forceRare) {
-          const nonSeth = PLAYER_POOL.filter(p => p[3] === 'Silent Swish' && p[0] !== 'Seth Curry');
-          const b = nonSeth[Math.floor(Math.random() * nonSeth.length)];
-          card = { uid: uid(), name: b[0], team: b[1], pos: b[2], tier: b[3], ovr: b[4], set: 'Silent Swish' };
-        }
-        pulls.push(card);
-      }
-    }
+        recordPackHistory(pack, packPulls);
+      } catch(e) { console.warn('pack history error', e); }
 
-    // Pity safety net for non-fixed/non-guaranteed packs
-    try {
-      const ps = ensurePackStats(pack.id);
-      const target = pityTierForPack(pack);
-      const threshold = pityThresholdForPack(pack);
-      let hasTop = false;
-      for (let i=0;i<pulls.length;i++){ if (target && packRarityScore(pulls[i].tier) >= packRarityScore(target)) { hasTop = true; break; } }
-      const isFixed = Array.isArray(pack.fixedCards) || !!pack.guaranteed || !!pack.guaranteedCard;
-      if (!isFixed && target && !hasTop && ((ps.sinceTop || 0) + 1) >= threshold) {
-        const pool = playersByTier(target);
-        if (pool.length) {
-          const base = pool[Math.floor(Math.random()*pool.length)];
-          const idx = Math.floor(Math.random()*pulls.length);
-          pulls[idx] = { uid: uid(), name: base[0], team: base[1], pos: base[2], tier: base[3], ovr: base[4], set: base[3], pity:true };
-          toast('Pity hit! ' + base[0] + ' (' + target + ') guaranteed.', 'good');
-        }
-      }
-      recordPackHistory(pack, pulls);
-    } catch(e) { console.warn('pack history error', e); }
+      pulls.push(...packPulls);
+    }
 
     state.collection.push(...pulls);
     if (pack.oneTime) {
       if (!state.claimedPacks) state.claimedPacks = {};
       state.claimedPacks[pack.id] = true;
     }
-    trackProgress('packsOpened', 1);
-    trackMomentsOnPackOpen();
-    if (typeof trackEventsOnPackOpen === 'function') trackEventsOnPackOpen();
+    trackProgress('packsOpened', count);
+    for (let i=0;i<count;i++) trackMomentsOnPackOpen();
+    if (typeof trackEventsOnPackOpen === 'function') { for (let i=0;i<count;i++) trackEventsOnPackOpen(); }
     saveState();
     renderTop();
     renderCollection();
     renderLineup();
     renderPacks();
     renderPackHistory();
-    showPackOpening(pack, pulls, free);
+    showPackOpening(pack, pulls, free, count);
   }
 
   // Wishlist
@@ -6084,14 +6178,19 @@
     renderPlayerIndex();
   }
 
-  function showPackOpening(pack, pulls, free) {
+  function showPackOpening(pack, pulls, free, count) {
     PACK_OPEN_PENDING = Array.isArray(pulls) ? pulls.slice() : [];
     PACK_OPEN_NAME = pack && pack.name ? pack.name : 'Pack';
-    const best = PACK_OPEN_PENDING.slice().sort((a,b) => b.ovr - a.ovr)[0];
+    PACK_OPEN_COUNT = Math.max(1, Number(count) || 1);
+    const best = PACK_OPEN_PENDING.slice().sort((a,b) => (b.ovr - a.ovr) || (packRarityScore(b.tier)-packRarityScore(a.tier)))[0];
+    const wishlistHits = PACK_OPEN_PENDING.filter(c => isWishlistedCard(c.name, c.tier)).length;
+    const totalValue = PACK_OPEN_PENDING.reduce((s,c)=>s+cardValue(c),0);
+    const topPulls = PACK_OPEN_PENDING.slice().sort((a,b)=> (b.ovr-a.ovr) || (packRarityScore(b.tier)-packRarityScore(a.tier))).slice(0, Math.min(5, PACK_OPEN_PENDING.length));
+    PACK_OPEN_SUMMARY = { best, wishlistHits, totalValue, topPulls, count: PACK_OPEN_COUNT };
     if (best && tierIndex(best.tier) <= tierIndex("100 OVR")) {
       toast(`BIG PULL! ${best.name} (${best.ovr} ${best.tier})`, "good");
     } else {
-      toast(free ? `Reward pack opened: ${PACK_OPEN_NAME}. ${PACK_OPEN_PENDING.length} cards added.` : `Opened ${PACK_OPEN_NAME}. ${PACK_OPEN_PENDING.length} cards added.`, "good");
+      toast(free ? `Reward pack opened: ${PACK_OPEN_NAME}. ${PACK_OPEN_PENDING.length} cards added.` : `Opened ${PACK_OPEN_COUNT > 1 ? PACK_OPEN_COUNT + 'x ' : ''}${PACK_OPEN_NAME}. ${PACK_OPEN_PENDING.length} cards added.`, "good");
     }
     playSfx('pack');
     if (state.settings && state.settings.skipPackOpen) {
@@ -6105,13 +6204,30 @@
     const sub = document.getElementById('packOpenSub');
     const cards = document.getElementById('packOpenCards');
     if (title) title.innerHTML = `${esc(PACK_OPEN_NAME)} <span>Opened</span>`;
-    if (sub) sub.textContent = `${PACK_OPEN_PENDING.length} card${PACK_OPEN_PENDING.length === 1 ? '' : 's'} pulled. Take a look, then add them to Latest Pulls.`;
-    if (cards) cards.innerHTML = PACK_OPEN_PENDING.map((c, i) => {
-      const wish = isWishlistedCard(c.name, c.tier);
-      return '<div style="position:relative;">' + (wish ? '<div style="position:absolute; top:8px; right:8px; z-index:9; background:#2b1f00; border:1px solid var(--gold); color:var(--gold); font-size:10px; padding:3px 6px; font-weight:700;">WISHLIST HIT</div>' : '') + cardHTML(c, { animate: true, delay: i * 0.08 }) + '</div>';
-    }).join('');
+    const summaryLine = best ? `Best pull: ${best.name} (${best.ovr} ${best.tier}) · Wishlist hits: ${wishlistHits} · Total quick-sell: ${fmt(totalValue)} MT` : '';
+    if (sub) sub.innerHTML = `${PACK_OPEN_COUNT > 1 ? `<b>${PACK_OPEN_COUNT} packs</b> · ` : ''}${PACK_OPEN_PENDING.length} card${PACK_OPEN_PENDING.length === 1 ? '' : 's'} pulled. ${summaryLine ? `<br><span style="color:var(--muted);">${esc(summaryLine)}</span>` : ''}`;
+    if (cards) {
+      const summaryBlock = `
+        <div style="grid-column:1/-1; border:1px solid #2a3448; background:#121722; padding:12px; margin-bottom:6px;">
+          <div style="font-weight:700; color:var(--gold); margin-bottom:6px;">Open Summary</div>
+          <div class="small-muted">${esc(summaryLine || 'No pulls.')}</div>
+          <div class="small-muted" style="margin-top:6px;">Top pulls: ${topPulls.map(c=>`${esc(c.name)} (${c.ovr} ${esc(c.tier)})`).join(', ') || '—'}</div>
+        </div>`;
+      cards.innerHTML = summaryBlock + PACK_OPEN_PENDING.map((c, i) => {
+        const wish = isWishlistedCard(c.name, c.tier);
+        return '<div style="position:relative;">' + (wish ? '<div style="position:absolute; top:8px; right:8px; z-index:9; background:#2b1f00; border:1px solid var(--gold); color:var(--gold); font-size:10px; padding:3px 6px; font-weight:700;">WISHLIST HIT</div>' : '') + cardHTML(c, { animate: true, delay: Math.min(i, 20) * 0.04 }) + '</div>';
+      }).join('');
+    }
     const modal = document.getElementById('packOpenModal');
     if (modal) modal.classList.add('open');
+  }
+
+  function skipPackRevealAnimations() {
+    document.querySelectorAll('#packOpenCards .player-card.pop').forEach(el => {
+      el.style.animation = 'none';
+      el.style.opacity = '1';
+      el.style.transform = 'none';
+    });
   }
 
   function finishPackOpening() {
@@ -6123,6 +6239,8 @@
     }
     PACK_OPEN_PENDING = [];
     PACK_OPEN_NAME = '';
+    PACK_OPEN_COUNT = 1;
+    PACK_OPEN_SUMMARY = null;
   }
 
   function renderReveal(pulls) {
@@ -6597,6 +6715,7 @@
       : `${filled}/5 starters · ${benchCount} on bench · Coach: ${coachCard ? coachCard.name : 'None'}${filled === 5 ? " · Lineup complete" : " · Fill all slots for a true team OVR"}`;
     const chem = document.getElementById('lineupChemistry');
     if (chem) chem.textContent = chemistrySummary() + ' · ' + gameBoostSummary();
+    renderLineupSuggestions(false);
     const ps = document.getElementById('playstyleSelect');
     if (ps && ps.value !== (state.playstyle || 'balanced')) ps.value = state.playstyle || 'balanced';
 
@@ -7311,15 +7430,120 @@
   }
   function getPlaystyle() { return playstyleConfig(state.playstyle || 'balanced'); }
 
+  function lineupChemistryBreakdown(cardsInput) {
+    const cards = (cardsInput || getUserLineupCards()).filter(Boolean);
+    const teamCounts = {}; const tierCounts = {};
+    for (const c of cards) { teamCounts[c.team]=(teamCounts[c.team]||0)+1; tierCounts[c.tier]=(tierCounts[c.tier]||0)+1; }
+    const topTeam = Object.entries(teamCounts).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))[0] || null;
+    const topSet = Object.entries(tierCounts).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))[0] || null;
+    const bestTeam = Math.max(0, ...Object.values(teamCounts));
+    const bestSet = Math.max(0, ...Object.values(tierCounts));
+    const teamBonus = (bestTeam >= 4 ? 3 : (bestTeam >= 3 ? 2 : (bestTeam >= 2 ? 1 : 0)));
+    const setBonus = (bestSet >= 3 ? 2 : (bestSet >= 2 ? 1 : 0));
+    const coach = coachBoost();
+    const total = teamBonus + setBonus + coach;
+    return { topTeam, topSet, teamBonus, setBonus, coachBonus: coach, total, teamCounts, tierCounts };
+  }
+
   function chemistrySummary() {
     const cards = getUserLineupCards().filter(Boolean);
     if (!cards.length) return 'No lineup chemistry yet.';
-    const teamCounts = {}; const tierCounts = {};
-    for (const c of cards) { teamCounts[c.team]=(teamCounts[c.team]||0)+1; tierCounts[c.tier]=(tierCounts[c.tier]||0)+1; }
-    const topTeam = Object.entries(teamCounts).sort((a,b)=>b[1]-a[1])[0];
-    const topSet = Object.entries(tierCounts).sort((a,b)=>b[1]-a[1])[0];
+    const b = lineupChemistryBreakdown(cards);
     const ps = getPlaystyle();
-    return 'Chemistry +'+teamChemistryBonus(cards)+' · Top Team: '+(topTeam?topTeam[0]+' ('+topTeam[1]+')':'—')+' · Top Set: '+(topSet?topSet[0]+' ('+topSet[1]+')':'—')+' · Playstyle: '+ps.label;
+    return 'Chemistry +' + b.total + ' (Team +' + b.teamBonus + ', Set +' + b.setBonus + ', Coach +' + b.coachBonus + ') · Top Team: ' + (b.topTeam ? b.topTeam[0]+' ('+b.topTeam[1]+')' : '—') + ' · Top Set: ' + (b.topSet ? b.topSet[0]+' ('+b.topSet[1]+')' : '—') + ' · Playstyle: ' + ps.label;
+  }
+
+  function cardPlaystyleFitScore(card) {
+    const ps = state.playstyle || 'balanced';
+    const pos = card.pos || '';
+    let s = 0;
+    if (ps === 'pace') { if (['PG','SG'].includes(pos)) s += 2; if (card.tier === 'Neon Handles' || card.tier === 'Ankle Breakers') s += 1.5; }
+    if (ps === 'lockdown') { if (['SF','PF','C'].includes(pos)) s += 1.5; if (['No-Fly Zone','Steel Vipers','Two-Way Kings','Paint Beasts'].includes(card.tier)) s += 2; }
+    if (ps === 'inside') { if (['PF','C'].includes(pos)) s += 2.5; if (['Paint Beasts','Big Boys','Dunk Dynasty','Big Air'].includes(card.tier)) s += 2; }
+    return s;
+  }
+
+  function lineupScoreForCards(cards, coachUid) {
+    const valid = cards.filter(Boolean);
+    if (!valid.length) return -999;
+    const avg = valid.reduce((s,c)=>s+c.ovr,0) / valid.length;
+    const teamCounts = {}; const tierCounts = {};
+    for (const c of valid) { teamCounts[c.team]=(teamCounts[c.team]||0)+1; tierCounts[c.tier]=(tierCounts[c.tier]||0)+1; }
+    const bestTeam = Math.max(0, ...Object.values(teamCounts));
+    const bestSet = Math.max(0, ...Object.values(tierCounts));
+    const teamBonus = (bestTeam >= 4 ? 3 : (bestTeam >= 3 ? 2 : (bestTeam >= 2 ? 1 : 0)));
+    const setBonus = (bestSet >= 3 ? 2 : (bestSet >= 2 ? 1 : 0));
+    let coachB = 0;
+    if (coachUid) { const c = state.collection.find(x=>x.uid===coachUid); if (c) coachB = c.ovr >= 98 ? 2 : (c.ovr >= 95 ? 1 : 0); }
+    const style = valid.reduce((s,c)=>s+cardPlaystyleFitScore(c),0) * 0.35;
+    return avg + teamBonus + setBonus + coachB + style;
+  }
+
+  function autoFillBestLineup() {
+    const all = (state.collection || []).slice();
+    if (!all.length) { toast('No cards in collection yet.', 'bad'); return; }
+    const used = new Set();
+    const lineup = { PG:null, SG:null, SF:null, PF:null, C:null };
+    const scoreCard = (c, slot) => c.ovr + (c.pos === slot ? 2.5 : 0) + cardPlaystyleFitScore(c);
+    for (const slot of ['PG','SG','SF','PF','C']) {
+      const pool = all.filter(c => c.tier !== 'Coach' && !used.has(c.uid));
+      if (!pool.length) break;
+      pool.sort((a,b) => scoreCard(b,slot) - scoreCard(a,slot) || b.ovr - a.ovr);
+      const pick = pool[0];
+      if (pick) { lineup[slot] = pick.uid; used.add(pick.uid); }
+    }
+    // coach
+    const coaches = all.filter(c => c.tier === 'Coach').sort((a,b)=>b.ovr-a.ovr);
+    const coach = coaches[0] ? coaches[0].uid : null;
+    // bench: best remaining by ovr with slight style fit
+    const bench = all.filter(c => c.tier !== 'Coach' && !used.has(c.uid))
+      .sort((a,b)=> (b.ovr + cardPlaystyleFitScore(b)) - (a.ovr + cardPlaystyleFitScore(a)) || b.ovr-a.ovr)
+      .slice(0, 8).map(c=>c.uid);
+    state.lineup = lineup;
+    state.coach = coach;
+    state.bench = bench;
+    saveState(); renderTop(); renderLineup();
+    renderLineupSuggestions(true);
+    toast('Auto-filled best lineup for your playstyle.', 'good');
+  }
+
+  function suggestLineupSwaps() {
+    const suggestions = [];
+    const starters = getUserLineupCards();
+    const benchCards = (state.bench || []).map(uid => state.collection.find(c => c.uid === uid)).filter(Boolean);
+    const byUid = (uid) => state.collection.find(c=>c.uid===uid);
+    for (const slot of ['PG','SG','SF','PF','C']) {
+      const curUid = state.lineup[slot];
+      const cur = curUid ? byUid(curUid) : null;
+      const candidates = state.collection.filter(c => c.tier !== 'Coach' && !Object.values(state.lineup).includes(c.uid));
+      candidates.sort((a,b)=> (b.ovr + (b.pos===slot?1.5:0) + cardPlaystyleFitScore(b)) - (a.ovr + (a.pos===slot?1.5:0) + cardPlaystyleFitScore(a)));
+      const best = candidates[0];
+      if (best && (!cur || (best.ovr + (best.pos===slot?1.5:0) + cardPlaystyleFitScore(best)) > (cur.ovr + (cur.pos===slot?1.5:0) + cardPlaystyleFitScore(cur) + 0.4))) {
+        suggestions.push(`${slot}: ${cur ? `${cur.name} (${cur.ovr})` : 'Empty'} -> ${best.name} (${best.ovr} ${best.pos}, ${best.tier})`);
+      }
+    }
+    // coach suggestion
+    const coach = state.coach ? byUid(state.coach) : null;
+    const bestCoach = state.collection.filter(c=>c.tier==='Coach').sort((a,b)=>b.ovr-a.ovr)[0];
+    if (bestCoach && (!coach || bestCoach.ovr > coach.ovr)) suggestions.push(`Coach: ${coach ? `${coach.name} (${coach.ovr})` : 'None'} -> ${bestCoach.name} (${bestCoach.ovr})`);
+    // bench depth note
+    if (benchCards.length < 3) suggestions.push(`Bench: add ${3-benchCards.length} more bench card(s) for better sim depth.`);
+    const el = document.getElementById('lineupSuggestions');
+    if (el) {
+      el.style.display = 'block';
+      el.innerHTML = suggestions.length
+        ? `<div style="color:var(--gold); font-weight:700; margin-bottom:6px;">Suggested swaps</div><ul style="margin:0; padding-left:18px;">${suggestions.slice(0,6).map(s=>`<li style="margin:4px 0;">${esc(s)}</li>`).join('')}</ul>`
+        : `<span style="color:var(--accent2); font-weight:700;">Your lineup looks optimized for the current playstyle.</span>`;
+    }
+    if (!suggestions.length) toast('Lineup already looks strong.', 'good');
+    return suggestions;
+  }
+
+  function renderLineupSuggestions(forceShow) {
+    const el = document.getElementById('lineupSuggestions');
+    if (!el) return;
+    if (!forceShow && el.style.display === 'none') return;
+    suggestLineupSwaps();
   }
 
   function benchBoostValue() {
@@ -8370,6 +8594,7 @@
     if (result.win) {
       prog.wins = (Number(prog.wins) || 0) + 1;
       trackProgress('miniWins', 1);
+    if (typeof trackEventsOnMiniWin === 'function') trackEventsOnMiniWin();
     }
 
     let rewardText = 'No reward this time.';
@@ -8966,18 +9191,24 @@
   function auctionDayKey(){ return new Date().toDateString(); }
   function ensureAuctionHouse(force){
     const day = auctionDayKey();
-    if (!state.auction || typeof state.auction !== 'object') state.auction = {day:null,listings:[]};
+    if (!state.auction || typeof state.auction !== 'object') state.auction = {day:null,listings:[],watchlist:[],buyOrders:[],recentSales:[],salesHistory:[]};
+    if (!Array.isArray(state.auction.watchlist)) state.auction.watchlist = [];
+    if (!Array.isArray(state.auction.buyOrders)) state.auction.buyOrders = [];
+    if (!Array.isArray(state.auction.recentSales)) state.auction.recentSales = [];
+    if (!Array.isArray(state.auction.salesHistory)) state.auction.salesHistory = [];
     if (!force && state.auction.day === day && Array.isArray(state.auction.listings) && state.auction.listings.length) return;
     const pool = PLAYER_POOL.filter(function(p){ return p[3] !== 'Coach'; });
     const listings = [];
-    for(let i=0;i<8;i++){
+    for(let i=0;i<10;i++){
       const base = pool[Math.floor(Math.random()*pool.length)];
       const tier = base[3]; const ovr = base[4];
       const baseVal = Math.max(500, (ovr-60)*450 + (packRarityScore(tier)*250));
       const mult = 0.75 + Math.random()*0.9;
       listings.push({ id: uid(), name:base[0], team:base[1], pos:base[2], tier:tier, ovr:ovr, set:tier, price: Math.round(baseVal*mult/50)*50 });
     }
-    state.auction.day = day; state.auction.listings = listings; saveState();
+    state.auction.day = day; state.auction.listings = listings;
+    fillBuyOrdersFromListings();
+    saveState();
   }
   function refreshAuctionHouse(manual){ ensureAuctionHouse(true); renderAuctionHouse(); if(manual) toast('Auction house refreshed.', 'good'); }
   function auctionOfferForCard(c){
@@ -8986,30 +9217,154 @@
     const swing = 0.7 + (seed/100) * 0.9;
     return Math.max(250, Math.round((base * (0.8 + rarity*0.03) * swing) / 50) * 50);
   }
+  function recordAuctionSale(entry) {
+    if (!state.auction) ensureAuctionHouse(false);
+    state.auction.recentSales = Array.isArray(state.auction.recentSales) ? state.auction.recentSales : [];
+    state.auction.salesHistory = Array.isArray(state.auction.salesHistory) ? state.auction.salesHistory : [];
+    const row = Object.assign({ at: Date.now() }, entry);
+    state.auction.recentSales.unshift(row);
+    state.auction.salesHistory.unshift(row);
+    state.auction.recentSales = state.auction.recentSales.slice(0, 12);
+    state.auction.salesHistory = state.auction.salesHistory.slice(0, 80);
+  }
+  function avg(nums){ if(!nums.length) return 0; return Math.round(nums.reduce((a,b)=>a+b,0)/nums.length); }
+  function auctionGuideForCard(c) {
+    const listings = (state.auction && state.auction.listings) || [];
+    const history = (state.auction && state.auction.salesHistory) || [];
+    const match = (x) => x && x.name === c.name && x.tier === c.tier;
+    const listPrices = listings.filter(match).map(x=>x.price).filter(Boolean);
+    const soldPrices = history.filter(match).map(x=>x.price).filter(Boolean);
+    const tierSold = history.filter(x=>x && x.tier===c.tier).map(x=>x.price).filter(Boolean);
+    const listAvg = avg(listPrices);
+    const soldAvg = avg(soldPrices);
+    const tierAvg = avg(tierSold);
+    const suggested = soldAvg || listAvg || auctionOfferForCard(c);
+    const trend = soldAvg && listAvg ? (soldAvg > listAvg ? 'up' : (soldAvg < listAvg ? 'down' : 'flat')) : (listAvg ? 'flat' : 'unknown');
+    return { listAvg, soldAvg, tierAvg, suggested, trend, count: soldPrices.length };
+  }
+  function placeBuyOrder() {
+    ensureAuctionHouse(false);
+    const name = (((document.getElementById('buyOrderName')||{}).value)||'').trim();
+    const tier = (((document.getElementById('buyOrderTier')||{}).value)||'').trim();
+    const max = Math.max(0, parseInt(((document.getElementById('buyOrderMax')||{}).value)||'0', 10) || 0);
+    if (!name) { toast('Enter a player name for the buy order.', 'bad'); return; }
+    if (!max) { toast('Enter a max MT amount.', 'bad'); return; }
+    state.auction.buyOrders = Array.isArray(state.auction.buyOrders) ? state.auction.buyOrders : [];
+    state.auction.buyOrders.unshift({ id: uid(), name, tier, max, createdAt: Date.now(), active: true });
+    state.auction.buyOrders = state.auction.buyOrders.slice(0, 20);
+    fillBuyOrdersFromListings();
+    saveState(); renderAuctionHouse();
+    toast('Buy order placed.', 'good');
+  }
+  function addWatchFromInputs() {
+    ensureAuctionHouse(false);
+    const name = (((document.getElementById('buyOrderName')||{}).value)||'').trim();
+    const tier = (((document.getElementById('buyOrderTier')||{}).value)||'').trim();
+    if (!name) { toast('Enter a player name to watch.', 'bad'); return; }
+    addAuctionWatch(name, tier);
+  }
+  function addAuctionWatch(name, tier) {
+    ensureAuctionHouse(false);
+    const key = (name+'|'+(tier||'')).toLowerCase();
+    state.auction.watchlist = Array.isArray(state.auction.watchlist) ? state.auction.watchlist : [];
+    if (state.auction.watchlist.some(w => ((w.name+'|'+(w.tier||'')).toLowerCase() === key))) { toast('Already in watchlist.', 'bad'); return; }
+    state.auction.watchlist.unshift({ id: uid(), name, tier: tier || '', createdAt: Date.now() });
+    state.auction.watchlist = state.auction.watchlist.slice(0, 20);
+    saveState(); renderAuctionHouse();
+    toast('Added to watchlist.', 'good');
+  }
+  function removeBuyOrder(id){ if(!state.auction) return; state.auction.buyOrders=(state.auction.buyOrders||[]).filter(x=>x.id!==id); saveState(); renderAuctionHouse(); }
+  function removeWatchItem(id){ if(!state.auction) return; state.auction.watchlist=(state.auction.watchlist||[]).filter(x=>x.id!==id); saveState(); renderAuctionHouse(); }
+  function fillBuyOrdersFromListings() {
+    if (!state.auction) return;
+    const orders = Array.isArray(state.auction.buyOrders) ? state.auction.buyOrders : [];
+    const listings = Array.isArray(state.auction.listings) ? state.auction.listings : [];
+    let filledAny = false;
+    for (const order of orders) {
+      if (!order.active) continue;
+      if (!state.infiniteMT && state.mt < order.max) continue;
+      const idx = listings.findIndex(l => l.name.toLowerCase() === order.name.toLowerCase() && (!order.tier || l.tier.toLowerCase() === order.tier.toLowerCase()) && l.price <= order.max);
+      if (idx === -1) continue;
+      const l = listings[idx];
+      if (!state.infiniteMT) state.mt -= l.price;
+      state.collection.push({ uid: uid(), name:l.name, team:l.team, pos:l.pos, tier:l.tier, ovr:l.ovr, set:l.set||l.tier });
+      recordAuctionSale({ name:l.name, tier:l.tier, ovr:l.ovr, price:l.price, type:'buy-order', note:`Filled ${order.name} <= ${fmt(order.max)} MT` });
+      if (typeof trackEventsOnAuctionBuy === 'function') trackEventsOnAuctionBuy();
+      listings.splice(idx,1);
+      order.active = false; order.filledAt = Date.now(); order.filledPrice = l.price;
+      filledAny = true;
+      toast(`Buy order filled: ${l.name} for ${fmt(l.price)} MT.`, 'good');
+    }
+    state.auction.listings = listings;
+    if (filledAny) { renderTop(); renderCollection(); renderBinder(); }
+  }
   function renderAuctionHouse(){
     ensureAuctionHouse(false);
     const buy = document.getElementById('auctionBuyList');
     const sell = document.getElementById('auctionSellList');
     const status = document.getElementById('auctionSellStatus');
+    const ordersEl = document.getElementById('auctionBuyOrders');
+    const watchEl = document.getElementById('auctionWatchlist');
+    const recentEl = document.getElementById('auctionRecentSales');
     if(!buy || !sell) return;
     const q = (((document.getElementById('auctionSearch')||{}).value)||'').trim().toLowerCase();
     const sq = (((document.getElementById('auctionSellSearch')||{}).value)||'').trim().toLowerCase();
     const listings = (state.auction.listings||[]).filter(function(l){ return !q || (l.name+' '+l.team+' '+l.tier+' '+l.pos).toLowerCase().indexOf(q) !== -1; });
     buy.innerHTML = listings.map(function(l){
-      return '<div class="auction-card"><div style="display:flex; justify-content:space-between; gap:10px; align-items:flex-start;"><div>'
+      const g = auctionGuideForCard(l);
+      const trend = g.trend === 'up' ? '▲' : (g.trend === 'down' ? '▼' : '•');
+      return '<div class="auction-card"><div style="display:flex; justify-content:space-between; gap:10px; align-items:flex-start; flex-wrap:wrap;"><div>'
         + '<div style="font-weight:700;">'+esc(l.name)+' <span style="color:var(--muted); font-weight:500;">'+l.ovr+' OVR</span></div>'
-        + '<div class="small-muted">'+esc(l.tier)+' · '+esc(l.pos)+' · '+esc(l.team)+'</div></div>'
-        + '<button class="btn btn-primary" onclick="buyAuctionListing(\''+l.id+'\')">Buy '+fmt(l.price)+' MT</button></div></div>';
+        + '<div class="small-muted">'+esc(l.tier)+' · '+esc(l.pos)+' · '+esc(l.team)+'</div>'
+        + '<div class="small-muted">Guide: '+fmt(g.suggested)+' MT '+trend+' · Avg sold: '+(g.soldAvg?fmt(g.soldAvg)+' MT':'—')+' · Listings avg: '+(g.listAvg?fmt(g.listAvg)+' MT':'—')+'</div>'
+        + '</div><div style="display:flex; gap:6px; flex-wrap:wrap;">'
+        + '<button class="btn btn-ghost" onclick="addAuctionWatch(\''+esc(l.name).replace(/'/g,"\\'")+'\',\''+esc(l.tier).replace(/'/g,"\\'")+'\')">Watch</button>'
+        + '<button class="btn btn-primary" onclick="buyAuctionListing(\''+l.id+'\')">Buy '+fmt(l.price)+' MT</button>'
+        + '</div></div></div>';
     }).join('') || '<div class="fr-empty">No listings.</div>';
+
     const owned = state.collection.slice().filter(function(c){ return !sq || (c.name+' '+c.team+' '+c.tier+' '+c.pos).toLowerCase().indexOf(sq)!==-1; }).sort(function(a,b){ return b.ovr-a.ovr; }).slice(0,60);
     sell.innerHTML = owned.map(function(c){
       const offer = auctionOfferForCard(c);
-      return '<div class="auction-card"><div style="display:flex; justify-content:space-between; gap:10px; align-items:flex-start;"><div>'
+      const g = auctionGuideForCard(c);
+      const delta = offer - g.suggested;
+      const deltaTxt = delta === 0 ? 'at guide' : (delta > 0 ? ('+'+fmt(delta)+' vs guide') : ('-'+fmt(Math.abs(delta))+' vs guide'));
+      return '<div class="auction-card"><div style="display:flex; justify-content:space-between; gap:10px; align-items:flex-start; flex-wrap:wrap;"><div>'
         + '<div style="font-weight:700;">'+esc(c.name)+' <span style="color:var(--muted); font-weight:500;">'+c.ovr+' OVR</span></div>'
-        + '<div class="small-muted">'+esc(c.tier)+' · '+esc(c.pos)+' · '+esc(c.team)+' · Quick sell '+fmt(cardValue(c))+'</div></div>'
-        + '<button class="btn btn-secondary" onclick="sellCardToAuction(\''+c.uid+'\')">Sell '+fmt(offer)+' MT</button></div></div>';
+        + '<div class="small-muted">'+esc(c.tier)+' · '+esc(c.pos)+' · '+esc(c.team)+' · Quick sell '+fmt(cardValue(c))+'</div>'
+        + '<div class="small-muted">Guide '+fmt(g.suggested)+' MT · Recent avg '+(g.soldAvg?fmt(g.soldAvg)+' MT':'—')+' · Offer '+deltaTxt+'</div>'
+        + '</div><div style="display:flex; gap:6px; flex-wrap:wrap;">'
+        + '<button class="btn btn-ghost" onclick="addAuctionWatch(\''+esc(c.name).replace(/'/g,"\\'")+'\',\''+esc(c.tier).replace(/'/g,"\\'")+'\')">Watch</button>'
+        + '<button class="btn btn-secondary" onclick="sellCardToAuction(\''+c.uid+'\')">Sell '+fmt(offer)+' MT</button>'
+        + '</div></div></div>';
     }).join('') || '<div class="fr-empty">No matching cards.</div>';
-    if(status) status.textContent = 'Market refreshes daily. Today: ' + auctionDayKey();
+
+    if (ordersEl) {
+      const orders = (state.auction.buyOrders||[]);
+      ordersEl.innerHTML = orders.length ? orders.map(o => `
+        <div class="market-item">
+          <div class="market-item-name">${esc(o.name)} ${o.tier ? `<span class="small-muted">(${esc(o.tier)})</span>` : ''}</div>
+          <div class="market-item-sub">Max ${fmt(o.max)} MT · ${o.active ? '<span style="color:var(--accent2);">Active</span>' : `<span style="color:var(--good);">Filled${o.filledPrice?` @ ${fmt(o.filledPrice)} MT`:''}</span>`}</div>
+          <button class="btn btn-ghost" style="padding:4px 8px; font-size:10px; margin-top:6px;" onclick="removeBuyOrder('${o.id}')">Remove</button>
+        </div>`).join('') : '<div class="small-muted">No buy orders yet.</div>';
+    }
+    if (watchEl) {
+      const watch = (state.auction.watchlist||[]);
+      watchEl.innerHTML = '<div class="small-muted" style="margin-bottom:6px;">Watchlist</div>' + (watch.length ? watch.map(w => `
+        <div class="market-item">
+          <div class="market-item-name">${esc(w.name)} ${w.tier ? `<span class="small-muted">(${esc(w.tier)})</span>` : ''}</div>
+          <button class="btn btn-ghost" style="padding:4px 8px; font-size:10px; margin-top:6px;" onclick="removeWatchItem('${w.id}')">Remove</button>
+        </div>`).join('') : '<div class="small-muted">No watched cards.</div>');
+    }
+    if (recentEl) {
+      const sales = (state.auction.recentSales||[]).slice(0,8);
+      recentEl.innerHTML = sales.length ? sales.map(s => `
+        <div class="market-item">
+          <div class="market-item-name">${esc(s.name)} <span class="small-muted">${s.ovr||''} ${esc(s.tier||'')}</span></div>
+          <div class="market-item-sub">${fmt(s.price||0)} MT · ${esc(s.type||'sale')}${s.note?` · ${esc(s.note)}`:''}</div>
+        </div>`).join('') : '<div class="small-muted">No recent sales yet. Buy/sell to build price history.</div>';
+    }
+    if(status) status.textContent = 'Market refreshes daily. Today: ' + auctionDayKey() + ' · Buy orders auto-fill when a matching listing appears.';
   }
   function buyAuctionListing(id){
     ensureAuctionHouse(false);
@@ -9020,6 +9375,9 @@
     if(!state.infiniteMT) state.mt -= listing.price;
     state.collection.push({ uid: uid(), name:listing.name, team:listing.team, pos:listing.pos, tier:listing.tier, ovr:listing.ovr, set:listing.set||listing.tier });
     state.auction.listings = listings.filter(function(x){ return x.id!==id; });
+    recordAuctionSale({ name:listing.name, tier:listing.tier, ovr:listing.ovr, price:listing.price, type:'player-buy', note:'Bought from listing' });
+    if (typeof trackEventsOnAuctionBuy === 'function') trackEventsOnAuctionBuy();
+    fillBuyOrdersFromListings();
     saveState(); renderTop(); renderCollection(); renderAuctionHouse(); renderBinder();
     toast('Bought '+listing.name+' for '+fmt(listing.price)+' MT.', 'good');
   }
@@ -9034,6 +9392,8 @@
     state.collection.splice(idx,1);
     state.lastSold = [{card:Object.assign({},card), source:'auction', soldAt:Date.now(), value:offer}];
     if(!state.infiniteMT) state.mt += offer;
+    recordAuctionSale({ name:card.name, tier:card.tier, ovr:card.ovr, price:offer, type:'player-sell', note:'Sold to market' });
+    if (typeof trackEventsOnAuctionSell === 'function') trackEventsOnAuctionSell();
     saveState(); renderTop(); renderCollection(); renderLineup(); renderAuctionHouse(); renderBinder();
     toast('Sold '+card.name+' for '+fmt(offer)+' MT.', 'good');
   }
@@ -9322,16 +9682,62 @@
     const week = Math.ceil((((d - onejan) / 86400000) + onejan.getDay()+1)/7);
     return d.getFullYear()+'-W'+week;
   }
+  function getWeekNumber() {
+    const d = new Date();
+    const onejan = new Date(d.getFullYear(),0,1);
+    return Math.ceil((((d - onejan) / 86400000) + onejan.getDay()+1)/7);
+  }
+  function nextWeeklyResetMs() {
+    const now = new Date();
+    const d = new Date(now);
+    const day = d.getDay(); // 0 Sun ... 1 Mon
+    const daysUntilMonday = ((8 - day) % 7) || 7;
+    d.setDate(d.getDate() + daysUntilMonday);
+    d.setHours(0,0,0,0);
+    return d.getTime();
+  }
+  function fmtCountdown(ms) {
+    const total = Math.max(0, Math.floor(ms/1000));
+    const days = Math.floor(total/86400);
+    const hrs = Math.floor((total%86400)/3600);
+    const mins = Math.floor((total%3600)/60);
+    if (days > 0) return `${days}d ${hrs}h`;
+    if (hrs > 0) return `${hrs}h ${mins}m`;
+    return `${mins}m`;
+  }
   function ensureEvents() {
     const wk = weekKey();
-    if (!state.events || typeof state.events !== 'object') state.events = {week:null, claimed:{}, progress:{}};
+    if (!state.events || typeof state.events !== 'object') state.events = {week:null, claimed:{}, progress:{}, rewardTrackClaimed:{}};
     if (state.events.week !== wk) {
       state.events.week = wk;
       state.events.claimed = {};
-      state.events.progress = { wins:0, packs:0, springyScore:false, bigBoysWin:false };
+      state.events.rewardTrackClaimed = {};
+      state.events.progress = { wins:0, packs:0, springyScore:false, bigBoysWin:false, miniWins:0, auctionBuys:0, auctionSells:0, challengesDone:0 };
     }
     if (!state.events.claimed) state.events.claimed = {};
-    if (!state.events.progress) state.events.progress = { wins:0, packs:0, springyScore:false, bigBoysWin:false };
+    if (!state.events.rewardTrackClaimed) state.events.rewardTrackClaimed = {};
+    if (!state.events.progress) state.events.progress = {};
+    const p = state.events.progress;
+    if (typeof p.wins !== 'number') p.wins = 0;
+    if (typeof p.packs !== 'number') p.packs = 0;
+    if (typeof p.miniWins !== 'number') p.miniWins = 0;
+    if (typeof p.auctionBuys !== 'number') p.auctionBuys = 0;
+    if (typeof p.auctionSells !== 'number') p.auctionSells = 0;
+    if (typeof p.challengesDone !== 'number') p.challengesDone = 0;
+    if (typeof p.bigBoysWin !== 'boolean') p.bigBoysWin = false;
+  }
+  function eventCatalog() {
+    return [
+      { id:'high_flyers', name:'High Flyers Week', desc:'Athletic finishes and big performances. Build around Springy / Big Boys cards for bonus objectives.', theme:'Dunks & Energy' },
+      { id:'sniper_week', name:'Sniper Week', desc:'Green lights everywhere. Win games and stack packs while running sharpshooter vibes.', theme:'Shooting' },
+      { id:'market_madness', name:'Market Madness', desc:'Flip cards and work the auction house while still hooping.', theme:'Auction' },
+      { id:'grind_season', name:'Grind Season', desc:'Play games, win minis, and complete challenges for steady rewards.', theme:'All-Around' }
+    ];
+  }
+  function activeEventDef() {
+    const catalog = eventCatalog();
+    const idx = Math.max(0, (getWeekNumber() - 1)) % catalog.length;
+    return catalog[idx];
   }
   function eventDefs() {
     ensureEvents();
@@ -9339,64 +9745,163 @@
     const lineup = getUserLineupCards().filter(Boolean);
     const hasSpringy = lineup.some(c => c && c.tier === 'Springy');
     const hasBigBoys = lineup.some(c => c && c.tier === 'Big Boys');
-    return {
-      name: 'High Flyers Week',
-      desc: 'Theme: athletic finishes and big performances. Build around Springy / Big Boys cards for bonus objectives.',
-      objectives: [
-        { id:'ev_win2', name:'Win 2 Games', desc:'Win 2 games this week.', done:(p.wins||0)>=2, rewardMt:4000, rewardTokens:10 },
-        { id:'ev_open3', name:'Open 3 Packs', desc:'Open 3 packs this week.', done:(p.packs||0)>=3, rewardMt:3000, rewardTokens:8 },
-        { id:'ev_springy', name:'Springy Spotlight', desc:'Score 110+ in a game with a Springy card in your lineup.', done: !!p.springyScore && hasSpringy, rewardMt:5000, rewardTokens:12 },
-        { id:'ev_bigboys', name:'Big Boys Win', desc:'Win a game with a Big Boys card in your lineup.', done: !!p.bigBoysWin && hasBigBoys, rewardMt:3500, rewardTokens:8 }
-      ]
-    };
+    const base = activeEventDef();
+    const common = [
+      { id:'ev_win2', name:'Win 2 Games', desc:'Win 2 games in any mode.', done:(p.wins||0)>=2, progress:`${Math.min(2,p.wins||0)}/2`, reward:{mt:6000, xp:250}, points:20 },
+      { id:'ev_open2', name:'Open 2 Packs', desc:'Open any 2 packs.', done:(p.packs||0)>=2, progress:`${Math.min(2,p.packs||0)}/2`, reward:{tokens:10}, points:15 },
+    ];
+    let themed = [];
+    if (base.id === 'high_flyers') {
+      themed = [
+        { id:'ev_springy', name:'Springy Starter', desc:'Add at least one Springy card to your current lineup.', done:hasSpringy, progress: hasSpringy?'1/1':'0/1', reward:{mt:3000}, points:10 },
+        { id:'ev_bigboys', name:'Big Boys Win', desc:'Win a game with a Big Boys card in your lineup.', done:!!p.bigBoysWin, progress: p.bigBoysWin?'1/1':'0/1', reward:{pack:'premium'}, points:25 },
+      ];
+    } else if (base.id === 'sniper_week') {
+      themed = [
+        { id:'ev_win3', name:'Hot Streak', desc:'Win 3 games this week.', done:(p.wins||0)>=3, progress:`${Math.min(3,p.wins||0)}/3`, reward:{mt:8000}, points:25 },
+        { id:'ev_packs4', name:'Pack Hunter', desc:'Open 4 packs this week.', done:(p.packs||0)>=4, progress:`${Math.min(4,p.packs||0)}/4`, reward:{pack:'premium'}, points:20 },
+      ];
+    } else if (base.id === 'market_madness') {
+      themed = [
+        { id:'ev_auc_buy', name:'Auction Buyer', desc:'Buy 1 card from the Auction House.', done:(p.auctionBuys||0)>=1, progress:`${Math.min(1,p.auctionBuys||0)}/1`, reward:{mt:4000}, points:15 },
+        { id:'ev_auc_sell', name:'Auction Seller', desc:'Sell 1 card in the Auction House.', done:(p.auctionSells||0)>=1, progress:`${Math.min(1,p.auctionSells||0)}/1`, reward:{tokens:15}, points:20 },
+      ];
+    } else {
+      themed = [
+        { id:'ev_mini1', name:'Mini-Game Winner', desc:'Win 1 mini-game this week.', done:(p.miniWins||0)>=1, progress:`${Math.min(1,p.miniWins||0)}/1`, reward:{mt:5000}, points:20 },
+        { id:'ev_chal1', name:'Challenge Grinder', desc:'Complete 1 rule challenge.', done:(p.challengesDone||0)>=1, progress:`${Math.min(1,p.challengesDone||0)}/1`, reward:{tokens:12}, points:20 },
+      ];
+    }
+    return { ...base, objectives: common.concat(themed) };
+  }
+  function eventRewardTrack() {
+    return [
+      { id:'trk_15', pts:15, label:'15 pts', reward:{mt:2500} },
+      { id:'trk_35', pts:35, label:'35 pts', reward:{tokens:10} },
+      { id:'trk_55', pts:55, label:'55 pts', reward:{pack:'premium'} },
+      { id:'trk_70', pts:70, label:'70 pts (Grand Prize)', reward:{mt:12000, xp:300} },
+    ];
+  }
+  function eventPointsTotal() {
+    const ev = eventDefs();
+    let pts = 0;
+    for (const o of ev.objectives) { if (state.events && state.events.claimed && state.events.claimed[o.id]) pts += (o.points||0); }
+    return pts;
   }
   function renderEvents() {
     ensureEvents();
-    const defs = eventDefs();
-    const name = document.getElementById('eventName');
-    const desc = document.getElementById('eventDesc');
+    const ev = eventDefs();
+    const weekEl = document.getElementById('eventWeekLabel');
+    const nameEl = document.getElementById('eventName');
+    const descEl = document.getElementById('eventDesc');
     const list = document.getElementById('eventObjectives');
-    const wk = document.getElementById('eventWeekLabel');
-    if (wk) wk.textContent = state.events.week || weekKey();
-    if (name) name.textContent = defs.name;
-    if (desc) desc.textContent = defs.desc;
+    const cal = document.getElementById('eventCalendar');
+    const track = document.getElementById('eventRewardTrack');
+    const cd = document.getElementById('eventCountdown');
+    if (weekEl) weekEl.textContent = (state.events.week || weekKey()) + ' · ' + ev.theme;
+    if (nameEl) nameEl.textContent = ev.name;
+    if (descEl) descEl.textContent = ev.desc;
+    if (cd) cd.textContent = fmtCountdown(nextWeeklyResetMs() - Date.now());
+    if (cal) {
+      const catalog = eventCatalog();
+      const activeId = activeEventDef().id;
+      cal.innerHTML = catalog.map(c => {
+        const active = c.id === activeId;
+        return `<div style="border:1px solid ${active?'#8a6320':'#2a3448'}; background:${active?'#1e1608':'#10151d'}; padding:10px;">
+          <div style="font-size:11px; color:${active?'var(--gold)':'var(--muted)'}; text-transform:uppercase; letter-spacing:1px;">${active?'This Week':'Rotation'}</div>
+          <div style="font-weight:700; margin-top:4px;">${esc(c.name)}</div>
+          <div class="small-muted" style="margin-top:4px;">${esc(c.theme)}</div>
+        </div>`;
+      }).join('');
+    }
+    const pts = eventPointsTotal();
+    const trackDefs = eventRewardTrack();
+    if (track) {
+      const maxPts = trackDefs[trackDefs.length-1].pts;
+      const pct = Math.max(0, Math.min(100, (pts / maxPts) * 100));
+      track.innerHTML = `
+        <div style="border:1px solid #2a3448; background:#10151d; padding:12px;">
+          <div style="display:flex; justify-content:space-between; gap:10px; align-items:center; flex-wrap:wrap;">
+            <div><div style="font-weight:700; color:var(--gold);">Reward Track</div><div class="small-muted">Earn points by claiming event objectives.</div></div>
+            <div style="font-weight:700;">${pts} / ${maxPts} pts</div>
+          </div>
+          <div style="height:10px; background:#0b1018; border:1px solid #2a3448; border-radius:999px; overflow:hidden; margin:10px 0;">
+            <div style="height:100%; width:${pct}%; background:linear-gradient(90deg,var(--accent),var(--gold));"></div>
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:8px;">
+            ${trackDefs.map(t => {
+              const unlocked = pts >= t.pts;
+              const claimed = !!(state.events.rewardTrackClaimed && state.events.rewardTrackClaimed[t.id]);
+              return `<div style="border:1px solid #2a3448; background:#121824; padding:8px;">
+                <div style="font-weight:700;">${esc(t.label)}</div>
+                <div class="small-muted">${esc((t.reward.mt?fmt(t.reward.mt)+' MT ':'') + (t.reward.tokens?t.reward.tokens+' Tokens ':'') + (t.reward.xp?t.reward.xp+' XP ':'') + (t.reward.pack?'Premium Pack':''))}</div>
+                <button class="btn ${claimed?'btn-ghost':'btn-primary'}" style="margin-top:8px; padding:6px 10px; font-size:12px;" ${(!unlocked||claimed)?'disabled':''} onclick="claimEventTrackReward('${t.id}')">${claimed?'Claimed':(unlocked?'Claim':'Locked')}</button>
+              </div>`;
+            }).join('')}
+          </div>
+        </div>`;
+    }
     if (!list) return;
-    list.innerHTML = defs.objectives.map(o => {
-      const claimed = !!state.events.claimed[o.id];
-      const can = o.done && !claimed;
-      return '<div class="moment-row"><div class="top"><div><div style="font-weight:700;">'+esc(o.name)+'</div><div class="small-muted">'+esc(o.desc)+'</div></div>'
-        + '<div style="text-align:right;"><div style="color:var(--gold); font-weight:700;">'+fmt(o.rewardMt)+' MT + '+o.rewardTokens+' Tokens</div>'
-        + '<button class="btn '+(claimed?'btn-ghost':'btn-primary')+'" '+((!can && !claimed)?'disabled':'')+' onclick="claimEventReward(\''+o.id+'\')">'+(claimed?'Claimed':(o.done?'Claim':'Locked'))+'</button></div></div></div>';
+    list.innerHTML = ev.objectives.map(o => {
+      const claimed = !!(state.events.claimed && state.events.claimed[o.id]);
+      return '<div class="quest-row"><div style="display:flex; justify-content:space-between; gap:10px; align-items:flex-start;"><div>'
+        + '<div style="font-weight:700;">'+esc(o.name)+' <span class="small-muted">(+'+(o.points||0)+' pts)</span></div><div class="small-muted">'+esc(o.desc)+'</div><div class="small-muted">Reward: '+esc((o.reward.mt?fmt(o.reward.mt)+' MT ':'')+(o.reward.xp?o.reward.xp+' XP ':'')+(o.reward.tokens?o.reward.tokens+' Tokens ':'')+(o.reward.pack?'Free Premium Pack':'')).trim()+'</div></div>'
+        + '<div style="text-align:right;"><div style="font-weight:700; color:'+(o.done?'var(--good)':'var(--muted)')+';">'+esc(o.progress)+'</div>'
+        + '<button class="btn btn-primary" '+((o.done && !claimed)?'':'disabled')+' onclick="claimEventReward(\''+o.id+'\')">'+(claimed?'Claimed':(o.done?'Claim':'Locked'))+'</button></div></div></div>';
     }).join('');
+  }
+  function claimEventTrackReward(id) {
+    ensureEvents();
+    const t = eventRewardTrack().find(x=>x.id===id);
+    if (!t) return;
+    if (eventPointsTotal() < t.pts) { toast('Not enough event points yet.', 'bad'); return; }
+    if (state.events.rewardTrackClaimed[id]) return;
+    state.events.rewardTrackClaimed[id] = true;
+    if (t.reward.mt && !state.infiniteMT) state.mt += t.reward.mt;
+    if (t.reward.xp) addXp(t.reward.xp);
+    if (t.reward.tokens) state.exchangeTokens = (state.exchangeTokens||0) + t.reward.tokens;
+    if (t.reward.pack==='premium') grantRandomPackByWeights('Event Track Premium Pack',{Amethyst:45,Diamond:35,'Pink Diamond':18,'Galaxy Opal':2},5);
+    saveState(); renderTop(); renderEvents(); renderExchange(); renderProfile();
+    toast('Event track reward claimed.', 'good');
   }
   function claimEventReward(id) {
     ensureEvents();
-    const defs = eventDefs().objectives;
-    const o = defs.find(x=>x.id===id);
-    if (!o || !o.done || state.events.claimed[id]) return;
+    const ev = eventDefs();
+    let obj=null; for(let i=0;i<ev.objectives.length;i++){ if(ev.objectives[i].id===id){ obj=ev.objectives[i]; break; } }
+    if(!obj || !obj.done) return;
+    if(state.events.claimed[id]) return;
     state.events.claimed[id] = true;
-    if (!state.infiniteMT) state.mt += o.rewardMt;
-    state.exchangeTokens = (state.exchangeTokens||0) + o.rewardTokens;
+    if(obj.reward.mt && !state.infiniteMT) state.mt += obj.reward.mt;
+    if(obj.reward.xp) addXp(obj.reward.xp);
+    if(obj.reward.tokens) state.exchangeTokens = (state.exchangeTokens||0) + obj.reward.tokens;
+    if(obj.reward.pack==='premium') grantRandomPackByWeights('Event Premium Pack',{Amethyst:45,Diamond:35,'Pink Diamond':18,'Galaxy Opal':2},5);
     saveState(); renderTop(); renderEvents(); renderExchange(); renderProfile();
-    toast('Event reward claimed: '+o.name, 'good');
+    toast('Event reward claimed.', 'good');
   }
-  function trackEventsOnGameEnd() {
+  function trackEventsOnWin(lineupCards) {
     ensureEvents();
-    const p = state.events.progress;
-    const lineup = getUserLineupCards().filter(Boolean);
-    const hasSpringy = lineup.some(c => c.tier === 'Springy');
-    const hasBigBoys = lineup.some(c => c.tier === 'Big Boys');
-    if (GAME.homeScore > GAME.awayScore) {
-      p.wins = (p.wins||0) + 1;
-      if (hasBigBoys) p.bigBoysWin = true;
-    }
-    if (GAME.homeScore >= 110 && hasSpringy) p.springyScore = true;
+    state.events.progress.wins = (state.events.progress.wins||0) + 1;
+    if ((lineupCards||[]).some(c=>c && c.tier==='Big Boys')) state.events.progress.bigBoysWin = true;
     saveState(); renderEvents();
   }
   function trackEventsOnPackOpen() {
     ensureEvents();
     state.events.progress.packs = (state.events.progress.packs||0) + 1;
     saveState(); renderEvents();
+  }
+  function trackEventsOnMiniWin(){ ensureEvents(); state.events.progress.miniWins=(state.events.progress.miniWins||0)+1; saveState(); renderEvents(); }
+  function trackEventsOnAuctionBuy(){ ensureEvents(); state.events.progress.auctionBuys=(state.events.progress.auctionBuys||0)+1; saveState(); renderEvents(); }
+  function trackEventsOnAuctionSell(){ ensureEvents(); state.events.progress.auctionSells=(state.events.progress.auctionSells||0)+1; saveState(); renderEvents(); }
+  function trackEventsOnChallengeDone(){ ensureEvents(); state.events.progress.challengesDone=(state.events.progress.challengesDone||0)+1; saveState(); renderEvents(); }
+  let _eventsCountdownTimer = null;
+  function startEventsCountdownTicker() {
+    if (_eventsCountdownTimer) return;
+    _eventsCountdownTimer = setInterval(() => {
+      const el = document.getElementById('eventCountdown');
+      const view = document.getElementById('view-events');
+      if (!el || !view || !view.classList.contains('active')) return;
+      el.textContent = fmtCountdown(nextWeeklyResetMs() - Date.now());
+    }, 30000);
   }
 
   // Rule Challenges
@@ -9892,6 +10397,70 @@
   // -----------------------------
   // PROFILE / TROPHY CASE
   // -----------------------------
+  function renderSuggestions() {
+    const list = document.getElementById('suggestionsList');
+    const status = document.getElementById('suggestionStatus');
+    if (!list) return;
+    const items = Array.isArray(state.suggestions) ? state.suggestions.slice().reverse() : [];
+    if (status) status.textContent = items.length ? `${items.length} suggestion(s) saved locally on this device.` : 'No suggestions saved yet. Add one on the left.';
+    list.innerHTML = items.length ? items.map(s => `
+      <div class="auction-card">
+        <div style="display:flex; justify-content:space-between; gap:10px; align-items:flex-start;">
+          <div style="min-width:0;">
+            <div style="font-weight:700;">${esc(s.type || 'Suggestion')}</div>
+            <div class="small-muted">${esc(s.name || 'Anonymous')} · ${new Date(s.at || Date.now()).toLocaleString()}</div>
+            <div style="margin-top:8px; white-space:pre-wrap; color:#d8e0ec; font-size:13px; line-height:1.45;">${esc(s.text || '')}</div>
+          </div>
+          <button class="btn btn-ghost" style="padding:4px 8px; font-size:10px;" onclick="deleteSuggestion('${s.id}')">Delete</button>
+        </div>
+      </div>`).join('') : '<div class="fr-empty">No suggestions yet. Add one on the left.</div>';
+  }
+  function submitSuggestion() {
+    const name = (((document.getElementById('suggestionName')||{}).value)||'').trim().slice(0,40);
+    const type = (((document.getElementById('suggestionType')||{}).value)||'Feature').trim();
+    const text = (((document.getElementById('suggestionText')||{}).value)||'').trim().slice(0,800);
+    if (!text) { toast('Write a suggestion first.', 'bad'); return; }
+    if (!Array.isArray(state.suggestions)) state.suggestions = [];
+    state.suggestions.push({ id: uid(), name: name || 'Anonymous', type, text, at: Date.now() });
+    state.suggestions = state.suggestions.slice(-100);
+    saveState();
+    const t = document.getElementById('suggestionText'); if (t) t.value = '';
+    renderSuggestions();
+    toast('Suggestion saved locally. Use "Copy All Suggestions" to send it.', 'good');
+  }
+  function deleteSuggestion(id) {
+    if (!Array.isArray(state.suggestions)) return;
+    state.suggestions = state.suggestions.filter(s => s.id !== id);
+    saveState();
+    renderSuggestions();
+  }
+  function clearSuggestions() {
+    if (!Array.isArray(state.suggestions) || !state.suggestions.length) { toast('No suggestions to clear.', 'bad'); return; }
+    if (!confirm('Clear all saved suggestions on this device?')) return;
+    state.suggestions = [];
+    saveState();
+    renderSuggestions();
+    toast('Suggestions cleared.', 'good');
+  }
+  async function copySuggestionsSummary() {
+    const items = Array.isArray(state.suggestions) ? state.suggestions : [];
+    if (!items.length) { toast('No suggestions to copy yet.', 'bad'); return; }
+    const lines = ['DreamTeam Hoops Suggestions', '---------------------------'];
+    items.slice().reverse().forEach((s, i) => {
+      lines.push(`${i+1}. [${s.type || 'Suggestion'}] ${s.text}`);
+      lines.push(`   - From: ${s.name || 'Anonymous'} (${new Date(s.at||Date.now()).toLocaleDateString()})`);
+    });
+    const text = lines.join('\n');
+    try {
+      await navigator.clipboard.writeText(text);
+      toast('Suggestions copied. Paste and send them to the creator.', 'good');
+    } catch (e) {
+      const ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+      toast('Suggestions copied.', 'good');
+    }
+  }
+
   function renderProfile() {
     const statsGrid = document.getElementById('profileStatsGrid');
     const featuredEl = document.getElementById('profileFeaturedCards');
@@ -9959,8 +10528,9 @@
     if (view === 'store') renderStore();
     if (view === 'profile') renderProfile();
     if (view === 'exchange') renderExchange();
-    if (view === 'events') renderEvents();
+    if (view === 'events') { renderEvents(); startEventsCountdownTicker(); }
     if (view === 'challenges') { ensureChallenges(); renderChallenges(); }
+    if (view === 'suggestions') renderSuggestions();
     if (view === 'pvp') { ensurePvpSeason(); renderPvpSeason(); }
   }
 
@@ -10118,6 +10688,8 @@
     document.getElementById('btnDaily').addEventListener('click', claimDaily);
     document.getElementById('btnClearReveal').addEventListener('click', clearReveal);
     document.getElementById('btnFinishPackOpen').addEventListener('click', finishPackOpening);
+    const revealAllBtn = document.getElementById('btnRevealAllPack');
+    if (revealAllBtn) revealAllBtn.addEventListener('click', skipPackRevealAnimations);
     document.getElementById('packOpenModal').addEventListener('click', (e) => {
       if (e.target.id === 'packOpenModal') finishPackOpening();
     });
@@ -10134,6 +10706,8 @@
 
     // play controls
     document.getElementById('btnGoPlay').addEventListener('click', () => switchView('play'));
+    const autoBtn = document.getElementById('btnAutoLineup');
+    if (autoBtn) autoBtn.addEventListener('click', autoFillBestLineup);
     document.getElementById('btnStartGame').addEventListener('click', startGame);
     document.getElementById('btnSimQuarter').addEventListener('click', simQuarter);
     document.getElementById('btnSimGame').addEventListener('click', simToEnd);
