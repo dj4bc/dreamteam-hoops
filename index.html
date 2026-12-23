@@ -2129,12 +2129,16 @@
         <select class="filter-select" id="filterExtra">
           <option value="all">All Cards</option>
           <option value="duplicates">Duplicates Only</option>
+          <option value="not-lineup">Not In Lineup</option>
+          <option value="under90">Under 90 OVR</option>
+          <option value="unprotected">Unprotected</option>
           <option value="locked">Locked Only</option>
           <option value="unlocked">Unlocked Only</option>
           <option value="favorites">Favorites Only</option>
         </select>
       </div>
 
+      <div id="collectionBulkBar" style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:0 0 12px 0;"></div>
       <div class="collection-grid" id="collectionGrid"></div>
       <div class="collection-empty" id="collectionEmpty" style="display:none;">
         <div class="big">Your Collection is Empty</div>
@@ -5779,6 +5783,7 @@
     const favLabel = isFavorite(c.uid) ? '★ Unfavorite' : '☆ Favorite';
     const sellLabel = `Quick Sell <span style="opacity:.8;margin-left:4px;">${fmt(cardValue(c))}</span>`;
     const featureBtn = `<button class="card-mini-btn" onclick="event.stopPropagation(); toggleFeaturedCard('${c.uid}')">${featured ? 'Unfeature' : 'Feature'}</button>`;
+    const selectBtn = opts.selectable ? `<label style="position:absolute; top:8px; left:8px; z-index:8; background:rgba(0,0,0,.45); padding:4px 6px; font-size:11px; color:#fff;"><input type="checkbox" ${isSelected(c.uid)?'checked':''} onclick="event.stopPropagation(); toggleSelectCard('${c.uid}')" /> Select</label>` : '';
     const sellBtn = opts.showSell
       ? `<div class="card-actions">
            <button class="card-mini-btn" onclick="event.stopPropagation(); quickSell('${c.uid}', '${opts.source || 'collection'}')">${sellLabel}</button>
@@ -5905,6 +5910,7 @@
       : '');
     return `
       <div class="player-card ${t.class} ${anim} ${locked ? 'locked-card' : ''}" style="${delay}" onclick="openCardDetail('${c.uid}')" role="button" tabindex="0">
+        ${selectBtn}
         ${goatBg}
         ${lockBadge}
         <div class="card-top">
@@ -5969,10 +5975,65 @@
   // -----------------------------
   // COLLECTION
   // -----------------------------
+  function isSelected(uid){ return !!(state.collectionSelection && state.collectionSelection[uid]); }
+  function toggleSelectCard(uid){
+    if (!state.collectionSelection || typeof state.collectionSelection !== 'object') state.collectionSelection = {};
+    if (state.collectionSelection[uid]) delete state.collectionSelection[uid]; else state.collectionSelection[uid] = true;
+    saveState(); renderCollectionSelectionBar();
+  }
+  function clearSelection(){ state.collectionSelection = {}; saveState(); renderCollection(); }
+  function selectVisibleCards(){
+    if (!state.collectionSelection) state.collectionSelection = {};
+    visibleCollection().forEach(c => state.collectionSelection[c.uid] = true);
+    saveState(); renderCollection();
+  }
+  function bulkSellSelected(){
+    const ids = Object.keys(state.collectionSelection||{}).filter(uid => state.collectionSelection[uid]);
+    if (!ids.length) { toast('No selected cards.', 'bad'); return; }
+    const toSell = new Set(ids.filter(uid => !isCardProtected(uid)));
+    if (!toSell.size) { toast('Selected cards are protected/locked.', 'bad'); return; }
+    let gained = 0; const kept=[]; const sold=[];
+    for (const c of state.collection){
+      if (toSell.has(c.uid)) { removeUidEverywhere(c.uid); sold.push(c); gained += cardValue(c); }
+      else kept.push(c);
+    }
+    state.collection = kept; state.collectionSelection = {}; recordLastSold(sold);
+    if (!state.infiniteMT) state.mt += gained;
+    saveState(); lastPulls = lastPulls.filter(c=>!toSell.has(c.uid)); renderReveal(lastPulls); renderTop(); renderCollection(); renderLineup(); renderProfile();
+    toast(`Sold ${sold.length} selected card(s) for ${fmt(gained)} MT.`, 'good');
+  }
+  function bulkLockSelected(lock){
+    const ids = Object.keys(state.collectionSelection||{}).filter(uid=>state.collectionSelection[uid]);
+    if (!ids.length) { toast('No selected cards.', 'bad'); return; }
+    if (!state.lockedCards) state.lockedCards = {};
+    ids.forEach(uid=>{ if (lock) state.lockedCards[uid]=true; else delete state.lockedCards[uid]; });
+    saveState(); renderCollection(); renderLineup(); toast((lock?'Locked ':'Unlocked ')+ids.length+' selected card(s).','good');
+  }
+  function compareSelectedCards(){
+    const ids = Object.keys(state.collectionSelection||{}).filter(uid=>state.collectionSelection[uid]);
+    if (ids.length < 2) { toast('Select at least 2 cards to compare.', 'bad'); return; }
+    state.compareA = ids[0]; state.compareB = ids[1]; saveState();
+    openCardDetail(ids[0]);
+    toast('Comparing first 2 selected cards.', 'good');
+  }
+  function renderCollectionSelectionBar(){
+    const bar = document.getElementById('collectionBulkBar');
+    if (!bar) return;
+    const count = Object.keys(state.collectionSelection||{}).length;
+    bar.innerHTML = '<span style="color:var(--muted); font-size:13px;">Selected: <strong style="color:#fff;">'+count+'</strong></span>'
+      + '<button class="btn btn-ghost" onclick="selectVisibleCards()">Select Visible</button>'
+      + '<button class="btn btn-ghost" onclick="clearSelection()">Clear</button>'
+      + '<button class="btn btn-ghost" onclick="bulkLockSelected(true)">Lock Selected</button>'
+      + '<button class="btn btn-ghost" onclick="bulkLockSelected(false)">Unlock Selected</button>'
+      + '<button class="btn btn-ghost" onclick="compareSelectedCards()">Compare Selected</button>'
+      + '<button class="btn btn-secondary" onclick="bulkSellSelected()">Sell Selected</button>';
+  }
+
   function renderCollection() {
     const grid = document.getElementById('collectionGrid');
     const empty = document.getElementById('collectionEmpty');
     const items = visibleCollection();
+    renderCollectionSelectionBar();
     if (items.length === 0) {
       grid.innerHTML = '';
       empty.style.display = 'block';
@@ -5983,7 +6044,7 @@
       return;
     }
     empty.style.display = 'none';
-    grid.innerHTML = items.map(c => cardHTML(c, { showAdd: true })).join('');
+    grid.innerHTML = items.map(c => cardHTML(c, { showAdd: true, selectable:true })).join('');
   }
 
   function quickSell(uid, source) {
@@ -6726,7 +6787,9 @@
       const matchesQ = !q || c.name.toLowerCase().includes(q) || c.team.toLowerCase().includes(q) || c.pos.toLowerCase().includes(q);
       const matchesTier = tierFilter === 'all' || c.tier === tierFilter;
       const dup = (counts[c.name+'|'+c.tier]||0) > 1;
-      const matchesExtra = extra==='all' || (extra==='duplicates'&&dup) || (extra==='locked'&&isCardLocked(c.uid)) || (extra==='unlocked'&&!isCardLocked(c.uid)) || (extra==='favorites'&&isFavorite(c.uid));
+      const inLineup = Object.values(state.lineup||{}).includes(c.uid) || (Array.isArray(state.bench) && state.bench.includes(c.uid)) || state.coach === c.uid;
+      const protectedCard = isCardProtected(c.uid);
+      const matchesExtra = extra==='all' || (extra==='duplicates'&&dup) || (extra==='not-lineup'&&!inLineup) || (extra==='under90'&&c.ovr<90) || (extra==='unprotected'&&!protectedCard) || (extra==='locked'&&isCardLocked(c.uid)) || (extra==='unlocked'&&!isCardLocked(c.uid)) || (extra==='favorites'&&isFavorite(c.uid));
       return matchesQ && matchesTier && matchesExtra;
     });
     items.sort((a, b) => {
