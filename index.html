@@ -2065,6 +2065,10 @@
         </div>
       </div>
 
+      <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin:0 0 16px 0;">
+        <input class="search-input" id="packSearchInput" type="text" placeholder="Search packs by name, tier, or player..." style="min-width:240px; flex:1; max-width:460px;" />
+        <div class="small-muted" id="packSearchCount"></div>
+      </div>
       <div class="packs-grid" id="packsGrid"></div>
 
       <div class="reveal-stage">
@@ -5962,7 +5966,19 @@
   // -----------------------------
   function renderPacks() {
     const grid = document.getElementById('packsGrid');
-    grid.innerHTML = PACKS.map(p => {
+    const q = (((document.getElementById('packSearchInput')||{}).value) || '').trim().toLowerCase();
+    const filtered = PACKS.filter(p => {
+      if (!q) return true;
+      const hay = [p.name, p.tier, p.desc, p.artPlayer, ...(Object.keys(p.odds||{}))].join(' ').toLowerCase();
+      return hay.includes(q);
+    });
+    const countEl = document.getElementById('packSearchCount');
+    if (countEl) countEl.textContent = q ? `Showing ${filtered.length} of ${PACKS.length} packs` : `${PACKS.length} packs`;
+    if (!filtered.length) {
+      grid.innerHTML = `<div class="reveal-empty" style="grid-column:1/-1;"><div class="big">No Packs Found</div><p>Try a different pack name, tier, or player.</p></div>`;
+      return;
+    }
+    grid.innerHTML = filtered.map(p => {
       const odds = Object.entries(p.odds).map(([k,v]) => `<span>${k}</span> ${v}`).join(' &nbsp;·&nbsp; ');
       const claimed = !!(p.oneTime && state.claimedPacks && state.claimedPacks[p.id]);
       const priceLabel = p.price === 0 ? `<span style="color:var(--accent2);">FREE</span>` : `<span class="coin">M</span>${fmt(p.price)} <small>MT</small>`;
@@ -11217,6 +11233,8 @@
     document.getElementById('btnSimGame').addEventListener('click', simToEnd);
     document.getElementById('btnRedeemCode').addEventListener('click', redeemCode);
     document.getElementById('redeemCodeInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') redeemCode(); });
+    const packSearch = document.getElementById('packSearchInput');
+    if (packSearch) packSearch.addEventListener('input', renderPacks);
     // Trade market
     document.getElementById('btnRefreshMarket').addEventListener('click', renderMarket);
     document.getElementById('marketSearch').addEventListener('input', renderMarket);
