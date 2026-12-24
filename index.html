@@ -1335,6 +1335,15 @@
     .tier-rain .card-name { color:#103a2d; }
     .tier-rain .card-team-pos { color:rgba(16,58,45,.72); }
 
+    .tier-ranialrebounds { background: linear-gradient(160deg, #8fe3a2 0%, #46b86a 45%, #1f7a3f 100%); box-shadow: 0 0 0 2px rgba(255,90,120,.25), 0 16px 34px rgba(20,80,40,.28); border-color: #ffd3dc; }
+    .ranialrebounds-bg { position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+    .ranialrebounds-bg::before { content:'♥  ♥  ♥'; position:absolute; left:10px; top:72px; font-size:22px; color:rgba(220,40,70,.55); letter-spacing:10px; transform:rotate(-12deg); }
+    .ranialrebounds-bg::after { content:'♥  ♥  ♥'; position:absolute; right:4px; bottom:88px; font-size:20px; color:rgba(220,40,70,.45); letter-spacing:8px; transform:rotate(14deg); }
+    .tier-ranialrebounds .card-tier-badge { background: rgba(90,10,25,.55); border-color:#ffd3dc; color:#fff5f7; }
+    .tier-ranialrebounds .card-stats { background: rgba(20,70,35,.28); }
+    .tier-ranialrebounds .card-name { color:#103818; }
+    .tier-ranialrebounds .card-team-pos { color:rgba(16,56,24,.75); }
+
     .tier-clutchgene { background: radial-gradient(circle at 80% 15%, rgba(255,120,120,.35), transparent 30%), linear-gradient(170deg,#12080a 0%,#8b1020 45%,#ff5a52 100%); box-shadow:0 0 0 2px rgba(255,59,48,.35),0 16px 34px rgba(90,10,20,.45); border-color:#ffb3ae; }
     .clutchgene-bg{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
     .clutchgene-bg::before{content:'0.1';position:absolute;right:12px;top:70px;font-size:54px;font-family:'Teko',sans-serif;font-weight:700;color:rgba(255,90,82,.35);}
@@ -2239,6 +2248,7 @@
           <option value="Wizard Passers">Wizard Passers</option>
           <option value="WNBA Champions">WNBA Champions</option>
           <option value="Rain">Rain :)</option>
+          <option value="Ranial Rebounds">Ranial Rebounds</option>
           <option value="Rim Wreckers">Rim Wreckers</option>
           <option value="Point Gods">Point Gods</option>
           <option value="Lockdown Lab">Lockdown Lab</option>
@@ -3376,6 +3386,7 @@
     "Wizard Passers":   { color: "#2dd4bf", class: "tier-wizardpassers", min: 90, max: 99, value: 3400 },
     "WNBA Champions":   { color: "#ff8a1c", class: "tier-wnbachampions", min: 90, max: 99, value: 3400 },
     "Rain":             { color: "#98f5d1", class: "tier-rain",        min: 90, max: 99, value: 3200 },
+    "Ranial Rebounds":  { color: "#2f9a4a", class: "tier-ranialrebounds", min: 90, max: 99, value: 3400 },
     "Clutch Gene":      { color: "#ff3b30", class: "tier-clutchgene", min: 90, max: 98, value: 3500 },
     "Glass Cleaners":   { color: "#9fd7ff", class: "tier-glass",      min: 88, max: 96, value: 2500 },
     "Sniper Scope":     { color: "#7CFF6B", class: "tier-sniper",     min: 90, max: 98, value: 3200 },
@@ -3387,7 +3398,7 @@
     "Bench Mob":        { color: "#ffe08a", class: "tier-benchmob",   min: 84, max: 93, value: 1400 },
     "Flashback Friday": { color: "#ff5fd2", class: "tier-flashback",  min: 92, max: 100, value: 4000 }
   };
-  const TIER_ORDER = ["Betty","S.A.O","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","WNBA Champions","Rain","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze","Nothing But Net"];
+  const TIER_ORDER = ["Betty","S.A.O","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","WNBA Champions","Rain","Ranial Rebounds","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze","Nothing But Net"];
 
   // Player headshots (Basketball-Reference). Used for card art.
     const PLAYER_PHOTOS = {
@@ -4496,7 +4507,17 @@
     ["Ray Allen","BOS","SG","Rain",96],
     ["Damian Lillard","POR","PG","Rain",96],
     ["Reggie Miller","IND","SG","Rain",96],
-    ["Sabrina Ionescu","NYL","PG","Rain",95]
+    ["Sabrina Ionescu","NYL","PG","Rain",95],
+
+    // === RANIAL REBOUNDS ===
+    ["Dennis Rodman","CHI","PF","Ranial Rebounds",99],
+    ["Wilt Chamberlain","LAL","C","Ranial Rebounds",99],
+    ["Bill Russell","BOS","C","Ranial Rebounds",98],
+    ["Domantas Sabonis","SAC","C","Ranial Rebounds",96],
+    ["Rudy Gobert","MIN","C","Ranial Rebounds",95],
+    ["Andre Drummond","PHI","C","Ranial Rebounds",94],
+    ["Dwight Howard","LAL","C","Ranial Rebounds",96],
+    ["Charles Barkley","PHX","PF","Ranial Rebounds",97]
   ];
 
   const PACKS = [
@@ -5362,8 +5383,8 @@
       tier: "Board Lords",
       color: "#8fb3d9",
       artBg: "linear-gradient(160deg, #8fb3d9, #5c7ea3 45%, #1f344a)",
-      artPlayer: "Dennis Rodman",
-      artImg: "https://cdn.nba.com/headshots/nba/latest/1040x760/23.png",
+      artPlayer: "Domantas Sabonis",
+      artImg: "https://cdn.nba.com/headshots/nba/latest/1040x760/1627734.png",
       price: 26000,
       cards: 5,
       desc: "Every rebound is mine. 5 Board Lords cards featuring dominant glass cleaners.",
@@ -5425,6 +5446,20 @@
       desc: "Make it rain. 5 Rain cards featuring elite shooters with a mint-green vibe.",
       odds: { "Rain": "100%" },
       weights: { "Rain": 100 }
+    },
+    {
+      id: "ranial_rebounds",
+      name: "Ranial Rebounds Pack",
+      tier: "Ranial Rebounds",
+      color: "#2f9a4a",
+      artBg: "linear-gradient(160deg, #b9f0c5 0%, #58c878 35%, #2f9a4a 70%, #1f6f39 100%)",
+      artPlayer: "Dennis Rodman",
+      artImg: "https://cdn.nba.com/headshots/nba/latest/1040x760/23.png",
+      price: 28000,
+      cards: 5,
+      desc: "Crash the glass. 5 Ranial Rebounds cards featuring elite rebounders on a green love-heart background.",
+      odds: { "Ranial Rebounds": "100%" },
+      weights: { "Ranial Rebounds": 100 }
     },
     {
       id: "springy",
@@ -6743,6 +6778,8 @@
       ? `<div class="wnbachampions-bg"></div>`
       : c.tier === 'Rain'
       ? `<div class="rain-bg"></div>`
+      : c.tier === 'Ranial Rebounds'
+      ? `<div class="ranialrebounds-bg"></div>`
       : c.tier === 'Clutch Gene'
       ? `<div class="clutchgene-bg"></div>`
       : c.tier === 'Glass Cleaners'
