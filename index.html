@@ -1368,6 +1368,34 @@
     .heart-border-overlay::before { content:'♥ ♥ ♥ ♥'; position:absolute; top:-8px; left:0; right:0; text-align:center; font-size:11px; color:#ff2e55; letter-spacing:5px; }
     .heart-border-overlay::after { content:'♥ ♥ ♥ ♥'; position:absolute; bottom:-8px; left:0; right:0; text-align:center; font-size:11px; color:#ff2e55; letter-spacing:5px; }
 
+    /* === Sweet Swish & Soulmate Swish: green + dense red love-heart border === */
+    .tier-sweetswish { background: radial-gradient(circle at 78% 14%, rgba(255,255,255,.4), transparent 30%), linear-gradient(160deg, #bbf7d0 0%, #3cd46f 38%, #169149 75%, #0b5c2c 100%); box-shadow: 0 0 0 3px #ff1f4b, 0 16px 34px rgba(10,70,30,.4); border-color: #ff7a96; }
+    .tier-soulmateswish { background: radial-gradient(circle at 78% 14%, rgba(255,255,255,.38), transparent 30%), linear-gradient(160deg, #a7f3d0 0%, #22c55e 38%, #127a3d 75%, #084c24 100%); box-shadow: 0 0 0 3px #ff1f4b, 0 16px 34px rgba(10,70,30,.45); border-color: #ff7a96; }
+    .swish-hearts-bg { position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden; border:3px solid #ff1f4b; box-shadow:inset 0 0 0 2px rgba(255,255,255,.3); }
+    .swish-hearts-bg .heart-side { position:absolute; top:0; bottom:0; writing-mode:vertical-rl; font-size:15px; line-height:1; color:#ff1f4b; letter-spacing:2px; display:flex; align-items:center; justify-content:center; text-shadow:0 1px 2px rgba(90,0,20,.5); }
+    .swish-hearts-bg .heart-side.left { left:2px; }
+    .swish-hearts-bg .heart-side.right { right:2px; }
+    .swish-hearts-bg .heart-row { position:absolute; left:0; right:0; text-align:center; font-size:15px; line-height:1; color:#ff1f4b; letter-spacing:1px; white-space:nowrap; text-shadow:0 1px 2px rgba(90,0,20,.5); }
+    .swish-hearts-bg .heart-row.top { top:1px; }
+    .swish-hearts-bg .heart-row.top2 { top:16px; }
+    .swish-hearts-bg .heart-row.bottom { bottom:1px; }
+    .swish-hearts-bg .heart-row.bottom2 { bottom:16px; }
+    .tier-sweetswish .card-tier-badge, .tier-soulmateswish .card-tier-badge { background:rgba(120,5,35,.82); border-color:#ff9ab0; color:#fff5f7; }
+    .tier-sweetswish .card-stats, .tier-soulmateswish .card-stats { background:rgba(8,60,28,.32); }
+    .tier-sweetswish .card-name, .tier-soulmateswish .card-name { color:#0b3b1c; }
+    .tier-sweetswish .card-team-pos, .tier-soulmateswish .card-team-pos { color:rgba(11,59,28,.8); }
+    .swish-hearts-art { inset:2px; border-width:3px; border-color:#ff1f4b; }
+    .swish-hearts-art::before, .swish-hearts-art::after { display:none; }
+    .swish-hearts-art .art-hearts { position:absolute; left:0; right:0; text-align:center; font-size:12px; line-height:1; color:#ff1f4b; letter-spacing:0; white-space:nowrap; text-shadow:0 1px 2px rgba(90,0,20,.55); }
+    .swish-hearts-art .art-hearts.top { top:2px; }
+    .swish-hearts-art .art-hearts.top2 { top:14px; }
+    .swish-hearts-art .art-hearts.bottom { bottom:2px; }
+    .swish-hearts-art .art-hearts.bottom2 { bottom:14px; }
+    .swish-hearts-art .art-heart-side { position:absolute; top:0; bottom:0; writing-mode:vertical-rl; font-size:12px; line-height:1; color:#ff1f4b; letter-spacing:2px; display:flex; align-items:center; justify-content:center; text-shadow:0 1px 2px rgba(90,0,20,.55); }
+    .swish-hearts-art .art-heart-side.left { left:2px; }
+    .swish-hearts-art .art-heart-side.right { right:2px; }
+
+
     .tier-sebringdunks { background: radial-gradient(circle at 78% 16%, rgba(255,255,255,.4), transparent 30%), linear-gradient(160deg,#ffc8a8 0%,#ff5a36 45%,#9c1d0c 100%); box-shadow:0 0 0 2px rgba(255,90,54,.4),0 16px 34px rgba(110,20,10,.35); border-color:#ffd9c8; }
     .sebringdunks-bg { position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
     .sebringdunks-bg::before { content:'🔨'; position:absolute; right:12px; top:68px; font-size:28px; opacity:.5; }
@@ -2331,6 +2359,8 @@
           <option value="Ranial Rebounds">Ranial Rebounds</option>
           <option value="Sebring Fast Break">Sebring Fast Break</option>
           <option value="Ran I-See Hoops">Ran I-See Hoops</option>
+          <option value="Sweet Swish">Sweet Swish</option>
+          <option value="Soulmate Swish">Soulmate Swish</option>
           <option value="Sebring Dunks">Sebring Dunks</option>
           <option value="Sebring Clutch">Sebring Clutch</option>
           <option value="Sebring Three-Point">Sebring Three-Point</option>
@@ -3479,6 +3509,8 @@
     "Ranial Rebounds":  { color: "#2f9a4a", class: "tier-ranialrebounds", min: 90, max: 99, value: 3400 },
     "Sebring Fast Break": { color: "#ffb800", class: "tier-sebringfastbreak", min: 90, max: 99, value: 3400 },
     "Ran I-See Hoops": { color: "#27ae60", class: "tier-raniseehoops", min: 92, max: 99, value: 3600 },
+    "Sweet Swish": { color: "#22c55e", class: "tier-sweetswish", min: 92, max: 99, value: 3600 },
+    "Soulmate Swish": { color: "#16a34a", class: "tier-soulmateswish", min: 94, max: 99, value: 3800 },
     "Sebring Dunks":  { color: "#ff5a36", class: "tier-sebringdunks", min: 90, max: 99, value: 3400 },
     "Sebring Clutch": { color: "#7c3aed", class: "tier-sebringclutch", min: 90, max: 99, value: 3400 },
     "Sebring Three-Point": { color: "#38bdf8", class: "tier-sebringthree", min: 90, max: 99, value: 3400 },
@@ -3496,7 +3528,7 @@
     "Bench Mob":        { color: "#ffe08a", class: "tier-benchmob",   min: 84, max: 93, value: 1400 },
     "Flashback Friday": { color: "#ff5fd2", class: "tier-flashback",  min: 92, max: 100, value: 4000 }
   };
-  const TIER_ORDER = ["Betty","S.A.O","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","WNBA Champions","Rain","Ranial Rebounds","Ran I-See Hoops","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze","Nothing But Net"];
+  const TIER_ORDER = ["Betty","S.A.O","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","WNBA Champions","Rain","Ranial Rebounds","Ran I-See Hoops","Sweet Swish","Soulmate Swish","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze","Nothing But Net"];
 
   // Player headshots (Basketball-Reference). Used for card art.
     const PLAYER_PHOTOS = {
@@ -4646,6 +4678,43 @@
     ["Anthony Edwards","MIN","SG","Ran I-See Hoops",110],
     ["Trae Young","ATL","PG","Ran I-See Hoops",95],
 
+    // === SWEET SWISH ===
+    ["Stephen Curry","GSW","PG","Sweet Swish",99],
+    ["Klay Thompson","DAL","SG","Sweet Swish",96],
+    ["Ray Allen","MIA","SG","Sweet Swish",97],
+    ["Reggie Miller","IND","SG","Sweet Swish",96],
+    ["Damian Lillard","POR","PG","Sweet Swish",96],
+    ["Trae Young","ATL","PG","Sweet Swish",95],
+    ["Luka Doncic","LAL","PG","Sweet Swish",98],
+    ["Kyle Korver","MIL","SG","Sweet Swish",93],
+    ["James Harden","LAC","SG","Sweet Swish",96],
+    ["Jayson Tatum","BOS","SF","Sweet Swish",97],
+    ["Kevin Durant","HOU","SF","Sweet Swish",97],
+    ["Kyrie Irving","DAL","PG","Sweet Swish",96],
+
+    // === SOULMATE SWISH ===
+    ["Magic Johnson","LAL","PG","Soulmate Swish",98],
+    ["Kareem Abdul-Jabbar","LAL","C","Soulmate Swish",98],
+    ["Stephen Curry","GSW","PG","Soulmate Swish",99],
+    ["Klay Thompson","DAL","SG","Soulmate Swish",96],
+    ["Kobe Bryant","LAL","SG","Soulmate Swish",98],
+    ["Shaquille O'Neal","LAL","C","Soulmate Swish",98],
+    ["Michael Jordan","CHI","SG","Soulmate Swish",99],
+    ["Scottie Pippen","CHI","SF","Soulmate Swish",97],
+    ["Tim Duncan","SAS","PF","Soulmate Swish",98],
+    ["Tony Parker","SAS","PG","Soulmate Swish",96],
+    ["Steve Nash","PHX","PG","Soulmate Swish",97],
+    ["Dirk Nowitzki","DAL","PF","Soulmate Swish",97],
+    ["Jayson Tatum","BOS","SF","Soulmate Swish",97],
+    ["Jaylen Brown","BOS","SG","Soulmate Swish",95],
+    ["LeBron James","LAL","SF","Soulmate Swish",99],
+    ["Dwyane Wade","MIA","SG","Soulmate Swish",96],
+    ["Luka Doncic","LAL","PG","Soulmate Swish",98],
+    ["Kyrie Irving","DAL","PG","Soulmate Swish",96],
+    ["Chris Paul","SAS","PG","Soulmate Swish",94],
+    ["Blake Griffin","BKN","PF","Soulmate Swish",94],
+    ["DeAndre Jordan","DEN","C","Soulmate Swish",93],
+
     // === SEBRING DUNKS ===
     ["LeBron James","LAL","SF","Sebring Dunks",99],
     ["Giannis Antetokounmpo","MIL","PF","Sebring Dunks",98],
@@ -5700,6 +5769,37 @@
       odds: { "Ran I-See Hoops": "100%" },
       weights: { "Ran I-See Hoops": 100 }
     },
+
+    {
+      id: "sweet_swish",
+      name: "Sweet Swish Pack",
+      tier: "Sweet Swish",
+      color: "#22c55e",
+      artBg: "linear-gradient(160deg, #dcfce7 0%, #6ee7a0 35%, #22c55e 70%, #0b5c2c 100%)",
+      artOverlay: `<div class="heart-border-overlay swish-hearts-art"><span class="art-hearts top">♥♥♥♥♥♥♥♥♥♥</span><span class="art-hearts top2">♥♥♥♥♥♥♥♥♥♥</span><span class="art-hearts bottom">♥♥♥♥♥♥♥♥♥♥</span><span class="art-hearts bottom2">♥♥♥♥♥♥♥♥♥♥</span><span class="art-heart-side left">♥♥♥♥♥♥♥♥♥</span><span class="art-heart-side right">♥♥♥♥♥♥♥♥♥</span></div>`,
+      artPlayer: "Stephen Curry",
+      artImg: "https://cdn.nba.com/headshots/nba/latest/1040x760/201939.png",
+      price: 28000,
+      cards: 5,
+      desc: "Nothing but net. 5 Sweet Swish cards featuring the NBA's purest shooters, on a green background framed with red love hearts.",
+      odds: { "Sweet Swish": "100%" },
+      weights: { "Sweet Swish": 100 }
+    },
+    {
+      id: "soulmate_swish",
+      name: "Soulmate Swish Pack",
+      tier: "Soulmate Swish",
+      color: "#16a34a",
+      artBg: "linear-gradient(160deg, #d1fae5 0%, #5eeea2 35%, #16a34a 70%, #084c24 100%)",
+      artOverlay: `<div class="heart-border-overlay swish-hearts-art"><span class="art-hearts top">♥♥♥♥♥♥♥♥♥♥</span><span class="art-hearts top2">♥♥♥♥♥♥♥♥♥♥</span><span class="art-hearts bottom">♥♥♥♥♥♥♥♥♥♥</span><span class="art-hearts bottom2">♥♥♥♥♥♥♥♥♥♥</span><span class="art-heart-side left">♥♥♥♥♥♥♥♥♥</span><span class="art-heart-side right">♥♥♥♥♥♥♥♥♥</span></div>`,
+      artPlayer: "Magic Johnson",
+      artImg: "https://www.basketball-reference.com/req/202106291/images/headshots/johnsma02.jpg",
+      price: 34000,
+      cards: 5,
+      desc: "Better together. 5 Soulmate Swish cards featuring basketball's iconic duos, on a green background framed with red love hearts.",
+      odds: { "Soulmate Swish": "100%" },
+      weights: { "Soulmate Swish": 100 }
+    },
     {
       id: "sebring_dunks",
       name: "Sebring Dunks Pack",
@@ -6289,7 +6389,7 @@
     const t = TIERS[tier];
     let ovr = base[4];
     // keep fixed special tiers stable
-    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Nothing But Net","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","Ran I-See Hoops","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","S.A.O"];
+    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Nothing But Net","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","Ran I-See Hoops","Sweet Swish","Soulmate Swish","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","S.A.O"];
     if (!fixedTiers.includes(tier)) {
       if (base[4] > t.max) {
         ovr = base[4]; // special high-OVR cards keep their exact rating
@@ -7127,6 +7227,8 @@
       ? `<div class="sebringfastbreak-bg"></div>`
       : c.tier === 'Ran I-See Hoops'
       ? `<div class="raniseehoops-bg"><span class="heart-side left">♥♥♥♥♥♥</span><span class="heart-side right">♥♥♥♥♥♥</span></div>`
+      : (c.tier === 'Sweet Swish' || c.tier === 'Soulmate Swish')
+      ? `<div class="swish-hearts-bg"><span class="heart-side left">♥♥♥♥♥♥♥♥♥♥♥♥</span><span class="heart-side right">♥♥♥♥♥♥♥♥♥♥♥♥</span><span class="heart-row top">♥♥♥♥♥♥♥♥♥♥♥♥</span><span class="heart-row top2">♥♥♥♥♥♥♥♥♥♥♥♥</span><span class="heart-row bottom">♥♥♥♥♥♥♥♥♥♥♥♥</span><span class="heart-row bottom2">♥♥♥♥♥♥♥♥♥♥♥♥</span></div>`
       : c.tier === 'Sebring Dunks'
       ? `<div class="sebringdunks-bg"></div>`
       : c.tier === 'Sebring Clutch'
