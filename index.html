@@ -274,6 +274,8 @@
       margin-bottom: 28px;
     }
     .pack-card {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 340px;
       background: linear-gradient(180deg, #1e2535 0%, #141925 100%);
       border: 1px solid var(--line);
       padding: 22px 20px 18px; position: relative; overflow: hidden;
@@ -397,7 +399,10 @@
     .codes-note { color: var(--muted); font-size: 12px; margin: 12px 0 0; }
 
     /* Player card */
-    .player-card {\n      cursor:pointer;
+    .player-card {
+      content-visibility: auto;
+      contain-intrinsic-size: 220px 320px;
+      cursor:pointer;
       width: 220px; min-height: 320px; border-radius: 10px; padding: 14px 14px 12px;
       position: relative; overflow: hidden; color: #fff;
       box-shadow: 0 16px 36px rgba(0,0,0,0.4);
@@ -2473,6 +2478,7 @@
       <div id="collectionMilestonesPanel" style="margin:0 0 14px 0;"></div>
       <div id="collectionBulkBar" style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:0 0 12px 0;"></div>
       <div class="collection-grid" id="collectionGrid"></div>
+      <div id="collectionMore" style="text-align:center; margin:16px 0;"></div>
       <div class="collection-empty" id="collectionEmpty" style="display:none;">
         <div class="big">Your Collection is Empty</div>
         <p>Open some packs to start collecting players.</p>
@@ -6772,7 +6778,17 @@
     return Object.entries(p.odds || {}).map(([k,v]) => `${esc(k)}: ${esc(String(v))}`).join(' · ');
   }
 
-  function renderPacks() {
+  function isViewActive(view) {
+    const el = document.getElementById('view-' + view);
+    return !!(el && el.classList.contains('active'));
+  }
+
+  const COLLECTION_PAGE_SIZE = 120;
+  let collectionLimit = COLLECTION_PAGE_SIZE;
+  function loadMoreCollection() { collectionLimit += COLLECTION_PAGE_SIZE; renderCollection(); }
+  let PACKS_RENDER_KEY = '';
+
+  function renderPacks(force) {
     const grid = document.getElementById('packsGrid');
     const q = (((document.getElementById('packSearchInput')||{}).value) || '').trim().toLowerCase();
     const filtered = PACKS.filter(p => {
@@ -6784,6 +6800,9 @@
     if (countEl) countEl.textContent = q ? `Showing ${filtered.length} of ${PACKS.length} packs` : `${PACKS.length} packs`;
     const rerollEl = document.getElementById('rerollTokenLabel');
     if (rerollEl) rerollEl.textContent = `Reroll Tokens: ${state.rerollTokens||0} (use after opening a pack to reroll the last pull) · Duplicate Protection: selling duplicates can grant reroll tokens.`;
+    const cacheKey = [q, !!state.showDropRates, state.rerollTokens||0, JSON.stringify(state.claimedPacks||{})].join('|');
+    if (!force && cacheKey === PACKS_RENDER_KEY && grid.children.length) return;
+    PACKS_RENDER_KEY = cacheKey;
     if (!filtered.length) {
       grid.innerHTML = `<div class="reveal-empty" style="grid-column:1/-1;"><div class="big">No Packs Found</div><p>Try a different pack name, tier, or player.</p></div>`;
       return;
@@ -7103,10 +7122,10 @@
     if (typeof trackBountyPackOpen === 'function') trackBountyPackOpen(pulls);
     saveState();
     renderTop();
-    renderCollection();
-    renderLineup();
-    renderPacks();
-    renderPackHistory();
+    if (isViewActive('collection')) renderCollection();
+    if (isViewActive('lineup')) renderLineup();
+    if (isViewActive('packs')) renderPacks();
+    if (isViewActive('history')) renderPackHistory();
     showPackOpening(pack, pulls, free, count);
   }
 
@@ -7609,7 +7628,15 @@
     renderCollectionMilestones();
     const grid = document.getElementById('collectionGrid');
     const empty = document.getElementById('collectionEmpty');
-    const items = visibleCollection();
+    const allItems = visibleCollection();
+    const items = allItems.slice(0, collectionLimit);
+    const moreEl = document.getElementById('collectionMore');
+    if (moreEl) {
+      const remaining = allItems.length - items.length;
+      moreEl.innerHTML = remaining > 0
+        ? `<button class="btn btn-secondary" onclick="loadMoreCollection()">Load More (${remaining} remaining)</button>`
+        : '';
+    }
     renderCollectionSelectionBar();
     if (items.length === 0) {
       grid.innerHTML = '';
@@ -12451,6 +12478,10 @@
   // NAV / INIT
   // -----------------------------
   function switchView(view) {
+    collectionLimit = COLLECTION_PAGE_SIZE;
+    if (view === 'packs') renderPacks();
+    if (view === 'collection') renderCollection();
+    if (view === 'lineup') renderLineup();
     document.querySelectorAll('.nav button[data-view]').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.view === view);
     });
@@ -12654,7 +12685,7 @@
     });
     document.getElementById('btnSellDupes').addEventListener('click', sellDuplicates);
     document.getElementById('btnClearLineup').addEventListener('click', clearLineup);
-    document.getElementById('searchInput').addEventListener('input', renderCollection);
+    document.getElementById('searchInput').addEventListener('input', () => { collectionLimit = COLLECTION_PAGE_SIZE; renderCollection(); });
     const collectionPackSearch = document.getElementById('collectionPackSearch');
     if (collectionPackSearch) collectionPackSearch.addEventListener('input', renderCollection);
     const toggleOdds = document.getElementById('btnToggleOdds');
@@ -12845,7 +12876,10 @@
     lastPulls = lastPulls.filter(c => !set.has(c.uid));
   }
   function refreshAllViews() {
-    renderTop(); renderCollection(); renderLineup(); renderReveal(lastPulls);
+    renderTop();
+    if (isViewActive('collection')) renderCollection();
+    if (isViewActive('lineup')) renderLineup();
+    renderReveal(lastPulls);
   }
 
   // ---------- nickname / sign-up ----------
