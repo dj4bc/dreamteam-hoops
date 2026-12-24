@@ -2244,6 +2244,8 @@
         </div>
       </div>
 
+      <div id="onlinePlayersBox" class="online-players-box" style="margin-bottom:18px;"></div>
+
       <div class="codes-panel" style="margin-bottom:18px; border-color:#7a4a00; background:linear-gradient(180deg,#2a1a06,#171108);">
         <div class="stage-top">
           <div>
@@ -11413,7 +11415,10 @@
       const el = document.getElementById('pvpLeaderboard');
       if (!el) return;
       if (!rows.length) { el.innerHTML = '<div class="fr-empty">No online scores yet.</div>'; return; }
+      onlineBoardRows = rows;
+      onlineBoardFetchedAt = Date.now();
       el.innerHTML = renderLeaderboardRows(rows);
+      renderOnlinePlayersBox();
     } catch (e) {
       renderLocalLeaderboard();
     }
@@ -12479,7 +12484,7 @@
   // -----------------------------
   function switchView(view) {
     collectionLimit = COLLECTION_PAGE_SIZE;
-    if (view === 'packs') renderPacks();
+    if (view === 'packs') { renderPacks(); renderOnlinePlayersBox(); loadOnlinePlayersBoard(); }
     if (view === 'collection') renderCollection();
     if (view === 'lineup') renderLineup();
     document.querySelectorAll('.nav button[data-view]').forEach(btn => {
@@ -12942,6 +12947,70 @@
     } catch (e) { showcaseDirty = true; console.warn("showcase sync failed", e); }
   }
 
+
+  // ---------- Active / account players box at top of Pack Market ----------
+  let onlineBoardRows = [];
+  let onlineBoardFetchedAt = 0;
+  async function loadOnlinePlayersBoard(force) {
+    if (!isOnline()) { onlineBoardRows = []; renderOnlinePlayersBox(); return; }
+    if (!force && Date.now() - onlineBoardFetchedAt < 60000) { renderOnlinePlayersBox(); return; }
+    try {
+      const data = await api('GET', '/leaderboard?week=' + encodeURIComponent(pvpWeekKey()));
+      onlineBoardRows = Array.isArray(data) ? data : ((data && data.rows) || []);
+      onlineBoardFetchedAt = Date.now();
+    } catch (e) { onlineBoardRows = []; }
+    renderOnlinePlayersBox();
+  }
+  function playerChip(name, meta, live, action) {
+    return `<div style="display:flex;align-items:center;gap:8px; padding:8px 10px; background:#121824; border:1px solid ${live ? '#2f7d4f' : '#2a3448'}; border-radius:6px; min-width:190px;">
+      <span class="fr-dot ${live ? 'on' : ''}" style="flex-shrink:0;"></span>
+      <div style="min-width:0; flex:1;"><div style="font-weight:700;color:#fff;font-size:13px;">${esc(name)}</div><div class="small-muted">${meta}</div></div>
+      ${action || ''}
+    </div>`;
+  }
+  function renderOnlinePlayersBox() {
+    const el = document.getElementById('onlinePlayersBox');
+    if (!el) return;
+    if (!isOnline()) {
+      el.innerHTML = `<div class="auction-card" style="padding:14px;">
+        <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;">
+          <div><h3 style="margin:0; font-family:'Teko',sans-serif; font-size:28px; text-transform:uppercase;">Active <span style="color:var(--good);">Players</span></h3>
+          <div class="small-muted" style="margin-top:4px;">Players with an account show up here when they are active. Sign up in Friends to join.</div></div>
+          <button class="btn btn-primary" onclick="switchView('friends')">Get an Account</button>
+        </div>
+      </div>`;
+      return;
+    }
+    const me = (online && online.me) ? online.me : { nickname: state.online.nickname, code: state.online.friendCode };
+    const friends = (online && Array.isArray(online.friends)) ? online.friends : [];
+    const now = Date.now();
+    const active = friends.filter(f => f.lastSeen && now - f.lastSeen < 5 * 60000);
+    const others = friends.filter(f => f.lastSeen && now - f.lastSeen >= 5 * 60000);
+    const known = new Set([me.nickname, ...friends.map(f => f.nickname)].filter(Boolean));
+    const board = onlineBoardRows.filter(r => r && r.name && !known.has(r.name)).slice(0, 12);
+
+    const rows = [];
+    rows.push(playerChip(me.nickname || 'You', `${esc(me.code || state.online.friendCode || '')} · You · online now`, true));
+    for (const f of active) rows.push(playerChip(f.nickname, `${esc(f.code)} · ${f.cardCount || 0} cards · OVR ${f.lineupOvr || '—'} · ${ago(f.lastSeen)}`, true,
+      `<button class="btn btn-ghost" style="padding:4px 10px 3px; font-size:15px;" onclick="openTrade('${esc(f.code)}')">Trade</button>`));
+    for (const f of others) rows.push(playerChip(f.nickname, `${esc(f.code)} · OVR ${f.lineupOvr || '—'} · ${ago(f.lastSeen)}`, false,
+      `<button class="btn btn-ghost" style="padding:4px 10px 3px; font-size:15px;" onclick="openTrade('${esc(f.code)}')">Trade</button>`));
+    for (const r of board) rows.push(playerChip(r.name, `Weekly player · ${r.points || 0} pts · OVR ${r.ovr || '—'}`, false));
+
+    const activeCount = 1 + active.length;
+    el.innerHTML = `<div class="auction-card" style="padding:14px;">
+      <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px;">
+        <div><h3 style="margin:0; font-family:'Teko',sans-serif; font-size:28px; text-transform:uppercase;">Active <span style="color:var(--good);">Players</span> <span style="font-size:18px; color:var(--accent2);">(${activeCount} online)</span></h3>
+        <div class="small-muted" style="margin-top:3px;">Players with accounts · ${friends.length} friends · ${board.length} weekly players · green dot = active in the last 5 minutes</div></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-ghost" onclick="refreshOnline(false); setTimeout(loadOnlinePlayersBoard, 300);">Refresh</button>
+          <button class="btn btn-secondary" onclick="switchView('friends')">Friends</button>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">${rows.join('')}</div>
+    </div>`;
+  }
+
   // ---------- fetch friends/trades and collect delivered cards ----------
   async function refreshOnline(quiet = true) {
     if (!isOnline() || refreshing) return;
@@ -12953,10 +13022,11 @@
       state.online.nickname = online.me.nickname;
       applyDeliveries(online.deliveries || []);
       renderFriends();
+      loadOnlinePlayersBoard();
     } catch (e) {
       if (e.status === 401) {
         toast("Your online profile wasn't found. Pick a nickname to get a new friend code.", "bad");
-        state.online = null; saveState(); renderFriends();
+        state.online = null; onlineBoardRows = []; saveState(); renderFriends(); renderOnlinePlayersBox();
       } else if (!quiet) toast(e.message, "bad");
     } finally {
       refreshing = false;
@@ -13201,6 +13271,7 @@
     document.querySelector('.nav button[data-view="friends"]').addEventListener('click', () => refreshOnline(false));
 
     renderFriends();
+    renderOnlinePlayersBox();
     try { populateMiniFriendSelect(); } catch (e) {}
     if (isOnline()) {
       syncShowcase();
