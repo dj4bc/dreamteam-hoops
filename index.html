@@ -2187,6 +2187,7 @@
 
       <div class="controls">
         <input class="search-input" id="searchInput" type="text" placeholder="Search player or team..." />
+        <input class="search-input" id="collectionPackSearch" type="text" placeholder="Search pack/tier..." />
         <select class="filter-select" id="filterTier">
           <option value="all">All Tiers</option>
           <option value="GOD">GOD 🌈 (111 OVR)</option>
@@ -7634,10 +7635,12 @@
 
   function visibleCollection() {
     const qEl = document.getElementById('searchInput');
+    const pEl = document.getElementById('collectionPackSearch');
     const tEl = document.getElementById('filterTier');
     const sEl = document.getElementById('sortBy');
     const eEl = document.getElementById('filterExtra');
     const q = qEl ? qEl.value.trim().toLowerCase() : '';
+    const packQ = pEl ? pEl.value.trim().toLowerCase() : '';
     const tierFilter = tEl ? tEl.value : 'all';
     const sort = sEl ? sEl.value : 'ovr-desc';
     const extra = eEl ? eEl.value : 'all';
@@ -7645,12 +7648,13 @@
     for (const c of state.collection) { const k=c.name+'|'+c.tier; counts[k]=(counts[k]||0)+1; }
     let items = state.collection.filter(c => {
       const matchesQ = !q || c.name.toLowerCase().includes(q) || c.team.toLowerCase().includes(q) || c.pos.toLowerCase().includes(q);
+      const matchesPack = !packQ || (c.tier || '').toLowerCase().includes(packQ) || (c.set || '').toLowerCase().includes(packQ);
       const matchesTier = tierFilter === 'all' || c.tier === tierFilter;
       const dup = (counts[c.name+'|'+c.tier]||0) > 1;
       const inLineup = Object.values(state.lineup||{}).includes(c.uid) || (Array.isArray(state.bench) && state.bench.includes(c.uid)) || state.coach === c.uid;
       const protectedCard = isCardProtected(c.uid);
       const matchesExtra = extra==='all' || (extra==='duplicates'&&dup) || (extra==='not-lineup'&&!inLineup) || (extra==='under90'&&c.ovr<90) || (extra==='unprotected'&&!protectedCard) || (extra==='locked'&&isCardLocked(c.uid)) || (extra==='unlocked'&&!isCardLocked(c.uid)) || (extra==='favorites'&&isFavorite(c.uid));
-      return matchesQ && matchesTier && matchesExtra;
+      return matchesQ && matchesPack && matchesTier && matchesExtra;
     });
     items.sort((a, b) => {
       if (!!isFavorite(b.uid) !== !!isFavorite(a.uid)) return (isFavorite(b.uid)?1:0) - (isFavorite(a.uid)?1:0);
@@ -11826,6 +11830,8 @@
     document.getElementById('btnSellDupes').addEventListener('click', sellDuplicates);
     document.getElementById('btnClearLineup').addEventListener('click', clearLineup);
     document.getElementById('searchInput').addEventListener('input', renderCollection);
+    const collectionPackSearch = document.getElementById('collectionPackSearch');
+    if (collectionPackSearch) collectionPackSearch.addEventListener('input', renderCollection);
     document.getElementById('filterTier').addEventListener('change', renderCollection);
     document.getElementById('sortBy').addEventListener('change', renderCollection);
     document.getElementById('filterExtra').addEventListener('change', renderCollection);
