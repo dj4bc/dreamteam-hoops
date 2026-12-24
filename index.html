@@ -1344,6 +1344,15 @@
     .tier-ranialrebounds .card-name { color:#103818; }
     .tier-ranialrebounds .card-team-pos { color:rgba(16,56,24,.75); }
 
+    .tier-sebringfastbreak { background: radial-gradient(circle at 78% 16%, rgba(255,255,255,.45), transparent 30%), linear-gradient(160deg, #ffe680 0%, #ffb800 42%, #d95d00 100%); box-shadow: 0 0 0 2px rgba(255,184,0,.4), 0 16px 34px rgba(120,55,0,.32); border-color: #fff2b8; }
+    .sebringfastbreak-bg { position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+    .sebringfastbreak-bg::before { content:'⚡'; position:absolute; right:12px; top:68px; font-size:28px; opacity:.55; }
+    .sebringfastbreak-bg::after { content:'FAST BREAK'; position:absolute; left:-6px; bottom:72px; font-size:38px; font-family:\'Teko\',sans-serif; font-weight:700; color:rgba(120,45,0,.18); transform:rotate(-16deg); letter-spacing:1px; }
+    .tier-sebringfastbreak .card-tier-badge { background: rgba(90,35,0,.72); border-color:#fff2b8; color:#fff9e8; }
+    .tier-sebringfastbreak .card-stats { background: rgba(110,45,0,.24); }
+    .tier-sebringfastbreak .card-name { color:#3d1c00; }
+    .tier-sebringfastbreak .card-team-pos { color:rgba(61,28,0,.75); }
+
     .tier-clutchgene { background: radial-gradient(circle at 80% 15%, rgba(255,120,120,.35), transparent 30%), linear-gradient(170deg,#12080a 0%,#8b1020 45%,#ff5a52 100%); box-shadow:0 0 0 2px rgba(255,59,48,.35),0 16px 34px rgba(90,10,20,.45); border-color:#ffb3ae; }
     .clutchgene-bg{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
     .clutchgene-bg::before{content:'0.1';position:absolute;right:12px;top:70px;font-size:54px;font-family:'Teko',sans-serif;font-weight:700;color:rgba(255,90,82,.35);}
@@ -2249,6 +2258,7 @@
           <option value="WNBA Champions">WNBA Champions</option>
           <option value="Rain">Rain :)</option>
           <option value="Ranial Rebounds">Ranial Rebounds</option>
+          <option value="Sebring Fast Break">Sebring Fast Break</option>
           <option value="Rim Wreckers">Rim Wreckers</option>
           <option value="Point Gods">Point Gods</option>
           <option value="Lockdown Lab">Lockdown Lab</option>
@@ -3387,6 +3397,7 @@
     "WNBA Champions":   { color: "#ff8a1c", class: "tier-wnbachampions", min: 90, max: 99, value: 3400 },
     "Rain":             { color: "#98f5d1", class: "tier-rain",        min: 90, max: 99, value: 3200 },
     "Ranial Rebounds":  { color: "#2f9a4a", class: "tier-ranialrebounds", min: 90, max: 99, value: 3400 },
+    "Sebring Fast Break": { color: "#ffb800", class: "tier-sebringfastbreak", min: 90, max: 99, value: 3400 },
     "Clutch Gene":      { color: "#ff3b30", class: "tier-clutchgene", min: 90, max: 98, value: 3500 },
     "Glass Cleaners":   { color: "#9fd7ff", class: "tier-glass",      min: 88, max: 96, value: 2500 },
     "Sniper Scope":     { color: "#7CFF6B", class: "tier-sniper",     min: 90, max: 98, value: 3200 },
@@ -3398,7 +3409,7 @@
     "Bench Mob":        { color: "#ffe08a", class: "tier-benchmob",   min: 84, max: 93, value: 1400 },
     "Flashback Friday": { color: "#ff5fd2", class: "tier-flashback",  min: 92, max: 100, value: 4000 }
   };
-  const TIER_ORDER = ["Betty","S.A.O","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","WNBA Champions","Rain","Ranial Rebounds","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze","Nothing But Net"];
+  const TIER_ORDER = ["Betty","S.A.O","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","WNBA Champions","Rain","Ranial Rebounds","Sebring Fast Break","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze","Nothing But Net"];
 
   // Player headshots (Basketball-Reference). Used for card art.
     const PLAYER_PHOTOS = {
@@ -4517,7 +4528,19 @@
     ["Rudy Gobert","MIN","C","Ranial Rebounds",95],
     ["Andre Drummond","PHI","C","Ranial Rebounds",94],
     ["Dwight Howard","LAL","C","Ranial Rebounds",96],
-    ["Charles Barkley","PHX","PF","Ranial Rebounds",97]
+    ["Charles Barkley","PHX","PF","Ranial Rebounds",97],
+
+    // === SEBRING FAST BREAK ===
+    ["LeBron James","LAL","SF","Sebring Fast Break",99],
+    ["Giannis Antetokounmpo","MIL","PF","Sebring Fast Break",98],
+    ["Russell Westbrook","SAC","PG","Sebring Fast Break",96],
+    ["Ja Morant","MEM","PG","Sebring Fast Break",96],
+    ["De'Aaron Fox","SAS","PG","Sebring Fast Break",95],
+    ["Tyrese Maxey","PHI","PG","Sebring Fast Break",95],
+    ["Anthony Edwards","MIN","SG","Sebring Fast Break",96],
+    ["Shai Gilgeous-Alexander","OKC","PG","Sebring Fast Break",98],
+    ["Kawhi Leonard","LAC","SF","Sebring Fast Break",96],
+    ["John Wall","WAS","PG","Sebring Fast Break",94]
   ];
 
   const PACKS = [
@@ -5454,12 +5477,26 @@
       color: "#2f9a4a",
       artBg: "linear-gradient(160deg, #b9f0c5 0%, #58c878 35%, #2f9a4a 70%, #1f6f39 100%)",
       artPlayer: "Dennis Rodman",
-      artImg: "https://cdn.nba.com/headshots/nba/latest/1040x760/23.png",
+      artImg: "https://www.basketball-reference.com/req/202106291/images/headshots/rodmade01.jpg",
       price: 28000,
       cards: 5,
       desc: "Crash the glass. 5 Ranial Rebounds cards featuring elite rebounders on a green love-heart background.",
       odds: { "Ranial Rebounds": "100%" },
       weights: { "Ranial Rebounds": 100 }
+    },
+    {
+      id: "sebring_fast_break",
+      name: "Sebring Fast Break Pack",
+      tier: "Sebring Fast Break",
+      color: "#ffb800",
+      artBg: "linear-gradient(160deg, #fff0a8 0%, #ffc93c 35%, #ff9e00 70%, #d95d00 100%)",
+      artPlayer: "Shai Gilgeous-Alexander",
+      artImg: "https://cdn.nba.com/headshots/nba/latest/1040x760/1628983.png",
+      price: 28000,
+      cards: 5,
+      desc: "Run the floor. 5 Sebring Fast Break cards featuring the NBA's best transition players.",
+      odds: { "Sebring Fast Break": "100%" },
+      weights: { "Sebring Fast Break": 100 }
     },
     {
       id: "springy",
@@ -6780,6 +6817,8 @@
       ? `<div class="rain-bg"></div>`
       : c.tier === 'Ranial Rebounds'
       ? `<div class="ranialrebounds-bg"></div>`
+      : c.tier === 'Sebring Fast Break'
+      ? `<div class="sebringfastbreak-bg"></div>`
       : c.tier === 'Clutch Gene'
       ? `<div class="clutchgene-bg"></div>`
       : c.tier === 'Glass Cleaners'
