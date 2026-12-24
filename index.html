@@ -1453,6 +1453,24 @@
     .royalty-art-deco::before { content:'👑'; position:absolute; right:8px; top:4px; font-size:28px; }
     .royalty-art-deco::after { content:''; position:absolute; left:0; right:0; bottom:0; height:8px; background:repeating-linear-gradient(90deg,#f0c33a 0 10px,#6b21a8 10px 20px); opacity:.7; }
 
+    /* === Best Shoes: sneakerbox colors + shoelace border === */
+    .tier-bestshoes { background: radial-gradient(circle at 78% 14%, rgba(255,255,255,.55), transparent 30%), linear-gradient(160deg, #fff6e5 0%, #ffd166 35%, #ff6b35 72%, #9c1d0c 100%); box-shadow: 0 0 0 3px #1b1f2a, 0 16px 34px rgba(90,30,10,.4); border-color: #fff3d6; }
+    .bestshoes-bg { position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden; border:3px solid #1b1f2a; box-shadow:inset 0 0 0 3px #fff6e5; }
+    .bestshoes-bg .sole { position:absolute; left:0; right:0; bottom:0; height:14px; background:repeating-linear-gradient(90deg,#1b1f2a 0 10px,#fff6e5 10px 20px); opacity:.85; }
+    .bestshoes-bg .lace { position:absolute; left:8px; right:8px; height:16px; background:repeating-linear-gradient(135deg, transparent 0 8px, rgba(255,255,255,.85) 8px 11px, transparent 11px 19px); }
+    .bestshoes-bg .lace.top { top:6px; }
+    .bestshoes-bg .lace.bottom { bottom:20px; }
+    .bestshoes-bg::before { content:'👟'; position:absolute; right:10px; top:54px; font-size:32px; opacity:.65; transform:rotate(-14deg); }
+    .bestshoes-bg::after { content:'SHOES'; position:absolute; left:-4px; bottom:64px; font-family:'Teko',sans-serif; font-size:42px; font-weight:700; color:rgba(90,25,0,.2); transform:rotate(-16deg); letter-spacing:2px; }
+    .tier-bestshoes .card-tier-badge { background:rgba(27,31,42,.85); border-color:#fff3d6; color:#fff8e8; }
+    .tier-bestshoes .card-stats { background:rgba(60,25,0,.25); }
+    .tier-bestshoes .card-name { color:#4a1600; }
+    .tier-bestshoes .card-team-pos { color:rgba(74,22,0,.78); }
+    .bestshoes-art { position:absolute; inset:3px; pointer-events:none; border:3px solid #1b1f2a; box-shadow:inset 0 0 0 2px #fff6e5; }
+    .bestshoes-art::before { content:'👟'; position:absolute; right:6px; top:4px; font-size:26px; }
+    .bestshoes-art::after { content:''; position:absolute; left:0; right:0; bottom:0; height:8px; background:repeating-linear-gradient(90deg,#1b1f2a 0 8px,#fff6e5 8px 16px); }
+
+
 
 
     .tier-sebringdunks { background: radial-gradient(circle at 78% 16%, rgba(255,255,255,.4), transparent 30%), linear-gradient(160deg,#ffc8a8 0%,#ff5a36 45%,#9c1d0c 100%); box-shadow:0 0 0 2px rgba(255,90,54,.4),0 16px 34px rgba(110,20,10,.35); border-color:#ffd9c8; }
@@ -2422,6 +2440,7 @@
           <option value="Ran I-See Hoops">Ran I-See Hoops</option>
           <option value="Sweet Swish">Sweet Swish</option>
           <option value="Soulmate Swish">Soulmate Swish</option>
+          <option value="Best Shoes">Best Shoes</option>
           <option value="Cupid's Fastbreak">Cupid's Fastbreak</option>
           <option value="Midnight Buzzer">Midnight Buzzer</option>
           <option value="Hardwood Royalty">Hardwood Royalty</option>
@@ -3576,6 +3595,7 @@
     "Ran I-See Hoops": { color: "#27ae60", class: "tier-raniseehoops", min: 92, max: 99, value: 3600 },
     "Sweet Swish": { color: "#22c55e", class: "tier-sweetswish", min: 92, max: 99, value: 3600 },
     "Soulmate Swish": { color: "#16a34a", class: "tier-soulmateswish", min: 94, max: 99, value: 3800 },
+    "Best Shoes": { color: "#ff6b35", class: "tier-bestshoes", min: 93, max: 99, value: 3800 },
     "Cupid's Fastbreak": { color: "#ff6b9d", class: "tier-cupidsfastbreak", min: 92, max: 99, value: 3600 },
     "Midnight Buzzer": { color: "#6d28d9", class: "tier-midnightbuzzer", min: 94, max: 99, value: 3800 },
     "Hardwood Royalty": { color: "#b45309", class: "tier-hardwoodroyalty", min: 95, max: 99, value: 4000 },
@@ -3596,7 +3616,7 @@
     "Bench Mob":        { color: "#ffe08a", class: "tier-benchmob",   min: 84, max: 93, value: 1400 },
     "Flashback Friday": { color: "#ff5fd2", class: "tier-flashback",  min: 92, max: 100, value: 4000 }
   };
-  const TIER_ORDER = ["Betty","S.A.O","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","WNBA Champions","Rain","Ranial Rebounds","Ran I-See Hoops","Sweet Swish","Soulmate Swish","Cupid's Fastbreak","Midnight Buzzer","Hardwood Royalty","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze","Nothing But Net"];
+  const TIER_ORDER = ["Betty","S.A.O","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","WNBA Champions","Rain","Ranial Rebounds","Ran I-See Hoops","Sweet Swish","Soulmate Swish","Best Shoes","Cupid's Fastbreak","Midnight Buzzer","Hardwood Royalty","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze","Nothing But Net"];
 
   // Player headshots (Basketball-Reference). Used for card art.
     const PLAYER_PHOTOS = {
@@ -3809,6 +3829,7 @@
     "Rick Carlisle": "https://www.basketball-reference.com/req/202106291/images/headshots/carliri01c.jpg",
     "Sabrina Ionescu": "https://ak-static.cms.nba.com/wp-content/uploads/headshots/wnba/1629477.png",
     "Caitlin Clark": "https://ak-static.cms.nba.com/wp-content/uploads/headshots/wnba/1642286.png",
+    "A'ja Wilson": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/A%27ja_Wilson_%2853756794398%29_%28cropped%29.jpg/960px-A%27ja_Wilson_%2853756794398%29_%28cropped%29.jpg",
     "Buddy Hield": "https://cdn.nba.com/headshots/nba/latest/1040x760/1627741.png",
     "Tracy McGrady": "https://www.basketball-reference.com/req/202106291/images/headshots/mcgratr01.jpg",
     "Yao Ming": "https://www.basketball-reference.com/req/202106291/images/headshots/mingya01.jpg",
@@ -4833,6 +4854,26 @@
     ["Kawhi Leonard","LAC","SF","Hardwood Royalty",97],
     ["Nikola Jokic","DEN","C","Hardwood Royalty",99],
     ["Dennis Rodman","CHI","PF","Hardwood Royalty",98],
+
+    // === BEST SHOES ===
+    ["Dwyane Wade","MIA","SG","Best Shoes",133],
+    ["Ja Morant","MEM","PG","Best Shoes",96],
+    ["Stephen Curry","GSW","PG","Best Shoes",99],
+    ["Kobe Bryant","LAL","SG","Best Shoes",98],
+    ["Michael Jordan","CHI","SG","Best Shoes",99],
+    ["LeBron James","LAL","SF","Best Shoes",99],
+    ["Luka Doncic","LAL","PG","Best Shoes",98],
+    ["Kevin Durant","HOU","SF","Best Shoes",97],
+    ["Devin Booker","PHX","SG","Best Shoes",96],
+    ["Nikola Jokic","DEN","C","Best Shoes",99],
+    ["Anthony Edwards","MIN","SG","Best Shoes",96],
+    ["Sabrina Ionescu","NYL","PG","Best Shoes",96],
+    ["Anthony Davis","DAL","PF","Best Shoes",97],
+    ["Zion Williamson","NOP","PF","Best Shoes",94],
+    ["James Harden","LAC","SG","Best Shoes",96],
+    ["Giannis Antetokounmpo","MIL","PF","Best Shoes",98],
+    ["Caitlin Clark","IND","PG","Best Shoes",96],
+    ["A'ja Wilson","LVA","PF","Best Shoes",99],
 
     // === SEBRING DUNKS ===
     ["LeBron James","LAL","SF","Sebring Dunks",99],
@@ -5965,6 +6006,22 @@
       odds: { "Hardwood Royalty": "100%" },
       weights: { "Hardwood Royalty": 100 }
     },
+
+    {
+      id: "best_shoes",
+      name: "Best Shoes Pack",
+      tier: "Best Shoes",
+      color: "#ff6b35",
+      artBg: "linear-gradient(160deg, #fff6e5 0%, #ffd166 35%, #ff6b35 72%, #9c1d0c 100%)",
+      artOverlay: `<div class="bestshoes-art"></div>`,
+      artPlayer: "Michael Jordan",
+      artImg: "https://www.basketball-reference.com/req/202106291/images/headshots/jordami01.jpg",
+      price: 32000,
+      cards: 5,
+      desc: "Fresh kicks, cold game. 5 Best Shoes cards featuring a 133 OVR Dwyane Wade, Ja, Curry, Kobe, Jordan, LeBron, Luka, Durant, Booker, Jokic, Ant-Man, Sabrina, Caitlin Clark, A'ja Wilson, AD, Zion, Harden and Giannis.",
+      odds: { "Best Shoes": "100%" },
+      weights: { "Best Shoes": 100 }
+    },
     {
       id: "sebring_dunks",
       name: "Sebring Dunks Pack",
@@ -6554,7 +6611,7 @@
     const t = TIERS[tier];
     let ovr = base[4];
     // keep fixed special tiers stable
-    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Nothing But Net","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","Ran I-See Hoops","Sweet Swish","Soulmate Swish","Cupid's Fastbreak","Midnight Buzzer","Hardwood Royalty","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","S.A.O"];
+    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Nothing But Net","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","Ran I-See Hoops","Sweet Swish","Soulmate Swish","Best Shoes","Cupid's Fastbreak","Midnight Buzzer","Hardwood Royalty","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","S.A.O"];
     if (!fixedTiers.includes(tier)) {
       if (base[4] > t.max) {
         ovr = base[4]; // special high-OVR cards keep their exact rating
@@ -7413,6 +7470,8 @@
       ? `<div class="midnightbuzzer-bg"><div class="beam"></div><div class="comet"></div></div>`
       : c.tier === 'Hardwood Royalty'
       ? `<div class="hardwoodroyalty-bg"><div class="laurel"></div><div class="hardwood-strip"></div></div>`
+      : c.tier === 'Best Shoes'
+      ? `<div class="bestshoes-bg"><div class="lace top"></div><div class="lace bottom"></div><div class="sole"></div></div>`
       : c.tier === 'Sebring Dunks'
       ? `<div class="sebringdunks-bg"></div>`
       : c.tier === 'Sebring Clutch'
