@@ -1470,6 +1470,43 @@
     .bestshoes-art::before { content:'👟'; position:absolute; right:6px; top:4px; font-size:26px; }
     .bestshoes-art::after { content:''; position:absolute; left:0; right:0; bottom:0; height:8px; background:repeating-linear-gradient(90deg,#1b1f2a 0 8px,#fff6e5 8px 16px); }
 
+    /* === New Year Eve: red + fireworks === */
+    .tier-newyeareve { background: radial-gradient(circle at 75% 18%, rgba(255,245,180,.85), transparent 28%), radial-gradient(circle at 20% 70%, rgba(255,120,60,.35), transparent 35%), linear-gradient(160deg, #7a0010 0%, #c4001d 40%, #ff2d2d 75%, #ff8a3d 100%); box-shadow: 0 0 0 3px #ffd166, 0 0 24px rgba(255,200,60,.35), 0 16px 34px rgba(60,0,0,.45); border-color: #ffe08a; }
+    .newyeareve-bg { position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden; border:3px solid #ffd166; box-shadow:inset 0 0 0 2px rgba(255,80,40,.8), inset 0 0 18px rgba(255,210,80,.25); }
+    .newyeareve-bg .fw { position:absolute; font-size:18px; line-height:1; filter: drop-shadow(0 0 4px rgba(255,220,120,.9)); }
+    .newyeareve-bg .fw.tl { top:6px; left:6px; font-size:22px; }
+    .newyeareve-bg .fw.tr { top:8px; right:8px; font-size:20px; }
+    .newyeareve-bg .fw.bl { bottom:10px; left:8px; font-size:20px; }
+    .newyeareve-bg .fw.br { bottom:8px; right:8px; font-size:22px; }
+    .newyeareve-bg .fw.ml { top:46%; left:2px; font-size:14px; }
+    .newyeareve-bg .fw.mr { top:44%; right:2px; font-size:14px; }
+    .newyeareve-bg .burst { position:absolute; width:70px; height:70px; border-radius:50%; background:
+      radial-gradient(circle, rgba(255,245,190,.95) 0 6px, transparent 7px),
+      conic-gradient(from 0deg, #ffe08a 0 8deg, transparent 8deg 30deg, #ffd166 30deg 38deg, transparent 38deg 60deg, #ff9f43 60deg 68deg, transparent 68deg 90deg, #fff2a8 90deg 98deg, transparent 98deg 120deg, #ffd166 120deg 128deg, transparent 128deg 150deg, #ff9f43 150deg 158deg, transparent 158deg 180deg, #ffe08a 180deg 188deg, transparent 188deg 210deg, #ffd166 210deg 218deg, transparent 218deg 240deg, #ff9f43 240deg 248deg, transparent 248deg 270deg, #fff2a8 270deg 278deg, transparent 278deg 300deg, #ffd166 300deg 308deg, transparent 308deg 330deg, #ff9f43 330deg 338deg, transparent 338deg 360deg);
+      opacity:.7; }
+    .newyeareve-bg .burst.b1 { top:-10px; right:-10px; transform:scale(.9); }
+    .newyeareve-bg .burst.b2 { bottom:30px; left:-18px; transform:scale(.7); opacity:.55; }
+    .newyeareve-bg .spark { position:absolute; color:#ffe8a3; font-size:10px; opacity:.9; text-shadow:0 0 6px rgba(255,220,120,.9); }
+    .newyeareve-bg .spark.s1 { top:18px; left:44%; }
+    .newyeareve-bg .spark.s2 { top:62px; left:10px; }
+    .newyeareve-bg .spark.s3 { top:78px; right:14px; }
+    .newyeareve-bg .spark.s4 { bottom:58px; right:28px; }
+    .newyeareve-bg .spark.s5 { bottom:74px; left:30px; }
+    .newyeareve-bg::before { content:'NYE'; position:absolute; left:-2px; bottom:68px; font-family:'Teko',sans-serif; font-size:44px; font-weight:700; color:rgba(255,220,140,.18); transform:rotate(-16deg); letter-spacing:2px; }
+    .newyeareve-bg::after { content:''; position:absolute; left:10px; right:10px; top:74px; bottom:122px; border-radius:12px; border:1px solid rgba(255,215,120,.25); box-shadow:0 0 0 1px rgba(255,120,70,.18); }
+    .tier-newyeareve .card-tier-badge { background:rgba(70,0,10,.82); border-color:#ffe08a; color:#fff8dc; }
+    .tier-newyeareve .card-stats { background:rgba(60,0,10,.35); }
+    .tier-newyeareve .card-name { color:#fff8ef; text-shadow:0 2px 10px rgba(0,0,0,.45); }
+    .tier-newyeareve .card-team-pos { color:rgba(255,236,210,.85); }
+    .tier-newyeareve .card-photo { box-shadow:0 0 0 2px rgba(255,215,120,.6), 0 0 18px rgba(255,140,60,.35); border-radius:6px; }
+    .newyeareve-art { position:absolute; inset:3px; pointer-events:none; border:3px solid #ffd166; box-shadow:inset 0 0 0 2px rgba(255,90,40,.8); background:
+      radial-gradient(circle at 18% 22%, rgba(255,240,170,.95) 0 3px, transparent 4px),
+      radial-gradient(circle at 78% 18%, rgba(255,240,170,.95) 0 3px, transparent 4px),
+      radial-gradient(circle at 82% 72%, rgba(255,240,170,.95) 0 3px, transparent 4px),
+      radial-gradient(circle at 16% 76%, rgba(255,240,170,.95) 0 3px, transparent 4px); }
+    .newyeareve-art::before { content:'🎆'; position:absolute; right:6px; top:4px; font-size:24px; }
+    .newyeareve-art::after { content:'🎇'; position:absolute; left:6px; bottom:6px; font-size:20px; }
+
 
 
 
@@ -2441,6 +2478,7 @@
           <option value="Sweet Swish">Sweet Swish</option>
           <option value="Soulmate Swish">Soulmate Swish</option>
           <option value="Best Shoes">Best Shoes</option>
+          <option value="New Years Eve">New Years Eve</option>
           <option value="Cupid's Fastbreak">Cupid's Fastbreak</option>
           <option value="Midnight Buzzer">Midnight Buzzer</option>
           <option value="Hardwood Royalty">Hardwood Royalty</option>
@@ -3596,6 +3634,7 @@
     "Sweet Swish": { color: "#22c55e", class: "tier-sweetswish", min: 92, max: 99, value: 3600 },
     "Soulmate Swish": { color: "#16a34a", class: "tier-soulmateswish", min: 94, max: 99, value: 3800 },
     "Best Shoes": { color: "#ff6b35", class: "tier-bestshoes", min: 93, max: 99, value: 3800 },
+    "New Years Eve": { color: "#ff2d2d", class: "tier-newyeareve", min: 95, max: 99, value: 4200 },
     "Cupid's Fastbreak": { color: "#ff6b9d", class: "tier-cupidsfastbreak", min: 92, max: 99, value: 3600 },
     "Midnight Buzzer": { color: "#6d28d9", class: "tier-midnightbuzzer", min: 94, max: 99, value: 3800 },
     "Hardwood Royalty": { color: "#b45309", class: "tier-hardwoodroyalty", min: 95, max: 99, value: 4000 },
@@ -3616,7 +3655,7 @@
     "Bench Mob":        { color: "#ffe08a", class: "tier-benchmob",   min: 84, max: 93, value: 1400 },
     "Flashback Friday": { color: "#ff5fd2", class: "tier-flashback",  min: 92, max: 100, value: 4000 }
   };
-  const TIER_ORDER = ["Betty","S.A.O","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","WNBA Champions","Rain","Ranial Rebounds","Ran I-See Hoops","Sweet Swish","Soulmate Swish","Best Shoes","Cupid's Fastbreak","Midnight Buzzer","Hardwood Royalty","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze","Nothing But Net"];
+  const TIER_ORDER = ["Betty","S.A.O","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","WNBA Champions","Rain","Ranial Rebounds","Ran I-See Hoops","Sweet Swish","Soulmate Swish","Best Shoes","New Years Eve","Cupid's Fastbreak","Midnight Buzzer","Hardwood Royalty","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze","Nothing But Net"];
 
   // Player headshots (Basketball-Reference). Used for card art.
     const PLAYER_PHOTOS = {
@@ -4875,6 +4914,38 @@
     ["Caitlin Clark","IND","PG","Best Shoes",96],
     ["A'ja Wilson","LVA","PF","Best Shoes",99],
 
+    // === NEW YEARS EVE (Top 30 current NBA players) ===
+    ["Nikola Jokic","DEN","C","New Years Eve",99],
+    ["Shai Gilgeous-Alexander","OKC","PG","New Years Eve",99],
+    ["Luka Doncic","LAL","PG","New Years Eve",98],
+    ["Giannis Antetokounmpo","MIL","PF","New Years Eve",98],
+    ["Jayson Tatum","BOS","SF","New Years Eve",97],
+    ["Stephen Curry","GSW","PG","New Years Eve",98],
+    ["Anthony Edwards","MIN","SG","New Years Eve",97],
+    ["Jalen Brunson","NYK","PG","New Years Eve",96],
+    ["Kevin Durant","HOU","SF","New Years Eve",97],
+    ["LeBron James","LAL","SF","New Years Eve",97],
+    ["Victor Wembanyama","SAS","C","New Years Eve",97],
+    ["Donovan Mitchell","CLE","SG","New Years Eve",96],
+    ["Devin Booker","PHX","SG","New Years Eve",96],
+    ["Tyrese Haliburton","IND","PG","New Years Eve",96],
+    ["Tyrese Maxey","PHI","PG","New Years Eve",96],
+    ["Anthony Davis","DAL","PF","New Years Eve",96],
+    ["Jaylen Brown","BOS","SG","New Years Eve",96],
+    ["Kawhi Leonard","LAC","SF","New Years Eve",96],
+    ["Domantas Sabonis","SAC","C","New Years Eve",96],
+    ["De'Aaron Fox","SAS","PG","New Years Eve",95],
+    ["Kyrie Irving","DAL","PG","New Years Eve",96],
+    ["Trae Young","ATL","PG","New Years Eve",95],
+    ["LaMelo Ball","CHA","PG","New Years Eve",95],
+    ["Zion Williamson","NOP","PF","New Years Eve",95],
+    ["Damian Lillard","POR","PG","New Years Eve",96],
+    ["James Harden","LAC","SG","New Years Eve",95],
+    ["Joel Embiid","PHI","C","New Years Eve",97],
+    ["Jimmy Butler","GSW","SF","New Years Eve",95],
+    ["Bam Adebayo","MIA","C","New Years Eve",95],
+    ["Karl-Anthony Towns","NYK","C","New Years Eve",96],
+
     // === SEBRING DUNKS ===
     ["LeBron James","LAL","SF","Sebring Dunks",99],
     ["Giannis Antetokounmpo","MIL","PF","Sebring Dunks",98],
@@ -6007,6 +6078,22 @@
       weights: { "Hardwood Royalty": 100 }
     },
 
+
+    {
+      id: "new_years_eve",
+      name: "New Years Eve Pack",
+      tier: "New Years Eve",
+      color: "#ff2d2d",
+      artBg: "radial-gradient(circle at 75% 18%, rgba(255,245,180,.85), transparent 28%), linear-gradient(160deg, #7a0010 0%, #c4001d 40%, #ff2d2d 75%, #ff8a3d 100%)",
+      artOverlay: `<div class="newyeareve-art"></div>`,
+      artPlayer: "Shai Gilgeous-Alexander",
+      artImg: "https://cdn.nba.com/headshots/nba/latest/1040x760/1628983.png",
+      price: 35000,
+      cards: 5,
+      desc: "Countdown to buckets. 5 New Years Eve cards featuring 30 of the best current NBA players, with red fireworks cards to ring in the new year.",
+      odds: { "New Years Eve": "100%" },
+      weights: { "New Years Eve": 100 }
+    },
     {
       id: "best_shoes",
       name: "Best Shoes Pack",
@@ -6611,7 +6698,7 @@
     const t = TIERS[tier];
     let ovr = base[4];
     // keep fixed special tiers stable
-    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Nothing But Net","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","Ran I-See Hoops","Sweet Swish","Soulmate Swish","Best Shoes","Cupid's Fastbreak","Midnight Buzzer","Hardwood Royalty","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","S.A.O"];
+    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Nothing But Net","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","Ran I-See Hoops","Sweet Swish","Soulmate Swish","Best Shoes","New Years Eve","Cupid's Fastbreak","Midnight Buzzer","Hardwood Royalty","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","S.A.O"];
     if (!fixedTiers.includes(tier)) {
       if (base[4] > t.max) {
         ovr = base[4]; // special high-OVR cards keep their exact rating
@@ -7472,6 +7559,8 @@
       ? `<div class="hardwoodroyalty-bg"><div class="laurel"></div><div class="hardwood-strip"></div></div>`
       : c.tier === 'Best Shoes'
       ? `<div class="bestshoes-bg"><div class="lace top"></div><div class="lace bottom"></div><div class="sole"></div></div>`
+      : c.tier === 'New Years Eve'
+      ? `<div class="newyeareve-bg"><div class="burst b1"></div><div class="burst b2"></div><span class="fw tl">🎆</span><span class="fw tr">🎇</span><span class="fw bl">🎇</span><span class="fw br">🎆</span><span class="fw ml">✦</span><span class="fw mr">✦</span><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span><span class="spark s4">✧</span><span class="spark s5">✦</span></div>`
       : c.tier === 'Sebring Dunks'
       ? `<div class="sebringdunks-bg"></div>`
       : c.tier === 'Sebring Clutch'
