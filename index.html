@@ -6289,10 +6289,14 @@
     const t = TIERS[tier];
     let ovr = base[4];
     // keep fixed special tiers stable
-    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Nothing But Net","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","Ranial Rebounds","Ran I-See Hoops","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","S.A.O"];
+    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Nothing But Net","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","Ran I-See Hoops","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","S.A.O"];
     if (!fixedTiers.includes(tier)) {
-      const wiggle = Math.floor(Math.random() * 3) - 1; // -1,0,1
-      ovr = Math.min(t.max, Math.max(t.min, base[4] + wiggle));
+      if (base[4] > t.max) {
+        ovr = base[4]; // special high-OVR cards keep their exact rating
+      } else {
+        const wiggle = Math.floor(Math.random() * 3) - 1; // -1,0,1
+        ovr = Math.min(t.max, Math.max(t.min, base[4] + wiggle));
+      }
     } else {
       ovr = base[4];
     }
