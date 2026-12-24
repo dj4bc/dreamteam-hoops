@@ -1395,6 +1395,60 @@
     .swish-hearts-art .art-heart-side.left { left:2px; }
     .swish-hearts-art .art-heart-side.right { right:2px; }
 
+    /* === Cupid's Fastbreak: rose-pink + dense red hearts + cupid arrow === */
+    .tier-cupidsfastbreak { background: radial-gradient(circle at 78% 14%, rgba(255,255,255,.45), transparent 30%), linear-gradient(160deg, #ffe4ec 0%, #ff85ad 38%, #e6386e 75%, #a31244 100%); box-shadow: 0 0 0 3px #ff1744, 0 16px 34px rgba(120,10,50,.4); border-color: #ffb3c8; }
+    .cupidsfastbreak-bg { position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden; border:3px solid #ff1744; box-shadow:inset 0 0 0 2px rgba(255,255,255,.35); }
+    .cupidsfastbreak-bg .heart-side { position:absolute; top:0; bottom:0; writing-mode:vertical-rl; font-size:15px; line-height:1; color:#e10b3d; letter-spacing:2px; display:flex; align-items:center; justify-content:center; text-shadow:0 1px 2px rgba(90,0,20,.45); }
+    .cupidsfastbreak-bg .heart-side.left { left:2px; }
+    .cupidsfastbreak-bg .heart-side.right { right:2px; }
+    .cupidsfastbreak-bg .heart-row { position:absolute; left:0; right:0; text-align:center; font-size:15px; line-height:1; color:#e10b3d; letter-spacing:1px; white-space:nowrap; text-shadow:0 1px 2px rgba(90,0,20,.45); }
+    .cupidsfastbreak-bg .heart-row.top { top:1px; }
+    .cupidsfastbreak-bg .heart-row.top2 { top:16px; }
+    .cupidsfastbreak-bg .heart-row.bottom { bottom:1px; }
+    .cupidsfastbreak-bg .heart-row.bottom2 { bottom:16px; }
+    .cupidsfastbreak-bg::before { content:'🏹'; position:absolute; right:14px; top:56px; font-size:30px; opacity:.6; transform:rotate(-22deg); }
+    .cupidsfastbreak-bg::after { content:'CUPID'; position:absolute; left:-6px; bottom:66px; font-family:'Teko',sans-serif; font-size:42px; font-weight:700; color:rgba(120,5,45,.2); transform:rotate(-16deg); letter-spacing:2px; }
+    .tier-cupidsfastbreak .card-tier-badge { background:rgba(130,5,50,.8); border-color:#ffb3c8; color:#fff5f8; }
+    .tier-cupidsfastbreak .card-stats { background:rgba(130,5,50,.26); }
+    .tier-cupidsfastbreak .card-name { color:#5e0526; }
+    .tier-cupidsfastbreak .card-team-pos { color:rgba(94,5,38,.78); }
+
+    /* === Midnight Buzzer: midnight navy/indigo + gold clock, spotlights, comet === */
+    .tier-midnightbuzzer { background: radial-gradient(circle at 75% 10%, rgba(167,139,250,.35), transparent 38%), linear-gradient(160deg, #0b1029 0%, #241663 42%, #5b21b6 75%, #1b0b3b 100%); box-shadow: 0 0 0 2px #fbbf24, 0 0 26px rgba(251,191,36,.35), 0 16px 34px rgba(15,5,40,.5); border-color: #fde68a; }
+    .midnightbuzzer-bg { position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden; border:2px solid rgba(251,191,36,.8); }
+    .midnightbuzzer-bg .beam { position:absolute; inset:0; background:linear-gradient(115deg, transparent 28%, rgba(253,230,138,.16) 46%, transparent 60%), linear-gradient(65deg, transparent 38%, rgba(167,139,250,.22) 52%, transparent 66%); }
+    .midnightbuzzer-bg .comet { position:absolute; top:68px; left:-12px; width:160px; height:2px; background:linear-gradient(90deg,transparent,#fde68a); transform:rotate(-18deg); box-shadow:0 0 12px #fbbf24; }
+    .midnightbuzzer-bg::before { content:'0.0'; position:absolute; right:8px; bottom:52px; font-family:'Teko',sans-serif; font-size:84px; font-weight:700; line-height:1; color:rgba(253,230,138,.22); text-shadow:0 0 24px rgba(251,191,36,.45); }
+    .midnightbuzzer-bg::after { content:'✦  ✧  ✦'; position:absolute; top:8px; left:10px; font-size:14px; color:rgba(253,230,138,.7); }
+    .tier-midnightbuzzer .card-tier-badge { background:rgba(20,10,50,.82); border-color:#fde68a; color:#fff8df; }
+    .tier-midnightbuzzer .card-stats { background:rgba(10,5,35,.35); }
+    .tier-midnightbuzzer .card-name { color:#fff; }
+    .tier-midnightbuzzer .card-team-pos { color:rgba(255,255,255,.8); }
+
+    /* === Hardwood Royalty: royal purple & gold + crown, laurel, hardwood trim === */
+    .tier-hardwoodroyalty { background: radial-gradient(circle at 78% 14%, rgba(255,230,150,.38), transparent 30%), linear-gradient(160deg, #2e1065 0%, #6b21a8 40%, #b45309 78%, #f0c33a 100%); box-shadow: 0 0 0 2px #f0c33a, 0 16px 34px rgba(45,10,80,.45); border-color: #fde68a; }
+    .hardwoodroyalty-bg { position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden; border:3px solid rgba(240,195,58,.85); box-shadow:inset 0 0 0 3px rgba(46,16,101,.45); }
+    .hardwoodroyalty-bg .laurel { position:absolute; inset:7px; border:1px solid rgba(253,230,138,.55); border-radius:4px; }
+    .hardwoodroyalty-bg .hardwood-strip { position:absolute; left:0; right:0; bottom:0; height:10px; background:repeating-linear-gradient(90deg, #f0c33a 0 12px, #6b21a8 12px 24px); opacity:.55; }
+    .hardwoodroyalty-bg::before { content:'👑'; position:absolute; right:12px; top:58px; font-size:34px; opacity:.55; }
+    .hardwoodroyalty-bg::after { content:'ROYALTY'; position:absolute; left:-4px; bottom:64px; font-family:'Teko',sans-serif; font-size:42px; font-weight:700; color:rgba(255,240,180,.22); transform:rotate(-16deg); letter-spacing:2px; }
+    .tier-hardwoodroyalty .card-tier-badge { background:rgba(46,16,101,.82); border-color:#fde68a; color:#fff8df; }
+    .tier-hardwoodroyalty .card-stats { background:rgba(46,16,101,.32); }
+    .tier-hardwoodroyalty .card-name { color:#fff; }
+    .tier-hardwoodroyalty .card-team-pos { color:rgba(255,255,255,.82); }
+
+    .cupid-art-border { position:absolute; inset:2px; pointer-events:none; border:3px solid #e10b3d; }
+    .cupid-art-border span { position:absolute; left:0; right:0; text-align:center; font-size:12px; line-height:1; color:#e10b3d; letter-spacing:0; white-space:nowrap; }
+    .cupid-art-border span.top { top:2px; } .cupid-art-border span.top2 { top:14px; }
+    .cupid-art-border span.bottom { bottom:2px; } .cupid-art-border span.bottom2 { bottom:14px; }
+    .midnight-art-deco { position:absolute; inset:4px; pointer-events:none; border:2px solid rgba(251,191,36,.85); box-shadow:inset 0 0 22px rgba(251,191,36,.25); }
+    .midnight-art-deco::before { content:'0.0'; position:absolute; right:8px; bottom:6px; font-family:'Teko',sans-serif; font-size:46px; font-weight:700; color:rgba(253,230,138,.65); text-shadow:0 0 12px #fbbf24; }
+    .midnight-art-deco::after { content:'✦'; position:absolute; top:6px; left:8px; font-size:16px; color:#fde68a; }
+    .royalty-art-deco { position:absolute; inset:3px; pointer-events:none; border:3px solid #f0c33a; box-shadow:inset 0 0 0 3px rgba(46,16,101,.45); }
+    .royalty-art-deco::before { content:'👑'; position:absolute; right:8px; top:4px; font-size:28px; }
+    .royalty-art-deco::after { content:''; position:absolute; left:0; right:0; bottom:0; height:8px; background:repeating-linear-gradient(90deg,#f0c33a 0 10px,#6b21a8 10px 20px); opacity:.7; }
+
+
 
     .tier-sebringdunks { background: radial-gradient(circle at 78% 16%, rgba(255,255,255,.4), transparent 30%), linear-gradient(160deg,#ffc8a8 0%,#ff5a36 45%,#9c1d0c 100%); box-shadow:0 0 0 2px rgba(255,90,54,.4),0 16px 34px rgba(110,20,10,.35); border-color:#ffd9c8; }
     .sebringdunks-bg { position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
@@ -2361,6 +2415,9 @@
           <option value="Ran I-See Hoops">Ran I-See Hoops</option>
           <option value="Sweet Swish">Sweet Swish</option>
           <option value="Soulmate Swish">Soulmate Swish</option>
+          <option value="Cupid's Fastbreak">Cupid's Fastbreak</option>
+          <option value="Midnight Buzzer">Midnight Buzzer</option>
+          <option value="Hardwood Royalty">Hardwood Royalty</option>
           <option value="Sebring Dunks">Sebring Dunks</option>
           <option value="Sebring Clutch">Sebring Clutch</option>
           <option value="Sebring Three-Point">Sebring Three-Point</option>
@@ -3511,6 +3568,9 @@
     "Ran I-See Hoops": { color: "#27ae60", class: "tier-raniseehoops", min: 92, max: 99, value: 3600 },
     "Sweet Swish": { color: "#22c55e", class: "tier-sweetswish", min: 92, max: 99, value: 3600 },
     "Soulmate Swish": { color: "#16a34a", class: "tier-soulmateswish", min: 94, max: 99, value: 3800 },
+    "Cupid's Fastbreak": { color: "#ff6b9d", class: "tier-cupidsfastbreak", min: 92, max: 99, value: 3600 },
+    "Midnight Buzzer": { color: "#6d28d9", class: "tier-midnightbuzzer", min: 94, max: 99, value: 3800 },
+    "Hardwood Royalty": { color: "#b45309", class: "tier-hardwoodroyalty", min: 95, max: 99, value: 4000 },
     "Sebring Dunks":  { color: "#ff5a36", class: "tier-sebringdunks", min: 90, max: 99, value: 3400 },
     "Sebring Clutch": { color: "#7c3aed", class: "tier-sebringclutch", min: 90, max: 99, value: 3400 },
     "Sebring Three-Point": { color: "#38bdf8", class: "tier-sebringthree", min: 90, max: 99, value: 3400 },
@@ -3528,7 +3588,7 @@
     "Bench Mob":        { color: "#ffe08a", class: "tier-benchmob",   min: 84, max: 93, value: 1400 },
     "Flashback Friday": { color: "#ff5fd2", class: "tier-flashback",  min: 92, max: 100, value: 4000 }
   };
-  const TIER_ORDER = ["Betty","S.A.O","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","WNBA Champions","Rain","Ranial Rebounds","Ran I-See Hoops","Sweet Swish","Soulmate Swish","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze","Nothing But Net"];
+  const TIER_ORDER = ["Betty","S.A.O","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","WNBA Champions","Rain","Ranial Rebounds","Ran I-See Hoops","Sweet Swish","Soulmate Swish","Cupid's Fastbreak","Midnight Buzzer","Hardwood Royalty","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze","Nothing But Net"];
 
   // Player headshots (Basketball-Reference). Used for card art.
     const PLAYER_PHOTOS = {
@@ -4716,6 +4776,56 @@
     ["Blake Griffin","BKN","PF","Soulmate Swish",94],
     ["DeAndre Jordan","DEN","C","Soulmate Swish",93],
 
+    // === CUPID'S FASTBREAK ===
+    ["Vince Carter","ATL","SG","Cupid's Fastbreak",96],
+    ["Dwyane Wade","MIA","SG","Cupid's Fastbreak",96],
+    ["LaMelo Ball","CHA","PG","Cupid's Fastbreak",95],
+    ["Ja Morant","MEM","PG","Cupid's Fastbreak",96],
+    ["Zion Williamson","NOP","PF","Cupid's Fastbreak",94],
+    ["Giannis Antetokounmpo","MIL","PF","Cupid's Fastbreak",98],
+    ["Derrick Rose","NYK","PG","Cupid's Fastbreak",94],
+    ["De'Aaron Fox","SAS","PG","Cupid's Fastbreak",95],
+    ["LeBron James","LAL","SF","Cupid's Fastbreak",99],
+    ["Anthony Edwards","MIN","SG","Cupid's Fastbreak",96],
+    ["Aaron Gordon","DEN","PF","Cupid's Fastbreak",94],
+    ["Blake Griffin","BKN","PF","Cupid's Fastbreak",94],
+    ["Dwight Howard","LAL","C","Cupid's Fastbreak",96],
+    ["Shaquille O'Neal","BOS","C","Cupid's Fastbreak",98],
+
+    // === MIDNIGHT BUZZER ===
+    ["Michael Jordan","CHI","SG","Midnight Buzzer",99],
+    ["Kobe Bryant","LAL","SG","Midnight Buzzer",98],
+    ["Stephen Curry","GSW","PG","Midnight Buzzer",133],
+    ["Damian Lillard","POR","PG","Midnight Buzzer",96],
+    ["Kevin Durant","HOU","SF","Midnight Buzzer",97],
+    ["Jayson Tatum","BOS","SF","Midnight Buzzer",96],
+    ["Shai Gilgeous-Alexander","OKC","PG","Midnight Buzzer",98],
+    ["Anthony Edwards","MIN","SG","Midnight Buzzer",96],
+    ["Devin Booker","PHX","SG","Midnight Buzzer",95],
+    ["Kyrie Irving","DAL","PG","Midnight Buzzer",96],
+    ["Dwyane Wade","MIA","SG","Midnight Buzzer",96],
+    ["Kawhi Leonard","LAC","SF","Midnight Buzzer",97],
+    ["Luka Doncic","LAL","PG","Midnight Buzzer",98],
+    ["Trae Young","ATL","PG","Midnight Buzzer",95],
+
+    // === HARDWOOD ROYALTY ===
+    ["Michael Jordan","CHI","SG","Hardwood Royalty",99],
+    ["LeBron James","LAL","SF","Hardwood Royalty",99],
+    ["Kareem Abdul-Jabbar","LAL","C","Hardwood Royalty",99],
+    ["Magic Johnson","LAL","PG","Hardwood Royalty",98],
+    ["Larry Bird","BOS","SF","Hardwood Royalty",98],
+    ["Tim Duncan","SAS","PF","Hardwood Royalty",98],
+    ["Kobe Bryant","LAL","SG","Hardwood Royalty",98],
+    ["Shaquille O'Neal","BOS","C","Hardwood Royalty",98],
+    ["Hakeem Olajuwon","HOU","C","Hardwood Royalty",99],
+    ["Bill Russell","BOS","C","Hardwood Royalty",99],
+    ["Dirk Nowitzki","DAL","PF","Hardwood Royalty",97],
+    ["Julius Erving","PHI","SF","Hardwood Royalty",96],
+    ["Scottie Pippen","CHI","SF","Hardwood Royalty",97],
+    ["Kawhi Leonard","LAC","SF","Hardwood Royalty",97],
+    ["Nikola Jokic","DEN","C","Hardwood Royalty",99],
+    ["Dennis Rodman","CHI","PF","Hardwood Royalty",98],
+
     // === SEBRING DUNKS ===
     ["LeBron James","LAL","SF","Sebring Dunks",99],
     ["Giannis Antetokounmpo","MIL","PF","Sebring Dunks",98],
@@ -5801,6 +5911,52 @@
       odds: { "Soulmate Swish": "100%" },
       weights: { "Soulmate Swish": 100 }
     },
+
+    {
+      id: "cupids_fastbreak",
+      name: "Cupid's Fastbreak Pack",
+      tier: "Cupid's Fastbreak",
+      color: "#ff6b9d",
+      artBg: "linear-gradient(160deg, #ffe4ec 0%, #ff85ad 35%, #e6386e 70%, #a31244 100%)",
+      artOverlay: `<div class="cupid-art-border"><span class="top">♥♥♥♥♥♥♥♥♥♥</span><span class="top2">♥♥♥♥♥♥♥♥♥♥</span><span class="bottom">♥♥♥♥♥♥♥♥♥♥</span><span class="bottom2">♥♥♥♥♥♥♥♥♥♥</span></div>`,
+      artPlayer: "Vince Carter",
+      artImg: "https://www.basketball-reference.com/req/202106291/images/headshots/cartevi01.jpg",
+      price: 28000,
+      cards: 5,
+      desc: "Love at full speed. 5 Cupid's Fastbreak cards with a rose-pink background and a red love-heart border.",
+      odds: { "Cupid's Fastbreak": "100%" },
+      weights: { "Cupid's Fastbreak": 100 }
+    },
+    {
+      id: "midnight_buzzer",
+      name: "Midnight Buzzer Pack",
+      tier: "Midnight Buzzer",
+      color: "#6d28d9",
+      artBg: "linear-gradient(160deg, #0b1029 0%, #241663 35%, #5b21b6 70%, #1b0b3b 100%)",
+      artOverlay: `<div class="midnight-art-deco"></div>`,
+      artPlayer: "Michael Jordan",
+      artImg: "https://www.basketball-reference.com/req/202106291/images/headshots/jordami01.jpg",
+      price: 30000,
+      cards: 5,
+      desc: "When the clock hits zero. 5 Midnight Buzzer cards with a midnight purple background, gold 0.0 clock and spotlight beams.",
+      odds: { "Midnight Buzzer": "100%" },
+      weights: { "Midnight Buzzer": 100 }
+    },
+    {
+      id: "hardwood_royalty",
+      name: "Hardwood Royalty Pack",
+      tier: "Hardwood Royalty",
+      color: "#b45309",
+      artBg: "linear-gradient(160deg, #2e1065 0%, #6b21a8 35%, #b45309 70%, #f0c33a 100%)",
+      artOverlay: `<div class="royalty-art-deco"></div>`,
+      artPlayer: "LeBron James",
+      artImg: "https://www.basketball-reference.com/req/202106291/images/headshots/jamesle01.jpg",
+      price: 34000,
+      cards: 5,
+      desc: "Bow down to the kings. 5 Hardwood Royalty cards with a royal purple & gold crown and laurel design.",
+      odds: { "Hardwood Royalty": "100%" },
+      weights: { "Hardwood Royalty": 100 }
+    },
     {
       id: "sebring_dunks",
       name: "Sebring Dunks Pack",
@@ -6390,7 +6546,7 @@
     const t = TIERS[tier];
     let ovr = base[4];
     // keep fixed special tiers stable
-    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Nothing But Net","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","Ran I-See Hoops","Sweet Swish","Soulmate Swish","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","S.A.O"];
+    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Nothing But Net","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","Ran I-See Hoops","Sweet Swish","Soulmate Swish","Cupid's Fastbreak","Midnight Buzzer","Hardwood Royalty","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","S.A.O"];
     if (!fixedTiers.includes(tier)) {
       if (base[4] > t.max) {
         ovr = base[4]; // special high-OVR cards keep their exact rating
@@ -7230,6 +7386,12 @@
       ? `<div class="raniseehoops-bg"><span class="heart-side left">♥♥♥♥♥♥</span><span class="heart-side right">♥♥♥♥♥♥</span></div>`
       : (c.tier === 'Sweet Swish' || c.tier === 'Soulmate Swish')
       ? `<div class="swish-hearts-bg"><span class="heart-side left">♥♥♥♥♥♥♥♥♥♥♥♥</span><span class="heart-side right">♥♥♥♥♥♥♥♥♥♥♥♥</span><span class="heart-row top">♥♥♥♥♥♥♥♥♥♥♥♥</span><span class="heart-row top2">♥♥♥♥♥♥♥♥♥♥♥♥</span><span class="heart-row bottom">♥♥♥♥♥♥♥♥♥♥♥♥</span><span class="heart-row bottom2">♥♥♥♥♥♥♥♥♥♥♥♥</span></div>`
+      : c.tier === "Cupid's Fastbreak"
+      ? `<div class="cupidsfastbreak-bg"><span class="heart-side left">♥♥♥♥♥♥♥♥♥♥♥♥</span><span class="heart-side right">♥♥♥♥♥♥♥♥♥♥♥♥</span><span class="heart-row top">♥♥♥♥♥♥♥♥♥♥♥♥</span><span class="heart-row top2">♥♥♥♥♥♥♥♥♥♥♥♥</span><span class="heart-row bottom">♥♥♥♥♥♥♥♥♥♥♥♥</span><span class="heart-row bottom2">♥♥♥♥♥♥♥♥♥♥♥♥</span></div>`
+      : c.tier === 'Midnight Buzzer'
+      ? `<div class="midnightbuzzer-bg"><div class="beam"></div><div class="comet"></div></div>`
+      : c.tier === 'Hardwood Royalty'
+      ? `<div class="hardwoodroyalty-bg"><div class="laurel"></div><div class="hardwood-strip"></div></div>`
       : c.tier === 'Sebring Dunks'
       ? `<div class="sebringdunks-bg"></div>`
       : c.tier === 'Sebring Clutch'
