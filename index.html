@@ -1353,6 +1353,21 @@
     .tier-sebringfastbreak .card-name { color:#3d1c00; }
     .tier-sebringfastbreak .card-team-pos { color:rgba(61,28,0,.75); }
 
+    .tier-raniseehoops { background: radial-gradient(circle at 75% 15%, rgba(255,255,255,.35), transparent 30%), linear-gradient(160deg, #a9f5c4 0%, #35c46b 40%, #14803c 80%, #0d5a2a 100%); box-shadow: 0 0 0 3px #ff2e55, 0 16px 34px rgba(10,70,30,.35); border-color: #ff8ca3; }
+    .raniseehoops-bg { position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+    .raniseehoops-bg::before { content:'♥ ♥ ♥ ♥ ♥ ♥'; position:absolute; top:2px; left:0; right:0; text-align:center; font-size:13px; color:#ff2e55; letter-spacing:3px; line-height:1; text-shadow:0 1px 2px rgba(90,0,20,.45); }
+    .raniseehoops-bg::after { content:'♥ ♥ ♥ ♥ ♥ ♥'; position:absolute; bottom:2px; left:0; right:0; text-align:center; font-size:13px; color:#ff2e55; letter-spacing:3px; line-height:1; text-shadow:0 1px 2px rgba(90,0,20,.45); }
+    .raniseehoops-bg .heart-side { position:absolute; top:0; bottom:0; writing-mode:vertical-rl; font-size:13px; color:#ff2e55; letter-spacing:8px; display:flex; align-items:center; justify-content:center; text-shadow:0 1px 2px rgba(90,0,20,.45); }
+    .raniseehoops-bg .heart-side.left { left:1px; }
+    .raniseehoops-bg .heart-side.right { right:1px; }
+    .tier-raniseehoops .card-tier-badge { background: rgba(110,5,30,.78); border-color:#ff8ca3; color:#fff5f7; }
+    .tier-raniseehoops .card-stats { background: rgba(10,60,28,.32); }
+    .tier-raniseehoops .card-name { color:#0c3a1b; }
+    .tier-raniseehoops .card-team-pos { color:rgba(12,58,27,.78); }
+    .heart-border-overlay { position:absolute; inset:3px; pointer-events:none; border:2px solid #ff2e55; box-shadow:inset 0 0 0 2px rgba(255,255,255,.25); }
+    .heart-border-overlay::before { content:'♥ ♥ ♥ ♥'; position:absolute; top:-8px; left:0; right:0; text-align:center; font-size:11px; color:#ff2e55; letter-spacing:5px; }
+    .heart-border-overlay::after { content:'♥ ♥ ♥ ♥'; position:absolute; bottom:-8px; left:0; right:0; text-align:center; font-size:11px; color:#ff2e55; letter-spacing:5px; }
+
     .tier-sebringdunks { background: radial-gradient(circle at 78% 16%, rgba(255,255,255,.4), transparent 30%), linear-gradient(160deg,#ffc8a8 0%,#ff5a36 45%,#9c1d0c 100%); box-shadow:0 0 0 2px rgba(255,90,54,.4),0 16px 34px rgba(110,20,10,.35); border-color:#ffd9c8; }
     .sebringdunks-bg { position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
     .sebringdunks-bg::before { content:'🔨'; position:absolute; right:12px; top:68px; font-size:28px; opacity:.5; }
@@ -2315,6 +2330,7 @@
           <option value="Rain">Rain :)</option>
           <option value="Ranial Rebounds">Ranial Rebounds</option>
           <option value="Sebring Fast Break">Sebring Fast Break</option>
+          <option value="Ran I-See Hoops">Ran I-See Hoops</option>
           <option value="Sebring Dunks">Sebring Dunks</option>
           <option value="Sebring Clutch">Sebring Clutch</option>
           <option value="Sebring Three-Point">Sebring Three-Point</option>
@@ -3462,6 +3478,7 @@
     "Rain":             { color: "#98f5d1", class: "tier-rain",        min: 90, max: 99, value: 3200 },
     "Ranial Rebounds":  { color: "#2f9a4a", class: "tier-ranialrebounds", min: 90, max: 99, value: 3400 },
     "Sebring Fast Break": { color: "#ffb800", class: "tier-sebringfastbreak", min: 90, max: 99, value: 3400 },
+    "Ran I-See Hoops": { color: "#27ae60", class: "tier-raniseehoops", min: 92, max: 99, value: 3600 },
     "Sebring Dunks":  { color: "#ff5a36", class: "tier-sebringdunks", min: 90, max: 99, value: 3400 },
     "Sebring Clutch": { color: "#7c3aed", class: "tier-sebringclutch", min: 90, max: 99, value: 3400 },
     "Sebring Three-Point": { color: "#38bdf8", class: "tier-sebringthree", min: 90, max: 99, value: 3400 },
@@ -3479,7 +3496,7 @@
     "Bench Mob":        { color: "#ffe08a", class: "tier-benchmob",   min: 84, max: 93, value: 1400 },
     "Flashback Friday": { color: "#ff5fd2", class: "tier-flashback",  min: 92, max: 100, value: 4000 }
   };
-  const TIER_ORDER = ["Betty","S.A.O","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","WNBA Champions","Rain","Ranial Rebounds","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze","Nothing But Net"];
+  const TIER_ORDER = ["Betty","S.A.O","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","WNBA Champions","Rain","Ranial Rebounds","Ran I-See Hoops","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze","Nothing But Net"];
 
   // Player headshots (Basketball-Reference). Used for card art.
     const PLAYER_PHOTOS = {
@@ -4612,6 +4629,22 @@
     ["Kawhi Leonard","LAC","SF","Sebring Fast Break",96],
     ["John Wall","WAS","PG","Sebring Fast Break",94],
 
+    // === RAN I-SEE HOOPS ===
+    ["LaMelo Ball","CHA","PG","Ran I-See Hoops",95],
+    ["De'Aaron Fox","SAS","PG","Ran I-See Hoops",95],
+    ["Jayson Tatum","BOS","SF","Ran I-See Hoops",97],
+    ["Luka Doncic","LAL","PG","Ran I-See Hoops",98],
+    ["Nikola Jokic","DEN","C","Ran I-See Hoops",99],
+    ["Magic Johnson","LAL","PG","Ran I-See Hoops",98],
+    ["Stephen Curry","GSW","PG","Ran I-See Hoops",99],
+    ["LeBron James","LAL","SF","Ran I-See Hoops",99],
+    ["Giannis Antetokounmpo","MIL","PF","Ran I-See Hoops",98],
+    ["Shai Gilgeous-Alexander","OKC","PG","Ran I-See Hoops",98],
+    ["Damian Lillard","POR","PG","Ran I-See Hoops",96],
+    ["Kyrie Irving","DAL","PG","Ran I-See Hoops",96],
+    ["Anthony Edwards","MIN","SG","Ran I-See Hoops",96],
+    ["Trae Young","ATL","PG","Ran I-See Hoops",95],
+
     // === SEBRING DUNKS ===
     ["LeBron James","LAL","SF","Sebring Dunks",99],
     ["Giannis Antetokounmpo","MIL","PF","Sebring Dunks",98],
@@ -5652,6 +5685,21 @@
       weights: { "Sebring Fast Break": 100 }
     },
     {
+      id: "ran_i_see_hoops",
+      name: "Ran I-See Hoops Pack",
+      tier: "Ran I-See Hoops",
+      color: "#27ae60",
+      artBg: "linear-gradient(160deg, #c9ffda 0%, #4bd47c 35%, #27ae60 70%, #0d5a2a 100%)",
+      artOverlay: `<div class="heart-border-overlay"></div>`,
+      artPlayer: "LaMelo Ball",
+      artImg: "https://www.basketball-reference.com/req/202106291/images/headshots/ballla01.jpg",
+      price: 32000,
+      cards: 5,
+      desc: "Love at first hoop. 5 Ran I-See Hoops cards featuring LaMelo, Fox, Tatum, Luka, Jokic, Magic and more, with a green background and red love-heart border.",
+      odds: { "Ran I-See Hoops": "100%" },
+      weights: { "Ran I-See Hoops": 100 }
+    },
+    {
       id: "sebring_dunks",
       name: "Sebring Dunks Pack",
       tier: "Sebring Dunks",
@@ -6240,7 +6288,7 @@
     const t = TIERS[tier];
     let ovr = base[4];
     // keep fixed special tiers stable
-    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Nothing But Net","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","S.A.O"];
+    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Nothing But Net","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","Ran I-See Hoops","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","S.A.O"];
     if (!fixedTiers.includes(tier)) {
       const wiggle = Math.floor(Math.random() * 3) - 1; // -1,0,1
       ovr = Math.min(t.max, Math.max(t.min, base[4] + wiggle));
@@ -6491,6 +6539,7 @@
           <div class="pack-tier"><span class="dot" style="background:${p.color}; box-shadow:0 0 10px ${p.color};"></span>${esc(p.tier)}</div>
           <div class="pack-visual">
             <div class="pack-art" style="background:${p.artBg};${p.artImg ? `background-image:linear-gradient(180deg,rgba(0,0,0,0.05),rgba(0,0,0,0.55)),url('${p.artImg}');background-size:cover;background-position:center 18%;` : ''}">
+              ${p.artOverlay || ''}
               <div class="pack-art-label"><small>${p.artPlayer ? esc(p.artPlayer) : 'DreamTeam'}</small>${esc(p.name.split(' ')[0])}</div>
             </div>
           </div>
@@ -7071,6 +7120,8 @@
       ? `<div class="ranialrebounds-bg"></div>`
       : c.tier === 'Sebring Fast Break'
       ? `<div class="sebringfastbreak-bg"></div>`
+      : c.tier === 'Ran I-See Hoops'
+      ? `<div class="raniseehoops-bg"><span class="heart-side left">♥♥♥♥♥♥</span><span class="heart-side right">♥♥♥♥♥♥</span></div>`
       : c.tier === 'Sebring Dunks'
       ? `<div class="sebringdunks-bg"></div>`
       : c.tier === 'Sebring Clutch'
