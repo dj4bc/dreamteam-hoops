@@ -2987,6 +2987,9 @@
           <h2>Season <span>Pass</span></h2>
           <p>Earn XP from games, packs, mini contests, quests, and sets. Claim every level reward.</p>
         </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+          <button class="btn btn-primary" id="btnClaimAllSeason" onclick="claimAllSeasonRewards()">Claim All</button>
+        </div>
       </div>
       <div class="season-hero" id="seasonHero"></div>
       <div class="season-list" id="seasonLevelList"></div>
@@ -8674,18 +8677,46 @@
     }).join('');
   }
 
-  function claimSeasonLevel(level) {
+  function claimSeasonLevel(level, opts = {}) {
     level = Number(level);
-    if (level >= currentLevel() || state.levelClaimed[level]) return;
+    const silent = !!opts.silent;
+    if (level >= currentLevel() || state.levelClaimed[level]) return false;
     const r = levelReward(level);
     state.levelClaimed[level] = true;
     if (!state.infiniteMT) state.mt += r.mt;
     if (r.pack) state.seasonPackReady[level] = true;
+    if (!silent) {
+      saveState();
+      renderTop();
+      renderProgressViews();
+      toast(`Level ${level} reward claimed: ${fmt(r.mt)} MT${r.pack ? ' + free pack' : ''}.`, 'good');
+      if (r.pack) openSeasonPackReward(level);
+    }
+    return { level, mt: r.mt, pack: !!r.pack };
+  }
+
+  function claimAllSeasonRewards() {
+    const level = currentLevel();
+    let claimed = 0;
+    let totalMt = 0;
+    let packs = 0;
+    let firstPackLevel = null;
+    for (let l = 1; l < level; l++) {
+      const res = claimSeasonLevel(l, { silent: true });
+      if (!res) continue;
+      claimed++;
+      totalMt += res.mt;
+      if (res.pack) { packs++; if (firstPackLevel == null) firstPackLevel = l; }
+    }
+    if (!claimed) {
+      toast('No season rewards to claim right now.', 'bad');
+      return;
+    }
     saveState();
     renderTop();
     renderProgressViews();
-    toast(`Level ${level} reward claimed: ${fmt(r.mt)} MT${r.pack ? ' + free pack' : ''}.`, 'good');
-    if (r.pack) openSeasonPackReward(level);
+    toast(`Claimed ${claimed} season reward${claimed === 1 ? '' : 's'}: +${fmt(totalMt)} MT${packs ? ` + ${packs} free pack${packs === 1 ? '' : 's'}` : ''}.`, 'good');
+    if (firstPackLevel != null) openSeasonPackReward(firstPackLevel);
   }
 
   function openSeasonPackReward(level) {
