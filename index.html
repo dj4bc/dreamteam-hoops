@@ -1566,6 +1566,23 @@
     .rightys-art::before { content:''; position:absolute; left:6px; top:8px; width:64px; height:82px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 280'%3E%3Cpath fill='white' d='M68 280 L58 158 Q48 150 44 136 L34 102 Q30 88 42 84 Q54 80 58 94 L68 138 L70 66 Q70 50 84 50 Q98 50 98 66 L98 132 L102 46 Q103 30 117 30 Q131 30 130 46 L128 132 L136 74 Q139 58 152 60 Q165 62 162 78 L152 144 Q168 132 184 128 Q199 124 204 136 Q209 148 196 157 L172 184 Q166 192 164 206 L162 280 Z'/%3E%3C/svg%3E") center/contain no-repeat; opacity:.55; transform:scaleX(-1) rotate(-14deg); }
     .rightys-art::after { content:''; position:absolute; left:0; right:0; bottom:0; height:8px; background:repeating-linear-gradient(90deg,#ff69b4 0 10px,#ffc2e2 10px 20px); }
 
+    /* === Most PPG: red, white & blue with points per game === */
+    .tier-mostppg { background: linear-gradient(160deg, #e31837 0%, #ffffff 38%, #002d72 70%, #e31837 100%); box-shadow: 0 0 0 3px #ffffff, 0 16px 34px rgba(0,20,60,.4); border-color: #ffffff; }
+    .mostppg-bg { position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden; border:3px solid #fff; box-shadow:inset 0 0 0 2px #002d72; background:repeating-linear-gradient(135deg, rgba(227,24,55,.16) 0 14px, rgba(255,255,255,.1) 14px 28px, rgba(0,45,114,.16) 28px 42px); }
+    .mostppg-bg::before { content:''; position:absolute; left:0; right:0; top:0; height:8px; background:linear-gradient(90deg,#e31837 0 33%,#fff 33% 66%,#002d72 66% 100%); }
+    .mostppg-bg::after { content:''; position:absolute; left:0; right:0; bottom:0; height:8px; background:linear-gradient(90deg,#002d72 0 33%,#fff 33% 66%,#e31837 66% 100%); }
+    .mostppg-bg .ppg-mark { position:absolute; left:6px; right:6px; top:48%; transform:translateY(-50%) rotate(-10deg); text-align:center; font-family:'Teko',sans-serif; line-height:.9; z-index:0; text-shadow:0 2px 10px rgba(0,0,0,.25); }
+    .mostppg-bg .ppg-mark b { display:block; font-size:70px; font-weight:700; color:rgba(255,255,255,.52); }
+    .mostppg-bg .ppg-mark span { display:block; font-size:28px; font-weight:700; letter-spacing:6px; color:rgba(227,24,55,.65); }
+    .tier-mostppg .card-tier-badge { background:rgba(0,45,114,.88); border-color:#fff; color:#fff; }
+    .tier-mostppg .card-stats { background:rgba(0,45,114,.32); }
+    .tier-mostppg .card-name { color:#fff; text-shadow:0 2px 10px rgba(0,20,60,.6); }
+    .tier-mostppg .card-team-pos { color:rgba(255,255,255,.92); }
+    .ppg-badge { position:absolute; right:8px; top:76px; z-index:3; padding:2px 7px; border-radius:6px; background:linear-gradient(90deg,#e31837 0 33%,#fff 33% 66%,#002d72 66% 100%); border:1px solid #fff; color:#fff; font-family:'Teko',sans-serif; font-size:17px; font-weight:700; letter-spacing:1px; text-shadow:0 1px 3px rgba(0,0,0,.65); box-shadow:0 2px 8px rgba(0,0,0,.3); }
+    .mostppg-art { position:absolute; inset:3px; pointer-events:none; border:3px solid #fff; background:linear-gradient(135deg, rgba(227,24,55,.2) 0 25%, rgba(255,255,255,.15) 25% 50%, rgba(0,45,114,.2) 50% 75%, rgba(255,255,255,.15) 75% 100%); }
+    .mostppg-art::before { content:'PPG'; position:absolute; left:6px; bottom:6px; font-family:'Teko',sans-serif; font-size:30px; font-weight:700; color:rgba(255,255,255,.7); text-shadow:0 2px 6px rgba(0,0,0,.4); }
+    .mostppg-art::after { content:''; position:absolute; left:0; right:0; bottom:0; height:8px; background:linear-gradient(90deg,#e31837 0 33%,#fff 33% 66%,#002d72 66% 100%); }
+
 
 
 
@@ -2542,6 +2559,7 @@
           <option value="GSW Players">GSW Players</option>
           <option value="Leftys">Leftys</option>
           <option value="Rightys">Rightys</option>
+          <option value="Most PPG">Most PPG</option>
           <option value="Cupid's Fastbreak">Cupid's Fastbreak</option>
           <option value="Midnight Buzzer">Midnight Buzzer</option>
           <option value="Hardwood Royalty">Hardwood Royalty</option>
@@ -3705,6 +3723,7 @@
     "GSW Players": { color: "#1d428a", class: "tier-gswplayers", min: 92, max: 99, value: 4300 },
     "Leftys": { color: "#ff69b4", class: "tier-leftys", min: 92, max: 99, value: 4500 },
     "Rightys": { color: "#ff69b4", class: "tier-rightys", min: 92, max: 99, value: 4500 },
+    "Most PPG": { color: "#e31837", class: "tier-mostppg", min: 92, max: 99, value: 4800 },
     "Cupid's Fastbreak": { color: "#ff6b9d", class: "tier-cupidsfastbreak", min: 92, max: 99, value: 3600 },
     "Midnight Buzzer": { color: "#6d28d9", class: "tier-midnightbuzzer", min: 94, max: 99, value: 3800 },
     "Hardwood Royalty": { color: "#b45309", class: "tier-hardwoodroyalty", min: 95, max: 99, value: 4000 },
@@ -3725,7 +3744,7 @@
     "Bench Mob":        { color: "#ffe08a", class: "tier-benchmob",   min: 84, max: 93, value: 1400 },
     "Flashback Friday": { color: "#ff5fd2", class: "tier-flashback",  min: 92, max: 100, value: 4000 }
   };
-  const TIER_ORDER = ["Betty","S.A.O","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","WNBA Champions","Rain","Ranial Rebounds","Ran I-See Hoops","Sweet Swish","Soulmate Swish","Best Shoes","New Years Eve","Lebronto","GSW Players","Leftys","Rightys","Cupid\'s Fastbreak","Midnight Buzzer","Hardwood Royalty","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze","Nothing But Net"];
+  const TIER_ORDER = ["Betty","S.A.O","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","WNBA Champions","Rain","Ranial Rebounds","Ran I-See Hoops","Sweet Swish","Soulmate Swish","Best Shoes","New Years Eve","Lebronto","GSW Players","Leftys","Rightys","Most PPG","Cupid\'s Fastbreak","Midnight Buzzer","Hardwood Royalty","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze","Nothing But Net"];
 
   // Player headshots (Basketball-Reference). Used for card art.
     const PLAYER_PHOTOS = {
@@ -3980,6 +3999,15 @@
     "Kevin Love": "https://cdn.nba.com/headshots/nba/latest/1040x760/201142.png",
     "Paul Pierce": "https://www.basketball-reference.com/req/202106291/images/headshots/piercpa01.jpg",
     "Charles Barkley": "https://www.basketball-reference.com/req/202106291/images/headshots/barklch01.jpg",
+    "Cooper Flagg": "https://cdn.nba.com/headshots/nba/latest/1040x760/1642364.png",
+    "Darius Acuff Jr.": "https://www.basketball-reference.com/req/202106291/images/headshots/acuffda01.jpg",
+    "Deni Avdija": "https://cdn.nba.com/headshots/nba/latest/1040x760/1630169.png",
+    "Alperen Sengun": "https://www.basketball-reference.com/req/202106291/images/headshots/sengual01.jpg",
+    "Julius Randle": "https://cdn.nba.com/headshots/nba/latest/1040x760/203944.png",
+    "Nickeil Alexander-Walker": "https://cdn.nba.com/headshots/nba/latest/1040x760/1628991.png",
+    "Keyonte George": "https://www.basketball-reference.com/req/202106291/images/headshots/georgke01.jpg",
+    "Jalen Johnson": "https://cdn.nba.com/headshots/nba/latest/1040x760/1630563.png",
+    "Luka Doncic": "https://cdn.nba.com/headshots/nba/latest/1040x760/203459.png",
     "A'ja Wilson": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/A%27ja_Wilson_%2853756794398%29_%28cropped%29.jpg/960px-A%27ja_Wilson_%2853756794398%29_%28cropped%29.jpg",
     "Buddy Hield": "https://cdn.nba.com/headshots/nba/latest/1040x760/1627741.png",
     "Tracy McGrady": "https://www.basketball-reference.com/req/202106291/images/headshots/mcgratr01.jpg",
@@ -5179,6 +5207,38 @@
     ["Amar'e Stoudemire","NYK","PF","Rightys",94],
     ["DeMar DeRozan","SAC","SF","Rightys",94],
 
+    // === MOST PPG (2026-27 NBA scoring leaders) ===
+    ["Luka Doncic","LAL","PG","Most PPG",99],
+    ["Victor Wembanyama","SAS","C","Most PPG",99],
+    ["Shai Gilgeous-Alexander","OKC","PG","Most PPG",99],
+    ["Jayson Tatum","BOS","SF","Most PPG",98],
+    ["Giannis Antetokounmpo","MIA","PF","Most PPG",98],
+    ["Cooper Flagg","DAL","PF","Most PPG",96],
+    ["Devin Booker","PHX","SG","Most PPG",97],
+    ["Jamal Murray","DEN","PG","Most PPG",96],
+    ["Jalen Brunson","NYK","PG","Most PPG",97],
+    ["Austin Reaves","LAL","SG","Most PPG",95],
+    ["Donovan Mitchell","CLE","SG","Most PPG",96],
+    ["Franz Wagner","ORL","SF","Most PPG",94],
+    ["Darius Acuff Jr.","SAC","PG","Most PPG",94],
+    ["Anthony Davis","WSH","PF","Most PPG",97],
+    ["Tyrese Maxey","PHI","PG","Most PPG",95],
+    ["Deni Avdija","POR","SF","Most PPG",94],
+    ["Nikola Jokic","DEN","C","Most PPG",99],
+    ["Alperen Sengun","HOU","C","Most PPG",95],
+    ["Zion Williamson","NOP","PF","Most PPG",94],
+    ["Julius Randle","BKN","PF","Most PPG",93],
+    ["Pascal Siakam","IND","PF","Most PPG",94],
+    ["Kevin Durant","HOU","SF","Most PPG",97],
+    ["Karl-Anthony Towns","NYK","C","Most PPG",95],
+    ["Tyler Herro","MIL","SG","Most PPG",93],
+    ["Nickeil Alexander-Walker","ATL","SG","Most PPG",92],
+    ["Keyonte George","UTA","PG","Most PPG",92],
+    ["Joel Embiid","PHI","C","Most PPG",96],
+    ["Zach LaVine","SAC","SG","Most PPG",93],
+    ["Jalen Johnson","ATL","PF","Most PPG",93],
+    ["Bam Adebayo","MIA","C","Most PPG",94],
+
     // === SEBRING DUNKS ===
     ["LeBron James","LAL","SF","Sebring Dunks",99],
     ["Giannis Antetokounmpo","MIL","PF","Sebring Dunks",98],
@@ -5262,6 +5322,40 @@
     ["Kawhi Leonard","LAC","SF","All-Time Defenders",97],
     ["Kareem Abdul-Jabbar","LAL","C","All-Time Defenders",98]
   ];
+
+  // 2026-27 NBA points per game leaders (ESPN, regular season)
+  const MOST_PPG = {
+    "Luka Doncic": "36.0",
+    "Victor Wembanyama": "31.6",
+    "Shai Gilgeous-Alexander": "30.5",
+    "Jayson Tatum": "27.7",
+    "Giannis Antetokounmpo": "27.4",
+    "Cooper Flagg": "27.1",
+    "Devin Booker": "26.5",
+    "Jamal Murray": "26.1",
+    "Jalen Brunson": "25.5",
+    "Austin Reaves": "25.1",
+    "Donovan Mitchell": "25.0",
+    "Franz Wagner": "24.7",
+    "Darius Acuff Jr.": "24.6",
+    "Anthony Davis": "24.3",
+    "Tyrese Maxey": "24.0",
+    "Deni Avdija": "23.4",
+    "Nikola Jokic": "23.3",
+    "Alperen Sengun": "22.5",
+    "Zion Williamson": "22.5",
+    "Julius Randle": "22.1",
+    "Pascal Siakam": "21.9",
+    "Kevin Durant": "21.6",
+    "Karl-Anthony Towns": "21.4",
+    "Tyler Herro": "20.9",
+    "Nickeil Alexander-Walker": "20.8",
+    "Keyonte George": "20.3",
+    "Joel Embiid": "20.1",
+    "Zach LaVine": "19.7",
+    "Jalen Johnson": "19.7",
+    "Bam Adebayo": "19.5"
+  };
 
   const PACKS = [
     {
@@ -6315,6 +6409,21 @@
 
 
     {
+      id: "most_ppg",
+      name: "Most PPG Pack",
+      tier: "Most PPG",
+      color: "#e31837",
+      artBg: "linear-gradient(160deg, #e31837 0%, #ffffff 45%, #002d72 100%)",
+      artOverlay: `<div class="mostppg-art"></div>`,
+      artPlayer: "Luka Doncic",
+      artImg: "https://cdn.nba.com/headshots/nba/latest/1040x760/203459.png",
+      price: 35000,
+      cards: 5,
+      desc: "The NBA's top scorers right now, on red, white & blue cards showing each player's points per game.",
+      odds: { "Most PPG": "100%" },
+      weights: { "Most PPG": 100 }
+    },
+    {
       id: "rightys",
       name: "Rightys Pack",
       tier: "Rightys",
@@ -6993,7 +7102,7 @@
     const t = TIERS[tier];
     let ovr = base[4];
     // keep fixed special tiers stable
-    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Nothing But Net","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","Ran I-See Hoops","Sweet Swish","Soulmate Swish","Best Shoes","New Years Eve","Lebronto","GSW Players","Leftys","Rightys","Cupid\'s Fastbreak","Midnight Buzzer","Hardwood Royalty","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","S.A.O"];
+    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Nothing But Net","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","Ran I-See Hoops","Sweet Swish","Soulmate Swish","Best Shoes","New Years Eve","Lebronto","GSW Players","Leftys","Rightys","Most PPG","Cupid\'s Fastbreak","Midnight Buzzer","Hardwood Royalty","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","S.A.O"];
     if (!fixedTiers.includes(tier)) {
       if (base[4] > t.max) {
         ovr = base[4]; // special high-OVR cards keep their exact rating
@@ -7864,6 +7973,8 @@
       ? `<div class="leftys-bg"><div class="lefty-hand"></div></div>`
       : c.tier === 'Rightys'
       ? `<div class="rightys-bg"><div class="righty-hand"></div></div>`
+      : c.tier === 'Most PPG'
+      ? `<div class="mostppg-bg"><div class="ppg-mark"><b>${MOST_PPG[c.name] || ''}</b><span>PPG</span></div></div>`
       : c.tier === 'Sebring Dunks'
       ? `<div class="sebringdunks-bg"></div>`
       : c.tier === 'Sebring Clutch'
@@ -7904,6 +8015,7 @@
         ${selectBtn}
         ${goatBg}
         ${lockBadge}
+        ${c.tier === 'Most PPG' && MOST_PPG[c.name] ? `<div class="ppg-badge">${MOST_PPG[c.name]} PPG</div>` : ''}
         <div class="card-top">
           <div>
             <div class="card-ovr">${c.ovr}</div>
