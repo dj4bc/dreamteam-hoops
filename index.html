@@ -1524,6 +1524,22 @@
     .lebronto-art::before { content:'🦖'; position:absolute; right:6px; top:4px; font-size:24px; }
     .lebronto-art::after { content:''; position:absolute; left:0; right:0; bottom:0; height:8px; background:repeating-linear-gradient(90deg,#111 0 10px,#ce1141 10px 20px); }
 
+    /* === GSW Players: Warriors blue/gold === */
+    .tier-gswplayers { background: radial-gradient(circle at 75% 18%, rgba(255,215,100,.55), transparent 30%), linear-gradient(160deg, #0b1e4a 0%, #1d428a 35%, #2a5bbd 65%, #ffc72c 100%); box-shadow: 0 0 0 3px #ffc72c, 0 16px 34px rgba(10,20,60,.45); border-color: #ffe08a; }
+    .gswplayers-bg { position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden; border:3px solid #ffc72c; box-shadow:inset 0 0 0 2px #1d428a; }
+    .gswplayers-bg::before { content:'🌉'; position:absolute; right:10px; top:54px; font-size:30px; opacity:.6; }
+    .gswplayers-bg::after { content:'GSW'; position:absolute; left:-2px; bottom:68px; font-family:'Teko',sans-serif; font-size:52px; font-weight:700; color:rgba(255,199,44,.18); transform:rotate(-16deg); letter-spacing:2px; }
+    .gswplayers-bg .bridge { position:absolute; left:0; right:0; height:10px; background:repeating-linear-gradient(90deg,#ffc72c 0 12px,#1d428a 12px 24px); opacity:.9; }
+    .gswplayers-bg .bridge.top { top:0; }
+    .gswplayers-bg .bridge.bottom { bottom:0; }
+    .tier-gswplayers .card-tier-badge { background:rgba(10,20,60,.82); border-color:#ffc72c; color:#fff8dc; }
+    .tier-gswplayers .card-stats { background:rgba(10,20,60,.32); }
+    .tier-gswplayers .card-name { color:#fff8e8; text-shadow:0 2px 10px rgba(0,0,0,.45); }
+    .tier-gswplayers .card-team-pos { color:rgba(255,236,200,.88); }
+    .gswplayers-art { position:absolute; inset:3px; pointer-events:none; border:3px solid #ffc72c; box-shadow:inset 0 0 0 2px #1d428a; }
+    .gswplayers-art::before { content:'🌉'; position:absolute; right:6px; top:4px; font-size:24px; }
+    .gswplayers-art::after { content:''; position:absolute; left:0; right:0; bottom:0; height:8px; background:repeating-linear-gradient(90deg,#ffc72c 0 10px,#1d428a 10px 20px); }
+
 
 
 
@@ -2497,6 +2513,7 @@
           <option value="Best Shoes">Best Shoes</option>
           <option value="New Years Eve">New Years Eve</option>
           <option value="Lebronto">Lebronto</option>
+          <option value="GSW Players">GSW Players</option>
           <option value="Cupid's Fastbreak">Cupid's Fastbreak</option>
           <option value="Midnight Buzzer">Midnight Buzzer</option>
           <option value="Hardwood Royalty">Hardwood Royalty</option>
@@ -3654,6 +3671,7 @@
     "Best Shoes": { color: "#ff6b35", class: "tier-bestshoes", min: 93, max: 99, value: 3800 },
     "New Years Eve": { color: "#ff2d2d", class: "tier-newyeareve", min: 95, max: 99, value: 4200 },
     "Lebronto": { color: "#ce1141", class: "tier-lebronto", min: 92, max: 99, value: 4200 },
+    "GSW Players": { color: "#1d428a", class: "tier-gswplayers", min: 92, max: 99, value: 4300 },
     "Cupid's Fastbreak": { color: "#ff6b9d", class: "tier-cupidsfastbreak", min: 92, max: 99, value: 3600 },
     "Midnight Buzzer": { color: "#6d28d9", class: "tier-midnightbuzzer", min: 94, max: 99, value: 3800 },
     "Hardwood Royalty": { color: "#b45309", class: "tier-hardwoodroyalty", min: 95, max: 99, value: 4000 },
@@ -3674,7 +3692,7 @@
     "Bench Mob":        { color: "#ffe08a", class: "tier-benchmob",   min: 84, max: 93, value: 1400 },
     "Flashback Friday": { color: "#ff5fd2", class: "tier-flashback",  min: 92, max: 100, value: 4000 }
   };
-  const TIER_ORDER = ["Betty","S.A.O","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","WNBA Champions","Rain","Ranial Rebounds","Ran I-See Hoops","Sweet Swish","Soulmate Swish","Best Shoes","New Years Eve","Lebronto","Cupid's Fastbreak","Midnight Buzzer","Hardwood Royalty","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze","Nothing But Net"];
+  const TIER_ORDER = ["Betty","S.A.O","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","WNBA Champions","Rain","Ranial Rebounds","Ran I-See Hoops","Sweet Swish","Soulmate Swish","Best Shoes","New Years Eve","Lebronto","GSW Players","Cupid's Fastbreak","Midnight Buzzer","Hardwood Royalty","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze","Nothing But Net"];
 
   // Player headshots (Basketball-Reference). Used for card art.
     const PLAYER_PHOTOS = {
@@ -3898,6 +3916,28 @@
     "Marc Gasol": "https://www.basketball-reference.com/req/202106291/images/headshots/gasolma01.jpg",
     "Jose Calderon": "https://www.basketball-reference.com/req/202106291/images/headshots/caldejo01.jpg",
     "Anthony Parker": "https://www.basketball-reference.com/req/202106291/images/headshots/parkean01.jpg",
+    "Rick Barry": "https://www.basketball-reference.com/req/202106291/images/headshots/barryri01.jpg",
+    "Chris Mullin": "https://www.basketball-reference.com/req/202106291/images/headshots/mullich01.jpg",
+    "Nate Thurmond": "https://www.basketball-reference.com/req/202106291/images/headshots/thurmna01.jpg",
+    "Paul Arizin": "https://www.basketball-reference.com/req/202106291/images/headshots/arizipa01.jpg",
+    "Tim Hardaway": "https://www.basketball-reference.com/req/202106291/images/headshots/hardati01.jpg",
+    "Mitch Richmond": "https://www.basketball-reference.com/req/202106291/images/headshots/richmmi01.jpg",
+    "Baron Davis": "https://www.basketball-reference.com/req/202106291/images/headshots/davisba01.jpg",
+    "Andre Iguodala": "https://www.basketball-reference.com/req/202106291/images/headshots/iguodan01.jpg",
+    "Monta Ellis": "https://www.basketball-reference.com/req/202106291/images/headshots/ellismo01.jpg",
+    "Jason Richardson": "https://www.basketball-reference.com/req/202106291/images/headshots/richaja01.jpg",
+    "Latrell Sprewell": "https://www.basketball-reference.com/req/202106291/images/headshots/sprewla01.jpg",
+    "Chris Webber": "https://www.basketball-reference.com/req/202106291/images/headshots/webbech01.jpg",
+    "Andrew Wiggins": "https://cdn.nba.com/headshots/nba/latest/1040x760/203952.png",
+    "Stephen Jackson": "https://www.basketball-reference.com/req/202106291/images/headshots/jacksst02.jpg",
+    "Antawn Jamison": "https://www.basketball-reference.com/req/202106291/images/headshots/jamisan01.jpg",
+    "Gilbert Arenas": "https://www.basketball-reference.com/req/202106291/images/headshots/arenagi01.jpg",
+    "Sleepy Floyd": "https://www.basketball-reference.com/req/202106291/images/headshots/floydsl01.jpg",
+    "Purvis Short": "https://www.basketball-reference.com/req/202106291/images/headshots/shortpu01.jpg",
+    "Jeff Mullins": "https://www.basketball-reference.com/req/202106291/images/headshots/mullije01.jpg",
+    "Neil Johnston": "https://www.basketball-reference.com/req/202106291/images/headshots/johnsne01.jpg",
+    "Tom Meschery": "https://www.basketball-reference.com/req/202106291/images/headshots/meschto01.jpg",
+    "Al Attles": "https://www.basketball-reference.com/req/202106291/images/headshots/attleal01.jpg",
     "A'ja Wilson": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/A%27ja_Wilson_%2853756794398%29_%28cropped%29.jpg/960px-A%27ja_Wilson_%2853756794398%29_%28cropped%29.jpg",
     "Buddy Hield": "https://cdn.nba.com/headshots/nba/latest/1040x760/1627741.png",
     "Tracy McGrady": "https://www.basketball-reference.com/req/202106291/images/headshots/mcgratr01.jpg",
@@ -4999,6 +5039,38 @@
     ["Marc Gasol","TOR","C","Lebronto",93],
     ["Jose Calderon","TOR","PG","Lebronto",91],
     ["Anthony Parker","TOR","SG","Lebronto",90],
+
+    // === GSW PLAYERS (30 best Golden State Warriors ever) ===
+    ["Stephen Curry","GSW","PG","GSW Players",134],
+    ["LeBron James (Warriors)","GSW","SF","GSW Players",115],
+    ["Vince Carter (Warriors)","GSW","SG","GSW Players",110],
+    ["Giannis Antetokounmpo (Warriors)","GSW","PF","GSW Players",110],
+    ["Kevin Durant","GSW","SF","GSW Players",99],
+    ["Klay Thompson","GSW","SG","GSW Players",96],
+    ["Draymond Green","GSW","PF","GSW Players",94],
+    ["Wilt Chamberlain","GSW","C","GSW Players",99],
+    ["Rick Barry","GSW","SF","GSW Players",97],
+    ["Chris Mullin","GSW","SF","GSW Players",95],
+    ["Nate Thurmond","GSW","C","GSW Players",96],
+    ["Paul Arizin","GSW","SF","GSW Players",95],
+    ["Tim Hardaway","GSW","PG","GSW Players",95],
+    ["Mitch Richmond","GSW","SG","GSW Players",94],
+    ["Baron Davis","GSW","PG","GSW Players",93],
+    ["Andre Iguodala","GSW","SF","GSW Players",93],
+    ["Monta Ellis","GSW","SG","GSW Players",92],
+    ["Jason Richardson","GSW","SG","GSW Players",93],
+    ["Latrell Sprewell","GSW","SG","GSW Players",94],
+    ["Chris Webber","GSW","PF","GSW Players",94],
+    ["Andrew Wiggins","GSW","SF","GSW Players",92],
+    ["Stephen Jackson","GSW","SF","GSW Players",91],
+    ["Antawn Jamison","GSW","PF","GSW Players",92],
+    ["Gilbert Arenas","GSW","PG","GSW Players",93],
+    ["Sleepy Floyd","GSW","PG","GSW Players",91],
+    ["Purvis Short","GSW","SF","GSW Players",91],
+    ["Jeff Mullins","GSW","SG","GSW Players",91],
+    ["Neil Johnston","GSW","C","GSW Players",93],
+    ["Tom Meschery","GSW","PF","GSW Players",90],
+    ["Al Attles","GSW","PG","GSW Players",90],
 
     // === SEBRING DUNKS ===
     ["LeBron James","LAL","SF","Sebring Dunks",99],
@@ -6134,6 +6206,22 @@
 
 
 
+
+    {
+      id: "gsw_players",
+      name: "GSW Players Pack",
+      tier: "GSW Players",
+      color: "#1d428a",
+      artBg: "linear-gradient(160deg, #0b1e4a 0%, #1d428a 35%, #2a5bbd 65%, #ffc72c 100%)",
+      artOverlay: `<div class="gswplayers-art"></div>`,
+      artPlayer: "Stephen Curry",
+      artImg: "https://cdn.nba.com/headshots/nba/latest/1040x760/201939.png",
+      price: 35000,
+      cards: 5,
+      desc: "Dub Nation. 5 GSW Players cards featuring a 134 OVR Stephen Curry plus 115 OVR LeBron, 110 OVR Vince Carter, 110 OVR Giannis, and the greatest Warriors ever.",
+      odds: { "GSW Players": "100%" },
+      weights: { "GSW Players": 100 }
+    },
     {
       id: "lebronto",
       name: "Lebronto Pack",
@@ -6768,7 +6856,7 @@
     const t = TIERS[tier];
     let ovr = base[4];
     // keep fixed special tiers stable
-    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Nothing But Net","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","Ran I-See Hoops","Sweet Swish","Soulmate Swish","Best Shoes","New Years Eve","Lebronto","Cupid's Fastbreak","Midnight Buzzer","Hardwood Royalty","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","S.A.O"];
+    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Nothing But Net","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","Ran I-See Hoops","Sweet Swish","Soulmate Swish","Best Shoes","New Years Eve","Lebronto","GSW Players","Cupid's Fastbreak","Midnight Buzzer","Hardwood Royalty","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","S.A.O"];
     if (!fixedTiers.includes(tier)) {
       if (base[4] > t.max) {
         ovr = base[4]; // special high-OVR cards keep their exact rating
@@ -7633,6 +7721,8 @@
       ? `<div class="newyeareve-bg"><div class="burst b1"></div><div class="burst b2"></div><span class="fw tl">🎆</span><span class="fw tr">🎇</span><span class="fw bl">🎇</span><span class="fw br">🎆</span><span class="fw ml">✦</span><span class="fw mr">✦</span><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span><span class="spark s4">✧</span><span class="spark s5">✦</span></div>`
       : c.tier === 'Lebronto'
       ? `<div class="lebronto-bg"><div class="claw top"></div><div class="claw bottom"></div>${c.name === 'Kyle Lowry' ? '<div class="groat-mark">G.R.O.A.T</div>' : ''}</div>`
+      : c.tier === 'GSW Players'
+      ? `<div class="gswplayers-bg"><div class="bridge top"></div><div class="bridge bottom"></div></div>`
       : c.tier === 'Sebring Dunks'
       ? `<div class="sebringdunks-bg"></div>`
       : c.tier === 'Sebring Clutch'
