@@ -1583,6 +1583,21 @@
     .mostppg-art::before { content:'PPG'; position:absolute; left:6px; bottom:6px; font-family:'Teko',sans-serif; font-size:30px; font-weight:700; color:rgba(255,255,255,.7); text-shadow:0 2px 6px rgba(0,0,0,.4); }
     .mostppg-art::after { content:''; position:absolute; left:0; right:0; bottom:0; height:8px; background:linear-gradient(90deg,#e31837 0 33%,#fff 33% 66%,#002d72 66% 100%); }
 
+    /* === Loyalty: one-franchise legends, gold/white/black === */
+    .tier-loyalty { background: radial-gradient(circle at 75% 18%, rgba(255,255,255,.45), transparent 30%), linear-gradient(160deg, #1a1408 0%, #5a420f 28%, #d4af37 55%, #f7e7a1 78%, #8a6515 100%); box-shadow: 0 0 0 3px #f7e7a1, 0 16px 34px rgba(60,40,0,.4); border-color: #fff3bf; }
+    .loyalty-bg { position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden; border:3px solid #f0d87a; box-shadow:inset 0 0 0 2px #5a420f; }
+    .loyalty-bg::before { content:'🤝'; position:absolute; right:10px; top:56px; font-size:30px; opacity:.55; }
+    .loyalty-bg::after { content:'LOYALTY'; position:absolute; left:-2px; bottom:68px; font-family:'Teko',sans-serif; font-size:44px; font-weight:700; color:rgba(30,20,0,.16); transform:rotate(-14deg); letter-spacing:3px; }
+    .loyalty-bg .loyalty-ring { position:absolute; left:50%; top:48%; width:150px; height:150px; margin:-75px 0 0 -75px; border:3px solid rgba(255,248,220,.28); border-radius:50%; }
+    .loyalty-bg .loyalty-ring::after { content:'ONE TEAM'; position:absolute; left:0; right:0; top:50%; margin-top:-10px; text-align:center; font-family:'Teko',sans-serif; font-size:20px; letter-spacing:4px; color:rgba(255,248,220,.22); }
+    .tier-loyalty .card-tier-badge { background:rgba(45,30,0,.8); border-color:#f7e7a1; color:#fff8d8; }
+    .tier-loyalty .card-stats { background:rgba(40,25,0,.28); }
+    .tier-loyalty .card-name { color:#fffdf2; text-shadow:0 2px 10px rgba(0,0,0,.45); }
+    .tier-loyalty .card-team-pos { color:rgba(255,245,210,.9); }
+    .loyalty-art { position:absolute; inset:3px; pointer-events:none; border:3px solid #f0d87a; box-shadow:inset 0 0 0 2px #5a420f; }
+    .loyalty-art::before { content:'🤝'; position:absolute; right:6px; top:4px; font-size:24px; }
+    .loyalty-art::after { content:''; position:absolute; left:0; right:0; bottom:0; height:8px; background:repeating-linear-gradient(90deg,#5a420f 0 10px,#f0d87a 10px 20px); }
+
 
 
 
@@ -2560,6 +2575,7 @@
           <option value="Leftys">Leftys</option>
           <option value="Rightys">Rightys</option>
           <option value="Most PPG">Most PPG</option>
+          <option value="Loyalty">Loyalty</option>
           <option value="Cupid's Fastbreak">Cupid's Fastbreak</option>
           <option value="Midnight Buzzer">Midnight Buzzer</option>
           <option value="Hardwood Royalty">Hardwood Royalty</option>
@@ -3724,6 +3740,7 @@
     "Leftys": { color: "#ff69b4", class: "tier-leftys", min: 92, max: 99, value: 4500 },
     "Rightys": { color: "#ff69b4", class: "tier-rightys", min: 92, max: 99, value: 4500 },
     "Most PPG": { color: "#e31837", class: "tier-mostppg", min: 92, max: 99, value: 4800 },
+    "Loyalty": { color: "#d4af37", class: "tier-loyalty", min: 92, max: 99, value: 4600 },
     "Cupid's Fastbreak": { color: "#ff6b9d", class: "tier-cupidsfastbreak", min: 92, max: 99, value: 3600 },
     "Midnight Buzzer": { color: "#6d28d9", class: "tier-midnightbuzzer", min: 94, max: 99, value: 3800 },
     "Hardwood Royalty": { color: "#b45309", class: "tier-hardwoodroyalty", min: 95, max: 99, value: 4000 },
@@ -3744,7 +3761,7 @@
     "Bench Mob":        { color: "#ffe08a", class: "tier-benchmob",   min: 84, max: 93, value: 1400 },
     "Flashback Friday": { color: "#ff5fd2", class: "tier-flashback",  min: 92, max: 100, value: 4000 }
   };
-  const TIER_ORDER = ["Betty","S.A.O","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","WNBA Champions","Rain","Ranial Rebounds","Ran I-See Hoops","Sweet Swish","Soulmate Swish","Best Shoes","New Years Eve","Lebronto","GSW Players","Leftys","Rightys","Most PPG","Cupid\'s Fastbreak","Midnight Buzzer","Hardwood Royalty","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze","Nothing But Net"];
+  const TIER_ORDER = ["Betty","S.A.O","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","WNBA Champions","Rain","Ranial Rebounds","Ran I-See Hoops","Sweet Swish","Soulmate Swish","Best Shoes","New Years Eve","Lebronto","GSW Players","Leftys","Rightys","Most PPG","Loyalty","Cupid\'s Fastbreak","Midnight Buzzer","Hardwood Royalty","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze","Nothing But Net"];
 
   // Player headshots (Basketball-Reference). Used for card art.
     const PLAYER_PHOTOS = {
@@ -4008,6 +4025,19 @@
     "Keyonte George": "https://www.basketball-reference.com/req/202106291/images/headshots/georgke01.jpg",
     "Jalen Johnson": "https://cdn.nba.com/headshots/nba/latest/1040x760/1630563.png",
     "Luka Doncic": "https://cdn.nba.com/headshots/nba/latest/1040x760/203459.png",
+    "John Stockton": "https://www.basketball-reference.com/req/202106291/images/headshots/stockjo01.jpg",
+    "Kevin McHale": "https://www.basketball-reference.com/req/202106291/images/headshots/mchalke01.jpg",
+    "James Worthy": "https://www.basketball-reference.com/req/202106291/images/headshots/worthja01.jpg",
+    "Joe Dumars": "https://www.basketball-reference.com/req/202106291/images/headshots/dumarjo01.jpg",
+    "Elgin Baylor": "https://www.basketball-reference.com/req/202106291/images/headshots/bayloel01.jpg",
+    "Willis Reed": "https://www.basketball-reference.com/req/202106291/images/headshots/reedwi01.jpg",
+    "Dave Cowens": "https://www.basketball-reference.com/req/202106291/images/headshots/cowenda01.jpg",
+    "Sam Jones": "https://www.basketball-reference.com/req/202106291/images/headshots/jonessa01.jpg",
+    "Hal Greer": "https://www.basketball-reference.com/req/202106291/images/headshots/greerha01.jpg",
+    "Bill Bradley": "https://www.basketball-reference.com/req/202106291/images/headshots/bradlbi01.jpg",
+    "Wes Unseld": "https://www.basketball-reference.com/req/202106291/images/headshots/unselwe01.jpg",
+    "Tom Heinsohn": "https://www.basketball-reference.com/req/202106291/images/headshots/heinsto01.jpg",
+    "Udonis Haslem": "https://www.basketball-reference.com/req/202106291/images/headshots/hasleud01.jpg",
     "A'ja Wilson": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/A%27ja_Wilson_%2853756794398%29_%28cropped%29.jpg/960px-A%27ja_Wilson_%2853756794398%29_%28cropped%29.jpg",
     "Buddy Hield": "https://cdn.nba.com/headshots/nba/latest/1040x760/1627741.png",
     "Tracy McGrady": "https://www.basketball-reference.com/req/202106291/images/headshots/mcgratr01.jpg",
@@ -5238,6 +5268,40 @@
     ["Zach LaVine","SAC","SG","Most PPG",93],
     ["Jalen Johnson","ATL","PF","Most PPG",93],
     ["Bam Adebayo","MIA","C","Most PPG",94],
+    ["Stephen Curry","GSW","PG","Most PPG",97],
+
+    // === LOYALTY (all-time greats who played for only 1 NBA franchise) ===
+    ["Kobe Bryant","LAL","SG","Loyalty",99],
+    ["Tim Duncan","SAS","PF","Loyalty",99],
+    ["Magic Johnson","LAL","PG","Loyalty",99],
+    ["Larry Bird","BOS","SF","Loyalty",99],
+    ["Stephen Curry","GSW","PG","Loyalty",99],
+    ["Dirk Nowitzki","DAL","PF","Loyalty",98],
+    ["Bill Russell","BOS","C","Loyalty",99],
+    ["Jerry West","LAL","SG","Loyalty",98],
+    ["John Stockton","UTA","PG","Loyalty",98],
+    ["Giannis Antetokounmpo","MIL","PF","Loyalty",98],
+    ["Nikola Jokic","DEN","C","Loyalty",98],
+    ["David Robinson","SAS","C","Loyalty",97],
+    ["Isiah Thomas","DET","PG","Loyalty",97],
+    ["Reggie Miller","IND","SG","Loyalty",96],
+    ["John Havlicek","BOS","SF","Loyalty",97],
+    ["James Worthy","LAL","SF","Loyalty",96],
+    ["Kevin McHale","BOS","PF","Loyalty",96],
+    ["Joe Dumars","DET","SG","Loyalty",95],
+    ["Bob Pettit","ATL","PF","Loyalty",96],
+    ["Elgin Baylor","LAL","SF","Loyalty",96],
+    ["Willis Reed","NYK","C","Loyalty",95],
+    ["Dave Cowens","BOS","C","Loyalty",95],
+    ["Sam Jones","BOS","SG","Loyalty",95],
+    ["Hal Greer","PHI","SG","Loyalty",94],
+    ["Bill Bradley","NYK","SF","Loyalty",93],
+    ["Wes Unseld","WAS","C","Loyalty",94],
+    ["Manu Ginobili","SAS","SG","Loyalty",95],
+    ["Draymond Green","GSW","PF","Loyalty",94],
+    ["Klay Thompson","GSW","SG","Loyalty",95],
+    ["Udonis Haslem","MIA","PF","Loyalty",90],
+
 
     // === SEBRING DUNKS ===
     ["LeBron James","LAL","SF","Sebring Dunks",99],
@@ -5354,7 +5418,8 @@
     "Joel Embiid": "20.1",
     "Zach LaVine": "19.7",
     "Jalen Johnson": "19.7",
-    "Bam Adebayo": "19.5"
+    "Bam Adebayo": "19.5",
+    "Stephen Curry": "26.6"
   };
 
   const PACKS = [
@@ -6409,6 +6474,21 @@
 
 
     {
+      id: "loyalty",
+      name: "Loyalty Pack",
+      tier: "Loyalty",
+      color: "#d4af37",
+      artBg: "radial-gradient(circle at 75% 18%, rgba(255,255,255,.45), transparent 30%), linear-gradient(160deg, #1a1408 0%, #5a420f 28%, #d4af37 55%, #f7e7a1 78%, #8a6515 100%)",
+      artOverlay: `<div class="loyalty-art"></div>`,
+      artPlayer: "Kobe Bryant",
+      artImg: "https://cdn.nba.com/headshots/nba/latest/1040x760/977.png",
+      price: 35000,
+      cards: 5,
+      desc: "One team. One legacy. 5 cards featuring the greatest NBA players who spent their whole career with one franchise.",
+      odds: { "Loyalty": "100%" },
+      weights: { "Loyalty": 100 }
+    },
+    {
       id: "most_ppg",
       name: "Most PPG Pack",
       tier: "Most PPG",
@@ -7102,7 +7182,7 @@
     const t = TIERS[tier];
     let ovr = base[4];
     // keep fixed special tiers stable
-    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Nothing But Net","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","Ran I-See Hoops","Sweet Swish","Soulmate Swish","Best Shoes","New Years Eve","Lebronto","GSW Players","Leftys","Rightys","Most PPG","Cupid\'s Fastbreak","Midnight Buzzer","Hardwood Royalty","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","S.A.O"];
+    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Nothing But Net","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","Ran I-See Hoops","Sweet Swish","Soulmate Swish","Best Shoes","New Years Eve","Lebronto","GSW Players","Leftys","Rightys","Most PPG","Loyalty","Cupid\'s Fastbreak","Midnight Buzzer","Hardwood Royalty","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","S.A.O"];
     if (!fixedTiers.includes(tier)) {
       if (base[4] > t.max) {
         ovr = base[4]; // special high-OVR cards keep their exact rating
@@ -7975,6 +8055,8 @@
       ? `<div class="rightys-bg"><div class="righty-hand"></div></div>`
       : c.tier === 'Most PPG'
       ? `<div class="mostppg-bg"><div class="ppg-mark"><b>${MOST_PPG[c.name] || ''}</b><span>PPG</span></div></div>`
+      : c.tier === 'Loyalty'
+      ? `<div class="loyalty-bg"><div class="loyalty-ring"></div></div>`
       : c.tier === 'Sebring Dunks'
       ? `<div class="sebringdunks-bg"></div>`
       : c.tier === 'Sebring Clutch'
