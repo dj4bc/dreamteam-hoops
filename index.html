@@ -1507,6 +1507,22 @@
     .newyeareve-art::before { content:'🎆'; position:absolute; right:6px; top:4px; font-size:24px; }
     .newyeareve-art::after { content:'🎇'; position:absolute; left:6px; bottom:6px; font-size:20px; }
 
+    /* === Lebronto: red/black Raptors takeover === */
+    .tier-lebronto { background: radial-gradient(circle at 75% 18%, rgba(255,120,130,.35), transparent 30%), linear-gradient(160deg, #2a0008 0%, #8b001f 28%, #ce1141 55%, #1a1a1a 100%); box-shadow: 0 0 0 3px #111, 0 16px 34px rgba(60,0,10,.5); border-color: #ffccd5; }
+    .lebronto-bg { position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden; border:3px solid #111; box-shadow:inset 0 0 0 2px #ce1141; }
+    .lebronto-bg::before { content:'🦖'; position:absolute; right:10px; top:54px; font-size:30px; opacity:.55; transform:rotate(-10deg); }
+    .lebronto-bg::after { content:'LEBRONTO'; position:absolute; left:-10px; bottom:68px; font-family:'Teko',sans-serif; font-size:38px; font-weight:700; color:rgba(0,0,0,.28); transform:rotate(-16deg); letter-spacing:1px; }
+    .lebronto-bg .claw { position:absolute; left:0; right:0; height:10px; background:repeating-linear-gradient(135deg,#111 0 10px,#ce1141 10px 20px); opacity:.85; }
+    .lebronto-bg .claw.top { top:0; }
+    .lebronto-bg .claw.bottom { bottom:0; }
+    .tier-lebronto .card-tier-badge { background:rgba(15,0,0,.82); border-color:#ffccd5; color:#fff1f3; }
+    .tier-lebronto .card-stats { background:rgba(20,0,0,.38); }
+    .tier-lebronto .card-name { color:#fff5f6; text-shadow:0 2px 10px rgba(0,0,0,.45); }
+    .tier-lebronto .card-team-pos { color:rgba(255,225,230,.85); }
+    .lebronto-art { position:absolute; inset:3px; pointer-events:none; border:3px solid #111; box-shadow:inset 0 0 0 2px #ce1141; }
+    .lebronto-art::before { content:'🦖'; position:absolute; right:6px; top:4px; font-size:24px; }
+    .lebronto-art::after { content:''; position:absolute; left:0; right:0; bottom:0; height:8px; background:repeating-linear-gradient(90deg,#111 0 10px,#ce1141 10px 20px); }
+
 
 
 
@@ -2479,6 +2495,7 @@
           <option value="Soulmate Swish">Soulmate Swish</option>
           <option value="Best Shoes">Best Shoes</option>
           <option value="New Years Eve">New Years Eve</option>
+          <option value="Lebronto">Lebronto</option>
           <option value="Cupid's Fastbreak">Cupid's Fastbreak</option>
           <option value="Midnight Buzzer">Midnight Buzzer</option>
           <option value="Hardwood Royalty">Hardwood Royalty</option>
@@ -3635,6 +3652,7 @@
     "Soulmate Swish": { color: "#16a34a", class: "tier-soulmateswish", min: 94, max: 99, value: 3800 },
     "Best Shoes": { color: "#ff6b35", class: "tier-bestshoes", min: 93, max: 99, value: 3800 },
     "New Years Eve": { color: "#ff2d2d", class: "tier-newyeareve", min: 95, max: 99, value: 4200 },
+    "Lebronto": { color: "#ce1141", class: "tier-lebronto", min: 92, max: 99, value: 4200 },
     "Cupid's Fastbreak": { color: "#ff6b9d", class: "tier-cupidsfastbreak", min: 92, max: 99, value: 3600 },
     "Midnight Buzzer": { color: "#6d28d9", class: "tier-midnightbuzzer", min: 94, max: 99, value: 3800 },
     "Hardwood Royalty": { color: "#b45309", class: "tier-hardwoodroyalty", min: 95, max: 99, value: 4000 },
@@ -3655,7 +3673,7 @@
     "Bench Mob":        { color: "#ffe08a", class: "tier-benchmob",   min: 84, max: 93, value: 1400 },
     "Flashback Friday": { color: "#ff5fd2", class: "tier-flashback",  min: 92, max: 100, value: 4000 }
   };
-  const TIER_ORDER = ["Betty","S.A.O","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","WNBA Champions","Rain","Ranial Rebounds","Ran I-See Hoops","Sweet Swish","Soulmate Swish","Best Shoes","New Years Eve","Cupid's Fastbreak","Midnight Buzzer","Hardwood Royalty","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze","Nothing But Net"];
+  const TIER_ORDER = ["Betty","S.A.O","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","WNBA Champions","Rain","Ranial Rebounds","Ran I-See Hoops","Sweet Swish","Soulmate Swish","Best Shoes","New Years Eve","Lebronto","Cupid's Fastbreak","Midnight Buzzer","Hardwood Royalty","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze","Nothing But Net"];
 
   // Player headshots (Basketball-Reference). Used for card art.
     const PLAYER_PHOTOS = {
@@ -3868,6 +3886,17 @@
     "Rick Carlisle": "https://www.basketball-reference.com/req/202106291/images/headshots/carliri01c.jpg",
     "Sabrina Ionescu": "https://ak-static.cms.nba.com/wp-content/uploads/headshots/wnba/1629477.png",
     "Caitlin Clark": "https://ak-static.cms.nba.com/wp-content/uploads/headshots/wnba/1642286.png",
+    "Kyle Lowry": "https://cdn.nba.com/headshots/nba/latest/1040x760/200768.png",
+    "Chris Bosh": "https://www.basketball-reference.com/req/202106291/images/headshots/boshch01.jpg",
+    "Pascal Siakam": "https://cdn.nba.com/headshots/nba/latest/1040x760/1627783.png",
+    "Damon Stoudamire": "https://www.basketball-reference.com/req/202106291/images/headshots/stoudda01.jpg",
+    "Doug Christie": "https://www.basketball-reference.com/req/202106291/images/headshots/chrisdo01.jpg",
+    "Morris Peterson": "https://www.basketball-reference.com/req/202106291/images/headshots/petermo01.jpg",
+    "Antonio Davis": "https://www.basketball-reference.com/req/202106291/images/headshots/davisan01.jpg",
+    "Scottie Barnes": "https://cdn.nba.com/headshots/nba/latest/1040x760/1630567.png",
+    "Marc Gasol": "https://www.basketball-reference.com/req/202106291/images/headshots/gasolma01.jpg",
+    "Jose Calderon": "https://www.basketball-reference.com/req/202106291/images/headshots/caldejo01.jpg",
+    "Anthony Parker": "https://www.basketball-reference.com/req/202106291/images/headshots/parkean01.jpg",
     "A'ja Wilson": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/A%27ja_Wilson_%2853756794398%29_%28cropped%29.jpg/960px-A%27ja_Wilson_%2853756794398%29_%28cropped%29.jpg",
     "Buddy Hield": "https://cdn.nba.com/headshots/nba/latest/1040x760/1627741.png",
     "Tracy McGrady": "https://www.basketball-reference.com/req/202106291/images/headshots/mcgratr01.jpg",
@@ -4947,6 +4976,28 @@
     ["Jimmy Butler","GSW","SF","New Years Eve",95],
     ["Bam Adebayo","MIA","C","New Years Eve",95],
     ["Karl-Anthony Towns","NYK","C","New Years Eve",96],
+
+    // === LEBRONTO (Best Raptors players of all time) ===
+    ["LeBron James (Raptors)","TOR","SF","Lebronto",122],
+    ["Vince Carter","TOR","SG","Lebronto",98],
+    ["Kyle Lowry","TOR","PG","Lebronto",97],
+    ["DeMar DeRozan","TOR","SG","Lebronto",96],
+    ["Kawhi Leonard","TOR","SF","Lebronto",98],
+    ["Chris Bosh","TOR","PF","Lebronto",96],
+    ["Pascal Siakam","TOR","PF","Lebronto",95],
+    ["Fred VanVleet","TOR","PG","Lebronto",93],
+    ["Tracy McGrady","TOR","SG","Lebronto",95],
+    ["Damon Stoudamire","TOR","PG","Lebronto",92],
+    ["Doug Christie","TOR","SG","Lebronto",92],
+    ["Morris Peterson","TOR","SF","Lebronto",91],
+    ["Antonio Davis","TOR","C","Lebronto",92],
+    ["Jonas Valanciunas","TOR","C","Lebronto",92],
+    ["Serge Ibaka","TOR","PF","Lebronto",93],
+    ["OG Anunoby","TOR","SF","Lebronto",93],
+    ["Scottie Barnes","TOR","SF","Lebronto",94],
+    ["Marc Gasol","TOR","C","Lebronto",93],
+    ["Jose Calderon","TOR","PG","Lebronto",91],
+    ["Anthony Parker","TOR","SG","Lebronto",90],
 
     // === SEBRING DUNKS ===
     ["LeBron James","LAL","SF","Sebring Dunks",99],
@@ -6081,6 +6132,22 @@
     },
 
 
+
+    {
+      id: "lebronto",
+      name: "Lebronto Pack",
+      tier: "Lebronto",
+      color: "#ce1141",
+      artBg: "linear-gradient(160deg, #2a0008 0%, #8b001f 28%, #ce1141 55%, #1a1a1a 100%)",
+      artOverlay: `<div class="lebronto-art"></div>`,
+      artPlayer: "LeBron James",
+      artImg: "https://cdn.nba.com/headshots/nba/latest/1040x760/2544.png",
+      price: 32000,
+      cards: 5,
+      desc: "LeBronto forever. 5 red-and-black Lebronto cards featuring a 122 OVR LeBron in a Raptors jersey and the greatest Raptors of all time.",
+      odds: { "Lebronto": "100%" },
+      weights: { "Lebronto": 100 }
+    },
     {
       id: "new_years_eve",
       name: "New Years Eve Pack",
@@ -6700,7 +6767,7 @@
     const t = TIERS[tier];
     let ovr = base[4];
     // keep fixed special tiers stable
-    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Nothing But Net","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","Ran I-See Hoops","Sweet Swish","Soulmate Swish","Best Shoes","New Years Eve","Cupid's Fastbreak","Midnight Buzzer","Hardwood Royalty","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","S.A.O"];
+    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Nothing But Net","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","Ran I-See Hoops","Sweet Swish","Soulmate Swish","Best Shoes","New Years Eve","Lebronto","Cupid's Fastbreak","Midnight Buzzer","Hardwood Royalty","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","S.A.O"];
     if (!fixedTiers.includes(tier)) {
       if (base[4] > t.max) {
         ovr = base[4]; // special high-OVR cards keep their exact rating
@@ -7563,6 +7630,8 @@
       ? `<div class="bestshoes-bg"><div class="lace top"></div><div class="lace bottom"></div><div class="sole"></div></div>`
       : c.tier === 'New Years Eve'
       ? `<div class="newyeareve-bg"><div class="burst b1"></div><div class="burst b2"></div><span class="fw tl">🎆</span><span class="fw tr">🎇</span><span class="fw bl">🎇</span><span class="fw br">🎆</span><span class="fw ml">✦</span><span class="fw mr">✦</span><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span><span class="spark s4">✧</span><span class="spark s5">✦</span></div>`
+      : c.tier === 'Lebronto'
+      ? `<div class="lebronto-bg"><div class="claw top"></div><div class="claw bottom"></div></div>`
       : c.tier === 'Sebring Dunks'
       ? `<div class="sebringdunks-bg"></div>`
       : c.tier === 'Sebring Clutch'
