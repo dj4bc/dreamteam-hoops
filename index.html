@@ -1553,6 +1553,19 @@
     .leftys-art::before { content:''; position:absolute; right:6px; top:8px; width:64px; height:82px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 280'%3E%3Cpath fill='white' d='M68 280 L58 158 Q48 150 44 136 L34 102 Q30 88 42 84 Q54 80 58 94 L68 138 L70 66 Q70 50 84 50 Q98 50 98 66 L98 132 L102 46 Q103 30 117 30 Q131 30 130 46 L128 132 L136 74 Q139 58 152 60 Q165 62 162 78 L152 144 Q168 132 184 128 Q199 124 204 136 Q209 148 196 157 L172 184 Q166 192 164 206 L162 280 Z'/%3E%3C/svg%3E") center/contain no-repeat; opacity:.55; transform:rotate(-14deg); }
     .leftys-art::after { content:''; position:absolute; left:0; right:0; bottom:0; height:8px; background:repeating-linear-gradient(90deg,#ff69b4 0 10px,#ffc2e2 10px 20px); }
 
+    /* === Rightys: pink with a right hand in the background === */
+    .tier-rightys { background: radial-gradient(circle at 22% 18%, rgba(255,255,255,.55), transparent 32%), linear-gradient(200deg, #ff9ed2 0%, #ff69b4 38%, #ff4da6 70%, #d81b78 100%); box-shadow: 0 0 0 3px #ffc2e2, 0 16px 34px rgba(160,20,90,.35); border-color: #ffe0f0; }
+    .rightys-bg { position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden; border:3px solid #ffc2e2; box-shadow:inset 0 0 0 2px rgba(216,27,120,.45); }
+    .rightys-bg::after { content:'RIGHTY'; position:absolute; left:-4px; bottom:66px; font-family:'Teko',sans-serif; font-size:46px; font-weight:700; color:rgba(255,255,255,.24); transform:rotate(14deg); letter-spacing:3px; }
+    .rightys-bg .righty-hand { position:absolute; left:-18px; top:38px; width:132px; height:170px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 280'%3E%3Cpath fill='white' d='M68 280 L58 158 Q48 150 44 136 L34 102 Q30 88 42 84 Q54 80 58 94 L68 138 L70 66 Q70 50 84 50 Q98 50 98 66 L98 132 L102 46 Q103 30 117 30 Q131 30 130 46 L128 132 L136 74 Q139 58 152 60 Q165 62 162 78 L152 144 Q168 132 184 128 Q199 124 204 136 Q209 148 196 157 L172 184 Q166 192 164 206 L162 280 Z'/%3E%3C/svg%3E") center/contain no-repeat; opacity:.3; transform:scaleX(-1) rotate(-14deg); }
+    .tier-rightys .card-tier-badge { background:rgba(180,20,100,.72); border-color:#ffd6ec; color:#fff; }
+    .tier-rightys .card-stats { background:rgba(180,20,100,.22); }
+    .tier-rightys .card-name { color:#fff; text-shadow:0 2px 10px rgba(120,0,60,.5); }
+    .tier-rightys .card-team-pos { color:rgba(255,240,248,.9); }
+    .rightys-art { position:absolute; inset:3px; pointer-events:none; border:3px solid #ffc2e2; box-shadow:inset 0 0 0 2px rgba(216,27,120,.45); }
+    .rightys-art::before { content:''; position:absolute; left:6px; top:8px; width:64px; height:82px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 280'%3E%3Cpath fill='white' d='M68 280 L58 158 Q48 150 44 136 L34 102 Q30 88 42 84 Q54 80 58 94 L68 138 L70 66 Q70 50 84 50 Q98 50 98 66 L98 132 L102 46 Q103 30 117 30 Q131 30 130 46 L128 132 L136 74 Q139 58 152 60 Q165 62 162 78 L152 144 Q168 132 184 128 Q199 124 204 136 Q209 148 196 157 L172 184 Q166 192 164 206 L162 280 Z'/%3E%3C/svg%3E") center/contain no-repeat; opacity:.55; transform:scaleX(-1) rotate(-14deg); }
+    .rightys-art::after { content:''; position:absolute; left:0; right:0; bottom:0; height:8px; background:repeating-linear-gradient(90deg,#ff69b4 0 10px,#ffc2e2 10px 20px); }
+
 
 
 
@@ -2528,6 +2541,7 @@
           <option value="Lebronto">Lebronto</option>
           <option value="GSW Players">GSW Players</option>
           <option value="Leftys">Leftys</option>
+          <option value="Rightys">Rightys</option>
           <option value="Cupid's Fastbreak">Cupid's Fastbreak</option>
           <option value="Midnight Buzzer">Midnight Buzzer</option>
           <option value="Hardwood Royalty">Hardwood Royalty</option>
@@ -3690,6 +3704,7 @@
     "Lebronto": { color: "#ce1141", class: "tier-lebronto", min: 92, max: 99, value: 4200 },
     "GSW Players": { color: "#1d428a", class: "tier-gswplayers", min: 92, max: 99, value: 4300 },
     "Leftys": { color: "#ff69b4", class: "tier-leftys", min: 92, max: 99, value: 4500 },
+    "Rightys": { color: "#ff69b4", class: "tier-rightys", min: 92, max: 99, value: 4500 },
     "Cupid's Fastbreak": { color: "#ff6b9d", class: "tier-cupidsfastbreak", min: 92, max: 99, value: 3600 },
     "Midnight Buzzer": { color: "#6d28d9", class: "tier-midnightbuzzer", min: 94, max: 99, value: 3800 },
     "Hardwood Royalty": { color: "#b45309", class: "tier-hardwoodroyalty", min: 95, max: 99, value: 4000 },
@@ -3710,7 +3725,7 @@
     "Bench Mob":        { color: "#ffe08a", class: "tier-benchmob",   min: 84, max: 93, value: 1400 },
     "Flashback Friday": { color: "#ff5fd2", class: "tier-flashback",  min: 92, max: 100, value: 4000 }
   };
-  const TIER_ORDER = ["Betty","S.A.O","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","WNBA Champions","Rain","Ranial Rebounds","Ran I-See Hoops","Sweet Swish","Soulmate Swish","Best Shoes","New Years Eve","Lebronto","GSW Players","Leftys","Cupid\'s Fastbreak","Midnight Buzzer","Hardwood Royalty","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze","Nothing But Net"];
+  const TIER_ORDER = ["Betty","S.A.O","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","WNBA Champions","Rain","Ranial Rebounds","Ran I-See Hoops","Sweet Swish","Soulmate Swish","Best Shoes","New Years Eve","Lebronto","GSW Players","Leftys","Rightys","Cupid\'s Fastbreak","Midnight Buzzer","Hardwood Royalty","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze","Nothing But Net"];
 
   // Player headshots (Basketball-Reference). Used for card art.
     const PLAYER_PHOTOS = {
@@ -3963,6 +3978,8 @@
     "Cade Cunningham": "https://cdn.nba.com/headshots/nba/latest/1040x760/1630559.png",
     "CJ McCollum": "https://cdn.nba.com/headshots/nba/latest/1040x760/203076.png",
     "Kevin Love": "https://cdn.nba.com/headshots/nba/latest/1040x760/201142.png",
+    "Paul Pierce": "https://www.basketball-reference.com/req/202106291/images/headshots/piercpa01.jpg",
+    "Charles Barkley": "https://www.basketball-reference.com/req/202106291/images/headshots/barklch01.jpg",
     "A'ja Wilson": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/A%27ja_Wilson_%2853756794398%29_%28cropped%29.jpg/960px-A%27ja_Wilson_%2853756794398%29_%28cropped%29.jpg",
     "Buddy Hield": "https://cdn.nba.com/headshots/nba/latest/1040x760/1627741.png",
     "Tracy McGrady": "https://www.basketball-reference.com/req/202106291/images/headshots/mcgratr01.jpg",
@@ -5129,6 +5146,38 @@
     ["John Wall","WAS","PG","Leftys",93],
     ["Andrew Wiggins","GSW","SF","Leftys",92],
 
+    // === RIGHTYS (NBA's best right-handed shooters) ===
+    ["Michael Jordan","CHI","SG","Rightys",99],
+    ["Kobe Bryant","LAL","SG","Rightys",99],
+    ["LeBron James","LAL","SF","Rightys",99],
+    ["Nikola Jokic","DEN","C","Rightys",99],
+    ["Shai Gilgeous-Alexander","OKC","PG","Rightys",98],
+    ["Giannis Antetokounmpo","MIL","PF","Rightys",98],
+    ["Tim Duncan","SAS","PF","Rightys",98],
+    ["Shaquille O'Neal","LAL","C","Rightys",98],
+    ["Hakeem Olajuwon","HOU","C","Rightys",98],
+    ["Luka Doncic","LAL","PG","Rightys",98],
+    ["Ray Allen","BOS","SG","Rightys",97],
+    ["Kawhi Leonard","LAC","SF","Rightys",97],
+    ["Jayson Tatum","BOS","SF","Rightys",97],
+    ["Allen Iverson","PHI","PG","Rightys",97],
+    ["Tracy McGrady","TOR","SG","Rightys",97],
+    ["Scottie Pippen","CHI","SF","Rightys",97],
+    ["Anthony Davis","DAL","PF","Rightys",97],
+    ["Dwyane Wade","MIA","SG","Rightys",96],
+    ["Reggie Miller","IND","SG","Rightys",96],
+    ["Donovan Mitchell","CLE","SG","Rightys",96],
+    ["Jalen Brunson","NYK","PG","Rightys",96],
+    ["Devin Booker","PHX","SG","Rightys",96],
+    ["Anthony Edwards","MIN","SG","Rightys",96],
+    ["Paul Pierce","BKN","SF","Rightys",96],
+    ["Charles Barkley","PHX","PF","Rightys",96],
+    ["Carmelo Anthony","LAL","SF","Rightys",95],
+    ["Karl-Anthony Towns","NYK","C","Rightys",95],
+    ["Trae Young","ATL","PG","Rightys",95],
+    ["Amar'e Stoudemire","NYK","PF","Rightys",94],
+    ["DeMar DeRozan","SAC","SF","Rightys",94],
+
     // === SEBRING DUNKS ===
     ["LeBron James","LAL","SF","Sebring Dunks",99],
     ["Giannis Antetokounmpo","MIL","PF","Sebring Dunks",98],
@@ -6265,6 +6314,21 @@
 
 
     {
+      id: "rightys",
+      name: "Rightys Pack",
+      tier: "Rightys",
+      color: "#ff69b4",
+      artBg: "radial-gradient(circle at 22% 18%, rgba(255,255,255,.55), transparent 32%), linear-gradient(200deg, #ff9ed2 0%, #ff69b4 38%, #ff4da6 70%, #d81b78 100%)",
+      artOverlay: `<div class="rightys-art"></div>`,
+      artPlayer: "Michael Jordan",
+      artImg: "https://cdn.nba.com/headshots/nba/latest/1040x760/893.png",
+      price: 35000,
+      cards: 5,
+      desc: "The NBA's best right-handed shooters on pink cards with a right hand in the background.",
+      odds: { "Rightys": "100%" },
+      weights: { "Rightys": 100 }
+    },
+    {
       id: "leftys",
       name: "Leftys Pack",
       tier: "Leftys",
@@ -6928,7 +6992,7 @@
     const t = TIERS[tier];
     let ovr = base[4];
     // keep fixed special tiers stable
-    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Nothing But Net","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","Ran I-See Hoops","Sweet Swish","Soulmate Swish","Best Shoes","New Years Eve","Lebronto","GSW Players","Leftys","Cupid\'s Fastbreak","Midnight Buzzer","Hardwood Royalty","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","S.A.O"];
+    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Nothing But Net","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","Ran I-See Hoops","Sweet Swish","Soulmate Swish","Best Shoes","New Years Eve","Lebronto","GSW Players","Leftys","Rightys","Cupid\'s Fastbreak","Midnight Buzzer","Hardwood Royalty","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","S.A.O"];
     if (!fixedTiers.includes(tier)) {
       if (base[4] > t.max) {
         ovr = base[4]; // special high-OVR cards keep their exact rating
@@ -7797,6 +7861,8 @@
       ? `<div class="gswplayers-bg"><div class="bridge top"></div><div class="bridge bottom"></div></div>`
       : c.tier === 'Leftys'
       ? `<div class="leftys-bg"><div class="lefty-hand"></div></div>`
+      : c.tier === 'Rightys'
+      ? `<div class="rightys-bg"><div class="righty-hand"></div></div>`
       : c.tier === 'Sebring Dunks'
       ? `<div class="sebringdunks-bg"></div>`
       : c.tier === 'Sebring Clutch'
