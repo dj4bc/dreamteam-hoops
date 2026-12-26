@@ -14008,16 +14008,23 @@
         else onlineBoardRows = [];
       } catch (_) { onlineBoardRows = []; }
     }
-    // Best-effort: try a public players endpoint if the API provides one.
-    try {
-      const res = await fetch(API_BASE + '/players', { headers: { 'Accept':'application/json' } });
-      if (res.ok) {
-        const data = await res.json();
-        const rows = Array.isArray(data) ? data : ((data && data.players) || (data && data.rows) || []);
-        onlineAllPlayers = rows.filter(Boolean);
-        onlineAllPlayersFetchedAt = Date.now();
-      }
-    } catch (_) { /* optional endpoint */ }
+    // Best-effort: try a players endpoint if the API provides one (all registered accounts).
+    onlineAllPlayers = [];
+    const playerEndpoints = ['/players', '/accounts', '/users'];
+    for (const ep of playerEndpoints) {
+      try {
+        let data = null;
+        if (isOnline()) {
+          try { data = await api('GET', ep); } catch (_) { data = null; }
+        }
+        if (!data) {
+          const res = await fetch(API_BASE + ep, { headers: { 'Accept':'application/json' } });
+          if (res.ok) data = await res.json();
+        }
+        const rows = Array.isArray(data) ? data : ((data && data.players) || (data && data.users) || (data && data.accounts) || (data && data.rows) || []);
+        if (Array.isArray(rows) && rows.length) { onlineAllPlayers = rows.filter(Boolean); onlineAllPlayersFetchedAt = Date.now(); break; }
+      } catch (_) { /* optional endpoint */ }
+    }
     onlineBoardFetchedAt = Date.now();
     renderOnlinePlayersBox();
   }
@@ -14079,7 +14086,7 @@
     el.innerHTML = `<div class="auction-card" style="padding:14px;">
       <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px;">
         <div><h3 style="margin:0; font-family:'Teko',sans-serif; font-size:28px; text-transform:uppercase;">Active <span style="color:var(--good);">Players</span> <span style="font-size:18px; color:var(--accent2);">(${active.length} active / ${all.length} accounts)</span></h3>
-        <div class="small-muted" style="margin-top:3px;">Shows every known account player (friends + weekly leaderboard players${onlineAllPlayers.length ? ' + registered players' : ''}). Green dot = active in the last 5 minutes.</div></div>
+        <div class="small-muted" style="margin-top:3px;">Shows every known account player (friends + weekly leaderboard${onlineAllPlayers.length ? ' + all registered accounts from API' : ''}). Green dot = active in the last 5 minutes.${!onlineAllPlayers.length ? ' To show every signed-up account (including inactive/non-leaderboard), the API needs a players list endpoint (e.g. GET /players).' : ''}</div></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button class="btn btn-ghost" onclick="refreshOnline(false); setTimeout(()=>loadOnlinePlayersBoard(true), 300);">Refresh</button>
           <button class="btn btn-secondary" onclick="switchView('friends')">Friends</button>
