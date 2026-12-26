@@ -2360,6 +2360,7 @@
     <nav class="nav">
       <button class="active" data-view="packs">Pack Market</button>
       <button data-view="store">Daily Deals</button>
+      <button data-view="index">Player Index</button>
       <button data-view="shop">Token Shop</button>
       <button data-view="exchange">Exchange</button>
       <button data-view="mini">Mini Games</button>
@@ -3239,50 +3240,6 @@
       </div>
     </section>
 
-    <!-- PLAYER INDEX VIEW -->
-    <section class="view" id="view-index">
-      <div class="section-head">
-        <div>
-          <h2>Player <span>Index</span></h2>
-          <p>Browse every card in the game. Track owned vs missing and see completion by set.</p>
-        </div>
-        <div class="lineup-ovr-panel">
-          <div class="label">Completion</div>
-          <div class="big" id="indexCompletionPct">0%</div>
-        </div>
-      </div>
-      <div class="play-panel" style="margin-bottom:18px;">
-        <h3>Filters <span style="color:var(--accent);">&amp; Search</span></h3>
-        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
-          <input id="indexSearch" class="search-input" placeholder="Search player or team..." style="min-width:220px;" />
-          <select id="indexTier" class="filter-select"><option value="all">All Tiers/Sets</option></select>
-          <select id="indexPos" class="filter-select">
-            <option value="all">All Positions</option>
-            <option value="PG">PG</option><option value="SG">SG</option><option value="SF">SF</option>
-            <option value="PF">PF</option><option value="C">C</option>
-          </select>
-          <select id="indexTeam" class="filter-select"><option value="all">All Teams</option></select>
-          <select id="indexOwned" class="filter-select">
-            <option value="all">All Cards</option>
-            <option value="owned">Owned</option>
-            <option value="missing">Missing</option>
-            <option value="dupes">Owned (Duplicates)</option>
-          </select>
-          <button class="btn btn-ghost" onclick="toggleWishlistTierFilter()">Wishlist Tier</button>
-        </div>
-        <div id="indexSummary" class="small-muted" style="margin-top:10px;"></div>
-      </div>
-      <div class="play-panel" style="margin-bottom:18px;">
-        <h3>Set <span style="color:var(--accent);">Completion</span></h3>
-        <div id="indexSetCompletion" class="sets-grid"></div>
-      </div>
-      <div class="play-panel">
-        <h3>Card <span style="color:var(--accent);">Catalog</span></h3>
-        <div class="small-muted" style="margin-bottom:10px;">Tip: click ☆ in a row to add a card to your wishlist.</div>
-        <div id="indexList"></div>
-      </div>
-    </section>
-
 
     <!-- EVENTS VIEW -->
     <section class="view" id="view-events">
@@ -3494,6 +3451,26 @@
           <div id="suggestionsList" class="market-list"></div>
         </div>
       </div>
+    </section>
+
+    <!-- PLAYER INDEX VIEW -->
+    <section class="view" id="view-index">
+      <div class="section-head">
+        <div>
+          <h2>Player <span>Index</span></h2>
+          <p>Search every player/card in the game. See tier, OVR, pack source, how many you own, and wishlist players.</p>
+        </div>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin:0 0 16px 0;">
+        <input class="search-input" id="playerIndexSearch" type="text" placeholder="Search player name..." style="min-width:220px; flex:1; max-width:420px;" />
+        <select class="search-input" id="playerIndexTier" style="max-width:240px;">
+          <option value="">All tiers</option>
+        </select>
+        <label style="display:flex; gap:8px; align-items:center; color:#fff; font-size:13px;"><input type="checkbox" id="playerIndexOwnedOnly"> Owned only</label>
+        <label style="display:flex; gap:8px; align-items:center; color:#fff; font-size:13px;"><input type="checkbox" id="playerIndexWishlistOnly"> Wishlist only</label>
+        <div class="small-muted" id="playerIndexCount"></div>
+      </div>
+      <div id="playerIndexList" class="market-list"></div>
     </section>
 
     <!-- PACK HISTORY VIEW -->
@@ -11773,12 +11750,9 @@
     return out;
   }
   function renderPlayerIndex() {
-    const list = document.getElementById('indexList');
-    const summary = document.getElementById('indexSummary');
-    const pctEl = document.getElementById('indexCompletionPct');
-    const setGrid = document.getElementById('indexSetCompletion');
-    const tierSel = document.getElementById('indexTier');
-    const teamSel = document.getElementById('indexTeam');
+    const list = document.getElementById('playerIndexList');
+    const countEl = document.getElementById('playerIndexCount');
+    const tierSel = document.getElementById('playerIndexTier');
     if (!list) return;
 
     const all = playerIndexCards();
@@ -11789,41 +11763,24 @@
       ownedMap[k] = (ownedMap[k] || 0) + 1;
     }
 
-    // populate filters once / refresh options
     if (tierSel && tierSel.options.length <= 1) {
       const tiers = [];
       const seen = {};
       for (let i=0;i<all.length;i++){ const t=all[i].tier; if(!seen[t]){ seen[t]=true; tiers.push(t);} }
       tiers.sort(function(a,b){ return (TIER_ORDER.indexOf(a)===-1?999:TIER_ORDER.indexOf(a)) - (TIER_ORDER.indexOf(b)===-1?999:TIER_ORDER.indexOf(b)); });
-      tierSel.innerHTML = '<option value="all">All Tiers/Sets</option>' + tiers.map(function(t){ return '<option value="'+esc(t)+'">'+esc(t)+'</option>'; }).join('');
-    }
-    if (teamSel && teamSel.options.length <= 1) {
-      const teams = [];
-      const seen = {};
-      for (let i=0;i<all.length;i++){ const t=all[i].team; if(!seen[t]){ seen[t]=true; teams.push(t);} }
-      teams.sort();
-      teamSel.innerHTML = '<option value="all">All Teams</option>' + teams.map(function(t){ return '<option value="'+esc(t)+'">'+esc(t)+'</option>'; }).join('');
+      tierSel.innerHTML = '<option value="">All tiers</option>' + tiers.map(function(t){ return '<option value="'+esc(t)+'">'+esc(t)+'</option>'; }).join('');
     }
 
-    const q = (((document.getElementById('indexSearch')||{}).value)||'').trim().toLowerCase();
-    const tier = ((document.getElementById('indexTier')||{}).value) || 'all';
-    const pos = ((document.getElementById('indexPos')||{}).value) || 'all';
-    const team = ((document.getElementById('indexTeam')||{}).value) || 'all';
-    const ownedFilter = ((document.getElementById('indexOwned')||{}).value) || 'all';
-
-    let ownedUnique = 0;
-    for (let i=0;i<all.length;i++){ if ((ownedMap[all[i].name+'|'+all[i].tier]||0) > 0) ownedUnique++; }
-    const pct = all.length ? Math.round((ownedUnique / all.length) * 100) : 0;
-    if (pctEl) pctEl.textContent = pct + '%';
+    const q = (((document.getElementById('playerIndexSearch')||{}).value)||'').trim().toLowerCase();
+    const tier = ((document.getElementById('playerIndexTier')||{}).value) || '';
+    const ownedOnly = !!((document.getElementById('playerIndexOwnedOnly')||{}).checked);
+    const wishlistOnly = !!((document.getElementById('playerIndexWishlistOnly')||{}).checked);
 
     const filtered = all.filter(function(c){
-      if (tier !== 'all' && c.tier !== tier) return false;
-      if (pos !== 'all' && c.pos !== pos) return false;
-      if (team !== 'all' && c.team !== team) return false;
+      if (tier && c.tier !== tier) return false;
       const count = ownedMap[c.name+'|'+c.tier] || 0;
-      if (ownedFilter === 'owned' && count <= 0) return false;
-      if (ownedFilter === 'missing' && count > 0) return false;
-      if (ownedFilter === 'dupes' && count <= 1) return false;
+      if (ownedOnly && count <= 0) return false;
+      if (wishlistOnly && !isWishlistedCard(c.name,c.tier)) return false;
       if (q && (c.name + ' ' + c.team + ' ' + c.tier + ' ' + c.pos).toLowerCase().indexOf(q) === -1) return false;
       return true;
     }).sort(function(a,b){
@@ -11831,44 +11788,21 @@
       return ((ta===-1?999:ta)-(tb===-1?999:tb)) || (b.ovr-a.ovr) || a.name.localeCompare(b.name);
     });
 
-    if (summary) summary.textContent = ownedUnique + '/' + all.length + ' unique cards owned · Showing ' + filtered.length + ' cards';
-
-    // set completion (by tier/set)
-    if (setGrid) {
-      const sets = {};
-      for (let i=0;i<all.length;i++){ const c=all[i]; if(!sets[c.tier]) sets[c.tier]=[]; sets[c.tier].push(c); }
-      const rows = Object.keys(sets).map(function(tierName){
-        const cards=sets[tierName];
-        let own=0; for(let i=0;i<cards.length;i++){ if((ownedMap[cards[i].name+'|'+cards[i].tier]||0)>0) own++; }
-        return { tier:tierName, own:own, total:cards.length, pct: cards.length?Math.round((own/cards.length)*100):0 };
-      }).sort(function(a,b){
-        const ta=TIER_ORDER.indexOf(a.tier), tb=TIER_ORDER.indexOf(b.tier); return ((ta===-1?999:ta)-(tb===-1?999:tb));
-      }).filter(function(r){ return tier==='all' ? true : r.tier===tier; }).slice(0,30);
-      setGrid.innerHTML = rows.map(function(r){
-        return '<div class="binder-card"><div style="display:flex; justify-content:space-between; gap:10px; align-items:flex-start;"><div><h4>'+esc(r.tier)+'</h4><div class="small-muted">'+r.own+'/'+r.total+' owned · '+r.pct+'%</div></div><div class="small-muted">'+(r.total-r.own)+' missing</div></div>'
-          + '<div style="height:8px; background:#101521; border:1px solid #2a3348; border-radius:999px; overflow:hidden; margin-top:10px;"><div style="height:100%; width:'+r.pct+'%; background:linear-gradient(90deg,var(--accent),var(--gold));"></div></div></div>';
-      }).join('') || '<div class="small-muted">No sets to show.</div>';
-    }
-
-    const wishlistOnly = !!(document.getElementById('indexTier') && document.getElementById('indexTier').dataset.wishlistOnly === '1');
-    let filtered2 = filtered;
-    if (wishlistOnly) filtered2 = filtered.filter(function(c){ return isWishlistedCard(c.name,c.tier); });
-    const show = filtered2.slice(0, 250);
+    if (countEl) countEl.textContent = `Showing ${filtered.length} of ${all.length}`;
+    const show = filtered.slice(0, 500);
     list.innerHTML = show.map(function(c){
       const count = ownedMap[c.name+'|'+c.tier] || 0;
       const owned = count > 0;
       const wished = isWishlistedCard(c.name,c.tier);
+      const pack = PACKS.find(function(p){ return (p.tier===c.tier) || (p.weights && p.weights[c.tier]); });
       return '<div class="auction-card" style="display:flex; justify-content:space-between; gap:10px; align-items:center;">'
         + '<div style="display:flex; gap:10px; align-items:center; min-width:0;">'
         + '<div class="mini-face" style="width:36px;height:36px;min-width:36px;">'+esc(initials(c.name))+'</div>'
-        + '<div style="min-width:0;"><div style="font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">'+esc(c.name)+' <span style="color:var(--muted); font-weight:500;">'+c.ovr+' OVR</span> '+(wished?'<span style="color:var(--gold);">★ Wishlist</span>':'')+'</div>'
-        + '<div class="small-muted">'+esc(c.tier)+' · '+esc(c.pos)+' · '+esc(c.team)+'</div></div></div>'
-        + '<div style="text-align:right;"><button class="btn btn-ghost" style="padding:6px 10px; margin-bottom:6px;" onclick="toggleWishlistCard(decodeURIComponent(\''+encodeURIComponent(c.name)+'\'),decodeURIComponent(\''+encodeURIComponent(c.tier)+'\'))">'+(wished?'★':'☆')+'</button><div style="font-weight:700; color:'+(owned?'var(--good)':'var(--muted)')+';">'+(owned ? ('Owned x'+count) : 'Missing')+'</div></div>'
+        + '<div style="min-width:0;"><div style="font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">'+esc(c.name)+' <span style="color:var(--muted); font-weight:500;">'+c.ovr+' OVR</span> '+(wished?'<span style="color:var(--gold);">★</span>':'')+'</div>'
+        + '<div class="small-muted">'+esc(c.tier)+' · '+esc(c.pos)+' · '+esc(c.team)+(pack ? ' · '+esc(pack.name) : '')+'</div></div></div>'
+        + '<div style="text-align:right;"><button class="btn btn-ghost" style="padding:6px 10px; margin-bottom:6px;" onclick="toggleWishlistCard(decodeURIComponent(\''+encodeURIComponent(c.name)+'\'),decodeURIComponent(\''+encodeURIComponent(c.tier)+'\')); renderPlayerIndex();">'+(wished?'★':'☆')+'</button><div style="font-weight:700; color:'+(owned?'var(--good)':'var(--muted)')+';">'+(owned ? ('Owned x'+count) : 'Missing')+'</div></div>'
         + '</div>';
     }).join('') || '<div class="fr-empty">No cards match those filters.</div>';
-    if (filtered2.length > show.length) {
-      list.innerHTML += '<div class="small-muted" style="margin-top:8px;">Showing first '+show.length+' of '+filtered2.length+' matches. Use filters to narrow results.</div>';
-    }
     if (filtered.length > show.length) {
       list.innerHTML += '<div class="small-muted" style="margin-top:8px;">Showing first '+show.length+' of '+filtered.length+' matches. Use filters to narrow results.</div>';
     }
@@ -13592,7 +13526,7 @@
   // -----------------------------
   function switchView(view) {
     collectionLimit = COLLECTION_PAGE_SIZE;
-    if (view === 'packs') { renderPacks(); renderOnlinePlayersBox(); loadOnlinePlayersBoard(); }
+    if (view === 'packs') { renderPacks(); loadOnlinePlayersBoard(true); }
     if (view === 'collection') renderCollection();
     if (view === 'lineup') renderLineup();
     document.querySelectorAll('.nav button[data-view]').forEach(btn => {
@@ -14059,14 +13993,32 @@
   // ---------- Active / account players box at top of Pack Market ----------
   let onlineBoardRows = [];
   let onlineBoardFetchedAt = 0;
+  let onlineAllPlayers = [];
+  let onlineAllPlayersFetchedAt = 0;
   async function loadOnlinePlayersBoard(force) {
-    if (!isOnline()) { onlineBoardRows = []; renderOnlinePlayersBox(); return; }
     if (!force && Date.now() - onlineBoardFetchedAt < 60000) { renderOnlinePlayersBox(); return; }
+    // Load weekly leaderboard (account players) even when not logged in; try auth first, then unauth.
     try {
       const data = await api('GET', '/leaderboard?week=' + encodeURIComponent(pvpWeekKey()));
       onlineBoardRows = Array.isArray(data) ? data : ((data && data.rows) || []);
-      onlineBoardFetchedAt = Date.now();
-    } catch (e) { onlineBoardRows = []; }
+    } catch (e) {
+      try {
+        const res = await fetch(API_BASE + '/leaderboard?week=' + encodeURIComponent(pvpWeekKey()), { headers: { 'Accept':'application/json' } });
+        if (res.ok) { const data = await res.json(); onlineBoardRows = Array.isArray(data) ? data : ((data && data.rows) || []); }
+        else onlineBoardRows = [];
+      } catch (_) { onlineBoardRows = []; }
+    }
+    // Best-effort: try a public players endpoint if the API provides one.
+    try {
+      const res = await fetch(API_BASE + '/players', { headers: { 'Accept':'application/json' } });
+      if (res.ok) {
+        const data = await res.json();
+        const rows = Array.isArray(data) ? data : ((data && data.players) || (data && data.rows) || []);
+        onlineAllPlayers = rows.filter(Boolean);
+        onlineAllPlayersFetchedAt = Date.now();
+      }
+    } catch (_) { /* optional endpoint */ }
+    onlineBoardFetchedAt = Date.now();
     renderOnlinePlayersBox();
   }
   function playerChip(name, meta, live, action) {
@@ -14079,43 +14031,62 @@
   function renderOnlinePlayersBox() {
     const el = document.getElementById('onlinePlayersBox');
     if (!el) return;
-    if (!isOnline()) {
-      el.innerHTML = `<div class="auction-card" style="padding:14px;">
-        <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;">
-          <div><h3 style="margin:0; font-family:'Teko',sans-serif; font-size:28px; text-transform:uppercase;">Active <span style="color:var(--good);">Players</span></h3>
-          <div class="small-muted" style="margin-top:4px;">Players with an account show up here when they are active. Sign up in Friends to join.</div></div>
-          <button class="btn btn-primary" onclick="switchView('friends')">Get an Account</button>
-        </div>
-      </div>`;
-      return;
-    }
-    const me = (online && online.me) ? online.me : { nickname: state.online.nickname, code: state.online.friendCode };
-    const friends = (online && Array.isArray(online.friends)) ? online.friends : [];
     const now = Date.now();
-    const active = friends.filter(f => f.lastSeen && now - f.lastSeen < 5 * 60000);
-    const others = friends.filter(f => f.lastSeen && now - f.lastSeen >= 5 * 60000);
-    const known = new Set([me.nickname, ...friends.map(f => f.nickname)].filter(Boolean));
-    const board = onlineBoardRows.filter(r => r && r.name && !known.has(r.name)).slice(0, 12);
+    const loggedIn = isOnline();
+    const me = loggedIn ? ((online && online.me) ? online.me : { nickname: state.online.nickname, code: state.online.friendCode }) : null;
+    const friends = (loggedIn && online && Array.isArray(online.friends)) ? online.friends : [];
 
-    const rows = [];
-    rows.push(playerChip(me.nickname || 'You', `${esc(me.code || state.online.friendCode || '')} · You · online now`, true));
-    for (const f of active) rows.push(playerChip(f.nickname, `${esc(f.code)} · ${f.cardCount || 0} cards · OVR ${f.lineupOvr || '—'} · ${ago(f.lastSeen)}`, true,
-      `<button class="btn btn-ghost" style="padding:4px 10px 3px; font-size:15px;" onclick="openTrade('${esc(f.code)}')">Trade</button>`));
-    for (const f of others) rows.push(playerChip(f.nickname, `${esc(f.code)} · OVR ${f.lineupOvr || '—'} · ${ago(f.lastSeen)}`, false,
-      `<button class="btn btn-ghost" style="padding:4px 10px 3px; font-size:15px;" onclick="openTrade('${esc(f.code)}')">Trade</button>`));
-    for (const r of board) rows.push(playerChip(r.name, `Weekly player · ${r.points || 0} pts · OVR ${r.ovr || '—'}`, false));
+    // Build a de-duped list of all known account players.
+    const byKey = new Map();
+    function addPlayer(p) {
+      if (!p || !p.name) return;
+      const key = (p.code || p.name).toString().toLowerCase();
+      const prev = byKey.get(key) || {};
+      byKey.set(key, { ...prev, ...p, name: p.name || prev.name, code: p.code || prev.code, live: !!(prev.live || p.live), lastSeen: Math.max(prev.lastSeen||0, p.lastSeen||0), ovr: p.ovr || prev.ovr || 0, points: p.points || prev.points || 0, cardCount: p.cardCount || prev.cardCount || 0, source: prev.source || p.source, isFriend: !!(prev.isFriend || p.isFriend), isMe: !!(prev.isMe || p.isMe) });
+    }
 
-    const activeCount = 1 + active.length;
+    if (me) addPlayer({ name: me.nickname || 'You', code: me.code || state.online.friendCode || '', live: true, lastSeen: now, ovr: calcLineupOvr(), source: 'you', isMe: true });
+    for (const f of friends) {
+      const live = !!(f.lastSeen && now - f.lastSeen < 5 * 60000);
+      addPlayer({ name: f.nickname, code: f.code, live, lastSeen: f.lastSeen || 0, ovr: f.lineupOvr || 0, cardCount: f.cardCount || 0, source: 'friend', isFriend: true });
+    }
+    for (const r of (onlineBoardRows || [])) {
+      addPlayer({ name: r.name || r.nickname, code: r.code || '', live: false, lastSeen: 0, ovr: r.ovr || r.lineupOvr || 0, points: r.points || 0, source: 'leaderboard' });
+    }
+    for (const r of (onlineAllPlayers || [])) {
+      const live = !!(r.lastSeen && now - r.lastSeen < 5 * 60000);
+      addPlayer({ name: r.name || r.nickname, code: r.code || r.friendCode || '', live, lastSeen: r.lastSeen || 0, ovr: r.ovr || r.lineupOvr || 0, points: r.points || 0, cardCount: r.cardCount || 0, source: 'account' });
+    }
+
+    const all = Array.from(byKey.values()).sort((a,b) => (b.live-a.live) || (b.lastSeen-a.lastSeen) || ((b.points||0)-(a.points||0)) || ((b.ovr||0)-(a.ovr||0)) || a.name.localeCompare(b.name));
+    const active = all.filter(p => p.live);
+    const rows = all.map(p => {
+      const bits = [];
+      if (p.isMe) bits.push('You');
+      if (p.isFriend && !p.isMe) bits.push('Friend');
+      if (p.code) bits.push(esc(p.code));
+      if (p.points) bits.push((p.points||0) + ' pts');
+      if (p.ovr) bits.push('OVR ' + p.ovr);
+      if (p.cardCount) bits.push((p.cardCount||0) + ' cards');
+      if (p.live) bits.push(p.isMe ? 'online now' : 'active now');
+      else if (p.lastSeen) bits.push('seen ' + ago(p.lastSeen));
+      else bits.push('account player');
+      const action = (loggedIn && p.code && !p.isMe) ? `<button class="btn btn-ghost" style="padding:4px 10px 3px; font-size:15px;" onclick="openTrade('${esc(p.code)}')">Trade</button>` : '';
+      return playerChip(p.name, bits.join(' · '), p.live, action);
+    });
+
+    const signInBtn = loggedIn ? '' : `<button class="btn btn-primary" onclick="switchView('friends')">Get an Account / Sign In</button>`;
     el.innerHTML = `<div class="auction-card" style="padding:14px;">
       <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px;">
-        <div><h3 style="margin:0; font-family:'Teko',sans-serif; font-size:28px; text-transform:uppercase;">Active <span style="color:var(--good);">Players</span> <span style="font-size:18px; color:var(--accent2);">(${activeCount} online)</span></h3>
-        <div class="small-muted" style="margin-top:3px;">Players with accounts · ${friends.length} friends · ${board.length} weekly players · green dot = active in the last 5 minutes</div></div>
+        <div><h3 style="margin:0; font-family:'Teko',sans-serif; font-size:28px; text-transform:uppercase;">Active <span style="color:var(--good);">Players</span> <span style="font-size:18px; color:var(--accent2);">(${active.length} active / ${all.length} accounts)</span></h3>
+        <div class="small-muted" style="margin-top:3px;">Shows every known account player (friends + weekly leaderboard players${onlineAllPlayers.length ? ' + registered players' : ''}). Green dot = active in the last 5 minutes.</div></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button class="btn btn-ghost" onclick="refreshOnline(false); setTimeout(loadOnlinePlayersBoard, 300);">Refresh</button>
+          <button class="btn btn-ghost" onclick="refreshOnline(false); setTimeout(()=>loadOnlinePlayersBoard(true), 300);">Refresh</button>
           <button class="btn btn-secondary" onclick="switchView('friends')">Friends</button>
+          ${signInBtn}
         </div>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">${rows.join('')}</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">${rows.length ? rows.join('') : `<div class="small-muted">No account players found yet. ${loggedIn ? 'Players appear here as they join the weekly leaderboard or become your friend.' : 'Sign in to see friends live, or check back after players join the leaderboard.'}</div>`}</div>
     </div>`;
   }
 
