@@ -1598,6 +1598,20 @@
     .loyalty-art::before { content:'🤝'; position:absolute; right:6px; top:4px; font-size:24px; }
     .loyalty-art::after { content:''; position:absolute; left:0; right:0; bottom:0; height:8px; background:repeating-linear-gradient(90deg,#5a420f 0 10px,#f0d87a 10px 20px); }
 
+    /* === R.I.P: memorial, black/silver/violet === */
+    .tier-rip { background: radial-gradient(circle at 75% 18%, rgba(255,255,255,.25), transparent 30%), linear-gradient(160deg, #0b0b10 0%, #2a2433 30%, #4b4258 58%, #1a1720 100%); box-shadow: 0 0 0 3px #d8d2e3, 0 16px 34px rgba(0,0,0,.55); border-color: #eee9f5; }
+    .rip-bg { position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden; border:3px solid #d8d2e3; box-shadow:inset 0 0 0 2px rgba(120,100,150,.55); }
+    .rip-bg::before { content:'🕊️'; position:absolute; right:10px; top:56px; font-size:28px; opacity:.55; }
+    .rip-bg::after { content:'R.I.P'; position:absolute; left:-2px; bottom:68px; font-family:'Teko',sans-serif; font-size:52px; font-weight:700; color:rgba(255,255,255,.14); transform:rotate(-14deg); letter-spacing:4px; }
+    .rip-bg .halo { position:absolute; left:50%; top:44%; width:150px; height:150px; margin:-75px 0 0 -75px; border:2px solid rgba(255,255,255,.18); border-radius:50%; box-shadow:0 0 30px rgba(200,180,255,.12); }
+    .tier-rip .card-tier-badge { background:rgba(20,16,28,.85); border-color:#d8d2e3; color:#f3eefc; }
+    .tier-rip .card-stats { background:rgba(255,255,255,.08); }
+    .tier-rip .card-name { color:#f8f6fb; text-shadow:0 2px 10px rgba(0,0,0,.55); }
+    .tier-rip .card-team-pos { color:rgba(235,228,245,.86); }
+    .rip-art { position:absolute; inset:3px; pointer-events:none; border:3px solid #d8d2e3; box-shadow:inset 0 0 0 2px rgba(120,100,150,.55); }
+    .rip-art::before { content:'🕊️'; position:absolute; right:6px; top:4px; font-size:24px; }
+    .rip-art::after { content:''; position:absolute; left:0; right:0; bottom:0; height:8px; background:repeating-linear-gradient(90deg,#2a2433 0 10px,#d8d2e3 10px 20px); }
+
 
 
 
@@ -2576,6 +2590,7 @@
           <option value="Rightys">Rightys</option>
           <option value="Most PPG">Most PPG</option>
           <option value="Loyalty">Loyalty</option>
+          <option value="R.I.P">R.I.P</option>
           <option value="Cupid's Fastbreak">Cupid's Fastbreak</option>
           <option value="Midnight Buzzer">Midnight Buzzer</option>
           <option value="Hardwood Royalty">Hardwood Royalty</option>
@@ -3741,6 +3756,7 @@
     "Rightys": { color: "#ff69b4", class: "tier-rightys", min: 92, max: 99, value: 4500 },
     "Most PPG": { color: "#e31837", class: "tier-mostppg", min: 92, max: 99, value: 4800 },
     "Loyalty": { color: "#d4af37", class: "tier-loyalty", min: 92, max: 99, value: 4600 },
+    "R.I.P": { color: "#cfcfd6", class: "tier-rip", min: 92, max: 99, value: 5000 },
     "Cupid's Fastbreak": { color: "#ff6b9d", class: "tier-cupidsfastbreak", min: 92, max: 99, value: 3600 },
     "Midnight Buzzer": { color: "#6d28d9", class: "tier-midnightbuzzer", min: 94, max: 99, value: 3800 },
     "Hardwood Royalty": { color: "#b45309", class: "tier-hardwoodroyalty", min: 95, max: 99, value: 4000 },
@@ -3761,7 +3777,7 @@
     "Bench Mob":        { color: "#ffe08a", class: "tier-benchmob",   min: 84, max: 93, value: 1400 },
     "Flashback Friday": { color: "#ff5fd2", class: "tier-flashback",  min: 92, max: 100, value: 4000 }
   };
-  const TIER_ORDER = ["Betty","S.A.O","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","WNBA Champions","Rain","Ranial Rebounds","Ran I-See Hoops","Sweet Swish","Soulmate Swish","Best Shoes","New Years Eve","Lebronto","GSW Players","Leftys","Rightys","Most PPG","Loyalty","Cupid\'s Fastbreak","Midnight Buzzer","Hardwood Royalty","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze","Nothing But Net"];
+  const TIER_ORDER = ["Betty","S.A.O","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","WNBA Champions","Rain","Ranial Rebounds","Ran I-See Hoops","Sweet Swish","Soulmate Swish","Best Shoes","New Years Eve","Lebronto","GSW Players","Leftys","Rightys","Most PPG","Loyalty","R.I.P","Cupid\'s Fastbreak","Midnight Buzzer","Hardwood Royalty","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze","Nothing But Net"];
 
   // Player headshots (Basketball-Reference). Used for card art.
     const PLAYER_PHOTOS = {
@@ -4040,6 +4056,25 @@
     "Udonis Haslem": "https://www.basketball-reference.com/req/202106291/images/headshots/hasleud01.jpg",
     "Mark Eaton": "https://www.basketball-reference.com/req/202106291/images/headshots/eatonma01.jpg",
     "Rik Smits": "https://www.basketball-reference.com/req/202106291/images/headshots/smitsri01.jpg",
+    "Brandon Clarke": "https://cdn.nba.com/headshots/nba/latest/1040x760/1629634.png",
+    "Reggie Lewis": "https://www.basketball-reference.com/req/202106291/images/headshots/lewisre01.jpg",
+    "Pete Maravich": "https://www.basketball-reference.com/req/202106291/images/headshots/maravpe01.jpg",
+    "Lorenzen Wright": "https://www.basketball-reference.com/req/202106291/images/headshots/wrighlo02.jpg",
+    "Bobby Phills": "https://www.basketball-reference.com/req/202106291/images/headshots/phillbo01.jpg",
+    "Malik Sealy": "https://www.basketball-reference.com/req/202106291/images/headshots/sealyma01.jpg",
+    "Tyler Honeycutt": "https://www.basketball-reference.com/req/202106291/images/headshots/honeyty01.jpg",
+    "Rasual Butler": "https://www.basketball-reference.com/req/202106291/images/headshots/butlera01.jpg",
+    "Jerome Kersey": "https://www.basketball-reference.com/req/202106291/images/headshots/kerseje01.jpg",
+    "Anthony Mason": "https://www.basketball-reference.com/req/202106291/images/headshots/masonan01.jpg",
+    "Darryl Dawkins": "https://www.basketball-reference.com/req/202106291/images/headshots/dawkida01.jpg",
+    "Elden Campbell": "https://www.basketball-reference.com/req/202106291/images/headshots/campbel01.jpg",
+    "Dan Roundfield": "https://www.basketball-reference.com/req/202106291/images/headshots/roundda01.jpg",
+    "Dennis Johnson": "https://www.basketball-reference.com/req/202106291/images/headshots/johnsde01.jpg",
+    "Orlando Woolridge": "https://www.basketball-reference.com/req/202106291/images/headshots/woolror01.jpg",
+    "Sean Rooks": "https://www.basketball-reference.com/req/202106291/images/headshots/rooksse01.jpg",
+    "Fab Melo": "https://www.basketball-reference.com/req/202106291/images/headshots/melofa01.jpg",
+    "Manute Bol": "https://www.basketball-reference.com/req/202106291/images/headshots/bolma01.jpg",
+    "John Hot Rod Williams": "https://www.basketball-reference.com/req/202106291/images/headshots/willijo01.jpg",
     "A'ja Wilson": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/A%27ja_Wilson_%2853756794398%29_%28cropped%29.jpg/960px-A%27ja_Wilson_%2853756794398%29_%28cropped%29.jpg",
     "Buddy Hield": "https://cdn.nba.com/headshots/nba/latest/1040x760/1627741.png",
     "Tracy McGrady": "https://www.basketball-reference.com/req/202106291/images/headshots/mcgratr01.jpg",
@@ -5305,6 +5340,38 @@
     ["Udonis Haslem","MIA","PF","Loyalty",90],
 
 
+    // === R.I.P (memorial cards honoring NBA players we lost) ===
+    ["Kobe Bryant","LAL","SG","R.I.P",133],
+    ["Brandon Clarke","MEM","PF","R.I.P",122],
+    ["Wilt Chamberlain","LAL","C","R.I.P",99],
+    ["Bill Russell","BOS","C","R.I.P",99],
+    ["Drazen Petrovic","NJN","SG","R.I.P",97],
+    ["Pete Maravich","UTA","SG","R.I.P",97],
+    ["Moses Malone","PHI","C","R.I.P",97],
+    ["Wes Unseld","WAS","C","R.I.P",96],
+    ["Reggie Lewis","BOS","SF","R.I.P",94],
+    ["Dennis Johnson","BOS","PG","R.I.P",94],
+    ["Jerome Kersey","POR","SF","R.I.P",93],
+    ["Anthony Mason","NYK","PF","R.I.P",93],
+    ["Mark Eaton","UTA","C","R.I.P",93],
+    ["Darryl Dawkins","PHI","C","R.I.P",92],
+    ["Dan Roundfield","ATL","PF","R.I.P",92],
+    ["Bobby Phills","CHA","SG","R.I.P",91],
+    ["Elden Campbell","LAL","C","R.I.P",91],
+    ["Orlando Woolridge","CHI","SF","R.I.P",91],
+    ["Rasual Butler","WAS","SF","R.I.P",90],
+    ["Manute Bol","GSW","C","R.I.P",90],
+    ["Paul Arizin","PHW","SF","R.I.P",96],
+    ["Tom Heinsohn","BOS","PF","R.I.P",94],
+    ["Sam Jones","BOS","SG","R.I.P",94],
+    ["Neil Johnston","PHW","C","R.I.P",94],
+    ["Al Attles","GSW","PG","R.I.P",91],
+    ["Lorenzen Wright","MEM","C","R.I.P",90],
+    ["John Hot Rod Williams","CLE","PF","R.I.P",91],
+    ["Sean Rooks","LAL","C","R.I.P",88],
+    ["Tyler Honeycutt","HOU","SF","R.I.P",88],
+    ["Fab Melo","BOS","C","R.I.P",86],
+
     // === SEBRING DUNKS ===
     ["LeBron James","LAL","SF","Sebring Dunks",99],
     ["Giannis Antetokounmpo","MIL","PF","Sebring Dunks",98],
@@ -6476,6 +6543,21 @@
 
 
     {
+      id: "rip",
+      name: "R.I.P Pack",
+      tier: "R.I.P",
+      color: "#cfcfd6",
+      artBg: "radial-gradient(circle at 75% 18%, rgba(255,255,255,.25), transparent 30%), linear-gradient(160deg, #0b0b10 0%, #2a2433 30%, #4b4258 58%, #1a1720 100%)",
+      artOverlay: `<div class="rip-art"></div>`,
+      artPlayer: "Kobe Bryant",
+      artImg: "https://cdn.nba.com/headshots/nba/latest/1040x760/977.png",
+      price: 35000,
+      cards: 5,
+      desc: "Gone but never forgotten. 5 R.I.P cards on a memorial black-and-violet design, featuring 133 OVR Kobe Bryant and 122 OVR Brandon Clarke.",
+      odds: { "R.I.P": "100%" },
+      weights: { "R.I.P": 100 }
+    },
+    {
       id: "loyalty",
       name: "Loyalty Pack",
       tier: "Loyalty",
@@ -7184,7 +7266,7 @@
     const t = TIERS[tier];
     let ovr = base[4];
     // keep fixed special tiers stable
-    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Nothing But Net","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","Ran I-See Hoops","Sweet Swish","Soulmate Swish","Best Shoes","New Years Eve","Lebronto","GSW Players","Leftys","Rightys","Most PPG","Loyalty","Cupid\'s Fastbreak","Midnight Buzzer","Hardwood Royalty","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","S.A.O"];
+    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Nothing But Net","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","Ran I-See Hoops","Sweet Swish","Soulmate Swish","Best Shoes","New Years Eve","Lebronto","GSW Players","Leftys","Rightys","Most PPG","Loyalty","R.I.P","Cupid\'s Fastbreak","Midnight Buzzer","Hardwood Royalty","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","S.A.O"];
     if (!fixedTiers.includes(tier)) {
       if (base[4] > t.max) {
         ovr = base[4]; // special high-OVR cards keep their exact rating
@@ -8059,6 +8141,8 @@
       ? `<div class="mostppg-bg"><div class="ppg-mark"><b>${MOST_PPG[c.name] || ''}</b><span>PPG</span></div></div>`
       : c.tier === 'Loyalty'
       ? `<div class="loyalty-bg"><div class="loyalty-ring"></div></div>`
+      : c.tier === 'R.I.P'
+      ? `<div class="rip-bg"><div class="halo"></div></div>`
       : c.tier === 'Sebring Dunks'
       ? `<div class="sebringdunks-bg"></div>`
       : c.tier === 'Sebring Clutch'
