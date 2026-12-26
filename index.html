@@ -1612,6 +1612,20 @@
     .rip-art::before { content:'🕊️'; position:absolute; right:6px; top:4px; font-size:24px; }
     .rip-art::after { content:''; position:absolute; left:0; right:0; bottom:0; height:8px; background:repeating-linear-gradient(90deg,#2a2433 0 10px,#d8d2e3 10px 20px); }
 
+    /* === Traitors: rainbow background with every team logo they played for === */
+    .tier-traitors { background: linear-gradient(135deg, #ff3b3b 0%, #ff9a2f 16%, #ffe14a 32%, #57d86a 48%, #47b5ff 64%, #7a5cff 82%, #ff4fd8 100%); box-shadow: 0 0 0 3px #fff2a8, 0 16px 34px rgba(60,20,90,.35); border-color: #fff6bf; }
+    .traitors-bg { position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden; border:3px solid rgba(255,255,255,.85); box-shadow:inset 0 0 0 2px rgba(0,0,0,.2); background: linear-gradient(135deg, rgba(255,59,59,.75) 0%, rgba(255,154,47,.75) 16%, rgba(255,225,74,.72) 32%, rgba(87,216,106,.72) 48%, rgba(71,181,255,.75) 64%, rgba(122,92,255,.75) 82%, rgba(255,79,216,.75) 100%); }
+    .traitors-bg::after { content:'TRAITOR'; position:absolute; left:-2px; bottom:68px; font-family:'Teko',sans-serif; font-size:42px; font-weight:700; color:rgba(255,255,255,.22); transform:rotate(-14deg); letter-spacing:3px; text-shadow:0 2px 8px rgba(0,0,0,.2); }
+    .traitors-logos { position:absolute; inset:34px 6px 58px 6px; display:flex; flex-wrap:wrap; align-content:flex-start; justify-content:center; gap:4px; opacity:.34; z-index:0; }
+    .traitors-logos img { width:28px; height:28px; object-fit:contain; filter: drop-shadow(0 1px 2px rgba(0,0,0,.35)); background:rgba(255,255,255,.18); border-radius:50%; padding:1px; }
+    .tier-traitors .card-tier-badge { background:rgba(20,10,40,.72); border-color:#fff2a8; color:#fff; }
+    .tier-traitors .card-stats { background:rgba(20,10,40,.2); }
+    .tier-traitors .card-name { color:#fff; text-shadow:0 2px 10px rgba(0,0,0,.45); }
+    .tier-traitors .card-team-pos { color:rgba(255,255,255,.92); }
+    .traitors-art { position:absolute; inset:3px; pointer-events:none; border:3px solid rgba(255,255,255,.9); background: linear-gradient(135deg, #ff3b3b 0%, #ff9a2f 16%, #ffe14a 32%, #57d86a 48%, #47b5ff 64%, #7a5cff 82%, #ff4fd8 100%); }
+    .traitors-art::before { content:'🔄'; position:absolute; right:6px; top:4px; font-size:22px; }
+    .traitors-art::after { content:''; position:absolute; left:0; right:0; bottom:0; height:8px; background:linear-gradient(90deg,#ff3b3b,#ff9a2f,#ffe14a,#57d86a,#47b5ff,#7a5cff,#ff4fd8); }
+
 
 
 
@@ -2591,6 +2605,7 @@
           <option value="Most PPG">Most PPG</option>
           <option value="Loyalty">Loyalty</option>
           <option value="R.I.P">R.I.P</option>
+          <option value="Traitors">Traitors</option>
           <option value="Cupid's Fastbreak">Cupid's Fastbreak</option>
           <option value="Midnight Buzzer">Midnight Buzzer</option>
           <option value="Hardwood Royalty">Hardwood Royalty</option>
@@ -3757,6 +3772,7 @@
     "Most PPG": { color: "#e31837", class: "tier-mostppg", min: 92, max: 99, value: 4800 },
     "Loyalty": { color: "#d4af37", class: "tier-loyalty", min: 92, max: 99, value: 4600 },
     "R.I.P": { color: "#cfcfd6", class: "tier-rip", min: 92, max: 99, value: 5000 },
+    "Traitors": { color: "#ff4fd8", class: "tier-traitors", min: 85, max: 96, value: 3200 },
     "Cupid's Fastbreak": { color: "#ff6b9d", class: "tier-cupidsfastbreak", min: 92, max: 99, value: 3600 },
     "Midnight Buzzer": { color: "#6d28d9", class: "tier-midnightbuzzer", min: 94, max: 99, value: 3800 },
     "Hardwood Royalty": { color: "#b45309", class: "tier-hardwoodroyalty", min: 95, max: 99, value: 4000 },
@@ -3777,7 +3793,7 @@
     "Bench Mob":        { color: "#ffe08a", class: "tier-benchmob",   min: 84, max: 93, value: 1400 },
     "Flashback Friday": { color: "#ff5fd2", class: "tier-flashback",  min: 92, max: 100, value: 4000 }
   };
-  const TIER_ORDER = ["Betty","S.A.O","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","WNBA Champions","Rain","Ranial Rebounds","Ran I-See Hoops","Sweet Swish","Soulmate Swish","Best Shoes","New Years Eve","Lebronto","GSW Players","Leftys","Rightys","Most PPG","Loyalty","R.I.P","Cupid\'s Fastbreak","Midnight Buzzer","Hardwood Royalty","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze","Nothing But Net"];
+  const TIER_ORDER = ["Betty","S.A.O","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","WNBA Champions","Rain","Ranial Rebounds","Ran I-See Hoops","Sweet Swish","Soulmate Swish","Best Shoes","New Years Eve","Lebronto","GSW Players","Leftys","Rightys","Most PPG","Loyalty","R.I.P","Traitors","Cupid\'s Fastbreak","Midnight Buzzer","Hardwood Royalty","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze","Nothing But Net"];
 
   // Player headshots (Basketball-Reference). Used for card art.
     const PLAYER_PHOTOS = {
@@ -4075,6 +4091,32 @@
     "Fab Melo": "https://www.basketball-reference.com/req/202106291/images/headshots/melofa01.jpg",
     "Manute Bol": "https://www.basketball-reference.com/req/202106291/images/headshots/bolma01.jpg",
     "John Hot Rod Williams": "https://www.basketball-reference.com/req/202106291/images/headshots/willijo01.jpg",
+    "Ish Smith": "https://cdn.nba.com/headshots/nba/latest/1040x760/202397.png",
+    "Chucky Brown": "https://www.basketball-reference.com/req/202106291/images/headshots/brownch01.jpg",
+    "Jim Jackson": "https://www.basketball-reference.com/req/202106291/images/headshots/jacksji01.jpg",
+    "Tony Massenburg": "https://www.basketball-reference.com/req/202106291/images/headshots/masseto01.jpg",
+    "Joe Smith": "https://www.basketball-reference.com/req/202106291/images/headshots/smithjo02.jpg",
+    "Lou Amundson": "https://www.basketball-reference.com/req/202106291/images/headshots/amundlo01.jpg",
+    "Garrett Temple": "https://cdn.nba.com/headshots/nba/latest/1040x760/202066.png",
+    "Jeff Green": "https://cdn.nba.com/headshots/nba/latest/1040x760/201145.png",
+    "Jordan Hill": "https://www.basketball-reference.com/req/202106291/images/headshots/hilljo01.jpg",
+    "Mike James": "https://www.basketball-reference.com/req/202106291/images/headshots/jamesmi01.jpg",
+    "James Johnson": "https://cdn.nba.com/headshots/nba/latest/1040x760/201949.png",
+    "Trevor Ariza": "https://cdn.nba.com/headshots/nba/latest/1040x760/2772.png",
+    "D.J. Augustin": "https://cdn.nba.com/headshots/nba/latest/1040x760/201571.png",
+    "Markieff Morris": "https://cdn.nba.com/headshots/nba/latest/1040x760/202693.png",
+    "Ed Davis": "https://cdn.nba.com/headshots/nba/latest/1040x760/202334.png",
+    "Jae Crowder": "https://cdn.nba.com/headshots/nba/latest/1040x760/203109.png",
+    "Justin Jackson": "https://cdn.nba.com/headshots/nba/latest/1040x760/1628382.png",
+    "Ersan Ilyasova": "https://cdn.nba.com/headshots/nba/latest/1040x760/101141.png",
+    "Anthony Tolliver": "https://cdn.nba.com/headshots/nba/latest/1040x760/201229.png",
+    "Greg Monroe": "https://cdn.nba.com/headshots/nba/latest/1040x760/202328.png",
+    "Reggie Jackson": "https://cdn.nba.com/headshots/nba/latest/1040x760/202704.png",
+    "Danny Green": "https://cdn.nba.com/headshots/nba/latest/1040x760/201980.png",
+    "Avery Bradley": "https://cdn.nba.com/headshots/nba/latest/1040x760/202340.png",
+    "Marco Belinelli": "https://cdn.nba.com/headshots/nba/latest/1040x760/201158.png",
+    "Nerlens Noel": "https://cdn.nba.com/headshots/nba/latest/1040x760/203457.png",
+    "Frank Kaminsky": "https://cdn.nba.com/headshots/nba/latest/1040x760/1626163.png",
     "A'ja Wilson": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/A%27ja_Wilson_%2853756794398%29_%28cropped%29.jpg/960px-A%27ja_Wilson_%2853756794398%29_%28cropped%29.jpg",
     "Buddy Hield": "https://cdn.nba.com/headshots/nba/latest/1040x760/1627741.png",
     "Tracy McGrady": "https://www.basketball-reference.com/req/202106291/images/headshots/mcgratr01.jpg",
@@ -5372,6 +5414,38 @@
     ["Tyler Honeycutt","HOU","SF","R.I.P",88],
     ["Fab Melo","BOS","C","R.I.P",86],
 
+    // === TRAITORS (played for the most NBA teams) ===
+    ["Ish Smith","CHA","PG","Traitors",88],
+    ["Chucky Brown","SAC","SF","Traitors",84],
+    ["Jim Jackson","LAL","SG","Traitors",90],
+    ["Tony Massenburg","SAC","PF","Traitors",85],
+    ["Joe Smith","LAL","PF","Traitors",90],
+    ["Lou Amundson","LAL","PF","Traitors",84],
+    ["Garrett Temple","TOR","SG","Traitors",86],
+    ["Jeff Green","DEN","PF","Traitors",88],
+    ["Jordan Hill","DAL","C","Traitors",84],
+    ["Mike James","PHX","PG","Traitors",87],
+    ["James Johnson","IND","PF","Traitors",86],
+    ["Trevor Ariza","LAL","SF","Traitors",88],
+    ["D.J. Augustin","LAL","PG","Traitors",86],
+    ["Markieff Morris","DAL","PF","Traitors",86],
+    ["Ed Davis","CLE","C","Traitors",84],
+    ["Jae Crowder","SAC","SF","Traitors",86],
+    ["Justin Jackson","MIN","SF","Traitors",82],
+    ["JaVale McGee","SAC","C","Traitors",86],
+    ["Dwight Howard","LAL","C","Traitors",92],
+    ["Rajon Rondo","CLE","PG","Traitors",90],
+    ["Ersan Ilyasova","CHI","PF","Traitors",85],
+    ["Anthony Tolliver","NOP","PF","Traitors",83],
+    ["Greg Monroe","WAS","C","Traitors",86],
+    ["Reggie Jackson","PHI","PG","Traitors",87],
+    ["Danny Green","MEM","SG","Traitors",86],
+    ["Avery Bradley","HOU","SG","Traitors",85],
+    ["Marco Belinelli","PHI","SG","Traitors",86],
+    ["Nerlens Noel","DET","C","Traitors",84],
+    ["Frank Kaminsky","HOU","C","Traitors",82],
+    ["Chris Paul","SAS","PG","Traitors",93],
+
     // === SEBRING DUNKS ===
     ["LeBron James","LAL","SF","Sebring Dunks",99],
     ["Giannis Antetokounmpo","MIL","PF","Sebring Dunks",98],
@@ -5457,6 +5531,45 @@
   ];
 
   // 2026-27 NBA points per game leaders (ESPN, regular season)
+
+  function teamLogoUrl(code) {
+    const m = { ATL:'atl',BOS:'bos',BKN:'bkn',CHA:'cha',CHI:'chi',CLE:'cle',DAL:'dal',DEN:'den',DET:'det',GSW:'gs',HOU:'hou',IND:'ind',LAC:'lac',LAL:'lal',MEM:'mem',MIA:'mia',MIL:'mil',MIN:'min',NOP:'no',NOH:'no',NOK:'no',NYK:'ny',OKC:'okc',ORL:'orl',PHI:'phi',PHX:'phx',POR:'por',SAC:'sac',SAS:'sa',TOR:'tor',UTA:'utah',WAS:'wsh',WSB:'wsh',NJN:'bkn',SEA:'okc',VAN:'mem',CHH:'cha',SDC:'lac',KCK:'sac',BUF:'lac',NOJ:'utah',BRK:'bkn',PHO:'phx'};
+    const slug = m[code] || '';
+    if (slug) return `https://a.espncdn.com/i/teamlogos/nba/500/${slug}.png`;
+    return `https://cdn.ssref.net/req/202312120/tlogo/bbr/${code}.png`;
+  }
+  const TRAITOR_TEAMS = {
+    "Ish Smith":["HOU","MEM","GSW","ORL","MIL","PHX","OKC","PHI","NOP","DET","WAS","CHA","DEN"],
+    "Chucky Brown":["CLE","LAL","NJN","DAL","HOU","PHX","MIL","ATL","CHA","SAS","GSW","SAC"],
+    "Jim Jackson":["DAL","NJN","PHI","GSW","POR","ATL","CLE","MIA","SAC","HOU","PHX","LAL"],
+    "Tony Massenburg":["SAS","CHA","BOS","GSW","LAC","TOR","PHI","NJN","VAN","HOU","UTA","SAC"],
+    "Joe Smith":["GSW","PHI","MIN","DET","MIL","DEN","CHI","CLE","OKC","ATL","NJN","LAL"],
+    "Lou Amundson":["UTA","PHI","PHX","GSW","IND","MIN","CHI","NOP","NYK","CLE","DAL"],
+    "Garrett Temple":["HOU","SAC","SAS","MIL","CHA","WAS","LAC","BKN","CHI","NOP","TOR"],
+    "Jeff Green":["SEA","OKC","BOS","MEM","LAC","ORL","CLE","WAS","UTA","HOU","BKN","DEN"],
+    "Jordan Hill":["NYK","HOU","LAL","IND","MIN","CLE","DAL"],
+    "Mike James":["MIA","BOS","DET","MIL","HOU","TOR","MIN","NOP","WAS","CHI","DAL","PHX"],
+    "James Johnson":["CHI","TOR","SAC","MEM","MIA","MIN","DAL","NOP","BKN","IND"],
+    "Trevor Ariza":["NYK","ORL","LAL","HOU","NOP","WAS","PHX","SAC","POR","MIA"],
+    "D.J. Augustin":["CHA","IND","TOR","CHI","DET","OKC","DEN","ORL","MIL","HOU","LAL"],
+    "Markieff Morris":["PHX","WAS","OKC","DET","LAL","MIA","BKN","DAL"],
+    "Ed Davis":["TOR","MEM","LAL","POR","BKN","UTA","MIN","CLE"],
+    "Jae Crowder":["DAL","BOS","CLE","UTA","MEM","MIA","PHX","MIL","SAC"],
+    "Justin Jackson":["SAC","DAL","OKC","MIL","HOU","PHX","BOS","MIN"],
+    "JaVale McGee":["WAS","DEN","PHI","DAL","GSW","LAL","CLE","PHX","SAC"],
+    "Dwight Howard":["ORL","LAL","HOU","ATL","CHA","WAS","PHI"],
+    "Rajon Rondo":["BOS","DAL","SAC","CHI","NOP","LAL","ATL","LAC","CLE"],
+    "Ersan Ilyasova":["MIL","DET","ORL","OKC","PHI","ATL","UTA"],
+    "Anthony Tolliver":["SAS","POR","GSW","MIN","ATL","CHA","PHX","DET","SAC","MEM","PHI","NOP"],
+    "Greg Monroe":["DET","MIL","PHX","BOS","TOR","PHI","MIN","UTA","WAS"],
+    "Reggie Jackson":["OKC","DET","LAC","DEN","PHI"],
+    "Danny Green":["CLE","SAS","TOR","LAL","PHI","MEM"],
+    "Avery Bradley":["BOS","DET","LAC","MEM","LAL","MIA","HOU"],
+    "Marco Belinelli":["GSW","TOR","NOP","CHI","SAS","SAC","ATL","PHI"],
+    "Nerlens Noel":["PHI","DAL","OKC","NYK","BKN","DET"],
+    "Frank Kaminsky":["CHA","PHX","ATL","HOU"],
+    "Chris Paul":["NOH","LAC","HOU","OKC","PHX","GSW","SAS"]
+  };
   const MOST_PPG = {
     "Luka Doncic": "36.0",
     "Victor Wembanyama": "31.6",
@@ -6543,6 +6656,21 @@
 
 
     {
+      id: "traitors",
+      name: "Traitors Pack",
+      tier: "Traitors",
+      color: "#ff4fd8",
+      artBg: "linear-gradient(135deg, #ff3b3b 0%, #ff9a2f 16%, #ffe14a 32%, #57d86a 48%, #47b5ff 64%, #7a5cff 82%, #ff4fd8 100%)",
+      artOverlay: `<div class="traitors-art"></div>`,
+      artPlayer: "Ish Smith",
+      artImg: "https://cdn.nba.com/headshots/nba/latest/1040x760/202397.png",
+      price: 25000,
+      cards: 5,
+      desc: "Rainbow cards for the NBA's biggest journeymen — each card shows the logos of every team they played for.",
+      odds: { "Traitors": "100%" },
+      weights: { "Traitors": 100 }
+    },
+    {
       id: "rip",
       name: "R.I.P Pack",
       tier: "R.I.P",
@@ -7266,7 +7394,7 @@
     const t = TIERS[tier];
     let ovr = base[4];
     // keep fixed special tiers stable
-    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Nothing But Net","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","Ran I-See Hoops","Sweet Swish","Soulmate Swish","Best Shoes","New Years Eve","Lebronto","GSW Players","Leftys","Rightys","Most PPG","Loyalty","R.I.P","Cupid\'s Fastbreak","Midnight Buzzer","Hardwood Royalty","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","S.A.O"];
+    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Nothing But Net","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","Ran I-See Hoops","Sweet Swish","Soulmate Swish","Best Shoes","New Years Eve","Lebronto","GSW Players","Leftys","Rightys","Most PPG","Loyalty","R.I.P","Traitors","Cupid\'s Fastbreak","Midnight Buzzer","Hardwood Royalty","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","S.A.O"];
     if (!fixedTiers.includes(tier)) {
       if (base[4] > t.max) {
         ovr = base[4]; // special high-OVR cards keep their exact rating
@@ -8143,6 +8271,8 @@
       ? `<div class="loyalty-bg"><div class="loyalty-ring"></div></div>`
       : c.tier === 'R.I.P'
       ? `<div class="rip-bg"><div class="halo"></div></div>`
+      : c.tier === 'Traitors'
+      ? `<div class="traitors-bg"><div class="traitors-logos">${(TRAITOR_TEAMS[c.name]||[]).map(t=>`<img src="${teamLogoUrl(t)}" alt="${t}" loading="lazy" onerror="this.style.display='none'">`).join('')}</div></div>`
       : c.tier === 'Sebring Dunks'
       ? `<div class="sebringdunks-bg"></div>`
       : c.tier === 'Sebring Clutch'
