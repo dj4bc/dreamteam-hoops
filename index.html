@@ -13997,17 +13997,35 @@
   let onlineAllPlayersFetchedAt = 0;
   async function loadOnlinePlayersBoard(force) {
     if (!force && Date.now() - onlineBoardFetchedAt < 60000) { renderOnlinePlayersBox(); return; }
-    // Load weekly leaderboard (account players) even when not logged in; try auth first, then unauth.
+    // Load known account players from leaderboard (best available source without a dedicated users endpoint).
+    const lbRows = [];
+    const weekCandidates = [pvpWeekKey()];
     try {
-      const data = await api('GET', '/leaderboard?week=' + encodeURIComponent(pvpWeekKey()));
-      onlineBoardRows = Array.isArray(data) ? data : ((data && data.rows) || []);
-    } catch (e) {
+      const d = new Date(); d.setDate(d.getDate()-7);
+      const prev = (function(date){ const onejan=new Date(date.getFullYear(),0,1); const week=Math.ceil((((date-onejan)/86400000)+onejan.getDay()+1)/7); return date.getFullYear()+'-W'+String(week).padStart(2,'0'); })(d);
+      if (prev && !weekCandidates.includes(prev)) weekCandidates.push(prev);
+    } catch(_){}
+    const lbUrls = [];
+    for (const w of weekCandidates) lbUrls.push('/leaderboard?week=' + encodeURIComponent(w));
+    lbUrls.push('/leaderboard');
+    for (const url of lbUrls) {
       try {
-        const res = await fetch(API_BASE + '/leaderboard?week=' + encodeURIComponent(pvpWeekKey()), { headers: { 'Accept':'application/json' } });
-        if (res.ok) { const data = await res.json(); onlineBoardRows = Array.isArray(data) ? data : ((data && data.rows) || []); }
-        else onlineBoardRows = [];
-      } catch (_) { onlineBoardRows = []; }
+        let data = null;
+        if (isOnline()) { try { data = await api('GET', url); } catch(_) { data = null; } }
+        if (!data) {
+          const res = await fetch(API_BASE + url, { headers: { 'Accept':'application/json' } });
+          if (res.ok) data = await res.json();
+        }
+        const rows = Array.isArray(data) ? data : ((data && data.rows) || []);
+        for (const r of rows) lbRows.push(r);
+      } catch (_) { /* ignore */ }
     }
+    // dedupe leaderboard rows by name/code
+    const seenLB = new Set();
+    onlineBoardRows = lbRows.filter(r => {
+      const k = ((r && (r.code || r.name || r.nickname)) || '').toString().toLowerCase();
+      if (!k || seenLB.has(k)) return false; seenLB.add(k); return true;
+    });
     // Best-effort: try a players endpoint if the API provides one (all registered accounts).
     onlineAllPlayers = [];
     const playerEndpoints = ['/players', '/accounts', '/users'];
