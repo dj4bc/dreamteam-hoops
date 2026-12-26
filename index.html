@@ -2452,17 +2452,31 @@
         <div class="stage-top">
           <div>
             <h3>VIP <span style="color:#f0c33a;">Section</span></h3>
-            <p style="color:var(--muted); margin:6px 0 0; font-size:13px;">Support the game and get a massive MT boost.</p>
+            <p style="color:var(--muted); margin:6px 0 0; font-size:13px;">Support the game and unlock the ultimate VIP bundle.</p>
           </div>
-          <span style="font-family:'Teko',sans-serif; font-size:28px; color:#f0c33a; letter-spacing:1px;">$9.99</span>
+          <span style="font-family:'Teko',sans-serif; font-size:28px; color:#f0c33a; letter-spacing:1px;">$14.99</span>
         </div>
-        <div style="display:flex; gap:16px; align-items:center; justify-content:space-between; flex-wrap:wrap; border:1px solid #5a3d12; background:#120d06; padding:16px 18px;">
-          <div>
-            <div style="font-family:'Teko',sans-serif; font-size:34px; line-height:1; color:#fff; text-transform:uppercase;">1,000,000,000 MT Pack</div>
-            <div style="color:#d8c9a8; font-size:13px; margin-top:4px;">Get <b style="color:#f0c33a;">1 Billion MT</b> for <b style="color:#fff;">$9.99</b> real money.</div>
-            <div style="color:var(--muted); font-size:12px; margin-top:8px;">Payments are not live yet. This is a coming-soon offer.</div>
+        <div style="display:flex; gap:16px; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; border:1px solid #5a3d12; background:#120d06; padding:16px 18px;">
+          <div style="flex:1; min-width:260px;">
+            <div style="font-family:'Teko',sans-serif; font-size:34px; line-height:1; color:#fff; text-transform:uppercase;">VIP Ultimate Bundle</div>
+            <div style="color:#d8c9a8; font-size:13px; margin-top:4px;">Everything in VIP for <b style="color:#fff;">$14.99</b> real money.</div>
+            <div style="margin-top:10px; display:grid; gap:6px; color:#f3ead2; font-size:13px;">
+              <div>♾️ <b style="color:#f0c33a;">Infinite MT</b> (unlimited MT on your save)</div>
+              <div>💰 <b style="color:#f0c33a;">1,000,000,000 MT</b> instant bonus</div>
+              <div>🏀 <b style="color:#f0c33a;">IRL Steph Curry</b> exclusive card</div>
+              <div>📦 <b style="color:#f0c33a;">Free pack of your choice</b></div>
+              <div>🃏 <b style="color:#f0c33a;">Free card of your choice</b></div>
+              <div>👥 <b style="color:#f0c33a;">My Friend Code:</b> <span id="vipFriendCode" style="color:#fff; font-weight:700;">Go online to get a code</span>
+                <button class="btn btn-ghost" style="padding:4px 8px; font-size:11px; margin-left:6px;" onclick="copyVipFriendCode()">Copy</button>
+              </div>
+            </div>
+            <div style="color:var(--muted); font-size:12px; margin-top:10px;">Payments are not live yet. This is a coming-soon offer.</div>
           </div>
-          <button class="btn btn-primary" disabled style="opacity:0.55; cursor:not-allowed; min-width:220px;">Payments Coming Soon</button>
+          <div style="display:flex; flex-direction:column; gap:8px; min-width:220px;">
+            <button class="btn btn-primary" disabled style="opacity:0.55; cursor:not-allowed;">Payments Coming Soon</button>
+            <button class="btn btn-secondary" disabled style="opacity:0.55; cursor:not-allowed;">Choose Free Pack (Coming Soon)</button>
+            <button class="btn btn-secondary" disabled style="opacity:0.55; cursor:not-allowed;">Choose Free Card (Coming Soon)</button>
+          </div>
         </div>
       </div>
 
@@ -7789,6 +7803,7 @@
   let PACKS_RENDER_KEY = '';
 
   function renderPacks(force) {
+    renderVipSection();
     const grid = document.getElementById('packsGrid');
     const q = (((document.getElementById('packSearchInput')||{}).value) || '').trim().toLowerCase();
     const filtered = PACKS.filter(p => {
@@ -7814,6 +7829,22 @@
       const btnLabel = claimed ? 'Claimed' : (p.price === 0 ? 'Claim Pack' : 'Open Pack');
       const disabled = claimed ? 'disabled' : '';
       const multi = (!p.oneTime && p.price > 0 && !claimed);
+      const ps = (state.packStats && state.packStats[p.id]) || {opens:0,sinceTop:0,bestTier:null,lastPulls:[]};
+      const pityTarget = pityTierForPack(p);
+      const pityThreshold = pityThresholdForPack(p);
+      const pityRemain = Math.max(0, pityThreshold - (ps.sinceTop||0));
+      const pityPct = Math.min(100, Math.round(((ps.sinceTop||0) / pityThreshold) * 100));
+      const pityHtml = (!p.oneTime && !Array.isArray(p.fixedCards)) ? `
+            <div style="margin-top:8px; border:1px solid #2a3348; background:#10141d; padding:8px;">
+              <div style="display:flex; justify-content:space-between; gap:8px; font-size:11px; color:var(--muted); margin-bottom:5px;">
+                <span>Top-hit pity: ${esc(pityTarget||'Top')}</span>
+                <span style="color:${pityRemain===0?'var(--gold)':'#d8deea'};">${pityRemain===0?'READY':(pityRemain+' to go')}</span>
+              </div>
+              <div style="height:7px; background:#0a0f18; border:1px solid #2a3348; border-radius:999px; overflow:hidden;">
+                <div style="height:100%; width:${pityPct}%; background:linear-gradient(90deg, ${p.color}, var(--gold));"></div>
+              </div>
+              <div style="font-size:10px; color:var(--muted); margin-top:4px;">Opens: ${ps.opens||0} · Since top: ${ps.sinceTop||0}/${pityThreshold}</div>
+            </div>` : '';
       return `
         <div class="pack-card" style="${claimed ? 'opacity:0.72;' : ''}">
           <div class="glow" style="background:${p.color};"></div>
@@ -7826,6 +7857,7 @@
           </div>
           <div class="pack-name">${esc(p.name)}</div>
           <div class="pack-desc">${esc(p.desc)}</div>
+          ${pityHtml}
           <div class="pack-meta">
             <div class="pack-price">${priceLabel}</div>
             <div style="display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end;">
@@ -10704,6 +10736,31 @@
       ta.remove();
       toast('Friend code copied!', 'good');
     }
+  }
+
+  function copyVipFriendCode() {
+    const code = state.online && state.online.friendCode;
+    if (!code) {
+      toast('Go online in Friends to get your friend code first.', 'bad');
+      switchView('friends');
+      return;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(() => toast('Friend code copied!', 'good'), () => toast(code, 'good'));
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = code; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      ta.remove();
+      toast('Friend code copied!', 'good');
+    }
+  }
+
+  function renderVipSection() {
+    const el = document.getElementById('vipFriendCode');
+    if (!el) return;
+    const code = state.online && state.online.friendCode;
+    el.textContent = code || 'Go online to get a code';
   }
 
   function openWheelCardModal() {
