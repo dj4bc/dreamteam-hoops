@@ -1626,6 +1626,20 @@
     .traitors-art::before { content:'🔄'; position:absolute; right:6px; top:4px; font-size:22px; }
     .traitors-art::after { content:''; position:absolute; left:0; right:0; bottom:0; height:8px; background:linear-gradient(90deg,#ff3b3b,#ff9a2f,#ffe14a,#57d86a,#47b5ff,#7a5cff,#ff4fd8); }
 
+    /* === Bucket Bros: duo cards in team logo colors === */
+    .tier-bucketbros { box-shadow: 0 0 0 3px rgba(255,255,255,.7), 0 16px 34px rgba(0,0,0,.35); border-color: rgba(255,255,255,.85); }
+    .bucketbros-bg { position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden; border:3px solid rgba(255,255,255,.72); box-shadow:inset 0 0 0 2px rgba(0,0,0,.2); }
+    .bucketbros-bg::after { content:'BUCKET BROS'; position:absolute; left:-2px; bottom:66px; font-family:'Teko',sans-serif; font-size:38px; font-weight:700; color:rgba(255,255,255,.2); transform:rotate(-14deg); letter-spacing:2px; text-shadow:0 2px 8px rgba(0,0,0,.25); }
+    .bucketbros-bg .duo-logo { position:absolute; right:10px; top:56px; width:72px; height:72px; object-fit:contain; opacity:.28; filter: drop-shadow(0 4px 10px rgba(0,0,0,.35)); }
+    .bucketbros-bg .duo-mark { position:absolute; left:10px; top:58px; font-size:24px; opacity:.7; }
+    .tier-bucketbros .card-tier-badge { background:rgba(0,0,0,.45); border-color:rgba(255,255,255,.75); color:#fff; }
+    .tier-bucketbros .card-stats { background:rgba(0,0,0,.2); }
+    .tier-bucketbros .card-name { color:#fff; text-shadow:0 2px 10px rgba(0,0,0,.5); }
+    .tier-bucketbros .card-team-pos { color:rgba(255,255,255,.92); }
+    .bucketbros-art { position:absolute; inset:3px; pointer-events:none; border:3px solid rgba(255,255,255,.85); }
+    .bucketbros-art::before { content:'🤝'; position:absolute; right:6px; top:4px; font-size:22px; }
+    .bucketbros-art::after { content:''; position:absolute; left:0; right:0; bottom:0; height:8px; background:rgba(255,255,255,.35); }
+
 
 
 
@@ -2606,6 +2620,7 @@
           <option value="Loyalty">Loyalty</option>
           <option value="R.I.P">R.I.P</option>
           <option value="Traitors">Traitors</option>
+          <option value="Bucket Bros">Bucket Bros</option>
           <option value="Cupid's Fastbreak">Cupid's Fastbreak</option>
           <option value="Midnight Buzzer">Midnight Buzzer</option>
           <option value="Hardwood Royalty">Hardwood Royalty</option>
@@ -3773,6 +3788,7 @@
     "Loyalty": { color: "#d4af37", class: "tier-loyalty", min: 92, max: 99, value: 4600 },
     "R.I.P": { color: "#cfcfd6", class: "tier-rip", min: 92, max: 99, value: 5000 },
     "Traitors": { color: "#ff4fd8", class: "tier-traitors", min: 100, max: 110, value: 4200 },
+    "Bucket Bros": { color: "#f5b041", class: "tier-bucketbros", min: 110, max: 125, value: 5200 },
     "Cupid's Fastbreak": { color: "#ff6b9d", class: "tier-cupidsfastbreak", min: 92, max: 99, value: 3600 },
     "Midnight Buzzer": { color: "#6d28d9", class: "tier-midnightbuzzer", min: 94, max: 99, value: 3800 },
     "Hardwood Royalty": { color: "#b45309", class: "tier-hardwoodroyalty", min: 95, max: 99, value: 4000 },
@@ -3793,7 +3809,7 @@
     "Bench Mob":        { color: "#ffe08a", class: "tier-benchmob",   min: 84, max: 93, value: 1400 },
     "Flashback Friday": { color: "#ff5fd2", class: "tier-flashback",  min: 92, max: 100, value: 4000 }
   };
-  const TIER_ORDER = ["Betty","S.A.O","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","WNBA Champions","Rain","Ranial Rebounds","Ran I-See Hoops","Sweet Swish","Soulmate Swish","Best Shoes","New Years Eve","Lebronto","GSW Players","Leftys","Rightys","Most PPG","Loyalty","R.I.P","Traitors","Cupid\'s Fastbreak","Midnight Buzzer","Hardwood Royalty","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze","Nothing But Net"];
+  const TIER_ORDER = ["Betty","S.A.O","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","WNBA Champions","Rain","Ranial Rebounds","Ran I-See Hoops","Sweet Swish","Soulmate Swish","Best Shoes","New Years Eve","Lebronto","GSW Players","Leftys","Rightys","Most PPG","Loyalty","R.I.P","Traitors","Bucket Bros","Cupid\'s Fastbreak","Midnight Buzzer","Hardwood Royalty","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze","Nothing But Net"];
 
   // Player headshots (Basketball-Reference). Used for card art.
     const PLAYER_PHOTOS = {
@@ -4117,6 +4133,8 @@
     "Marco Belinelli": "https://cdn.nba.com/headshots/nba/latest/1040x760/201158.png",
     "Nerlens Noel": "https://cdn.nba.com/headshots/nba/latest/1040x760/203457.png",
     "Frank Kaminsky": "https://cdn.nba.com/headshots/nba/latest/1040x760/1626163.png",
+    "Khris Middleton": "https://cdn.nba.com/headshots/nba/latest/1040x760/203114.png",
+    "Clyde Drexler": "https://www.basketball-reference.com/req/202106291/images/headshots/drexlcl01.jpg",
     "A'ja Wilson": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/A%27ja_Wilson_%2853756794398%29_%28cropped%29.jpg/960px-A%27ja_Wilson_%2853756794398%29_%28cropped%29.jpg",
     "Buddy Hield": "https://cdn.nba.com/headshots/nba/latest/1040x760/1627741.png",
     "Tracy McGrady": "https://www.basketball-reference.com/req/202106291/images/headshots/mcgratr01.jpg",
@@ -5446,6 +5464,38 @@
     ["Frank Kaminsky","HOU","C","Traitors",100],
     ["Chris Paul","SAS","PG","Traitors",108],
 
+    // === BUCKET BROS (best NBA duos of all time, 110+ OVR) ===
+    ["Michael Jordan","CHI","SG","Bucket Bros",125],
+    ["Scottie Pippen","CHI","SF","Bucket Bros",118],
+    ["Shaquille O'Neal","LAL","C","Bucket Bros",124],
+    ["Kobe Bryant","LAL","SG","Bucket Bros",124],
+    ["Magic Johnson","LAL","PG","Bucket Bros",122],
+    ["Kareem Abdul-Jabbar","LAL","C","Bucket Bros",123],
+    ["Stephen Curry","GSW","PG","Bucket Bros",123],
+    ["Klay Thompson","GSW","SG","Bucket Bros",118],
+    ["LeBron James","MIA","SF","Bucket Bros",124],
+    ["Dwyane Wade","MIA","SG","Bucket Bros",120],
+    ["John Stockton","UTA","PG","Bucket Bros",120],
+    ["Karl Malone","UTA","PF","Bucket Bros",121],
+    ["Tim Duncan","SAS","PF","Bucket Bros",123],
+    ["David Robinson","SAS","C","Bucket Bros",119],
+    ["Kevin Durant","OKC","SF","Bucket Bros",122],
+    ["Russell Westbrook","OKC","PG","Bucket Bros",119],
+    ["Nikola Jokic","DEN","C","Bucket Bros",123],
+    ["Jamal Murray","DEN","PG","Bucket Bros",116],
+    ["Larry Bird","BOS","SF","Bucket Bros",122],
+    ["Kevin McHale","BOS","PF","Bucket Bros",117],
+    ["Steve Nash","PHX","PG","Bucket Bros",118],
+    ["Amar'e Stoudemire","PHX","PF","Bucket Bros",116],
+    ["Jayson Tatum","BOS","SF","Bucket Bros",117],
+    ["Jaylen Brown","BOS","SG","Bucket Bros",116],
+    ["Isiah Thomas","DET","PG","Bucket Bros",119],
+    ["Joe Dumars","DET","SG","Bucket Bros",115],
+    ["Giannis Antetokounmpo","MIL","PF","Bucket Bros",123],
+    ["Khris Middleton","MIL","SF","Bucket Bros",112],
+    ["James Harden","PHI","SG","Bucket Bros",118],
+    ["Joel Embiid","PHI","C","Bucket Bros",119],
+
     // === SEBRING DUNKS ===
     ["LeBron James","LAL","SF","Sebring Dunks",99],
     ["Giannis Antetokounmpo","MIL","PF","Sebring Dunks",98],
@@ -5532,6 +5582,24 @@
 
   // 2026-27 NBA points per game leaders (ESPN, regular season)
 
+
+  const TEAM_COLORS = {
+    ATL:["#E03A3E","#C1D32F","#26282A"], BOS:["#007A33","#BA9653","#FFFFFF"], BKN:["#000000","#FFFFFF","#777777"],
+    CHA:["#1D1160","#00788C","#A1A1A4"], CHI:["#CE1141","#000000","#FFFFFF"], CLE:["#6F263D","#FFB81C","#041E42"],
+    DAL:["#00538C","#002B5E","#B8C4CA"], DEN:["#0E2240","#FEC524","#8B2131"], DET:["#C8102E","#1D42BA","#BEC0C2"],
+    GSW:["#1D428A","#FFC72C","#FFFFFF"], HOU:["#CE1141","#000000","#C4CED4"], IND:["#002D62","#FDBB30","#BEC0C2"],
+    LAC:["#C8102E","#1D428A","#BEC0C2"], LAL:["#552583","#FDB927","#000000"], MEM:["#5D76A9","#12173F","#F5B112"],
+    MIA:["#98002E","#F9A01B","#000000"], MIL:["#00471B","#EEE1C6","#0077C0"], MIN:["#0C2340","#236192","#9EA2A2"],
+    NOP:["#0C2340","#C8102E","#85714D"], NYK:["#006BB6","#F58426","#BEC0C2"], OKC:["#007AC1","#EF3B24","#002D62"],
+    ORL:["#0077C0","#C4CED4","#000000"], PHI:["#006BB6","#ED174C","#002B5C"], PHX:["#1D1160","#E56020","#000000"],
+    POR:["#E03A3E","#000000","#C4CED4"], SAC:["#5A2D81","#63727A","#000000"], SAS:["#C4CED4","#000000","#8A8D8F"],
+    TOR:["#CE1141","#000000","#A1A1A4"], UTA:["#002B5C","#00471B","#F9A01B"], WAS:["#002B5C","#E31837","#C4CED4"],
+    SEA:["#00653A","#FFC200","#FFFFFF"], NJN:["#002A60","#CD1041","#777777"], PHW:["#006BB6","#ED174C","#FFFFFF"]
+  };
+  function bucketBrosBgStyle(team) {
+    const c = TEAM_COLORS[team] || ["#444","#222","#999"];
+    return `background: radial-gradient(circle at 75% 18%, ${c[2]}55, transparent 32%), linear-gradient(160deg, ${c[0]} 0%, ${c[1]} 52%, ${c[2] || c[0]} 100%);`;
+  }
   function teamLogoUrl(code) {
     const m = { ATL:'atl',BOS:'bos',BKN:'bkn',CHA:'cha',CHI:'chi',CLE:'cle',DAL:'dal',DEN:'den',DET:'det',GSW:'gs',HOU:'hou',IND:'ind',LAC:'lac',LAL:'lal',MEM:'mem',MIA:'mia',MIL:'mil',MIN:'min',NOP:'no',NOH:'no',NOK:'no',NYK:'ny',OKC:'okc',ORL:'orl',PHI:'phi',PHX:'phx',POR:'por',SAC:'sac',SAS:'sa',TOR:'tor',UTA:'utah',WAS:'wsh',WSB:'wsh',NJN:'bkn',SEA:'okc',VAN:'mem',CHH:'cha',SDC:'lac',KCK:'sac',BUF:'lac',NOJ:'utah',BRK:'bkn',PHO:'phx'};
     const slug = m[code] || '';
@@ -6656,6 +6724,21 @@
 
 
     {
+      id: "bucket_bros",
+      name: "Bucket Bros Pack",
+      tier: "Bucket Bros",
+      color: "#f5b041",
+      artBg: "linear-gradient(160deg, #552583 0%, #FDB927 52%, #000000 100%)",
+      artOverlay: `<div class="bucketbros-art"></div>`,
+      artPlayer: "Kobe Bryant",
+      artImg: "https://cdn.nba.com/headshots/nba/latest/1040x760/977.png",
+      price: 40000,
+      cards: 5,
+      desc: "The NBA's best duos of all time. 5 Bucket Bros cards in each duo's team colors with their team logo in the background. 110+ OVR.",
+      odds: { "Bucket Bros": "100%" },
+      weights: { "Bucket Bros": 100 }
+    },
+    {
       id: "traitors",
       name: "Traitors Pack",
       tier: "Traitors",
@@ -7394,7 +7477,7 @@
     const t = TIERS[tier];
     let ovr = base[4];
     // keep fixed special tiers stable
-    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Nothing But Net","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","Ran I-See Hoops","Sweet Swish","Soulmate Swish","Best Shoes","New Years Eve","Lebronto","GSW Players","Leftys","Rightys","Most PPG","Loyalty","R.I.P","Traitors","Cupid\'s Fastbreak","Midnight Buzzer","Hardwood Royalty","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","S.A.O"];
+    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Nothing But Net","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","Ran I-See Hoops","Sweet Swish","Soulmate Swish","Best Shoes","New Years Eve","Lebronto","GSW Players","Leftys","Rightys","Most PPG","Loyalty","R.I.P","Traitors","Bucket Bros","Cupid\'s Fastbreak","Midnight Buzzer","Hardwood Royalty","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","S.A.O"];
     if (!fixedTiers.includes(tier)) {
       if (base[4] > t.max) {
         ovr = base[4]; // special high-OVR cards keep their exact rating
@@ -8273,6 +8356,8 @@
       ? `<div class="rip-bg"><div class="halo"></div></div>`
       : c.tier === 'Traitors'
       ? `<div class="traitors-bg"><div class="traitors-logos">${(TRAITOR_TEAMS[c.name]||[]).map(t=>`<img src="${teamLogoUrl(t)}" alt="${t}" loading="lazy" onerror="this.style.display='none'">`).join('')}</div></div>`
+      : c.tier === 'Bucket Bros'
+      ? `<div class="bucketbros-bg" style="${bucketBrosBgStyle(c.team)}"><span class="duo-mark">🏀🏀</span><img class="duo-logo" src="${teamLogoUrl(c.team)}" alt="${esc(c.team)}" loading="lazy" onerror="this.style.display='none'"></div>`
       : c.tier === 'Sebring Dunks'
       ? `<div class="sebringdunks-bg"></div>`
       : c.tier === 'Sebring Clutch'
