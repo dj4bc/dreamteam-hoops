@@ -2513,10 +2513,12 @@
 
       <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin:0 0 16px 0;">
         <input class="search-input" id="packSearchInput" type="text" placeholder="Search packs by name, tier, or player..." style="min-width:240px; flex:1; max-width:460px;" />
+        <label style="display:flex; align-items:center; gap:8px; color:#ddd; font-size:13px; cursor:pointer;"><input type="checkbox" id="packFavOnly" /> Favorites only</label>
         <button class="btn btn-ghost" id="btnToggleOdds">Show Drop Rates</button>
         <div class="small-muted" id="packSearchCount"></div>
       </div>
       <div class="small-muted" id="rerollTokenLabel" style="margin:-6px 0 12px 0;"></div>
+      <div id="recentPacksBar" style="margin:0 0 14px 0; padding:10px 12px; border:1px solid #262d3b; background:#0d1118;"></div>
       <div class="packs-grid" id="packsGrid"></div>
 
       <div class="reveal-stage">
@@ -7588,6 +7590,8 @@
         if (state.coach === undefined) state.coach = null;
         if (typeof state.mt !== 'number') state.mt = 10000;
         if (!state.packStats || typeof state.packStats !== 'object') state.packStats = {};
+        if (!state.favoritePacks || typeof state.favoritePacks !== 'object') state.favoritePacks = {};
+        if (!Array.isArray(state.recentPacks)) state.recentPacks = [];
         if (state.saveUpdatedAt === undefined) state.saveUpdatedAt = Date.now();
         if (!state.saveClientId) state.saveClientId = 'c_' + Math.random().toString(36).slice(2,10);
         if (state.cloudSaveAt === undefined) state.cloudSaveAt = null;
@@ -7679,6 +7683,8 @@
         if (typeof state.record.ties !== 'number') state.record.ties = 0;
         if (!state.aiRecords || typeof state.aiRecords !== 'object') state.aiRecords = {};
         if (!state.favorites || typeof state.favorites !== 'object') state.favorites = {};
+        if (!state.favoritePacks || typeof state.favoritePacks !== 'object') state.favoritePacks = {};
+        if (!Array.isArray(state.recentPacks)) state.recentPacks = [];
         if (!state.settings || typeof state.settings !== 'object') state.settings = { skipPackOpen: false, sfx: false };
         if (typeof state.settings.skipPackOpen !== 'boolean') state.settings.skipPackOpen = false;
         if (typeof state.settings.sfx !== 'boolean') state.settings.sfx = false;
@@ -8021,20 +8027,32 @@
     renderVipSection();
     const grid = document.getElementById('packsGrid');
     const q = (((document.getElementById('packSearchInput')||{}).value) || '').trim().toLowerCase();
-    const filtered = PACKS.filter(p => {
+    const favOnly = !!(document.getElementById('packFavOnly') && document.getElementById('packFavOnly').checked);
+    const filteredBase = PACKS.filter(p => {
       if (!q) return true;
       const hay = [p.name, p.tier, p.desc, p.artPlayer, ...(Object.keys(p.odds||{}))].join(' ').toLowerCase();
       return hay.includes(q);
     });
+    const filtered = filteredBase.filter(p => !favOnly || isFavoritePack(p.id))
+      .sort((a,b) => (isFavoritePack(b.id)?1:0) - (isFavoritePack(a.id)?1:0) || (((state.packStats && state.packStats[b.id] && state.packStats[b.id].opens)||0) - ((state.packStats && state.packStats[a.id] && state.packStats[a.id].opens)||0)));
     const countEl = document.getElementById('packSearchCount');
-    if (countEl) countEl.textContent = q ? `Showing ${filtered.length} of ${PACKS.length} packs` : `${PACKS.length} packs`;
+    if (countEl) countEl.textContent = (q || favOnly) ? `Showing ${filtered.length} of ${PACKS.length} packs` : `${PACKS.length} packs`;
     const rerollEl = document.getElementById('rerollTokenLabel');
     if (rerollEl) rerollEl.textContent = `Reroll Tokens: ${state.rerollTokens||0} (use after opening a pack to reroll the last pull) · Duplicate Protection: selling duplicates can grant reroll tokens.`;
-    const cacheKey = [q, !!state.showDropRates, state.rerollTokens||0, JSON.stringify(state.claimedPacks||{})].join('|');
+    const recent = (state.recentPacks||[]).map(id => PACKS.find(p => p.id === id)).filter(Boolean).slice(0,6);
+    const recentEl = document.getElementById('recentPacksBar');
+    if (recentEl) {
+      recentEl.innerHTML = recent.length ? `
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <span style="font-family:'Teko',sans-serif; font-size:20px; color:#fff; letter-spacing:.5px;">RECENTLY OPENED</span>
+          ${recent.map(p => `<button class="btn btn-ghost" style="padding:6px 10px; font-size:12px; border-color:${esc(p.color||'#555')};" onclick="openPack('${p.id}')">↻ ${esc(p.name)}</button>`).join('')}
+        </div>` : `<div class="small-muted">Open a pack and it’ll appear here for quick re-open.</div>`;
+    }
+    const cacheKey = [q, favOnly, !!state.showDropRates, state.rerollTokens||0, JSON.stringify(state.claimedPacks||{}), (state.recentPacks||[]).join(','), JSON.stringify(state.favoritePacks||{})].join('|');
     if (!force && cacheKey === PACKS_RENDER_KEY && grid.children.length) return;
     PACKS_RENDER_KEY = cacheKey;
     if (!filtered.length) {
-      grid.innerHTML = `<div class="reveal-empty" style="grid-column:1/-1;"><div class="big">No Packs Found</div><p>Try a different pack name, tier, or player.</p></div>`;
+      grid.innerHTML = `<div class="reveal-empty" style="grid-column:1/-1;"><div class="big">No Packs Found</div><p>Try a different search or turn off favorites-only.</p></div>`;
       return;
     }
     grid.innerHTML = filtered.map(p => {
@@ -8076,6 +8094,7 @@
           <div class="pack-meta">
             <div class="pack-price">${priceLabel}</div>
             <div style="display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end;">
+              <button class="btn btn-ghost" title="Favorite pack" onclick="toggleFavoritePack('${p.id}')" style="padding:8px 10px; font-size:16px; color:${isFavoritePack(p.id)?'var(--gold)':'#bbb'};">${isFavoritePack(p.id)?'★':'☆'}</button>
               <button class="btn btn-primary" ${disabled} onclick="openPack('${p.id}')">${btnLabel}</button>
               ${multi ? `<button class="btn btn-secondary" onclick="openPack('${p.id}',{count:5})">x5</button>
               <button class="btn btn-secondary" onclick="openPack('${p.id}',{count:10})">x10</button>` : ''}
@@ -8138,7 +8157,16 @@
       const target = pityTierForPack(pack);
       if (target && packRarityScore(top.tier) >= packRarityScore(target)) ps.sinceTop = 0;
     }
+    if (!Array.isArray(state.recentPacks)) state.recentPacks = [];
+    state.recentPacks = [pack.id, ...state.recentPacks.filter(id => id !== pack.id)].slice(0, 8);
   }
+  function toggleFavoritePack(packId) {
+    if (!state.favoritePacks || typeof state.favoritePacks !== 'object') state.favoritePacks = {};
+    if (state.favoritePacks[packId]) delete state.favoritePacks[packId]; else state.favoritePacks[packId] = true;
+    saveState();
+    renderPacks(true);
+  }
+  function isFavoritePack(packId) { return !!(state.favoritePacks && state.favoritePacks[packId]); }
   function renderPackHistory() {
     const el = document.getElementById('packHistoryList');
     if (!el) return;
@@ -9605,6 +9633,7 @@
     saveState();
     renderTop();
     renderProgressViews();
+    renderBinder();
     toast(`${tier} set complete! +${fmt(s.rewardMt)} MT and ${s.rewardXp} XP.`, 'good');
   }
 
@@ -12002,9 +12031,13 @@
       let owned=0; const missing=[];
       for(let i=0;i<s.cards.length;i++){ if(ownedNames[s.cards[i].name]) owned++; else missing.push(s.cards[i].name); }
       const total=s.cards.length; const pct=total?Math.round((owned/total)*100):0;
-      return '<div class="binder-card"><div style="display:flex; justify-content:space-between; gap:10px; align-items:flex-start;"><div><h4>'+esc(s.tier)+'</h4><div class="small-muted">'+owned+'/'+total+' owned · '+pct+'%</div></div><div class="small-muted">'+(total-owned)+' missing</div></div>'
+      const rewardMt = 5000 + total * 500;
+      const rewardXp = 100 + total * 25;
+      const claimed = !!(state.setsClaimed && state.setsClaimed[s.tier]);
+      const rewardBtn = (owned >= total) ? (`<button class="btn ${claimed?'btn-ghost':'btn-primary'}" style="padding:5px 10px; font-size:12px;" onclick="claimSet('${esc(s.tier).replace(/'/g, "\\'")}')" ${claimed?'disabled':''}>${claimed?'Claimed ✓':'Claim +'+fmt(rewardMt)+' MT'}</button>`) : '';
+      return '<div class="binder-card"><div style="display:flex; justify-content:space-between; gap:10px; align-items:flex-start;"><div><h4>'+esc(s.tier)+'</h4><div class="small-muted">'+owned+'/'+total+' owned · '+pct+'% · +'+fmt(rewardMt)+' MT / '+rewardXp+' XP</div></div><div class="small-muted">'+(total-owned)+' missing</div></div>'
         + '<div style="height:8px; background:#101521; border:1px solid #2a3348; border-radius:999px; overflow:hidden; margin-top:10px;"><div style="height:100%; width:'+pct+'%; background:linear-gradient(90deg,var(--accent),var(--gold));"></div></div>'
-        + '<div class="binder-missing">'+(missing.length ? ('Missing: '+missing.slice(0,10).map(esc).join(', ')+((total-owned)>10?'…':'')) : '<span style="color:var(--good);">Complete!</span>')+'</div></div>';
+        + '<div class="binder-missing">'+(missing.length ? ('Missing: '+missing.slice(0,10).map(esc).join(', ')+((total-owned)>10?'…':'')) : ('<span style="color:var(--good);">Complete!</span> '+rewardBtn))+'</div></div>';
     }).join('');
   }
 
@@ -14032,6 +14065,8 @@
     document.getElementById('redeemCodeInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') redeemCode(); });
     const packSearch = document.getElementById('packSearchInput');
     if (packSearch) packSearch.addEventListener('input', renderPacks);
+    const packFavOnly = document.getElementById('packFavOnly');
+    if (packFavOnly) packFavOnly.addEventListener('change', () => renderPacks(true));
     // Trade market
     document.getElementById('btnRefreshMarket').addEventListener('click', renderMarket);
     document.getElementById('marketSearch').addEventListener('input', renderMarket);
