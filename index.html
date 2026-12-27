@@ -1684,6 +1684,73 @@
     .foodname-art::before { content:'🍽️'; position:absolute; right:8px; top:4px; font-size:22px; }
     .foodname-art::after { content:''; position:absolute; left:0; right:0; bottom:0; height:8px; background:linear-gradient(90deg,#e17055,#ffd166,#ff9f43,#e17055); }
 
+    /* === Skyscraper Pack === */
+    .tier-skyscraper { background:linear-gradient(160deg,#061530 0%,#124b78 45%,#5cb4e8 80%,#dff4ff 100%); box-shadow:0 0 0 3px #bfe9ff, 0 16px 34px rgba(0,30,70,.45); border-color:#bfe9ff; }
+    .skyscraper-bg { position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden; border:3px solid #bfe9ff; background:radial-gradient(circle at 75% 14%,rgba(255,255,255,.6),transparent 30%), linear-gradient(180deg,#071833 0%,#124b78 46%,#5cb4e8 82%,#dff4ff 100%); }
+    .skyscraper-bg::before { content:''; position:absolute; left:0; right:0; bottom:0; height:50%; background:repeating-linear-gradient(90deg,rgba(5,20,46,.85) 0 20px,transparent 20px 24px,rgba(8,30,62,.78) 24px 44px,transparent 44px 48px); }
+    .skyscraper-bg::after { content:'7 FT+'; position:absolute; left:-4px; top:56px; font-family:'Teko',sans-serif; font-size:42px; font-weight:700; color:rgba(255,255,255,.22); transform:rotate(-12deg); letter-spacing:2px; }
+    .tier-skyscraper .card-tier-badge { background:rgba(4,22,46,.82); border-color:#bfe9ff; color:#eaf7ff; }
+    .tier-skyscraper .card-stats { background:rgba(4,22,46,.35); }
+    .tier-skyscraper .card-name { color:#fff; text-shadow:0 2px 6px rgba(0,0,0,.65); }
+    .tier-skyscraper .card-team-pos, .tier-skyscraper .card-ovr { color:#eaf7ff; }
+    .skyscraper-art { position:absolute; inset:3px; pointer-events:none; border:3px solid #bfe9ff; background:linear-gradient(180deg,#071833 0%,#124b78 50%,#5cb4e8 100%); }
+    .skyscraper-art::before { content:'🏙️'; position:absolute; right:8px; top:4px; font-size:22px; }
+    .skyscraper-art::after { content:''; position:absolute; left:0; right:0; bottom:0; height:22%; background:repeating-linear-gradient(90deg,rgba(5,20,46,.8) 0 12px,transparent 12px 16px); }
+
+    /* === Ice Cold Pack === */
+    .tier-icecold { background:linear-gradient(160deg,#041d36 0%,#0b6fa4 38%,#67d8f5 72%,#eafaff 100%); box-shadow:0 0 0 3px #9befff, 0 16px 38px rgba(0,90,140,.45); border-color:#9befff; }
+    .icecold-bg { position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden; border:3px solid #9befff; background:radial-gradient(circle at 78% 16%,rgba(255,255,255,.7),transparent 28%), linear-gradient(160deg,#041d36 0%,#0b6fa4 42%,#67d8f5 78%,#eafaff 100%); }
+    .icecold-bg::before { content:'❄'; position:absolute; right:8px; top:52px; font-size:74px; line-height:1; color:rgba(255,255,255,.28); transform:rotate(15deg); text-shadow:0 0 18px rgba(155,239,255,.8); }
+    .icecold-bg::after { content:'ICE COLD'; position:absolute; left:-6px; top:60px; font-family:'Teko',sans-serif; font-size:36px; font-weight:700; color:rgba(255,255,255,.2); transform:rotate(-14deg); letter-spacing:2px; }
+    .tier-icecold .card-tier-badge { background:rgba(3,28,52,.82); border-color:#9befff; color:#e6fbff; }
+    .tier-icecold .card-stats { background:rgba(3,28,52,.35); }
+    .tier-icecold .card-name { color:#fff; text-shadow:0 2px 6px rgba(0,30,60,.7); }
+    .tier-icecold .card-team-pos, .tier-icecold .card-ovr { color:#e6fbff; }
+    .icecold-art { position:absolute; inset:3px; pointer-events:none; border:3px solid #9befff; background:linear-gradient(135deg,#041d36 0%,#0b6fa4 45%,#67d8f5 100%); }
+    .icecold-art::before { content:'❄️'; position:absolute; right:8px; top:4px; font-size:22px; }
+    .icecold-art::after { content:''; position:absolute; left:0; right:0; bottom:0; height:8px; background:linear-gradient(90deg,#9befff,#fff,#67d8f5,#9befff); }
+
+    /* === Court Kings Pack === */
+    .tier-courtkings { background:linear-gradient(160deg,#3d240c 0%,#8b5a2b 48%,#d6a55a 100%); box-shadow:0 0 0 3px #ffd98a, 0 16px 36px rgba(60,30,0,.45); border-color:#ffd98a; }
+    .courtkings-bg { position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden; border:3px solid #ffd98a; background:linear-gradient(135deg,rgba(255,217,138,.26) 25%,transparent 25%,transparent 50%,rgba(255,217,138,.26) 50%,rgba(255,217,138,.26) 75%,transparent 75%), repeating-linear-gradient(90deg,#6b3f16 0 18px,#8c5724 18px 36px), linear-gradient(160deg,#3d240c,#d6a55a); background-blend-mode:overlay,normal,normal; }
+    .courtkings-bg::before { content:''; position:absolute; inset:0; box-shadow:inset 0 0 0 2px rgba(255,217,138,.35), inset 0 0 36px rgba(0,0,0,.45); }
+    .courtkings-bg::after { content:'COURT KINGS'; position:absolute; left:-4px; top:58px; font-family:'Teko',sans-serif; font-size:34px; font-weight:700; color:rgba(255,240,200,.22); transform:rotate(-13deg); letter-spacing:2px; }
+    .tier-courtkings .card-tier-badge { background:rgba(60,32,8,.82); border-color:#ffd98a; color:#fff3d4; }
+    .tier-courtkings .card-stats { background:rgba(60,32,8,.35); }
+    .tier-courtkings .card-name { color:#fff; text-shadow:0 2px 6px rgba(0,0,0,.65); }
+    .tier-courtkings .card-team-pos, .tier-courtkings .card-ovr { color:#fff3d4; }
+    .courtkings-art { position:absolute; inset:3px; pointer-events:none; border:3px solid #ffd98a; background:repeating-linear-gradient(45deg,#6b3f16 0 14px,#9c6429 14px 28px); }
+    .courtkings-art::before { content:'👑'; position:absolute; right:8px; top:4px; font-size:22px; }
+    .courtkings-art::after { content:''; position:absolute; left:0; right:0; bottom:0; height:8px; background:linear-gradient(90deg,#d6a55a,#ffd98a,#8b5a2b,#d6a55a); }
+
+    /* === Hall of Fame Pack === */
+    .tier-halloffame { background:linear-gradient(160deg,#0b0b0e 0%,#2b2413 45%,#b8912e 80%,#f5dc93 100%); box-shadow:0 0 0 3px #f5dc93, 0 16px 40px rgba(0,0,0,.6); border-color:#f5dc93; }
+    .halloffame-bg { position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden; border:3px solid #f5dc93; background:radial-gradient(circle at 50% 0%,rgba(245,220,147,.38),transparent 38%), linear-gradient(160deg,#0b0b0e 0%,#2b2413 50%,#7e6220 100%); }
+    .halloffame-bg::before { content:'🏆'; position:absolute; right:10px; top:54px; font-size:56px; line-height:1; opacity:.45; filter:drop-shadow(0 0 12px rgba(245,220,147,.7)); }
+    .halloffame-bg::after { content:'HALL OF FAME'; position:absolute; left:-6px; top:60px; font-family:'Teko',sans-serif; font-size:32px; font-weight:700; color:rgba(245,220,147,.26); transform:rotate(-12deg); letter-spacing:2px; }
+    .tier-halloffame .card-tier-badge { background:rgba(20,16,5,.85); border-color:#f5dc93; color:#ffeab3; }
+    .tier-halloffame .card-stats { background:rgba(20,16,5,.45); }
+    .tier-halloffame .card-name { color:#fff6d9; text-shadow:0 2px 8px rgba(0,0,0,.8); }
+    .tier-halloffame .card-team-pos, .tier-halloffame .card-ovr { color:#ffeab3; }
+    .halloffame-art { position:absolute; inset:3px; pointer-events:none; border:3px solid #f5dc93; background:linear-gradient(135deg,#0b0b0e 0%,#2b2413 48%,#b8912e 100%); }
+    .halloffame-art::before { content:'🏆'; position:absolute; right:8px; top:4px; font-size:22px; }
+    .halloffame-art::after { content:''; position:absolute; left:0; right:0; bottom:0; height:8px; background:linear-gradient(90deg,#b8912e,#f5dc93,#7e6220,#b8912e); }
+
+    /* === Fourth Quarter Pack === */
+    .tier-fourthqtr { background:linear-gradient(160deg,#1a0305 0%,#6b0d14 42%,#d92b2b 78%,#ff9c4a 100%); box-shadow:0 0 0 3px #ffb370, 0 16px 38px rgba(90,0,10,.55); border-color:#ffb370; }
+    .fourthqtr-bg { position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden; border:3px solid #ffb370; background:radial-gradient(circle at 75% 18%,rgba(255,180,90,.45),transparent 32%), linear-gradient(160deg,#1a0305 0%,#6b0d14 45%,#d92b2b 82%,#ff9c4a 100%); }
+    .fourthqtr-bg::before { content:'4TH'; position:absolute; right:6px; top:50px; font-family:'Teko',sans-serif; font-size:82px; font-weight:700; line-height:1; color:rgba(255,220,170,.2); }
+    .fourthqtr-bg::after { content:'CLUTCH TIME'; position:absolute; left:-4px; top:60px; font-family:'Teko',sans-serif; font-size:34px; font-weight:700; color:rgba(255,235,210,.2); transform:rotate(-13deg); letter-spacing:2px; }
+    .tier-fourthqtr .card-tier-badge { background:rgba(45,4,8,.85); border-color:#ffb370; color:#ffe0c2; }
+    .tier-fourthqtr .card-stats { background:rgba(45,4,8,.4); }
+    .tier-fourthqtr .card-name { color:#fff; text-shadow:0 2px 6px rgba(0,0,0,.7); }
+    .tier-fourthqtr .card-team-pos, .tier-fourthqtr .card-ovr { color:#ffe0c2; }
+    .fourthqtr-art { position:absolute; inset:3px; pointer-events:none; border:3px solid #ffb370; background:linear-gradient(135deg,#1a0305 0%,#6b0d14 45%,#d92b2b 100%); }
+    .fourthqtr-art::before { content:'⏱️'; position:absolute; right:8px; top:4px; font-size:22px; }
+    .fourthqtr-art::after { content:'4TH'; position:absolute; left:8px; bottom:8px; font-family:'Teko',sans-serif; font-size:30px; font-weight:700; color:rgba(255,220,170,.35); }
+    .courtkings-bg .ck-crown { position:absolute; right:10px; top:52px; font-size:44px; opacity:.55; filter:drop-shadow(0 3px 10px rgba(0,0,0,.45)); }
+    .courtkings-bg .ck-logo { position:absolute; left:12px; bottom:54px; width:64px; height:64px; object-fit:contain; opacity:.35; filter:drop-shadow(0 4px 10px rgba(0,0,0,.4)); }
+
 
 
 
@@ -2685,6 +2752,11 @@
           <option value="Bucket Trios">Bucket Trios</option>
           <option value="75th">75th</option>
           <option value="Food Name">Food Name</option>
+          <option value="Skyscraper">Skyscraper</option>
+          <option value="Ice Cold">Ice Cold</option>
+          <option value="Court Kings">Court Kings</option>
+          <option value="Hall of Fame">Hall of Fame</option>
+          <option value="Fourth Quarter">Fourth Quarter</option>
           <option value="Cupid's Fastbreak">Cupid's Fastbreak</option>
           <option value="Midnight Buzzer">Midnight Buzzer</option>
           <option value="Hardwood Royalty">Hardwood Royalty</option>
@@ -3844,6 +3916,11 @@
     "Bucket Trios": { color: "#4fd1c5", class: "tier-buckettrios", min: 110, max: 125, value: 5500 },
     "75th": { color: "#e31837", class: "tier-nba75", min: 100, max: 121, value: 5500 },
     "Food Name": { color: "#ff9f43", class: "tier-foodname", min: 90, max: 99, value: 3400 },
+    "Skyscraper": { color: "#5cb4e8", class: "tier-skyscraper", min: 92, max: 99, value: 4600 },
+    "Ice Cold": { color: "#67d8f5", class: "tier-icecold", min: 92, max: 99, value: 4600 },
+    "Court Kings": { color: "#d6a55a", class: "tier-courtkings", min: 92, max: 99, value: 4600 },
+    "Hall of Fame": { color: "#f5dc93", class: "tier-halloffame", min: 92, max: 99, value: 4800 },
+    "Fourth Quarter": { color: "#ff6b35", class: "tier-fourthqtr", min: 92, max: 99, value: 4800 },
     "Cupid's Fastbreak": { color: "#ff6b9d", class: "tier-cupidsfastbreak", min: 92, max: 99, value: 3600 },
     "Midnight Buzzer": { color: "#6d28d9", class: "tier-midnightbuzzer", min: 94, max: 99, value: 3800 },
     "Hardwood Royalty": { color: "#b45309", class: "tier-hardwoodroyalty", min: 95, max: 99, value: 4000 },
@@ -3864,7 +3941,7 @@
     "Bench Mob":        { color: "#ffe08a", class: "tier-benchmob",   min: 84, max: 93, value: 1400 },
     "Flashback Friday": { color: "#ff5fd2", class: "tier-flashback",  min: 92, max: 100, value: 4000 }
   };
-  const TIER_ORDER = ["Betty","S.A.O","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","WNBA Champions","Rain","Ranial Rebounds","Ran I-See Hoops","Sweet Swish","Soulmate Swish","Best Shoes","New Years Eve","Lebronto","GSW Players","Leftys","Rightys","Most PPG","Loyalty","R.I.P","Traitors","Bucket Bros","Bucket Trios","75th","Food Name","Cupid\'s Fastbreak","Midnight Buzzer","Hardwood Royalty","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze","Nothing But Net"];
+  const TIER_ORDER = ["Betty","S.A.O","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","WNBA Champions","Rain","Ranial Rebounds","Ran I-See Hoops","Sweet Swish","Soulmate Swish","Best Shoes","New Years Eve","Lebronto","GSW Players","Leftys","Rightys","Most PPG","Loyalty","R.I.P","Traitors","Bucket Bros","Bucket Trios","75th","Food Name","Skyscraper","Ice Cold","Court Kings","Hall of Fame","Fourth Quarter","Cupid\'s Fastbreak","Midnight Buzzer","Hardwood Royalty","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze","Nothing But Net"];
 
   // Player headshots (Basketball-Reference). Used for card art.
     const PLAYER_PHOTOS = {
@@ -4228,7 +4305,12 @@
     "Earl Monroe": "https://www.basketball-reference.com/req/202106291/images/headshots/monroea01.jpg",
     "Lenny Wilkens": "https://www.basketball-reference.com/req/202106291/images/headshots/wilkele01.jpg",
     "Dolph Schayes": "https://www.basketball-reference.com/req/202106291/images/headshots/schaydo01.jpg",
-    "Jerry Lucas": "https://www.basketball-reference.com/req/202106291/images/headshots/lucasje01.jpg"
+    "Jerry Lucas": "https://www.basketball-reference.com/req/202106291/images/headshots/lucasje01.jpg",
+    "Boban Marjanovic": "https://www.basketball-reference.com/req/202106291/images/headshots/marjabo01.jpg",
+    "Zach Edey": "https://www.basketball-reference.com/req/202106291/images/headshots/edeyza01.jpg",
+    "Ivica Zubac": "https://www.basketball-reference.com/req/202106291/images/headshots/zubaciv01.jpg",
+    "Deandre Ayton": "https://www.basketball-reference.com/req/202106291/images/headshots/aytonde01.jpg",
+    "Bol Bol": "https://www.basketball-reference.com/req/202106291/images/headshots/bolbo01.jpg"
   };
 
   // Dunk-themed action photos for Dunk Dynasty cards (fallback to normal headshot)
@@ -5810,7 +5892,98 @@
     ["Brian Cook","LAL","PF","Food Name",90],
     ["Tyler Cook","DET","PF","Food Name",90],
     ["Omar Cook","POR","PG","Food Name",90],
-    ["Walt Lemon Jr.","CHI","SG","Food Name",90]
+    ["Walt Lemon Jr.","CHI","SG","Food Name",90],
+
+    // === Skyscraper: the tallest players in NBA history ===
+    ["Tacko Fall","CLE","C","Skyscraper",99],
+    ["Victor Wembanyama","SAS","C","Skyscraper",99],
+    ["Boban Marjanovic","DAL","C","Skyscraper",98],
+    ["Zach Edey","MEM","C","Skyscraper",95],
+    ["Shaquille O'Neal","LAL","C","Skyscraper",99],
+    ["Kareem Abdul-Jabbar","LAL","C","Skyscraper",98],
+    ["Yao Ming","HOU","C","Skyscraper",97],
+    ["Giannis Antetokounmpo","MIA","PF","Skyscraper",98],
+    ["Anthony Davis","WSH","PF","Skyscraper",97],
+    ["Karl-Anthony Towns","NYK","C","Skyscraper",96],
+    ["Jaren Jackson Jr.","MEM","PF","Skyscraper",95],
+    ["Kristaps Porzingis","ATL","C","Skyscraper",95],
+    ["Rudy Gobert","MIN","C","Skyscraper",94],
+    ["Ivica Zubac","LAC","C","Skyscraper",94],
+    ["Alperen Sengun","HOU","C","Skyscraper",95],
+    ["Deandre Ayton","LAL","C","Skyscraper",93],
+    ["Bol Bol","PHX","C","Skyscraper",92],
+
+    // === Ice Cold: icy clutch shooters ===
+    ["Stephen Curry","GSW","PG","Ice Cold",99],
+    ["Luka Doncic","LAL","PG","Ice Cold",99],
+    ["Kevin Durant","HOU","SF","Ice Cold",98],
+    ["Jayson Tatum","BOS","SF","Ice Cold",98],
+    ["Devin Booker","PHX","SG","Ice Cold",97],
+    ["Klay Thompson","DAL","SG","Ice Cold",96],
+    ["Damian Lillard","POR","PG","Ice Cold",96],
+    ["Ray Allen","BOS","SG","Ice Cold",96],
+    ["Reggie Miller","IND","SG","Ice Cold",96],
+    ["Kyrie Irving","DAL","PG","Ice Cold",96],
+    ["Trae Young","ATL","PG","Ice Cold",96],
+    ["James Harden","LAC","SG","Ice Cold",96],
+    ["Tyrese Maxey","PHI","PG","Ice Cold",95],
+    ["Austin Reaves","LAL","SG","Ice Cold",94],
+    ["Aaron Gordon","DEN","PF","Ice Cold",92],
+
+    // === Court Kings: franchise icons in their home colors ===
+    ["Michael Jordan","CHI","SG","Court Kings",99],
+    ["Kobe Bryant","LAL","SG","Court Kings",99],
+    ["LeBron James","LAL","SF","Court Kings",99],
+    ["Stephen Curry","GSW","PG","Court Kings",99],
+    ["Magic Johnson","LAL","PG","Court Kings",98],
+    ["Larry Bird","BOS","SF","Court Kings",98],
+    ["Tim Duncan","SAS","PF","Court Kings",98],
+    ["Shaquille O'Neal","ORL","C","Court Kings",98],
+    ["Nikola Jokic","DEN","C","Court Kings",98],
+    ["Giannis Antetokounmpo","MIL","PF","Court Kings",98],
+    ["Dirk Nowitzki","DAL","PF","Court Kings",97],
+    ["Dwyane Wade","MIA","SG","Court Kings",97],
+    ["Allen Iverson","PHI","SG","Court Kings",97],
+    ["Jayson Tatum","BOS","SF","Court Kings",97],
+    ["Shai Gilgeous-Alexander","OKC","PG","Court Kings",97],
+
+    // === Hall of Fame: NBA immortals ===
+    ["Michael Jordan","CHI","SG","Hall of Fame",99],
+    ["LeBron James","LAL","SF","Hall of Fame",99],
+    ["Kareem Abdul-Jabbar","LAL","C","Hall of Fame",99],
+    ["Wilt Chamberlain","PHI","C","Hall of Fame",99],
+    ["Kobe Bryant","LAL","SG","Hall of Fame",99],
+    ["Shaquille O'Neal","LAL","C","Hall of Fame",98],
+    ["Magic Johnson","LAL","PG","Hall of Fame",98],
+    ["Larry Bird","BOS","SF","Hall of Fame",98],
+    ["Tim Duncan","SAS","PF","Hall of Fame",98],
+    ["Hakeem Olajuwon","HOU","C","Hall of Fame",98],
+    ["Bill Russell","BOS","C","Hall of Fame",98],
+    ["Dirk Nowitzki","DAL","PF","Hall of Fame",97],
+    ["Oscar Robertson","CIN","PG","Hall of Fame",97],
+    ["Allen Iverson","PHI","SG","Hall of Fame",97],
+    ["Dwyane Wade","MIA","SG","Hall of Fame",97],
+    ["Vince Carter","TOR","SG","Hall of Fame",96],
+    ["Ray Allen","BOS","SG","Hall of Fame",96],
+    ["Reggie Miller","IND","SG","Hall of Fame",96],
+
+    // === Fourth Quarter: late-game closers ===
+    ["Michael Jordan","CHI","SG","Fourth Quarter",99],
+    ["Kobe Bryant","LAL","SG","Fourth Quarter",99],
+    ["Stephen Curry","GSW","PG","Fourth Quarter",99],
+    ["LeBron James","LAL","SF","Fourth Quarter",99],
+    ["Damian Lillard","POR","PG","Fourth Quarter",98],
+    ["Kevin Durant","HOU","SF","Fourth Quarter",98],
+    ["Jayson Tatum","BOS","SF","Fourth Quarter",98],
+    ["Luka Doncic","LAL","PG","Fourth Quarter",98],
+    ["Nikola Jokic","DEN","C","Fourth Quarter",98],
+    ["Kyrie Irving","DAL","PG","Fourth Quarter",97],
+    ["Devin Booker","PHX","SG","Fourth Quarter",97],
+    ["Shai Gilgeous-Alexander","OKC","PG","Fourth Quarter",97],
+    ["Jalen Brunson","NYK","PG","Fourth Quarter",97],
+    ["Trae Young","ATL","PG","Fourth Quarter",96],
+    ["Jimmy Butler","GSW","SF","Fourth Quarter",96],
+    ["DeMar DeRozan","SAC","SF","Fourth Quarter",95]
   ];
 
   // 2026-27 NBA points per game leaders (ESPN, regular season)
@@ -7030,6 +7203,81 @@
       weights: { "Food Name": 100 }
     },
     {
+      id: "skyscraper",
+      name: "Skyscraper Pack",
+      tier: "Skyscraper",
+      color: "#5cb4e8",
+      artBg: "linear-gradient(180deg, #071833 0%, #124b78 45%, #5cb4e8 80%, #dff4ff 100%)",
+      artOverlay: `<div class="skyscraper-art"></div>`,
+      artPlayer: "Tacko Fall",
+      artImg: "https://www.basketball-reference.com/req/202106291/images/headshots/fallta01.jpg",
+      price: 42000,
+      cards: 5,
+      desc: "The tallest towers the NBA has ever seen. 5 Skyscraper cards with a city skyline, height marks & 7 FT+ background.",
+      odds: { "Skyscraper": "100%" },
+      weights: { "Skyscraper": 100 }
+    },
+    {
+      id: "ice_cold",
+      name: "Ice Cold Pack",
+      tier: "Ice Cold",
+      color: "#67d8f5",
+      artBg: "linear-gradient(135deg, #041d36 0%, #0b6fa4 45%, #67d8f5 100%)",
+      artOverlay: `<div class="icecold-art"></div>`,
+      artPlayer: "Stephen Curry",
+      artImg: "https://www.basketball-reference.com/req/202106291/images/headshots/curryst01.jpg",
+      price: 40000,
+      cards: 5,
+      desc: "The league's coldest shooters and shot-makers. 5 Ice Cold cards on a frosted crystal-blue background.",
+      odds: { "Ice Cold": "100%" },
+      weights: { "Ice Cold": 100 }
+    },
+    {
+      id: "court_kings",
+      name: "Court Kings Pack",
+      tier: "Court Kings",
+      color: "#d6a55a",
+      artBg: "repeating-linear-gradient(45deg, #6b3f16 0 14px, #9c6429 14px 28px)",
+      artOverlay: `<div class="courtkings-art"></div>`,
+      artPlayer: "Michael Jordan",
+      artImg: "https://www.basketball-reference.com/req/202106291/images/headshots/jordami01.jpg",
+      price: 45000,
+      cards: 5,
+      desc: "Franchise royalty on their home hardwood. 5 Court Kings cards with parquet, a crown & each player's team colors.",
+      odds: { "Court Kings": "100%" },
+      weights: { "Court Kings": 100 }
+    },
+    {
+      id: "hall_of_fame",
+      name: "Hall of Fame Pack",
+      tier: "Hall of Fame",
+      color: "#f5dc93",
+      artBg: "linear-gradient(135deg, #0b0b0e 0%, #2b2413 48%, #b8912e 100%)",
+      artOverlay: `<div class="halloffame-art"></div>`,
+      artPlayer: "Kareem Abdul-Jabbar",
+      artImg: "https://www.basketball-reference.com/req/202106291/images/headshots/abdulka01.jpg",
+      price: 50000,
+      cards: 5,
+      desc: "NBA immortals enshrined in gold. 5 Hall of Fame cards on a black-and-gold marble trophy background.",
+      odds: { "Hall of Fame": "100%" },
+      weights: { "Hall of Fame": 100 }
+    },
+    {
+      id: "fourth_quarter",
+      name: "Fourth Quarter Pack",
+      tier: "Fourth Quarter",
+      color: "#ff6b35",
+      artBg: "linear-gradient(135deg, #1a0305 0%, #6b0d14 45%, #d92b2b 100%)",
+      artOverlay: `<div class="fourthqtr-art"></div>`,
+      artPlayer: "Kobe Bryant",
+      artImg: "https://www.basketball-reference.com/req/202106291/images/headshots/bryanko01.jpg",
+      price: 48000,
+      cards: 5,
+      desc: "The closers who own the final minutes. 5 Fourth Quarter cards on a crimson arena scoreboard background.",
+      odds: { "Fourth Quarter": "100%" },
+      weights: { "Fourth Quarter": 100 }
+    },
+    {
       id: "bucket_bros",
       name: "Bucket Bros Pack",
       tier: "Bucket Bros",
@@ -7787,7 +8035,7 @@
     const t = TIERS[tier];
     let ovr = base[4];
     // keep fixed special tiers stable
-    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Nothing But Net","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","Ran I-See Hoops","Sweet Swish","Soulmate Swish","Best Shoes","New Years Eve","Lebronto","GSW Players","Leftys","Rightys","Most PPG","Loyalty","R.I.P","Traitors","Bucket Bros","Bucket Trios","75th","Food Name","Cupid\'s Fastbreak","Midnight Buzzer","Hardwood Royalty","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","S.A.O"];
+    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Nothing But Net","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","Ran I-See Hoops","Sweet Swish","Soulmate Swish","Best Shoes","New Years Eve","Lebronto","GSW Players","Leftys","Rightys","Most PPG","Loyalty","R.I.P","Traitors","Bucket Bros","Bucket Trios","75th","Food Name","Skyscraper","Ice Cold","Court Kings","Hall of Fame","Fourth Quarter","Cupid\'s Fastbreak","Midnight Buzzer","Hardwood Royalty","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","S.A.O"];
     if (!fixedTiers.includes(tier)) {
       if (base[4] > t.max) {
         ovr = base[4]; // special high-OVR cards keep their exact rating
@@ -8714,6 +8962,16 @@
       ? `<div class="nba75-bg"><div class="anniversary-seal"></div></div>`
       : c.tier === 'Food Name'
       ? `<div class="foodname-bg"><div class="food-emoji">${FOOD_NAME_EMOJI[c.name] || '🍽️'}</div><div class="food-emoji-bg">${FOOD_NAME_EMOJI[c.name] || '🍽️'}</div></div>`
+      : c.tier === 'Skyscraper'
+      ? `<div class="skyscraper-bg"></div>`
+      : c.tier === 'Ice Cold'
+      ? `<div class="icecold-bg"></div>`
+      : c.tier === 'Court Kings'
+      ? `<div class="courtkings-bg"><div style="position:absolute;inset:0;${bucketBrosBgStyle(c.team)}opacity:.45;"></div><span class="ck-crown">👑</span><img class="ck-logo" src="${teamLogoUrl(c.team)}" alt="${esc(c.team)}" loading="lazy" onerror="this.style.display='none'"></div>`
+      : c.tier === 'Hall of Fame'
+      ? `<div class="halloffame-bg"></div>`
+      : c.tier === 'Fourth Quarter'
+      ? `<div class="fourthqtr-bg"></div>`
       : c.tier === 'Sebring Dunks'
       ? `<div class="sebringdunks-bg"></div>`
       : c.tier === 'Sebring Clutch'
