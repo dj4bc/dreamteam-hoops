@@ -1669,6 +1669,21 @@
     .nba75-art::before { content:'★ 75 ★'; position:absolute; right:8px; top:4px; font-family:'Teko',sans-serif; font-size:20px; color:#fff; letter-spacing:1px; }
     .nba75-art::after { content:''; position:absolute; left:0; right:0; bottom:0; height:8px; background:linear-gradient(90deg,#b22234 0 33%,#fff 33% 66%,#3c3b6e 66% 100%); }
 
+    /* === Food Name: players with food in their name === */
+    .tier-foodname { background: linear-gradient(160deg, #ffb347 0%, #ffcc33 35%, #ff8c42 70%, #d35400 100%); box-shadow: 0 0 0 3px #fff3c4, 0 16px 34px rgba(120,50,0,.35); border-color: #fff3c4; }
+    .foodname-bg { position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden; border:3px solid #ffe9a8; box-shadow:inset 0 0 0 2px rgba(180,90,0,.35); background: radial-gradient(circle at 75% 18%, rgba(255,255,255,.45), transparent 30%), linear-gradient(160deg, #fff3bf 0%, #ffd166 35%, #ff9f43 70%, #e17055 100%); }
+    .foodname-bg .food-emoji { position:absolute; right:8px; top:54px; font-size:58px; line-height:1; opacity:.9; filter: drop-shadow(0 4px 10px rgba(0,0,0,.2)); }
+    .foodname-bg .food-emoji-bg { position:absolute; left:8px; bottom:58px; font-size:72px; line-height:1; opacity:.18; transform:rotate(-12deg); }
+    .foodname-bg::after { content:'FOOD NAME'; position:absolute; left:-2px; top:58px; font-family:'Teko',sans-serif; font-size:34px; font-weight:700; color:rgba(120,50,0,.14); transform:rotate(-14deg); letter-spacing:2px; }
+    .tier-foodname .card-tier-badge { background:rgba(120,50,0,.75); border-color:#ffe9a8; color:#fff7dd; }
+    .tier-foodname .card-stats { background:rgba(120,50,0,.18); }
+    .tier-foodname .card-name { color:#5a2500; text-shadow:0 1px 6px rgba(255,255,255,.35); }
+    .tier-foodname .card-team-pos { color:rgba(90,37,0,.85); }
+    .tier-foodname .card-ovr { color:#6b2d00; }
+    .foodname-art { position:absolute; inset:3px; pointer-events:none; border:3px solid #ffe9a8; background:linear-gradient(135deg, #ffe082 0%, #ffb347 45%, #ff8c42 100%); }
+    .foodname-art::before { content:'🍽️'; position:absolute; right:8px; top:4px; font-size:22px; }
+    .foodname-art::after { content:''; position:absolute; left:0; right:0; bottom:0; height:8px; background:linear-gradient(90deg,#e17055,#ffd166,#ff9f43,#e17055); }
+
 
 
 
@@ -2486,12 +2501,12 @@
                 <button class="btn btn-ghost" style="padding:4px 8px; font-size:11px; margin-left:6px;" onclick="copyVipFriendCode()">Copy</button>
               </div>
             </div>
-            <div style="color:var(--muted); font-size:12px; margin-top:10px;">Payments are not live yet. This is a coming-soon offer.</div>
+            <div id="vipStatusNote" style="color:var(--muted); font-size:12px; margin-top:10px;">Sign in to purchase VIP with Stripe for $14.99.</div>
           </div>
           <div style="display:flex; flex-direction:column; gap:8px; min-width:220px;">
-            <button class="btn btn-primary" disabled style="opacity:0.55; cursor:not-allowed;">Payments Coming Soon</button>
-            <button class="btn btn-secondary" disabled style="opacity:0.55; cursor:not-allowed;">Choose Free Pack (Coming Soon)</button>
-            <button class="btn btn-secondary" disabled style="opacity:0.55; cursor:not-allowed;">Choose Free Card (Coming Soon)</button>
+            <button class="btn btn-primary" id="btnVipCheckout">Buy VIP — $14.99</button>
+            <button class="btn btn-secondary" id="btnVipFreePack">Choose Free Pack</button>
+            <button class="btn btn-secondary" id="btnVipFreeCard">Choose Free Card</button>
           </div>
         </div>
       </div>
@@ -2667,6 +2682,7 @@
           <option value="Bucket Bros">Bucket Bros</option>
           <option value="Bucket Trios">Bucket Trios</option>
           <option value="75th">75th</option>
+          <option value="Food Name">Food Name</option>
           <option value="Cupid's Fastbreak">Cupid's Fastbreak</option>
           <option value="Midnight Buzzer">Midnight Buzzer</option>
           <option value="Hardwood Royalty">Hardwood Royalty</option>
@@ -3588,6 +3604,18 @@
 
   <div class="toast-wrap" id="toastWrap"></div>
 
+  <!-- VIP free pack / free card chooser -->
+  <div class="modal-back" id="vipChooserModal">
+    <div class="modal wide">
+      <h3 id="vipChooserTitle">Choose a VIP Reward</h3>
+      <input class="search-input" id="vipChooserSearch" type="text" placeholder="Search..." style="width:100%; margin:10px 0;" />
+      <div id="vipChooserList" style="max-height:360px; overflow:auto; display:grid; gap:8px;"></div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="btnVipChooserClose">Close</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Pack opening modal -->
   <div class="modal-back" id="packOpenModal">
     <div class="modal pack-open-modal">
@@ -3813,6 +3841,7 @@
     "Bucket Bros": { color: "#f5b041", class: "tier-bucketbros", min: 110, max: 125, value: 5200 },
     "Bucket Trios": { color: "#4fd1c5", class: "tier-buckettrios", min: 110, max: 125, value: 5500 },
     "75th": { color: "#e31837", class: "tier-nba75", min: 100, max: 121, value: 5500 },
+    "Food Name": { color: "#ff9f43", class: "tier-foodname", min: 90, max: 99, value: 3400 },
     "Cupid's Fastbreak": { color: "#ff6b9d", class: "tier-cupidsfastbreak", min: 92, max: 99, value: 3600 },
     "Midnight Buzzer": { color: "#6d28d9", class: "tier-midnightbuzzer", min: 94, max: 99, value: 3800 },
     "Hardwood Royalty": { color: "#b45309", class: "tier-hardwoodroyalty", min: 95, max: 99, value: 4000 },
@@ -3833,7 +3862,7 @@
     "Bench Mob":        { color: "#ffe08a", class: "tier-benchmob",   min: 84, max: 93, value: 1400 },
     "Flashback Friday": { color: "#ff5fd2", class: "tier-flashback",  min: 92, max: 100, value: 4000 }
   };
-  const TIER_ORDER = ["Betty","S.A.O","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","WNBA Champions","Rain","Ranial Rebounds","Ran I-See Hoops","Sweet Swish","Soulmate Swish","Best Shoes","New Years Eve","Lebronto","GSW Players","Leftys","Rightys","Most PPG","Loyalty","R.I.P","Traitors","Bucket Bros","Bucket Trios","75th","Cupid\'s Fastbreak","Midnight Buzzer","Hardwood Royalty","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze","Nothing But Net"];
+  const TIER_ORDER = ["Betty","S.A.O","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","WNBA Champions","Rain","Ranial Rebounds","Ran I-See Hoops","Sweet Swish","Soulmate Swish","Best Shoes","New Years Eve","Lebronto","GSW Players","Leftys","Rightys","Most PPG","Loyalty","R.I.P","Traitors","Bucket Bros","Bucket Trios","75th","Food Name","Cupid\'s Fastbreak","Midnight Buzzer","Hardwood Royalty","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze","Nothing But Net"];
 
   // Player headshots (Basketball-Reference). Used for card art.
     const PLAYER_PHOTOS = {
@@ -5732,12 +5761,76 @@
     ["Bill Sharman","BOS","SG","75th",113],
     ["John Stockton","UTA","PG","75th",113],
     ["Jerry Lucas","NYK","PF","75th",113],
-    ["James Worthy","LAL","SF","75th",113]
+    ["James Worthy","LAL","SF","75th",113],
+
+    // === Food Name: NBA players with a food in their name ===
+    ["Glen Rice","LAL","SF","Food Name",97],
+    ["Tyrese Haliburton","IND","PG","Food Name",96],
+    ["Shareef Abdur-Rahim","ATL","PF","Food Name",95],
+    ["Zach Randolph","MEM","PF","Food Name",95],
+    ["Jordan Poole","WAS","SG","Food Name",94],
+    ["Jarrett Allen","CLE","C","Food Name",95],
+    ["Tim Hardaway Jr.","DET","SG","Food Name",92],
+    ["Caris LeVert","DET","SG","Food Name",92],
+    ["Coby White","CHI","PG","Food Name",93],
+    ["Corey Kispert","WAS","SF","Food Name",91],
+    ["Nic Claxton","BKN","C","Food Name",93],
+    ["Aaron Nesmith","IND","SF","Food Name",92],
+    ["Cole Anthony","MIL","PG","Food Name",91],
+    ["Patty Mills","LAC","PG","Food Name",91],
+    ["Wendell Carter Jr.","ORL","C","Food Name",92],
+    ["Jared McCain","PHI","SG","Food Name",91],
+    ["Duncan Robinson","DET","SF","Food Name",92],
+    ["Malik Monk","SAC","SG","Food Name",93],
+    ["Al Horford","GSW","C","Food Name",94],
+    ["Herb Jones","NOP","SF","Food Name",92],
+    ["Royce O'Neale","PHX","SF","Food Name",91],
+    ["Kevin Love","UTA","PF","Food Name",92],
+    ["Julius Randle","MIN","PF","Food Name",95],
+    ["Luguentz Dort","OKC","SG","Food Name",92],
+    ["Bones Hyland","MIN","PG","Food Name",90],
+    ["Kelly Olynyk","SAS","C","Food Name",91],
+    ["Brandin Podziemski","GSW","SG","Food Name",91],
+    ["Jalen Pickett","DEN","PG","Food Name",90],
+    ["Neemias Queta","BOS","C","Food Name",91],
+    ["Dwight Powell","DAL","C","Food Name",90]
   ];
 
   // 2026-27 NBA points per game leaders (ESPN, regular season)
 
 
+  const FOOD_NAME_EMOJI = {
+    "Glen Rice": "🍚",
+    "Tyrese Haliburton": "🍔",
+    "Shareef Abdur-Rahim": "🍖",
+    "Zach Randolph": "🐬",
+    "Jordan Poole": "🥣",
+    "Jarrett Allen": "🍏",
+    "Tim Hardaway Jr.": "🍬",
+    "Caris LeVert": "🥬",
+    "Coby White": "🥚",
+    "Corey Kispert": "🥣",
+    "Nic Claxton": "🌶️",
+    "Aaron Nesmith": "🥟",
+    "Cole Anthony": "🥬",
+    "Patty Mills": "🌾",
+    "Wendell Carter Jr.": "🥕",
+    "Jared McCain": "🍰",
+    "Duncan Robinson": "🍩",
+    "Malik Monk": "🐟",
+    "Al Horford": "🥓",
+    "Herb Jones": "🌿",
+    "Royce O'Neale": "🧅",
+    "Kevin Love": "🥕",
+    "Julius Randle": "🥐",
+    "Luguentz Dort": "🍰",
+    "Bones Hyland": "🍯",
+    "Kelly Olynyk": "🫒",
+    "Brandin Podziemski": "🥧",
+    "Jalen Pickett": "🥒",
+    "Neemias Queta": "🧀",
+    "Dwight Powell": "🍲"
+  };
   const TEAM_COLORS = {
     ATL:["#E03A3E","#C1D32F","#26282A"], BOS:["#007A33","#BA9653","#FFFFFF"], BKN:["#000000","#FFFFFF","#777777"],
     CHA:["#1D1160","#00788C","#A1A1A4"], CHI:["#CE1141","#000000","#FFFFFF"], CLE:["#6F263D","#FFB81C","#041E42"],
@@ -6909,6 +7002,21 @@
       weights: { "75th": 100 }
     },
     {
+      id: "food_name",
+      name: "Food Name Pack",
+      tier: "Food Name",
+      color: "#ff9f43",
+      artBg: "linear-gradient(160deg, #fff3bf 0%, #ffd166 35%, #ff9f43 68%, #e17055 100%)",
+      artOverlay: `<div class="foodname-art"></div>`,
+      artPlayer: "Glen Rice",
+      artImg: "https://www.basketball-reference.com/req/202106291/images/headshots/ricegl01.jpg",
+      price: 30000,
+      cards: 5,
+      desc: "NBA players with food in their name. Each card shows the food that’s in their name on the background. 5 Food Name cards.",
+      odds: { "Food Name": "100%" },
+      weights: { "Food Name": 100 }
+    },
+    {
       id: "bucket_bros",
       name: "Bucket Bros Pack",
       tier: "Bucket Bros",
@@ -7662,7 +7770,7 @@
     const t = TIERS[tier];
     let ovr = base[4];
     // keep fixed special tiers stable
-    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Nothing But Net","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","Ran I-See Hoops","Sweet Swish","Soulmate Swish","Best Shoes","New Years Eve","Lebronto","GSW Players","Leftys","Rightys","Most PPG","Loyalty","R.I.P","Traitors","Bucket Bros","Bucket Trios","75th","Cupid\'s Fastbreak","Midnight Buzzer","Hardwood Royalty","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","S.A.O"];
+    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Nothing But Net","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","Ran I-See Hoops","Sweet Swish","Soulmate Swish","Best Shoes","New Years Eve","Lebronto","GSW Players","Leftys","Rightys","Most PPG","Loyalty","R.I.P","Traitors","Bucket Bros","Bucket Trios","75th","Food Name","Cupid\'s Fastbreak","Midnight Buzzer","Hardwood Royalty","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","S.A.O"];
     if (!fixedTiers.includes(tier)) {
       if (base[4] > t.max) {
         ovr = base[4]; // special high-OVR cards keep their exact rating
@@ -8565,6 +8673,8 @@
       ? `<div class="buckettrios-bg" style="${bucketBrosBgStyle(c.team)}"><span class="trio-mark">🏀🏀🏀</span><img class="trio-logo" src="${teamLogoUrl(c.team)}" alt="${esc(c.team)}" loading="lazy" onerror="this.style.display='none'"></div>`
       : c.tier === '75th'
       ? `<div class="nba75-bg"><div class="anniversary-seal"></div></div>`
+      : c.tier === 'Food Name'
+      ? `<div class="foodname-bg"><div class="food-emoji">${FOOD_NAME_EMOJI[c.name] || '🍽️'}</div><div class="food-emoji-bg">${FOOD_NAME_EMOJI[c.name] || '🍽️'}</div></div>`
       : c.tier === 'Sebring Dunks'
       ? `<div class="sebringdunks-bg"></div>`
       : c.tier === 'Sebring Clutch'
@@ -10854,11 +10964,41 @@
     }
   }
 
+  let vipStatus = null;
+  let vipPendingPackId = null;
+
   function renderVipSection() {
     const el = document.getElementById('vipFriendCode');
     if (!el) return;
     const code = state.online && state.online.friendCode;
     el.textContent = code || 'Go online to get a code';
+    const buy = document.getElementById('btnVipCheckout');
+    const freePack = document.getElementById('btnVipFreePack');
+    const freeCard = document.getElementById('btnVipFreeCard');
+    const note = document.getElementById('vipStatusNote');
+    const vip = !!(vipStatus && vipStatus.vip);
+    const claims = (vipStatus && vipStatus.claims) || {};
+    if (buy) {
+      buy.textContent = vip ? 'VIP Active ✓' : 'Buy VIP — $14.99';
+      buy.disabled = vip;
+      buy.style.opacity = vip ? '0.6' : '1';
+      buy.style.cursor = vip ? 'default' : 'pointer';
+    }
+    if (freePack) {
+      freePack.textContent = claims.free_pack ? 'Free Pack Claimed ✓' : 'Choose Free Pack';
+      freePack.disabled = !vip || !!claims.free_pack;
+      freePack.style.opacity = (!vip || claims.free_pack) ? '0.55' : '1';
+    }
+    if (freeCard) {
+      freeCard.textContent = claims.free_card ? 'Free Card Claimed ✓' : 'Choose Free Card';
+      freeCard.disabled = !vip || !!claims.free_card;
+      freeCard.style.opacity = (!vip || claims.free_card) ? '0.55' : '1';
+    }
+    if (note) {
+      note.textContent = vip
+        ? 'VIP active! Infinite MT, 1B MT bonus, IRL Steph Curry, and your free pack & card are ready to claim.'
+        : 'Sign in to purchase VIP with Stripe for $14.99.';
+    }
   }
 
   function openWheelCardModal() {
@@ -14276,6 +14416,9 @@
         trade_received: "Trade complete! You received " + what,
         trade_declined: "Trade declined. " + what + " returned to you",
         trade_cancelled: "Trade cancelled. " + what + " returned to you",
+        vip_bonus_mt: "VIP bonus! +" + fmt(d.mt) + " MT",
+        vip_irl_curry: "VIP exclusive! You received Stephen Curry (IRL) 121 OVR",
+        vip_free_card: "VIP free card! You received " + what,
       }[d.reason] || ("Received " + what);
       toast(msg, d.reason === "trade_declined" ? "bad" : "good");
     }
@@ -14511,38 +14654,5 @@
   }
   onlineInit();
   </script>
-</body>
-</html>
-tElementById('tbWantFilter').addEventListener('input', renderTradeBuilder);
-    document.querySelector('.nav button[data-view="friends"]').addEventListener('click', () => refreshOnline(false));
-
-    renderFriends();
-    try { populateMiniFriendSelect(); } catch (e) {}
-    if (isOnline()) {
-      syncShowcase();
-      refreshOnline();
-    } else if (!state.onlineSkipped) {
-      openNickModal("new"); // first visit: ask for a nickname
-    }
-    // Check for new friend requests and trades every 30 seconds while the tab is open.
-    pollTimer = setInterval(() => { if (!document.hidden) refreshOnline(); }, 30000);
-    document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshOnline(); });
-  }
-  onlineInit();
-  </script>
-</body>
-</html>
-else if (!state.onlineSkipped) {
-      openNickModal("new"); // first visit: ask for a nickname
-    }
-    // Check for new friend requests and trades every 30 seconds while the tab is open.
-    pollTimer = setInterval(() => { if (!document.hidden) refreshOnline(); }, 30000);
-    document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshOnline(); });
-  }
-  onlineInit();
-  </script>
-</body>
-</html>
->
 </body>
 </html>
