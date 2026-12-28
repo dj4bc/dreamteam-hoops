@@ -1751,6 +1751,14 @@
     .courtkings-bg .ck-crown { position:absolute; right:10px; top:52px; font-size:44px; opacity:.55; filter:drop-shadow(0 3px 10px rgba(0,0,0,.45)); }
     .courtkings-bg .ck-logo { position:absolute; left:12px; bottom:54px; width:64px; height:64px; object-fit:contain; opacity:.35; filter:drop-shadow(0 4px 10px rgba(0,0,0,.4)); }
 
+    /* === Starter Pack === */
+    .starter-art { position:absolute; inset:3px; pointer-events:none; border:3px solid #ffe9a8; background:linear-gradient(135deg,#ffdf8a 0%,#f5a623 48%,#a65300 100%); }
+    .starter-art::before { content:'FREE'; position:absolute; right:8px; top:6px; font-family:'Teko',sans-serif; font-size:22px; font-weight:700; letter-spacing:1px; color:#fff; background:#d63000; padding:0 8px; border-radius:4px; transform:rotate(6deg); box-shadow:0 2px 8px rgba(0,0,0,.35); }
+    .starter-art::after { content:''; position:absolute; left:0; right:0; bottom:0; height:8px; background:linear-gradient(90deg,#f5a623,#ffe9a8,#f5a623); }
+    .starter-banner { display:flex; gap:14px; flex-wrap:wrap; align-items:center; justify-content:space-between; margin:0 0 14px 0; padding:14px 18px; border:2px solid #ffd98a; border-radius:10px; background:linear-gradient(120deg,#3d2506,#7a4708 55%,#3d2506); box-shadow:0 8px 26px rgba(245,166,35,.25); }
+    .starter-banner h3 { margin:0; font-family:'Teko',sans-serif; font-size:28px; letter-spacing:1px; color:#ffe9a8; }
+    .starter-banner p { margin:4px 0 0; font-size:13px; color:#f6e6c2; }
+
 
 
 
@@ -2585,6 +2593,7 @@
         <div class="small-muted" id="packSearchCount"></div>
       </div>
       <div class="small-muted" id="rerollTokenLabel" style="margin:-6px 0 12px 0;"></div>
+      <div id="starterPackBanner"></div>
       <div id="recentPacksBar" style="margin:0 0 14px 0; padding:10px 12px; border:1px solid #262d3b; background:#0d1118;"></div>
       <div class="packs-grid" id="packsGrid"></div>
 
@@ -6112,17 +6121,21 @@
       name: "Starter Pack",
       tier: "Guaranteed Legends",
       color: "#f5a623",
-      artBg: "linear-gradient(160deg, #ffcf66, #c96a10)",
+      artBg: "linear-gradient(160deg, #ffdf8a 0%, #f5a623 45%, #a65300 100%)",
+      artOverlay: `<div class="starter-art"></div>`,
       artPlayer: "Stephen Curry",
-      artImg: "https://cdn.nba.com/headshots/nba/latest/1040x760/201939.png",
+      artImg: "https://www.basketball-reference.com/req/202106291/images/headshots/curryst01.jpg",
       price: 0,
-      cards: 3,
-      desc: "A free starter pack with guaranteed legends: 96 OVR Stephen Curry, 90 OVR LeBron James, and 88 OVR Kobe Bryant. Claim once.",
-      odds: { "Stephen Curry": "96 OVR", "LeBron James": "90 OVR", "Kobe Bryant": "88 OVR" },
+      cards: 5,
+      mt: 25000,
+      desc: "FREE one-time Starter Pack for new players: a full starting five of 91–96 OVR legends plus 25,000 MT. Claim it at the top of the Pack Market.",
+      odds: { "5 Guaranteed Legends": "96 Curry · 94 LeBron · 92 Kobe · 91 Giannis · 91 Jokic", "+25,000 MT": "100%" },
       fixedCards: [
         { name: "Stephen Curry", team: "GSW", pos: "PG", tier: "Pink Diamond", ovr: 96 },
-        { name: "LeBron James", team: "LAL", pos: "SF", tier: "Diamond", ovr: 90 },
-        { name: "Kobe Bryant", team: "LAL", pos: "SG", tier: "Amethyst", ovr: 88 }
+        { name: "Kobe Bryant", team: "LAL", pos: "SG", tier: "Diamond", ovr: 92 },
+        { name: "LeBron James", team: "LAL", pos: "SF", tier: "Diamond", ovr: 94 },
+        { name: "Giannis Antetokounmpo", team: "MIL", pos: "PF", tier: "Diamond", ovr: 91 },
+        { name: "Nikola Jokic", team: "DEN", pos: "C", tier: "Diamond", ovr: 91 }
       ],
       oneTime: true
     },
@@ -8281,8 +8294,17 @@
       const hay = [p.name, p.tier, p.desc, p.artPlayer, ...(Object.keys(p.odds||{}))].join(' ').toLowerCase();
       return hay.includes(q);
     });
-    const filtered = filteredBase.filter(p => !favOnly || isFavoritePack(p.id))
-      .sort((a,b) => (isFavoritePack(b.id)?1:0) - (isFavoritePack(a.id)?1:0) || (((state.packStats && state.packStats[b.id] && state.packStats[b.id].opens)||0) - ((state.packStats && state.packStats[a.id] && state.packStats[a.id].opens)||0)));
+    const starterUnclaimed = p => (p.id === "welcome_starter" && !(state.claimedPacks && state.claimedPacks[p.id])) ? 1 : 0;
+    const filtered = filteredBase.filter(p => !favOnly || isFavoritePack(p.id) || starterUnclaimed(p))
+      .sort((a,b) => starterUnclaimed(b) - starterUnclaimed(a)
+        || (isFavoritePack(b.id)?1:0) - (isFavoritePack(a.id)?1:0)
+        || (((state.packStats && state.packStats[b.id] && state.packStats[b.id].opens)||0) - ((state.packStats && state.packStats[a.id] && state.packStats[a.id].opens)||0)));
+    const starterEl = document.getElementById('starterPackBanner');
+    if (starterEl) {
+      starterEl.innerHTML = starterUnclaimed(PACKS[0])
+        ? `<div class="starter-banner"><div><h3>🎁 FREE STARTER PACK — CLAIM YOURS</h3><p>New here? Claim 5 guaranteed 91–96 OVR legends + 25,000 MT once. Pinned at the top of the Pack Market.</p></div><button class="btn btn-primary" onclick="openPack('welcome_starter')">Claim Starter Pack</button></div>`
+        : '';
+    }
     const countEl = document.getElementById('packSearchCount');
     if (countEl) countEl.textContent = (q || favOnly) ? `Showing ${filtered.length} of ${PACKS.length} packs` : `${PACKS.length} packs`;
     const rerollEl = document.getElementById('rerollTokenLabel');
@@ -8635,6 +8657,8 @@
     }
 
     state.collection.push(...pulls);
+    if (pack.mt && !state.infiniteMT) state.mt = (Number(state.mt) || 0) + pack.mt;
+    if (pack.mt) toast(`+${fmt(pack.mt)} MT included!`, 'good');
     if (pack.oneTime) {
       if (!state.claimedPacks) state.claimedPacks = {};
       state.claimedPacks[pack.id] = true;
