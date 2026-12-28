@@ -9649,6 +9649,66 @@
     MT100K: {
       mt: 100000,
       message: "Big MT code redeemed: +100,000 MT!"
+    },
+    NBA75: {
+      mt: 75000,
+      message: "NBA 75th Anniversary bonus: +75,000 MT!"
+    },
+    ANNIVERSARY75: {
+      cards: [{ name: "Stephen Curry", team: "GSW", pos: "PG", tier: "75th", ovr: 121 }],
+      message: "121 OVR Stephen Curry (75th) added!"
+    },
+    FOODFEST: {
+      mt: 40000,
+      message: "Food Name bonus: +40,000 MT!"
+    },
+    TACKO128: {
+      cards: [{ name: "Tacko Fall", team: "CLE", pos: "C", tier: "Food Name", ovr: 128 }],
+      message: "128 OVR Tacko Fall added!"
+    },
+    SKYSCRAPER: {
+      mt: 45000,
+      message: "Skyscraper bonus: +45,000 MT!"
+    },
+    ICECOLD: {
+      cards: [{ name: "Stephen Curry", team: "GSW", pos: "PG", tier: "Ice Cold", ovr: 99 }],
+      message: "99 OVR Ice Cold Stephen Curry added!"
+    },
+    COURTKINGS: {
+      cards: [{ name: "Michael Jordan", team: "CHI", pos: "SG", tier: "Court Kings", ovr: 99 }],
+      message: "99 OVR Court Kings Michael Jordan added!"
+    },
+    HALLOFFAME: {
+      cards: [{ name: "Kareem Abdul-Jabbar", team: "LAL", pos: "C", tier: "Hall of Fame", ovr: 99 }],
+      message: "99 OVR Hall of Fame Kareem Abdul-Jabbar added!"
+    },
+    FOURTHQTR: {
+      cards: [{ name: "Kobe Bryant", team: "LAL", pos: "SG", tier: "Fourth Quarter", ovr: 99 }],
+      message: "99 OVR Fourth Quarter Kobe Bryant added!"
+    },
+    ALLSTAR: {
+      mt: 50000,
+      message: "All-Star bonus: +50,000 MT!"
+    },
+    FINALS: {
+      mt: 60000,
+      message: "NBA Finals bonus: +60,000 MT!"
+    },
+    BUCKETS: {
+      mt: 30000,
+      message: "Bucket bonus: +30,000 MT!"
+    },
+    REBOUND: {
+      mt: 15000,
+      message: "Rebound bonus: +15,000 MT!"
+    },
+    REROLL5: {
+      reroll: 5,
+      message: "Reroll bonus: +5 Reroll Tokens!"
+    },
+    XP5000: {
+      xp: 5000,
+      message: "XP bonus: +5,000 XP!"
     }
   };
 
@@ -9679,6 +9739,8 @@
     }
 
     if (found.def.mt && !state.infiniteMT) state.mt = (Number(state.mt) || 0) + found.def.mt;
+    if (found.def.reroll) state.rerollTokens = (Number(state.rerollTokens) || 0) + found.def.reroll;
+    if (found.def.xp) addXp(found.def.xp);
     if (Array.isArray(found.def.cards)) {
       found.def.cards.forEach(c => state.collection.push({ uid: uid(), ...c }));
     }
@@ -9688,16 +9750,21 @@
     renderCollection();
     renderLineup();
     renderCodesList();
+    renderPacks();
+    renderProgressViews();
     if (input) input.value = '';
     toast(found.def.message || "Code redeemed!", "good");
   }
 
   function codeRewardLabel(def) {
-    if (def.mt) return `+${fmt(def.mt)} MT`;
+    const parts = [];
+    if (def.mt) parts.push(`+${fmt(def.mt)} MT`);
+    if (def.reroll) parts.push(`+${def.reroll} Reroll Tokens`);
+    if (def.xp) parts.push(`+${fmt(def.xp)} XP`);
     if (Array.isArray(def.cards) && def.cards.length) {
-      return def.cards.map(c => `${c.name} ${c.ovr} ${c.tier}`).join(', ');
+      parts.push(def.cards.map(c => `${c.name} ${c.ovr} ${c.tier}`).join(', '));
     }
-    return "Reward";
+    return parts.join(' + ') || "Reward";
   }
 
   function renderCodesList() {
