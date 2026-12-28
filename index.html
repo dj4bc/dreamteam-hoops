@@ -1759,6 +1759,43 @@
     .starter-banner h3 { margin:0; font-family:'Teko',sans-serif; font-size:28px; letter-spacing:1px; color:#ffe9a8; }
     .starter-banner p { margin:4px 0 0; font-size:13px; color:#f6e6c2; }
 
+    /* === Sibling Duo: NBA siblings on one card === */
+    .tier-sibduo { background:linear-gradient(160deg,#1a103a 0%,#6a2dd4 45%,#ff7ad9 100%); box-shadow:0 0 0 3px #ffd6f5, 0 16px 34px rgba(60,10,90,.45); border-color:#ffd6f5; }
+    .sibduo-bg { position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden; border:3px solid #ffd6f5; background:radial-gradient(circle at 78% 18%, rgba(255,214,245,.5), transparent 30%), linear-gradient(160deg,#1a103a 0%,#6a2dd4 48%,#ff7ad9 100%); }
+    .sibduo-bg::before { content:'BROTHERS'; position:absolute; left:-6px; top:64px; font-family:'Teko',sans-serif; font-size:34px; font-weight:700; color:rgba(255,255,255,.2); transform:rotate(-14deg); letter-spacing:2px; }
+    .sibduo-bg::after { content:'🤝'; position:absolute; right:10px; top:54px; font-size:30px; opacity:.55; filter:drop-shadow(0 4px 10px rgba(0,0,0,.35)); }
+    .tier-sibduo .card-tier-badge { background:rgba(26,16,58,.86); border-color:#ffd6f5; color:#ffe9fa; }
+    .tier-sibduo .card-stats { background:rgba(26,16,58,.4); border-color:rgba(255,214,245,.28); }
+    .tier-sibduo .card-name { color:#fff; text-shadow:0 2px 6px rgba(0,0,0,.75); font-size:20px; line-height:1.06; min-height:46px; flex-direction:column; margin-top:2px; gap:0; }
+    .tier-sibduo .card-name .duo-amp { color:#ffd6f5; font-size:16px; }
+    .tier-sibduo .card-team, .tier-sibduo .card-ovr, .tier-sibduo .card-pos { color:#ffe9fa; }
+    .tier-sibduo .card-art { height:138px; align-items:flex-start; padding-top:2px; margin:2px 0 2px; }
+    .sib-pair-art { display:flex; align-items:flex-start; justify-content:center; gap:4px; width:100%; }
+    .sib-pair-art .sib-person { display:flex; flex-direction:column; align-items:center; width:44%; min-width:0; }
+    .tier-sibduo .card-avatar.sib-av { width:82px; height:82px; border:2.5px solid #ffd6f5; box-shadow:0 6px 18px rgba(20,5,40,.45); font-size:30px; }
+    .sib-pair-art .sib-plus { align-self:center; margin-top:24px; font-family:'Teko',sans-serif; font-size:24px; font-weight:700; color:#ffd6f5; text-shadow:0 2px 6px rgba(0,0,0,.5); line-height:1; }
+    .sib-pair-art .sib-label { margin-top:4px; font-size:9.5px; font-weight:700; line-height:1.08; color:#fff; text-align:center; text-shadow:0 1px 4px rgba(0,0,0,.85); max-width:88px; }
+    .sibduo-art { position:absolute; inset:3px; pointer-events:none; border:3px solid #ffd6f5; background:linear-gradient(180deg,rgba(26,16,58,.12) 0%,rgba(106,45,212,.3) 60%,rgba(26,16,58,.78) 100%); }
+    .sibduo-art::before { content:'🤝 DUO'; position:absolute; right:5px; top:5px; font-family:'Teko',sans-serif; font-size:14px; font-weight:700; letter-spacing:.5px; color:#1a103a; background:#ffd6f5; padding:1px 6px; border-radius:4px; box-shadow:0 2px 6px rgba(0,0,0,.3); }
+    .sibduo-art::after { content:''; position:absolute; left:0; right:0; bottom:0; height:8px; background:linear-gradient(90deg,#6a2dd4,#ffd6f5,#ff7ad9,#6a2dd4); }
+    .sib-art-pair { position:absolute; left:50%; bottom:20px; transform:translateX(-50%); display:flex; align-items:center; gap:4px; }
+    .sib-art-pair img { width:38px; height:38px; border-radius:50%; object-fit:cover; object-position:top center; border:2px solid #ffd6f5; background:#1a103a; box-shadow:0 4px 10px rgba(0,0,0,.45); }
+    .sib-art-pair span { font-family:'Teko',sans-serif; font-size:20px; color:#ffd6f5; font-weight:700; text-shadow:0 2px 4px rgba(0,0,0,.7); }
+
+    /* === Single Pack: NBA only children === */
+    .tier-single { background:linear-gradient(160deg,#061a2e 0%,#0b4f7c 45%,#38bdf8 85%,#e0f2fe 100%); box-shadow:0 0 0 3px #bae6fd, 0 16px 38px rgba(8,60,110,.55); border-color:#bae6fd; }
+    .single-bg { position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden; border:3px solid #bae6fd; background:radial-gradient(circle at 50% 38%, rgba(186,230,253,.32), transparent 46%), linear-gradient(160deg,#061a2e 0%,#0b4f7c 50%,#1d8fd1 85%,#7dd3fc 100%); }
+    .single-bg::before { content:'ONLY CHILD'; position:absolute; left:-8px; top:60px; font-family:'Teko',sans-serif; font-size:34px; font-weight:700; color:rgba(224,242,254,.24); transform:rotate(-13deg); letter-spacing:2px; }
+    .single-bg::after { content:'1'; position:absolute; right:10px; top:50px; font-family:'Teko',sans-serif; font-size:64px; font-weight:700; line-height:1; color:rgba(224,242,254,.26); }
+    .tier-single .card-tier-badge { background:rgba(6,26,46,.86); border-color:#bae6fd; color:#e0f2fe; }
+    .tier-single .card-stats { background:rgba(6,26,46,.38); border-color:rgba(186,230,253,.28); }
+    .tier-single .card-name { color:#fff; text-shadow:0 2px 6px rgba(0,0,0,.7); font-size:25px; min-height:48px; }
+    .tier-single .card-team, .tier-single .card-ovr, .tier-single .card-pos { color:#e0f2fe; }
+    .tier-single .card-avatar { border-color:#bae6fd; box-shadow:0 0 0 4px rgba(186,230,253,.2), 0 10px 26px rgba(0,0,0,.45); }
+    .single-art { position:absolute; inset:3px; pointer-events:none; border:3px solid #bae6fd; background:linear-gradient(180deg,rgba(6,26,46,.05) 0%,rgba(11,79,124,.2) 55%,rgba(6,26,46,.78) 100%); }
+    .single-art::before { content:'ONLY CHILD'; position:absolute; left:5px; top:5px; font-family:'Teko',sans-serif; font-size:13px; font-weight:700; letter-spacing:.6px; color:#061a2e; background:#bae6fd; padding:1px 6px; border-radius:4px; box-shadow:0 2px 6px rgba(0,0,0,.3); }
+    .single-art::after { content:''; position:absolute; left:0; right:0; bottom:0; height:8px; background:linear-gradient(90deg,#0b4f7c,#bae6fd,#38bdf8,#0b4f7c); }
+
 
 
 
@@ -2766,6 +2803,8 @@
           <option value="Court Kings">Court Kings</option>
           <option value="Hall of Fame">Hall of Fame</option>
           <option value="Fourth Quarter">Fourth Quarter</option>
+          <option value="Duo">Duo</option>
+          <option value="Single">Single</option>
           <option value="Cupid's Fastbreak">Cupid's Fastbreak</option>
           <option value="Midnight Buzzer">Midnight Buzzer</option>
           <option value="Hardwood Royalty">Hardwood Royalty</option>
@@ -3930,6 +3969,8 @@
     "Court Kings": { color: "#d6a55a", class: "tier-courtkings", min: 92, max: 99, value: 4600 },
     "Hall of Fame": { color: "#f5dc93", class: "tier-halloffame", min: 92, max: 99, value: 4800 },
     "Fourth Quarter": { color: "#ff6b35", class: "tier-fourthqtr", min: 92, max: 99, value: 4800 },
+    "Duo": { color: "#ff7ad9", class: "tier-sibduo", min: 90, max: 99, value: 4200 },
+    "Single": { color: "#38bdf8", class: "tier-single", min: 80, max: 99, value: 3800 },
     "Cupid's Fastbreak": { color: "#ff6b9d", class: "tier-cupidsfastbreak", min: 92, max: 99, value: 3600 },
     "Midnight Buzzer": { color: "#6d28d9", class: "tier-midnightbuzzer", min: 94, max: 99, value: 3800 },
     "Hardwood Royalty": { color: "#b45309", class: "tier-hardwoodroyalty", min: 95, max: 99, value: 4000 },
@@ -3950,7 +3991,7 @@
     "Bench Mob":        { color: "#ffe08a", class: "tier-benchmob",   min: 84, max: 93, value: 1400 },
     "Flashback Friday": { color: "#ff5fd2", class: "tier-flashback",  min: 92, max: 100, value: 4000 }
   };
-  const TIER_ORDER = ["Betty","S.A.O","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","WNBA Champions","Rain","Ranial Rebounds","Ran I-See Hoops","Sweet Swish","Soulmate Swish","Best Shoes","New Years Eve","Lebronto","GSW Players","Leftys","Rightys","Most PPG","Loyalty","R.I.P","Traitors","Bucket Bros","Bucket Trios","75th","Food Name","Skyscraper","Ice Cold","Court Kings","Hall of Fame","Fourth Quarter","Cupid\'s Fastbreak","Midnight Buzzer","Hardwood Royalty","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze","Nothing But Net"];
+  const TIER_ORDER = ["Betty","S.A.O","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","WNBA Champions","Rain","Ranial Rebounds","Ran I-See Hoops","Sweet Swish","Soulmate Swish","Best Shoes","New Years Eve","Lebronto","GSW Players","Leftys","Rightys","Most PPG","Loyalty","R.I.P","Traitors","Bucket Bros","Bucket Trios","75th","Food Name","Skyscraper","Ice Cold","Court Kings","Hall of Fame","Fourth Quarter","Duo","Single","Cupid\'s Fastbreak","Midnight Buzzer","Hardwood Royalty","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze","Nothing But Net"];
 
   // Player headshots (Basketball-Reference). Used for card art.
     const PLAYER_PHOTOS = {
@@ -4319,7 +4360,109 @@
     "Zach Edey": "https://www.basketball-reference.com/req/202106291/images/headshots/edeyza01.jpg",
     "Ivica Zubac": "https://www.basketball-reference.com/req/202106291/images/headshots/zubaciv01.jpg",
     "Deandre Ayton": "https://www.basketball-reference.com/req/202106291/images/headshots/aytonde01.jpg",
-    "Bol Bol": "https://www.basketball-reference.com/req/202106291/images/headshots/bolbo01.jpg"
+    "Bol Bol": "https://www.basketball-reference.com/req/202106291/images/headshots/bolbo01.jpg",
+    "Stephen Curry & Seth Curry": "https://www.basketball-reference.com/req/202106291/images/headshots/curryst01.jpg",
+    "Pau Gasol & Marc Gasol": "https://www.basketball-reference.com/req/202106291/images/headshots/gasolpa01.jpg",
+    "Giannis Antetokounmpo & Thanasis Antetokounmpo": "https://www.basketball-reference.com/req/202106291/images/headshots/antetgi01.jpg",
+    "Amen Thompson & Ausar Thompson": "https://cdn.nba.com/headshots/nba/latest/1040x760/1641708.png",
+    "Kostas Antetokounmpo": "https://www.basketball-reference.com/req/202106291/images/headshots/antetko01.jpg",
+    "Giannis Antetokounmpo & Kostas Antetokounmpo": "https://www.basketball-reference.com/req/202106291/images/headshots/antetgi01.jpg",
+    "Lonzo Ball": "https://www.basketball-reference.com/req/202106291/images/headshots/balllo01.jpg",
+    "LaMelo Ball & Lonzo Ball": "https://www.basketball-reference.com/req/202106291/images/headshots/ballla01.jpg",
+    "Moritz Wagner": "https://www.basketball-reference.com/req/202106291/images/headshots/wagnemo01.jpg",
+    "Franz Wagner & Moritz Wagner": "https://www.basketball-reference.com/req/202106291/images/headshots/wagnefr01.jpg",
+    "Mychel Thompson": "https://www.basketball-reference.com/req/202106291/images/headshots/thompmy02.jpg",
+    "Klay Thompson & Mychel Thompson": "https://www.basketball-reference.com/req/202106291/images/headshots/thompkl01.jpg",
+    "Justin Holiday": "https://www.basketball-reference.com/req/202106291/images/headshots/holidju01.jpg",
+    "Jrue Holiday & Justin Holiday": "https://www.basketball-reference.com/req/202106291/images/headshots/holidjr01.jpg",
+    "Aaron Holiday": "https://www.basketball-reference.com/req/202106291/images/headshots/holidaa01.jpg",
+    "Jrue Holiday & Aaron Holiday": "https://www.basketball-reference.com/req/202106291/images/headshots/holidjr01.jpg",
+    "Robin Lopez": "https://www.basketball-reference.com/req/202106291/images/headshots/lopezro01.jpg",
+    "Brook Lopez & Robin Lopez": "https://www.basketball-reference.com/req/202106291/images/headshots/lopezbr01.jpg",
+    "Gerald Wilkins": "https://www.basketball-reference.com/req/202106291/images/headshots/wilkige01.jpg",
+    "Dominique Wilkins & Gerald Wilkins": "https://www.basketball-reference.com/req/202106291/images/headshots/wilkido01.jpg",
+    "Horace Grant": "https://www.basketball-reference.com/req/202106291/images/headshots/grantho01.jpg",
+    "Harvey Grant": "https://www.basketball-reference.com/req/202106291/images/headshots/grantha01.jpg",
+    "Horace Grant & Harvey Grant": "https://www.basketball-reference.com/req/202106291/images/headshots/grantho01.jpg",
+    "Taylor Griffin": "https://commons.wikimedia.org/wiki/Special:FilePath/Taylor_Griffin.jpg?width=400",
+    "Blake Griffin & Taylor Griffin": "https://www.basketball-reference.com/req/202106291/images/headshots/griffbl01.jpg",
+    "Bernard King": "https://www.basketball-reference.com/req/202106291/images/headshots/kingbe01.jpg",
+    "Albert King": "https://www.basketball-reference.com/req/202106291/images/headshots/kingal01.jpg",
+    "Bernard King & Albert King": "https://www.basketball-reference.com/req/202106291/images/headshots/kingbe01.jpg",
+    "Marcus Morris": "https://www.basketball-reference.com/req/202106291/images/headshots/morrima03.jpg",
+    "Marcus Morris & Markieff Morris": "https://www.basketball-reference.com/req/202106291/images/headshots/morrima03.jpg",
+    "Jim Paxson": "https://www.basketball-reference.com/req/202106291/images/headshots/paxsoji02.jpg",
+    "John Paxson": "https://www.basketball-reference.com/req/202106291/images/headshots/paxsojo01.jpg",
+    "Jim Paxson & John Paxson": "https://www.basketball-reference.com/req/202106291/images/headshots/paxsoji02.jpg",
+    "Goran Dragić": "https://www.basketball-reference.com/req/202106291/images/headshots/dragigo01.jpg",
+    "Zoran Dragić": "https://www.basketball-reference.com/req/202106291/images/headshots/dragizo01.jpg",
+    "Goran Dragić & Zoran Dragić": "https://www.basketball-reference.com/req/202106291/images/headshots/dragigo01.jpg",
+    "Keegan Murray": "https://www.basketball-reference.com/req/202106291/images/headshots/murrake02.jpg",
+    "Kris Murray": "https://www.basketball-reference.com/req/202106291/images/headshots/murrakr01.jpg",
+    "Keegan Murray & Kris Murray": "https://www.basketball-reference.com/req/202106291/images/headshots/murrake02.jpg",
+    "Jaden McDaniels": "https://www.basketball-reference.com/req/202106291/images/headshots/mcdanja02.jpg",
+    "Jalen McDaniels": "https://www.basketball-reference.com/req/202106291/images/headshots/mcdanja01.jpg",
+    "Jaden McDaniels & Jalen McDaniels": "https://www.basketball-reference.com/req/202106291/images/headshots/mcdanja02.jpg",
+    "Jeff Teague": "https://www.basketball-reference.com/req/202106291/images/headshots/teaguje01.jpg",
+    "Marquis Teague": "https://www.basketball-reference.com/req/202106291/images/headshots/teaguma01.jpg",
+    "Jeff Teague & Marquis Teague": "https://www.basketball-reference.com/req/202106291/images/headshots/teaguje01.jpg",
+    "Dick Van Arsdale": "https://www.basketball-reference.com/req/202106291/images/headshots/vanardi01.jpg",
+    "Tom Van Arsdale": "https://commons.wikimedia.org/wiki/Special:FilePath/Tom_Van_Arsdale.jpeg?width=400",
+    "Dick Van Arsdale & Tom Van Arsdale": "https://www.basketball-reference.com/req/202106291/images/headshots/vanardi01.jpg",
+    "Tyus Jones": "https://www.basketball-reference.com/req/202106291/images/headshots/jonesty01.jpg",
+    "Tre Jones": "https://www.basketball-reference.com/req/202106291/images/headshots/jonestr01.jpg",
+    "Tyus Jones & Tre Jones": "https://www.basketball-reference.com/req/202106291/images/headshots/jonesty01.jpg",
+    "Caleb Martin": "https://www.basketball-reference.com/req/202106291/images/headshots/martica02.jpg",
+    "Cody Martin": "https://www.basketball-reference.com/req/202106291/images/headshots/martico01.jpg",
+    "Caleb Martin & Cody Martin": "https://www.basketball-reference.com/req/202106291/images/headshots/martica02.jpg",
+    "Willy Hernangómez": "https://www.basketball-reference.com/req/202106291/images/headshots/hernawi01.jpg",
+    "Juancho Hernangómez": "https://www.basketball-reference.com/req/202106291/images/headshots/hernaju01.jpg",
+    "Willy Hernangómez & Juancho Hernangómez": "https://www.basketball-reference.com/req/202106291/images/headshots/hernawi01.jpg",
+    "Justin Holiday & Aaron Holiday": "https://www.basketball-reference.com/req/202106291/images/headshots/holidju01.jpg",
+    "Jerami Grant": "https://www.basketball-reference.com/req/202106291/images/headshots/grantje01.jpg",
+    "Jerian Grant": "https://www.basketball-reference.com/req/202106291/images/headshots/grantje02.jpg",
+    "Jerami Grant & Jerian Grant": "https://www.basketball-reference.com/req/202106291/images/headshots/grantje01.jpg",
+    "Drew Gordon": "https://www.basketball-reference.com/req/202106291/images/headshots/gordodr01.jpg",
+    "Aaron Gordon & Drew Gordon": "https://www.basketball-reference.com/req/202106291/images/headshots/gordoaa01.jpg",
+    "Obi Toppin": "https://www.basketball-reference.com/req/202106291/images/headshots/toppiob01.jpg",
+    "Jacob Toppin": "https://www.basketball-reference.com/req/202106291/images/headshots/toppija01.jpg",
+    "Obi Toppin & Jacob Toppin": "https://www.basketball-reference.com/req/202106291/images/headshots/toppiob01.jpg",
+    "Jon Barry": "https://www.basketball-reference.com/req/202106291/images/headshots/barryjo01.jpg",
+    "Brent Barry": "https://www.basketball-reference.com/req/202106291/images/headshots/barrybr01.jpg",
+    "Jon Barry & Brent Barry": "https://www.basketball-reference.com/req/202106291/images/headshots/barryjo01.jpg",
+    "Delon Wright": "https://www.basketball-reference.com/req/202106291/images/headshots/wrighde01.jpg",
+    "Dorell Wright": "https://www.basketball-reference.com/req/202106291/images/headshots/wrighdo01.jpg",
+    "Delon Wright & Dorell Wright": "https://www.basketball-reference.com/req/202106291/images/headshots/wrighde01.jpg",
+    "Julian Champagnie": "https://www.basketball-reference.com/req/202106291/images/headshots/champju02.jpg",
+    "Justin Champagnie": "https://www.basketball-reference.com/req/202106291/images/headshots/champju01.jpg",
+    "Julian Champagnie & Justin Champagnie": "https://www.basketball-reference.com/req/202106291/images/headshots/champju02.jpg",
+    "Max Christie": "https://www.basketball-reference.com/req/202106291/images/headshots/chrisma02.jpg",
+    "Cam Christie": "https://www.basketball-reference.com/req/202106291/images/headshots/chrisca02.jpg",
+    "Max Christie & Cam Christie": "https://www.basketball-reference.com/req/202106291/images/headshots/chrisma02.jpg",
+    "Mason Plumlee": "https://www.basketball-reference.com/req/202106291/images/headshots/plumlma01.jpg",
+    "Miles Plumlee": "https://www.basketball-reference.com/req/202106291/images/headshots/plumlmi01.jpg",
+    "Mason Plumlee & Miles Plumlee": "https://www.basketball-reference.com/req/202106291/images/headshots/plumlma01.jpg",
+    "Tyler Zeller": "https://www.basketball-reference.com/req/202106291/images/headshots/zellety01.jpg",
+    "Cody Zeller": "https://www.basketball-reference.com/req/202106291/images/headshots/zelleco01.jpg",
+    "Tyler Zeller & Cody Zeller": "https://www.basketball-reference.com/req/202106291/images/headshots/zellety01.jpg",
+    "Jason Collins": "https://www.basketball-reference.com/req/202106291/images/headshots/collija04.jpg",
+    "Jarron Collins": "https://www.basketball-reference.com/req/202106291/images/headshots/collija03.jpg",
+    "Jason Collins & Jarron Collins": "https://www.basketball-reference.com/req/202106291/images/headshots/collija04.jpg",
+    "Marcus Landry": "https://www.basketball-reference.com/req/202106291/images/headshots/landrma01.jpg",
+    "Carl Landry": "https://www.basketball-reference.com/req/202106291/images/headshots/landrca01.jpg",
+    "Marcus Landry & Carl Landry": "https://www.basketball-reference.com/req/202106291/images/headshots/landrma01.jpg",
+    "Gus Williams": "https://www.basketball-reference.com/req/202106291/images/headshots/willigu01.jpg",
+    "Ray Williams": "https://en.wikipedia.org/wiki/Special:FilePath/Ray_Williams_%28basketball%29.jpg?width=400",
+    "Gus Williams & Ray Williams": "https://www.basketball-reference.com/req/202106291/images/headshots/willigu01.jpg",
+    "Grant Hill": "https://www.basketball-reference.com/req/202106291/images/headshots/hillgr01.jpg",
+    "Joe Johnson": "https://www.basketball-reference.com/req/202106291/images/headshots/johnsjo02.jpg",
+    "George Hill": "https://www.basketball-reference.com/req/202106291/images/headshots/hillge01.jpg",
+    "Ziaire Williams": "https://www.basketball-reference.com/req/202106291/images/headshots/willizi02.jpg",
+    "Stanley Johnson": "https://www.basketball-reference.com/req/202106291/images/headshots/johnsst04.jpg",
+    "Larry Jones": "https://www.basketball-reference.com/req/202106291/images/headshots/jonesla01.jpg",
+    "Rawle Alkins": "https://www.basketball-reference.com/req/202106291/images/headshots/alkinra01.jpg",
+    "Antonius Cleveland": "https://www.basketball-reference.com/req/202106291/images/headshots/clevean01.jpg",
+    "Ron Bonham": "https://en.wikipedia.org/wiki/Special:FilePath/1963_NCAA_Basketball_Championship_program_-_Ron_Bonham_%28cropped%29.jpg?width=500",
   };
 
   // Dunk-themed action photos for Dunk Dynasty cards (fallback to normal headshot)
@@ -4354,6 +4497,48 @@
     if (base && PLAYER_PHOTOS[base]) return PLAYER_PHOTOS[base];
     return null;
   }
+
+  const DUO_PAIRS = {
+    "Stephen Curry & Seth Curry": {"photoA": "https://www.basketball-reference.com/req/202106291/images/headshots/curryst01.jpg", "photoB": "https://www.basketball-reference.com/req/202106291/images/headshots/curryse01.jpg", "nameA": "Stephen Curry", "nameB": "Seth Curry", "posA": "PG", "posB": "SG", "teamA": "GSW", "teamB": "GSW"},
+    "Pau Gasol & Marc Gasol": {"photoA": "https://www.basketball-reference.com/req/202106291/images/headshots/gasolpa01.jpg", "photoB": "https://www.basketball-reference.com/req/202106291/images/headshots/gasolma01.jpg", "nameA": "Pau Gasol", "nameB": "Marc Gasol", "posA": "C", "posB": "C", "teamA": "MIL", "teamB": "LAL"},
+    "Giannis Antetokounmpo & Thanasis Antetokounmpo": {"photoA": "https://www.basketball-reference.com/req/202106291/images/headshots/antetgi01.jpg", "photoB": "https://www.basketball-reference.com/req/202106291/images/headshots/antetth01.jpg", "nameA": "Giannis Antetokounmpo", "nameB": "Thanasis Antetokounmpo", "posA": "PF", "posB": "PF", "teamA": "MIA", "teamB": "MIL"},
+    "Amen Thompson & Ausar Thompson": {"photoA": "https://cdn.nba.com/headshots/nba/latest/1040x760/1641708.png", "photoB": "https://cdn.nba.com/headshots/nba/latest/1040x760/1641709.png", "nameA": "Amen Thompson", "nameB": "Ausar Thompson", "posA": "SG", "posB": "SF", "teamA": "HOU", "teamB": "DET"},
+    "Giannis Antetokounmpo & Kostas Antetokounmpo": {"photoA": "https://www.basketball-reference.com/req/202106291/images/headshots/antetgi01.jpg", "photoB": "https://www.basketball-reference.com/req/202106291/images/headshots/antetko01.jpg", "nameA": "Giannis Antetokounmpo", "nameB": "Kostas Antetokounmpo", "posA": "PF", "posB": "PF", "teamA": "MIA", "teamB": "LAL"},
+    "LaMelo Ball & Lonzo Ball": {"photoA": "https://www.basketball-reference.com/req/202106291/images/headshots/ballla01.jpg", "photoB": "https://www.basketball-reference.com/req/202106291/images/headshots/balllo01.jpg", "nameA": "LaMelo Ball", "nameB": "Lonzo Ball", "posA": "PG", "posB": "PG", "teamA": "MIN", "teamB": "CLE"},
+    "Franz Wagner & Moritz Wagner": {"photoA": "https://www.basketball-reference.com/req/202106291/images/headshots/wagnefr01.jpg", "photoB": "https://www.basketball-reference.com/req/202106291/images/headshots/wagnemo01.jpg", "nameA": "Franz Wagner", "nameB": "Moritz Wagner", "posA": "SF", "posB": "C", "teamA": "ORL", "teamB": "BKN"},
+    "Klay Thompson & Mychel Thompson": {"photoA": "https://www.basketball-reference.com/req/202106291/images/headshots/thompkl01.jpg", "photoB": "https://www.basketball-reference.com/req/202106291/images/headshots/thompmy02.jpg", "nameA": "Klay Thompson", "nameB": "Mychel Thompson", "posA": "SG", "posB": "SG", "teamA": "MIA", "teamB": "CLE"},
+    "Jrue Holiday & Justin Holiday": {"photoA": "https://www.basketball-reference.com/req/202106291/images/headshots/holidjr01.jpg", "photoB": "https://www.basketball-reference.com/req/202106291/images/headshots/holidju01.jpg", "nameA": "Jrue Holiday", "nameB": "Justin Holiday", "posA": "PG", "posB": "SG", "teamA": "POR", "teamB": "DEN"},
+    "Jrue Holiday & Aaron Holiday": {"photoA": "https://www.basketball-reference.com/req/202106291/images/headshots/holidjr01.jpg", "photoB": "https://www.basketball-reference.com/req/202106291/images/headshots/holidaa01.jpg", "nameA": "Jrue Holiday", "nameB": "Aaron Holiday", "posA": "PG", "posB": "PG", "teamA": "POR", "teamB": "HOU"},
+    "Brook Lopez & Robin Lopez": {"photoA": "https://www.basketball-reference.com/req/202106291/images/headshots/lopezbr01.jpg", "photoB": "https://www.basketball-reference.com/req/202106291/images/headshots/lopezro01.jpg", "nameA": "Brook Lopez", "nameB": "Robin Lopez", "posA": "C", "posB": "C", "teamA": "LAC", "teamB": "MIL"},
+    "Dominique Wilkins & Gerald Wilkins": {"photoA": "https://www.basketball-reference.com/req/202106291/images/headshots/wilkido01.jpg", "photoB": "https://www.basketball-reference.com/req/202106291/images/headshots/wilkige01.jpg", "nameA": "Dominique Wilkins", "nameB": "Gerald Wilkins", "posA": "SF", "posB": "SG", "teamA": "ORL", "teamB": "ORL"},
+    "Horace Grant & Harvey Grant": {"photoA": "https://www.basketball-reference.com/req/202106291/images/headshots/grantho01.jpg", "photoB": "https://www.basketball-reference.com/req/202106291/images/headshots/grantha01.jpg", "nameA": "Horace Grant", "nameB": "Harvey Grant", "posA": "PF", "posB": "PF", "teamA": "LAL", "teamB": "PHI"},
+    "Blake Griffin & Taylor Griffin": {"photoA": "https://www.basketball-reference.com/req/202106291/images/headshots/griffbl01.jpg", "photoB": "https://commons.wikimedia.org/wiki/Special:FilePath/Taylor_Griffin.jpg?width=400", "nameA": "Blake Griffin", "nameB": "Taylor Griffin", "posA": "PF", "posB": "SF", "teamA": "BOS", "teamB": "PHX"},
+    "Bernard King & Albert King": {"photoA": "https://www.basketball-reference.com/req/202106291/images/headshots/kingbe01.jpg", "photoB": "https://www.basketball-reference.com/req/202106291/images/headshots/kingal01.jpg", "nameA": "Bernard King", "nameB": "Albert King", "posA": "SF", "posB": "SF", "teamA": "NJN", "teamB": "WAS"},
+    "Marcus Morris & Markieff Morris": {"photoA": "https://www.basketball-reference.com/req/202106291/images/headshots/morrima03.jpg", "photoB": "https://cdn.nba.com/headshots/nba/latest/1040x760/202693.png", "nameA": "Marcus Morris", "nameB": "Markieff Morris", "posA": "PF", "posB": "PF", "teamA": "CLE", "teamB": "LAL"},
+    "Jim Paxson & John Paxson": {"photoA": "https://www.basketball-reference.com/req/202106291/images/headshots/paxsoji02.jpg", "photoB": "https://www.basketball-reference.com/req/202106291/images/headshots/paxsojo01.jpg", "nameA": "Jim Paxson", "nameB": "John Paxson", "posA": "SG", "posB": "PG", "teamA": "BOS", "teamB": "CHI"},
+    "Goran Dragić & Zoran Dragić": {"photoA": "https://www.basketball-reference.com/req/202106291/images/headshots/dragigo01.jpg", "photoB": "https://www.basketball-reference.com/req/202106291/images/headshots/dragizo01.jpg", "nameA": "Goran Dragić", "nameB": "Zoran Dragić", "posA": "PG", "posB": "SG", "teamA": "MIL", "teamB": "MIA"},
+    "Keegan Murray & Kris Murray": {"photoA": "https://www.basketball-reference.com/req/202106291/images/headshots/murrake02.jpg", "photoB": "https://www.basketball-reference.com/req/202106291/images/headshots/murrakr01.jpg", "nameA": "Keegan Murray", "nameB": "Kris Murray", "posA": "PF", "posB": "SF", "teamA": "SAC", "teamB": "MEM"},
+    "Jaden McDaniels & Jalen McDaniels": {"photoA": "https://www.basketball-reference.com/req/202106291/images/headshots/mcdanja02.jpg", "photoB": "https://www.basketball-reference.com/req/202106291/images/headshots/mcdanja01.jpg", "nameA": "Jaden McDaniels", "nameB": "Jalen McDaniels", "posA": "SF", "posB": "PF", "teamA": "MIN", "teamB": "WAS"},
+    "Jeff Teague & Marquis Teague": {"photoA": "https://www.basketball-reference.com/req/202106291/images/headshots/teaguje01.jpg", "photoB": "https://www.basketball-reference.com/req/202106291/images/headshots/teaguma01.jpg", "nameA": "Jeff Teague", "nameB": "Marquis Teague", "posA": "PG", "posB": "PG", "teamA": "MIL", "teamB": "MEM"},
+    "Dick Van Arsdale & Tom Van Arsdale": {"photoA": "https://www.basketball-reference.com/req/202106291/images/headshots/vanardi01.jpg", "photoB": "https://commons.wikimedia.org/wiki/Special:FilePath/Tom_Van_Arsdale.jpeg?width=400", "nameA": "Dick Van Arsdale", "nameB": "Tom Van Arsdale", "posA": "SG", "posB": "SF", "teamA": "PHX", "teamB": "PHX"},
+    "Tyus Jones & Tre Jones": {"photoA": "https://www.basketball-reference.com/req/202106291/images/headshots/jonesty01.jpg", "photoB": "https://www.basketball-reference.com/req/202106291/images/headshots/jonestr01.jpg", "nameA": "Tyus Jones", "nameB": "Tre Jones", "posA": "PG", "posB": "PG", "teamA": "DEN", "teamB": "CHI"},
+    "Caleb Martin & Cody Martin": {"photoA": "https://www.basketball-reference.com/req/202106291/images/headshots/martica02.jpg", "photoB": "https://www.basketball-reference.com/req/202106291/images/headshots/martico01.jpg", "nameA": "Caleb Martin", "nameB": "Cody Martin", "posA": "SF", "posB": "SF", "teamA": "DAL", "teamB": "IND"},
+    "Willy Hernangómez & Juancho Hernangómez": {"photoA": "https://www.basketball-reference.com/req/202106291/images/headshots/hernawi01.jpg", "photoB": "https://www.basketball-reference.com/req/202106291/images/headshots/hernaju01.jpg", "nameA": "Willy Hernangómez", "nameB": "Juancho Hernangómez", "posA": "C", "posB": "PF", "teamA": "NOP", "teamB": "TOR"},
+    "Justin Holiday & Aaron Holiday": {"photoA": "https://www.basketball-reference.com/req/202106291/images/headshots/holidju01.jpg", "photoB": "https://www.basketball-reference.com/req/202106291/images/headshots/holidaa01.jpg", "nameA": "Justin Holiday", "nameB": "Aaron Holiday", "posA": "SG", "posB": "PG", "teamA": "DEN", "teamB": "HOU"},
+    "Jerami Grant & Jerian Grant": {"photoA": "https://www.basketball-reference.com/req/202106291/images/headshots/grantje01.jpg", "photoB": "https://www.basketball-reference.com/req/202106291/images/headshots/grantje02.jpg", "nameA": "Jerami Grant", "nameB": "Jerian Grant", "posA": "PF", "posB": "SG", "teamA": "MEM", "teamB": "WAS"},
+    "Aaron Gordon & Drew Gordon": {"photoA": "https://www.basketball-reference.com/req/202106291/images/headshots/gordoaa01.jpg", "photoB": "https://www.basketball-reference.com/req/202106291/images/headshots/gordodr01.jpg", "nameA": "Aaron Gordon", "nameB": "Drew Gordon", "posA": "PF", "posB": "PF", "teamA": "LAC", "teamB": "PHI"},
+    "Obi Toppin & Jacob Toppin": {"photoA": "https://www.basketball-reference.com/req/202106291/images/headshots/toppiob01.jpg", "photoB": "https://www.basketball-reference.com/req/202106291/images/headshots/toppija01.jpg", "nameA": "Obi Toppin", "nameB": "Jacob Toppin", "posA": "PF", "posB": "SF", "teamA": "IND", "teamB": "ATL"},
+    "Jon Barry & Brent Barry": {"photoA": "https://www.basketball-reference.com/req/202106291/images/headshots/barryjo01.jpg", "photoB": "https://www.basketball-reference.com/req/202106291/images/headshots/barrybr01.jpg", "nameA": "Jon Barry", "nameB": "Brent Barry", "posA": "SG", "posB": "SG", "teamA": "HOU", "teamB": "HOU"},
+    "Delon Wright & Dorell Wright": {"photoA": "https://www.basketball-reference.com/req/202106291/images/headshots/wrighde01.jpg", "photoB": "https://www.basketball-reference.com/req/202106291/images/headshots/wrighdo01.jpg", "nameA": "Delon Wright", "nameB": "Dorell Wright", "posA": "PG", "posB": "SF", "teamA": "NYK", "teamB": "MIA"},
+    "Julian Champagnie & Justin Champagnie": {"photoA": "https://www.basketball-reference.com/req/202106291/images/headshots/champju02.jpg", "photoB": "https://www.basketball-reference.com/req/202106291/images/headshots/champju01.jpg", "nameA": "Julian Champagnie", "nameB": "Justin Champagnie", "posA": "PF", "posB": "SF", "teamA": "SAS", "teamB": "WAS"},
+    "Max Christie & Cam Christie": {"photoA": "https://www.basketball-reference.com/req/202106291/images/headshots/chrisma02.jpg", "photoB": "https://www.basketball-reference.com/req/202106291/images/headshots/chrisca02.jpg", "nameA": "Max Christie", "nameB": "Cam Christie", "posA": "SG", "posB": "SG", "teamA": "DAL", "teamB": "LAC"},
+    "Mason Plumlee & Miles Plumlee": {"photoA": "https://www.basketball-reference.com/req/202106291/images/headshots/plumlma01.jpg", "photoB": "https://www.basketball-reference.com/req/202106291/images/headshots/plumlmi01.jpg", "nameA": "Mason Plumlee", "nameB": "Miles Plumlee", "posA": "C", "posB": "C", "teamA": "SAC", "teamB": "ATL"},
+    "Tyler Zeller & Cody Zeller": {"photoA": "https://www.basketball-reference.com/req/202106291/images/headshots/zellety01.jpg", "photoB": "https://www.basketball-reference.com/req/202106291/images/headshots/zelleco01.jpg", "nameA": "Tyler Zeller", "nameB": "Cody Zeller", "posA": "C", "posB": "C", "teamA": "SAS", "teamB": "NOP"},
+    "Jason Collins & Jarron Collins": {"photoA": "https://www.basketball-reference.com/req/202106291/images/headshots/collija04.jpg", "photoB": "https://www.basketball-reference.com/req/202106291/images/headshots/collija03.jpg", "nameA": "Jason Collins", "nameB": "Jarron Collins", "posA": "C", "posB": "C", "teamA": "BKN", "teamB": "POR"},
+    "Marcus Landry & Carl Landry": {"photoA": "https://www.basketball-reference.com/req/202106291/images/headshots/landrma01.jpg", "photoB": "https://www.basketball-reference.com/req/202106291/images/headshots/landrca01.jpg", "nameA": "Marcus Landry", "nameB": "Carl Landry", "posA": "SF", "posB": "PF", "teamA": "BOS", "teamB": "PHI"},
+    "Gus Williams & Ray Williams": {"photoA": "https://www.basketball-reference.com/req/202106291/images/headshots/willigu01.jpg", "photoB": "https://en.wikipedia.org/wiki/Special:FilePath/Ray_Williams_%28basketball%29.jpg?width=400", "nameA": "Gus Williams", "nameB": "Ray Williams", "posA": "PG", "posB": "PG", "teamA": "ATL", "teamB": "NJN"}
+  };
+
 
   // Player pool: [name, team, pos, tier, ovr]
   const PLAYER_POOL = [
@@ -5992,7 +6177,60 @@
     ["Jalen Brunson","NYK","PG","Fourth Quarter",97],
     ["Trae Young","ATL","PG","Fourth Quarter",96],
     ["Jimmy Butler","GSW","SF","Fourth Quarter",96],
-    ["DeMar DeRozan","SAC","SF","Fourth Quarter",95]
+    ["DeMar DeRozan","SAC","SF","Fourth Quarter",95],
+    ["Stephen Curry & Seth Curry", "GSW", "PG", "Duo", 99],
+    ["Pau Gasol & Marc Gasol", "MIL", "C", "Duo", 99],
+    ["Giannis Antetokounmpo & Thanasis Antetokounmpo", "MIA", "PF", "Duo", 98],
+    ["Amen Thompson & Ausar Thompson", "HOU", "SG", "Duo", 97],
+    ["Giannis Antetokounmpo & Kostas Antetokounmpo", "MIA", "PF", "Duo", 97],
+    ["LaMelo Ball & Lonzo Ball", "MIN", "PG", "Duo", 96],
+    ["Franz Wagner & Moritz Wagner", "ORL", "SF", "Duo", 96],
+    ["Klay Thompson & Mychel Thompson", "MIA", "SG", "Duo", 96],
+    ["Jrue Holiday & Justin Holiday", "POR", "PG", "Duo", 95],
+    ["Jrue Holiday & Aaron Holiday", "POR", "PG", "Duo", 95],
+    ["Brook Lopez & Robin Lopez", "LAC", "C", "Duo", 95],
+    ["Dominique Wilkins & Gerald Wilkins", "ORL", "SF", "Duo", 95],
+    ["Horace Grant & Harvey Grant", "LAL", "PF", "Duo", 95],
+    ["Blake Griffin & Taylor Griffin", "BOS", "PF", "Duo", 95],
+    ["Bernard King & Albert King", "NJN", "SF", "Duo", 94],
+    ["Marcus Morris & Markieff Morris", "CLE", "PF", "Duo", 94],
+    ["Jim Paxson & John Paxson", "BOS", "SG", "Duo", 94],
+    ["Goran Dragić & Zoran Dragić", "MIL", "PG", "Duo", 93],
+    ["Keegan Murray & Kris Murray", "SAC", "PF", "Duo", 93],
+    ["Jaden McDaniels & Jalen McDaniels", "MIN", "SF", "Duo", 93],
+    ["Jeff Teague & Marquis Teague", "MIL", "PG", "Duo", 93],
+    ["Dick Van Arsdale & Tom Van Arsdale", "PHX", "SG", "Duo", 93],
+    ["Tyus Jones & Tre Jones", "DEN", "PG", "Duo", 92],
+    ["Caleb Martin & Cody Martin", "DAL", "SF", "Duo", 92],
+    ["Willy Hernangómez & Juancho Hernangómez", "NOP", "C", "Duo", 92],
+    ["Justin Holiday & Aaron Holiday", "DEN", "SG", "Duo", 92],
+    ["Jerami Grant & Jerian Grant", "MEM", "PF", "Duo", 92],
+    ["Aaron Gordon & Drew Gordon", "LAC", "PF", "Duo", 92],
+    ["Obi Toppin & Jacob Toppin", "IND", "PF", "Duo", 92],
+    ["Jon Barry & Brent Barry", "HOU", "SG", "Duo", 92],
+    ["Delon Wright & Dorell Wright", "NYK", "PG", "Duo", 92],
+    ["Julian Champagnie & Justin Champagnie", "SAS", "PF", "Duo", 91],
+    ["Max Christie & Cam Christie", "DAL", "SG", "Duo", 91],
+    ["Mason Plumlee & Miles Plumlee", "SAC", "C", "Duo", 91],
+    ["Tyler Zeller & Cody Zeller", "SAS", "C", "Duo", 91],
+    ["Jason Collins & Jarron Collins", "BKN", "C", "Duo", 91],
+    ["Marcus Landry & Carl Landry", "BOS", "SF", "Duo", 91],
+    ["Gus Williams & Ray Williams", "ATL", "PG", "Duo", 91],
+    ["Kareem Abdul-Jabbar", "LAL", "C", "Single", 98],
+    ["Bob Cousy", "SAC", "PG", "Single", 95],
+    ["Moses Malone", "SAS", "C", "Single", 96],
+    ["Grant Hill", "LAC", "SF", "Single", 94],
+    ["Yao Ming", "HOU", "C", "Single", 94],
+    ["Willis Reed", "NYK", "C", "Single", 93],
+    ["Bill Bradley", "NYK", "SF", "Single", 92],
+    ["Joe Johnson", "BOS", "SG", "Single", 91],
+    ["George Hill", "IND", "PG", "Single", 88],
+    ["Ziaire Williams", "LAL", "SF", "Single", 86],
+    ["Stanley Johnson", "SAS", "SF", "Single", 85],
+    ["Larry Jones", "PHI", "SG", "Single", 84],
+    ["Rawle Alkins", "CHI", "SG", "Single", 82],
+    ["Antonius Cleveland", "DAL", "SG", "Single", 82],
+    ["Ron Bonham", "BOS", "SF", "Single", 80]
   ];
 
   // 2026-27 NBA points per game leaders (ESPN, regular season)
@@ -7291,6 +7529,36 @@
       weights: { "Fourth Quarter": 100 }
     },
     {
+      id: "duo",
+      name: "Duo Pack",
+      tier: "Duo",
+      color: "#ff7ad9",
+      artBg: "linear-gradient(135deg, #1a103a 0%, #6a2dd4 48%, #ff7ad9 100%)",
+      artOverlay: `<div class="sibduo-art"><div class="sib-art-pair"><img src="https://www.basketball-reference.com/req/202106291/images/headshots/curryst01.jpg" alt="Stephen Curry"><span>+</span><img src="https://www.basketball-reference.com/req/202106291/images/headshots/curryse01.jpg" alt="Seth Curry"></div></div>`,
+      artPlayer: "Curry Bros",
+      artImg: "https://www.basketball-reference.com/req/202106291/images/headshots/curryst01.jpg",
+      price: 46000,
+      cards: 5,
+      desc: "Brothers who made it to the NBA — both players' photos and names on one card. 5 Duo cards per pack.",
+      odds: { "Duo": "100%" },
+      weights: { "Duo": 100 }
+    },
+    {
+      id: "single",
+      name: "Single Pack",
+      tier: "Single",
+      color: "#38bdf8",
+      artBg: "linear-gradient(160deg, #061a2e 0%, #0b4f7c 48%, #38bdf8 100%)",
+      artOverlay: `<div class="single-art"></div>`,
+      artPlayer: "Grant Hill",
+      artImg: "https://www.basketball-reference.com/req/202106291/images/headshots/hillgr01.jpg",
+      price: 36000,
+      cards: 5,
+      desc: "NBA players who are only children — no brothers or sisters. 5 Single cards per pack.",
+      odds: { "Single": "100%" },
+      weights: { "Single": 100 }
+    },
+    {
       id: "bucket_bros",
       name: "Bucket Bros Pack",
       tier: "Bucket Bros",
@@ -8048,7 +8316,7 @@
     const t = TIERS[tier];
     let ovr = base[4];
     // keep fixed special tiers stable
-    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Nothing But Net","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","Ran I-See Hoops","Sweet Swish","Soulmate Swish","Best Shoes","New Years Eve","Lebronto","GSW Players","Leftys","Rightys","Most PPG","Loyalty","R.I.P","Traitors","Bucket Bros","Bucket Trios","75th","Food Name","Skyscraper","Ice Cold","Court Kings","Hall of Fame","Fourth Quarter","Cupid\'s Fastbreak","Midnight Buzzer","Hardwood Royalty","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","S.A.O"];
+    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Nothing But Net","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","Ran I-See Hoops","Sweet Swish","Soulmate Swish","Best Shoes","New Years Eve","Lebronto","GSW Players","Leftys","Rightys","Most PPG","Loyalty","R.I.P","Traitors","Bucket Bros","Bucket Trios","75th","Food Name","Skyscraper","Ice Cold","Court Kings","Hall of Fame","Fourth Quarter","Duo","Single","Cupid\'s Fastbreak","Midnight Buzzer","Hardwood Royalty","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","S.A.O"];
     if (!fixedTiers.includes(tier)) {
       if (base[4] > t.max) {
         ovr = base[4]; // special high-OVR cards keep their exact rating
@@ -8143,6 +8411,30 @@
       g.gain.value = 0.03;
       o.start(); setTimeout(()=>{ o.stop(); ctx.close(); }, 90);
     } catch(e) {}
+  }
+
+  function playFinishSound() {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      const ctx = new AC();
+      if (ctx.state === 'suspended' && ctx.resume) { try { ctx.resume(); } catch (e) {} }
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      const t0 = ctx.currentTime + 0.02;
+      for (let i = 0; i < notes.length; i++) {
+        const o = ctx.createOscillator();
+        const g = ctx.createGain();
+        o.type = i === notes.length - 1 ? 'triangle' : 'sine';
+        o.frequency.setValueAtTime(notes[i], t0 + i * 0.11);
+        g.gain.setValueAtTime(0.0001, t0 + i * 0.11);
+        g.gain.exponentialRampToValueAtTime(0.12, t0 + i * 0.11 + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + i * 0.11 + 0.38);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(t0 + i * 0.11);
+        o.stop(t0 + i * 0.11 + 0.4);
+      }
+      setTimeout(() => { try { ctx.close(); } catch (e) {} }, 1200);
+    } catch (e) {}
   }
 
   function canClaimLoginStreak() {
@@ -8717,6 +9009,7 @@
       renderReveal(lastPulls);
       PACK_OPEN_PENDING = [];
       PACK_OPEN_NAME = '';
+      playFinishSound();
       return;
     }
     const title = document.getElementById('packOpenTitle');
@@ -8751,11 +9044,13 @@
 
   function finishPackOpening() {
     const modal = document.getElementById('packOpenModal');
+    const wasOpen = modal && modal.classList.contains('open');
     if (modal) modal.classList.remove('open');
     if (PACK_OPEN_PENDING.length) {
       lastPulls = PACK_OPEN_PENDING.slice();
       renderReveal(lastPulls);
     }
+    if (wasOpen) playFinishSound();
     PACK_OPEN_PENDING = [];
     PACK_OPEN_NAME = '';
     PACK_OPEN_COUNT = 1;
@@ -8996,6 +9291,10 @@
       ? `<div class="halloffame-bg"></div>`
       : c.tier === 'Fourth Quarter'
       ? `<div class="fourthqtr-bg"></div>`
+      : c.tier === 'Duo'
+      ? `<div class="sibduo-bg"></div>`
+      : c.tier === 'Single'
+      ? `<div class="single-bg"></div>`
       : c.tier === 'Sebring Dunks'
       ? `<div class="sebringdunks-bg"></div>`
       : c.tier === 'Sebring Clutch'
@@ -9031,6 +9330,29 @@
       : (c.tier === 'S.A.O'
       ? `<div class="sao-bg">${['b1','b2','b3','b4','b5','b6','b7','b8','b9','b10','b11','b12'].map(b => `<span class="sao-ball ${b}">🏀</span>`).join('')}</div>`
       : '');
+    let cardArtHtml = `<div class="card-avatar">${playerPhoto(c.name, c) ? `<img src="${esc(playerPhoto(c.name, c))}" alt="${esc(c.name)}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="initials-fallback" style="display:none;">${esc(initials(c.name))}</span>` : `<span class="initials-fallback" style="display:block;">${esc(initials(c.name))}</span>`}</div>`;
+    let cardNameHtml = esc(c.name);
+    let cardTeamHtml = esc(c.team);
+    if (c.tier === 'Duo') {
+      const d = (typeof DUO_PAIRS !== 'undefined' && DUO_PAIRS[c.name]) ? DUO_PAIRS[c.name] : null;
+      let nA = d ? d.nameA : c.name;
+      let nB = d ? d.nameB : '';
+      let pA = d ? d.photoA : playerPhoto(nA);
+      let pB = d ? d.photoB : null;
+      let tA = d ? d.teamA : c.team;
+      let tB = d ? d.teamB : c.team;
+      if (!d && c.name.indexOf(' & ') > -1) {
+        const parts = c.name.split(' & ');
+        nA = parts[0]; nB = parts.slice(1).join(' & ');
+        pA = PLAYER_PHOTOS[nA] || null; pB = PLAYER_PHOTOS[nB] || null;
+      }
+      const avInner = (url, nm) => url
+        ? `<img src="${esc(url)}" alt="${esc(nm)}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="initials-fallback" style="display:none;">${esc(initials(nm))}</span>`
+        : `<span class="initials-fallback" style="display:block;">${esc(initials(nm))}</span>`;
+      cardArtHtml = `<div class="sib-pair-art"><div class="sib-person"><div class="card-avatar sib-av">${avInner(pA, nA)}</div><div class="sib-label">${esc(nA)}</div></div><div class="sib-plus">+</div><div class="sib-person"><div class="card-avatar sib-av">${avInner(pB, nB)}</div><div class="sib-label">${esc(nB)}</div></div></div>`;
+      cardNameHtml = nB ? `<span>${esc(nA)}</span><span><span class="duo-amp">&amp;</span> ${esc(nB)}</span>` : esc(nA);
+      cardTeamHtml = esc(tA === tB ? tA : (tA + ' · ' + tB));
+    }
     return `
       <div class="player-card ${t.class} ${anim} ${locked ? 'locked-card' : ''}" style="${delay}" onclick="openCardDetail('${c.uid}')" role="button" tabindex="0">
         ${selectBtn}
@@ -9045,12 +9367,10 @@
           <div class="card-tier-badge">${esc(c.tier)}</div>
         </div>
         <div class="card-art">
-          <div class="card-avatar">
-            ${playerPhoto(c.name, c) ? `<img src="${esc(playerPhoto(c.name, c))}" alt="${esc(c.name)}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="initials-fallback" style="display:none;">${esc(initials(c.name))}</span>` : `<span class="initials-fallback" style="display:block;">${esc(initials(c.name))}</span>`}
-          </div>
+          ${cardArtHtml}
         </div>
-        <div class="card-name">${esc(c.name)}</div>
-        <div class="card-team">${esc(c.team)}</div>
+        <div class="card-name">${cardNameHtml}</div>
+        <div class="card-team">${cardTeamHtml}</div>
         <div class="card-stats">
           <div class="card-stat"><div class="sv">${statFor(c,'OFF')}</div><div class="sl">OFF</div></div>
           <div class="card-stat"><div class="sv">${statFor(c,'DEF')}</div><div class="sl">DEF</div></div>
