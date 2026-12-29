@@ -2383,6 +2383,9 @@
     .tchip .n { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#eef2f8; font-weight:600; }
     .tchip .t { font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:0.8px; white-space:nowrap; }
     .tchip.mt { border-left-color:#d18a00; }
+    .tchip.mt.inf-mt-chip { border-left-color:#ffd700; background:linear-gradient(90deg,#3b2a08,#1d2440); box-shadow:0 0 12px rgba(255,215,0,.2); }
+    .tchip.mt.inf-mt-chip .coin { background:#ffd700; color:#1a1200; font-size:15px; font-weight:900; }
+    .tchip.mt.inf-mt-chip .n { color:#ffe680; font-weight:800; letter-spacing:.2px; }
     .tchip.pick { cursor:pointer; user-select:none; }
     .tchip.pick:hover { background:#222b3e; }
     .tchip.sel { background:#3a2f12; outline:1px solid var(--accent); }
@@ -2407,7 +2410,11 @@
     .tb-list { max-height:380px; overflow:auto; border:1px solid #2a3448; background:#0f141d; padding:6px; }
     .tb-filter { margin-bottom:8px; }
     .tb-mt { display:flex; align-items:center; gap:8px; margin-top:8px; font-size:13px; color:var(--muted); }
-    .tb-mt input { width:140px; }
+    .tb-mt input { width:130px; flex:0 1 130px; min-width:90px; }
+    .tb-mt { flex-wrap:wrap; }
+    .tb-mt input.inf-on { border-color:#ffd700; box-shadow:0 0 0 1px #ffd700, 0 0 12px rgba(255,215,0,.3); color:#ffe680; font-weight:800; text-align:center; background:#221a08; }
+    .inf-mt-btn { padding:5px 10px; font-size:15px; line-height:1.2; border-radius:8px; white-space:nowrap; }
+    .inf-mt-btn.inf-on { background:linear-gradient(135deg,#ffd700,#ff9d00); color:#1a1200; border-color:#ffd700; font-weight:900; box-shadow:0 0 14px rgba(255,215,0,.4); }
     @media (max-width: 900px) { .fr-grid, .tb-cols, .trade-sides { grid-template-columns:1fr; } }
 
     .draft-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:14px; }
@@ -3814,19 +3821,19 @@
   <div class="modal-back" id="tradeModal">
     <div class="modal wide">
       <h3>Trade with <span id="tbFriendName"></span></h3>
-      <p>Click cards to add them. Your cards are held safely until your friend accepts or declines.</p>
+      <p>Click cards to add them. Your cards are held safely until your friend accepts or declines. Click <b>∞ Infinite MT</b> to trade unlimited MT!</p>
       <div class="tb-cols">
         <div class="tb-col">
           <h4>You Give <span class="sel-count" id="tbGiveCount">0</span></h4>
           <input class="fr-input tb-filter" id="tbGiveFilter" placeholder="Search your cards..." />
           <div class="tb-list" id="tbGiveList"></div>
-          <div class="tb-mt mt-field"><span class="coin">M</span> Add MT <input class="fr-input" id="tbGiveMt" type="number" min="0" step="100" value="0" /></div>
+          <div class="tb-mt mt-field"><span class="coin">M</span> Add MT <input class="fr-input" id="tbGiveMt" type="text" inputmode="numeric" value="0" placeholder="0 or ∞" /> <button type="button" class="btn btn-ghost inf-mt-btn" id="btnTbGiveInf" title="Offer Infinite MT (∞)">∞ Infinite MT</button></div>
         </div>
         <div class="tb-col">
           <h4>You Get <span class="sel-count" id="tbWantCount">0</span></h4>
           <input class="fr-input tb-filter" id="tbWantFilter" placeholder="Search their cards..." />
           <div class="tb-list" id="tbWantList"></div>
-          <div class="tb-mt mt-field"><span class="coin">M</span> Ask for MT <input class="fr-input" id="tbWantMt" type="number" min="0" step="100" value="0" /></div>
+          <div class="tb-mt mt-field"><span class="coin">M</span> Ask for MT <input class="fr-input" id="tbWantMt" type="text" inputmode="numeric" value="0" placeholder="0 or ∞" /> <button type="button" class="btn btn-ghost inf-mt-btn" id="btnTbWantInf" title="Ask for Infinite MT (∞)">∞ Infinite MT</button></div>
         </div>
       </div>
       <div class="err" id="tbErr"></div>
@@ -14638,6 +14645,8 @@
         state.grantedAllCards = true;
         saveState();
       }
+    } else if (state.tradedInfiniteMT) {
+      state.infiniteMT = true;
     } else {
       state.infiniteMT = false;
     }
@@ -14833,6 +14842,9 @@
     renderGame();
   }
 
+  const INF_MT_SENTINEL = 49999999; // reserved MT value (under server's 50,000,000 cap) meaning Infinite MT
+  const MAX_TRADE_MT_CLIENT = 50000000; // live trading server's max numeric MT per side
+
   init();
   </script>
   <script>
@@ -14872,7 +14884,39 @@
     return `<div class="tchip ${extra}" style="--tc:${tierColor(c.tier)}" ${attrs}>
       <span class="o">${esc(c.ovr)}</span><span class="n">${esc(c.name)}</span><span class="t">${esc(c.pos)} · ${esc(c.tier)}</span></div>`;
   }
-  function mtChip(n) { return `<div class="tchip mt"><span class="coin">M</span><span class="n">${fmt(n)} MT</span></div>`; }
+  function isInfiniteMtText(v) {
+    const s = String(v == null ? "" : v).trim().toLowerCase();
+    return s === "∞" || s === "inf" || s === "infinite" || s === "infinity" || s === "infinite mt";
+  }
+  function parseTradeMtNum(v) {
+    const s = String(v == null ? "" : v).replace(/[, ]/g, "").trim();
+    if (!s) return 0;
+    if (!/^\d+$/.test(s)) return NaN;
+    const n = Number(s);
+    return Number.isSafeInteger(n) ? n : NaN;
+  }
+  function syncTbMtUi(side) {
+    const input = document.getElementById(side === "want" ? "tbWantMt" : "tbGiveMt");
+    const btn = document.getElementById(side === "want" ? "btnTbWantInf" : "btnTbGiveInf");
+    const on = isInfiniteMtText(input.value);
+    input.classList.toggle("inf-on", on);
+    if (btn) btn.classList.toggle("inf-on", on);
+  }
+  function toggleTbInfiniteMt(side) {
+    const input = document.getElementById(side === "want" ? "tbWantMt" : "tbGiveMt");
+    input.value = isInfiniteMtText(input.value) ? "0" : "∞";
+    syncTbMtUi(side);
+  }
+  function sideSummaryText(cards, mt) {
+    const bits = (cards || []).map(c => esc(c.name));
+    if (mt === INF_MT_SENTINEL) bits.push("∞ Infinite MT");
+    else if (mt) bits.push(fmt(mt) + " MT");
+    return bits.join(", ") || "nothing";
+  }
+  function mtChip(n) {
+    if (n === INF_MT_SENTINEL) return `<div class="tchip mt inf-mt-chip"><span class="coin">∞</span><span class="n">Infinite MT</span></div>`;
+    return `<div class="tchip mt"><span class="coin">M</span><span class="n">${fmt(n)} MT</span></div>`;
+  }
   function sideHTML(cards, mt) {
     const parts = cards.map(c => chipHTML(c));
     if (mt) parts.push(mtChip(mt));
@@ -15119,18 +15163,40 @@
       if (done.has(d.id)) continue; // already added on an earlier visit
       const newCards = (d.cards || []).map(c => ({ uid: uid(), name: c.name, team: c.team, pos: c.pos, tier: c.tier, ovr: c.ovr }));
       state.collection.push(...newCards);
-      if (d.mt && !state.infiniteMT) state.mt += d.mt;
+      const isRefund = d.reason === "trade_declined" || d.reason === "trade_cancelled";
+      let grantedInfMt = false;
+      let shownMt = 0;
+      if (d.mt === INF_MT_SENTINEL) {
+        // Sentinel MT on a finished trade = Infinite MT perk; on a decline/cancel it's the unused Infinite MT offer coming back.
+        if (!isRefund) {
+          grantedInfMt = true;
+          state.tradedInfiniteMT = true;
+          state.infiniteMT = true;
+        }
+      } else if (d.mt) {
+        if (!state.infiniteMT) state.mt += d.mt;
+        shownMt = d.mt;
+      }
       state.appliedDeliveries.push(d.id);
-      const what = [newCards.length ? `${newCards.length} card${newCards.length > 1 ? "s" : ""}` : "", d.mt ? `${fmt(d.mt)} MT` : ""].filter(Boolean).join(" + ");
-      const msg = {
-        trade_accepted: "Trade accepted! You received " + what,
-        trade_received: "Trade complete! You received " + what,
-        trade_declined: "Trade declined. " + what + " returned to you",
-        trade_cancelled: "Trade cancelled. " + what + " returned to you",
-        vip_bonus_mt: "VIP bonus! +" + fmt(d.mt) + " MT",
-        vip_irl_curry: "VIP exclusive! You received Stephen Curry (IRL) 121 OVR",
-        vip_free_card: "VIP free card! You received " + what,
-      }[d.reason] || ("Received " + what);
+      const cardsTxt = newCards.length ? `${newCards.length} card${newCards.length > 1 ? "s" : ""}` : "";
+      const what = [cardsTxt, grantedInfMt ? "∞ Infinite MT" : (shownMt ? `${fmt(shownMt)} MT` : "")].filter(Boolean).join(" + ");
+      let msg;
+      if (grantedInfMt) {
+        msg = (d.reason === "trade_accepted" ? "Trade accepted! " : "Trade complete! ") + "You received ∞ Infinite MT" + (cardsTxt ? " + " + cardsTxt : "") + "!";
+      } else if (isRefund && d.mt === INF_MT_SENTINEL) {
+        msg = (d.reason === "trade_declined" ? "Trade declined. " : "Offer cancelled. ") +
+          (cardsTxt ? cardsTxt + " returned to you — your Infinite MT offer was not used." : "Your Infinite MT offer was not used.");
+      } else {
+        msg = {
+          trade_accepted: "Trade accepted! You received " + what,
+          trade_received: "Trade complete! You received " + what,
+          trade_declined: what ? "Trade declined. " + what + " returned to you" : "Trade declined.",
+          trade_cancelled: what ? "Trade cancelled. " + what + " returned to you" : "Offer cancelled.",
+          vip_bonus_mt: "VIP bonus! +" + fmt(d.mt) + " MT",
+          vip_irl_curry: "VIP exclusive! You received Stephen Curry (IRL) 121 OVR",
+          vip_free_card: "VIP free card! You received " + what,
+        }[d.reason] || ("Received " + what);
+      }
       toast(msg, d.reason === "trade_declined" ? "bad" : "good");
     }
     state.appliedDeliveries = state.appliedDeliveries.slice(-300);
@@ -15148,7 +15214,7 @@
     const alerts = online && on ? online.requests.incoming.length + online.trades.incoming.length : 0;
     badge.textContent = alerts || "";
     badge.classList.toggle('alert', alerts > 0);
-    document.querySelectorAll('.mt-field').forEach(el => el.style.display = state.infiniteMT ? "none" : "flex");
+    document.querySelectorAll('.mt-field').forEach(el => el.style.display = "flex");
     if (!on) return;
 
     document.getElementById('myFriendCode').textContent = state.online.friendCode;
@@ -15206,10 +15272,11 @@
       const mine = t.from.code === state.online.friendCode;
       const other = mine ? t.to.nickname : t.from.nickname;
       const got = mine ? t.wantCards : t.giveCards, gave = mine ? t.giveCards : t.wantCards;
+      const gotMt = mine ? t.wantMt : t.giveMt, gaveMt = mine ? t.giveMt : t.wantMt;
       const label = { accepted: "Done", declined: "Declined", cancelled: "Cancelled" }[t.status] || t.status;
       const summary = t.status === "accepted"
-        ? `Got ${got.map(c => esc(c.name)).join(", ") || "nothing"} for ${gave.map(c => esc(c.name)).join(", ") || "MT"}`
-        : `${gave.map(c => esc(c.name)).join(", ") || "MT"} for ${got.map(c => esc(c.name)).join(", ") || "MT"}`;
+        ? `Got ${sideSummaryText(got, gotMt)} for ${sideSummaryText(gave, gaveMt)}`
+        : `${sideSummaryText(gave, gaveMt)} for ${sideSummaryText(got, gotMt)}`;
       return `<div class="fr-row"><div class="who"><div class="nick" style="font-size:13px;">${esc(other)} · <span class="st-${t.status}">${label}</span></div>
         <div class="meta" style="text-transform:none;">${summary}</div></div></div>`;
     }).join("") : `<div class="fr-empty">No trades yet.</div>`;
@@ -15247,8 +15314,10 @@
     document.getElementById('tbFriendName').textContent = tradeTarget.nickname;
     document.getElementById('tbGiveFilter').value = "";
     document.getElementById('tbWantFilter').value = "";
-    document.getElementById('tbGiveMt').value = 0;
-    document.getElementById('tbWantMt').value = 0;
+    document.getElementById('tbGiveMt').value = "0";
+    document.getElementById('tbWantMt').value = "0";
+    syncTbMtUi("give");
+    syncTbMtUi("want");
     document.getElementById('tbErr').textContent = "";
     renderTradeBuilder();
     document.getElementById('tradeModal').classList.add('open');
@@ -15283,16 +15352,24 @@
     const errEl = document.getElementById('tbErr');
     errEl.textContent = "";
     const giveCards = state.collection.filter(c => tbGive.has(c.uid));
-    const giveMt = state.infiniteMT ? 0 : Math.max(0, Math.floor(Number(document.getElementById('tbGiveMt').value) || 0));
-    const wantMt = state.infiniteMT ? 0 : Math.max(0, Math.floor(Number(document.getElementById('tbWantMt').value) || 0));
-    if (!giveCards.length && !giveMt) { errEl.textContent = "Pick at least one of your cards (or add MT) to offer."; return; }
-    if (!state.infiniteMT && giveMt > state.mt) { errEl.textContent = "You don't have that much MT."; return; }
+    const giveInf = isInfiniteMtText(document.getElementById('tbGiveMt').value);
+    const wantInf = isInfiniteMtText(document.getElementById('tbWantMt').value);
+    const giveMtRaw = giveInf ? INF_MT_SENTINEL : parseTradeMtNum(document.getElementById('tbGiveMt').value);
+    const wantMtRaw = wantInf ? INF_MT_SENTINEL : parseTradeMtNum(document.getElementById('tbWantMt').value);
+    if (isNaN(giveMtRaw) || giveMtRaw < 0 || giveMtRaw > MAX_TRADE_MT_CLIENT) { errEl.textContent = "Enter an MT amount from 0 to 50,000,000, or click ∞ Infinite MT."; return; }
+    if (isNaN(wantMtRaw) || wantMtRaw < 0 || wantMtRaw > MAX_TRADE_MT_CLIENT) { errEl.textContent = "Enter an MT amount from 0 to 50,000,000 to ask for, or click ∞ Infinite MT."; return; }
+    if (giveMtRaw === INF_MT_SENTINEL && !giveInf) { errEl.textContent = "49,999,999 is reserved for Infinite MT — click the ∞ Infinite MT button instead."; return; }
+    if (wantMtRaw === INF_MT_SENTINEL && !wantInf) { errEl.textContent = "49,999,999 is reserved for Infinite MT — click the ∞ Infinite MT button instead."; return; }
+    const giveMt = giveMtRaw, wantMt = wantMtRaw;
+    if (!giveCards.length && !giveMt) { errEl.textContent = "Pick at least one of your cards (or add MT / Infinite MT) to offer."; return; }
+    if (giveMt > 0 && !giveInf && !state.infiniteMT && giveMt > (Number(state.mt) || 0)) { errEl.textContent = "You don't have that much MT."; return; }
     const btn = document.getElementById('btnTbSend'); btn.disabled = true;
     try {
       await api("POST", "/trades", { to: tradeTarget.code, giveCards, giveMt, wantUids: [...tbWant], wantMt });
-      // Offered cards and MT leave this save now; they come back if the trade is declined or cancelled.
+      // Offered cards and regular MT leave this save now; they come back if the trade is declined or cancelled.
+      // Infinite MT offers never reduce the sender's balance.
       removeCardsLocal(giveCards.map(c => c.uid));
-      if (giveMt && !state.infiniteMT) state.mt -= giveMt;
+      if (giveMt && !giveInf && !state.infiniteMT) state.mt -= giveMt;
       saveState(); refreshAllViews();
       toast(`Offer sent to ${tradeTarget.nickname}!`, "good");
       closeTrade();
@@ -15309,12 +15386,16 @@
       const have = new Set(state.collection.map(c => c.uid));
       const missing = t.wantCards.filter(c => !have.has(c.uid));
       if (missing.length) { toast(`You no longer have ${missing.map(c => c.name).join(", ")}. Decline this trade instead.`, "bad"); return; }
-      if (t.wantMt && !state.infiniteMT && state.mt < t.wantMt) { toast(`You need ${fmt(t.wantMt)} MT for this trade.`, "bad"); return; }
-      if (!confirm(`Accept this trade with ${t.from.nickname}?`)) return;
+      const wantInf = t.wantMt === INF_MT_SENTINEL;
+      if (t.wantMt && !wantInf && !state.infiniteMT && state.mt < t.wantMt) { toast(`You need ${fmt(t.wantMt)} MT for this trade.`, "bad"); return; }
+      let msg = `Accept this trade with ${t.from.nickname}?`;
+      if (t.giveMt === INF_MT_SENTINEL) msg += "\nYou get: ∞ Infinite MT" + (t.giveCards.length ? ` + ${t.giveCards.length} card(s)` : "");
+      if (wantInf) msg += "\nYou give them: ∞ Infinite MT (your own MT is not taken)";
+      if (!confirm(msg)) return;
       try {
         await api("POST", `/trades/${id}/accept`);
         removeCardsLocal(t.wantCards.map(c => c.uid));
-        if (t.wantMt && !state.infiniteMT) state.mt -= t.wantMt;
+        if (t.wantMt && !wantInf && !state.infiniteMT) state.mt -= t.wantMt;
         saveState(); refreshAllViews();
         await refreshOnline(false); // picks up the cards you received
       } catch (e) { toast(e.message, "bad"); refreshOnline(); }
@@ -15347,6 +15428,10 @@
     document.getElementById('btnTbSend').addEventListener('click', sendTrade);
     document.getElementById('tbGiveFilter').addEventListener('input', renderTradeBuilder);
     document.getElementById('tbWantFilter').addEventListener('input', renderTradeBuilder);
+    document.getElementById('btnTbGiveInf').addEventListener('click', () => toggleTbInfiniteMt('give'));
+    document.getElementById('btnTbWantInf').addEventListener('click', () => toggleTbInfiniteMt('want'));
+    document.getElementById('tbGiveMt').addEventListener('input', () => syncTbMtUi('give'));
+    document.getElementById('tbWantMt').addEventListener('input', () => syncTbMtUi('want'));
     document.querySelector('.nav button[data-view="friends"]').addEventListener('click', () => refreshOnline(false));
 
     renderFriends();
