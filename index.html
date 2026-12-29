@@ -3848,19 +3848,19 @@
   <div class="modal-back" id="tradeModal">
     <div class="modal wide">
       <h3>Trade with <span id="tbFriendName"></span></h3>
-      <p>Click cards to add them. Your cards are held safely until your friend accepts or declines. Click <b>∞ Infinite MT</b> to trade unlimited MT!</p>
+      <p>Click cards to add them. Your cards are held safely until your friend accepts or declines.</p>
       <div class="tb-cols">
         <div class="tb-col">
           <h4>You Give <span class="sel-count" id="tbGiveCount">0</span></h4>
           <input class="fr-input tb-filter" id="tbGiveFilter" placeholder="Search your cards..." />
           <div class="tb-list" id="tbGiveList"></div>
-          <div class="tb-mt mt-field"><span class="coin">M</span> Add MT <input class="fr-input" id="tbGiveMt" type="text" inputmode="numeric" value="0" placeholder="0 or ∞" /> <button type="button" class="btn btn-ghost inf-mt-btn" id="btnTbGiveInf" title="Offer Infinite MT (∞)">∞ Infinite MT</button></div>
+          <div class="tb-mt mt-field"><span class="coin">M</span> Add MT <input class="fr-input" id="tbGiveMt" type="text" inputmode="numeric" value="0" placeholder="MT amount" /></div>
         </div>
         <div class="tb-col">
           <h4>You Get <span class="sel-count" id="tbWantCount">0</span></h4>
           <input class="fr-input tb-filter" id="tbWantFilter" placeholder="Search their cards..." />
           <div class="tb-list" id="tbWantList"></div>
-          <div class="tb-mt mt-field"><span class="coin">M</span> Ask for MT <input class="fr-input" id="tbWantMt" type="text" inputmode="numeric" value="0" placeholder="0 or ∞" /> <button type="button" class="btn btn-ghost inf-mt-btn" id="btnTbWantInf" title="Ask for Infinite MT (∞)">∞ Infinite MT</button></div>
+          <div class="tb-mt mt-field"><span class="coin">M</span> Ask for MT <input class="fr-input" id="tbWantMt" type="text" inputmode="numeric" value="0" placeholder="MT amount" /></div>
         </div>
       </div>
       <div class="err" id="tbErr"></div>
@@ -14882,6 +14882,7 @@
 
   const INF_MT_SENTINEL = 49999999; // reserved MT value (under server's 50,000,000 cap) meaning Infinite MT
   const MAX_TRADE_MT_CLIENT = 50000000; // live trading server's max numeric MT per side
+  const MAX_TRADE_MT_UI = 999999999999; // UI-allowed numeric entry (server sentinel still used for true Infinite MT)
 
   init();
   </script>
@@ -15354,8 +15355,6 @@
     document.getElementById('tbWantFilter').value = "";
     document.getElementById('tbGiveMt').value = "0";
     document.getElementById('tbWantMt').value = "0";
-    syncTbMtUi("give");
-    syncTbMtUi("want");
     document.getElementById('tbErr').textContent = "";
     renderTradeBuilder();
     document.getElementById('tradeModal').classList.add('open');
@@ -15394,20 +15393,26 @@
     const wantInf = isInfiniteMtText(document.getElementById('tbWantMt').value);
     const giveMtRaw = giveInf ? INF_MT_SENTINEL : parseTradeMtNum(document.getElementById('tbGiveMt').value);
     const wantMtRaw = wantInf ? INF_MT_SENTINEL : parseTradeMtNum(document.getElementById('tbWantMt').value);
-    if (isNaN(giveMtRaw) || giveMtRaw < 0 || giveMtRaw > MAX_TRADE_MT_CLIENT) { errEl.textContent = "Enter an MT amount from 0 to 50,000,000, or click ∞ Infinite MT."; return; }
-    if (isNaN(wantMtRaw) || wantMtRaw < 0 || wantMtRaw > MAX_TRADE_MT_CLIENT) { errEl.textContent = "Enter an MT amount from 0 to 50,000,000 to ask for, or click ∞ Infinite MT."; return; }
-    if (giveMtRaw === INF_MT_SENTINEL && !giveInf) { errEl.textContent = "49,999,999 is reserved for Infinite MT — click the ∞ Infinite MT button instead."; return; }
-    if (wantMtRaw === INF_MT_SENTINEL && !wantInf) { errEl.textContent = "49,999,999 is reserved for Infinite MT — click the ∞ Infinite MT button instead."; return; }
-    const giveMt = giveMtRaw, wantMt = wantMtRaw;
+    if (isNaN(giveMtRaw) || giveMtRaw < 0) { errEl.textContent = "Enter a valid MT amount (or type ∞ / inf for Infinite MT)."; return; }
+    if (isNaN(wantMtRaw) || wantMtRaw < 0) { errEl.textContent = "Enter a valid MT amount to ask for (or type ∞ / inf for Infinite MT)."; return; }
+    if (giveMtRaw === INF_MT_SENTINEL && !giveInf) { errEl.textContent = "Type ∞, inf, or a number above 50,000,000 to trade Infinite MT."; return; }
+    if (wantMtRaw === INF_MT_SENTINEL && !wantInf) { errEl.textContent = "Type ∞, inf, or a number above 50,000,000 to ask for Infinite MT."; return; }
+    if (!giveInf && giveMtRaw > MAX_TRADE_MT_UI) { errEl.textContent = "That MT amount is too large. Type ∞ or inf to trade Infinite MT."; return; }
+    if (!wantInf && wantMtRaw > MAX_TRADE_MT_UI) { errEl.textContent = "That MT amount is too large. Type ∞ or inf to ask for Infinite MT."; return; }
+    // Server supports numeric MT up to 50,000,000; amounts above that are sent as Infinite MT.
+    const giveMt = giveInf ? INF_MT_SENTINEL : (giveMtRaw > MAX_TRADE_MT_CLIENT ? INF_MT_SENTINEL : giveMtRaw);
+    const wantMt = wantInf ? INF_MT_SENTINEL : (wantMtRaw > MAX_TRADE_MT_CLIENT ? INF_MT_SENTINEL : wantMtRaw);
+    const giveInfFinal = giveInf || (!giveInf && giveMtRaw > MAX_TRADE_MT_CLIENT);
+    const wantInfFinal = wantInf || (!wantInf && wantMtRaw > MAX_TRADE_MT_CLIENT);
     if (!giveCards.length && !giveMt) { errEl.textContent = "Pick at least one of your cards (or add MT / Infinite MT) to offer."; return; }
-    if (giveMt > 0 && !giveInf && !state.infiniteMT && giveMt > (Number(state.mt) || 0)) { errEl.textContent = "You don't have that much MT."; return; }
+    if (giveMt > 0 && !giveInfFinal && !state.infiniteMT && giveMtRaw <= MAX_TRADE_MT_CLIENT && giveMt > (Number(state.mt) || 0)) { errEl.textContent = "You don't have that much MT."; return; }
     const btn = document.getElementById('btnTbSend'); btn.disabled = true;
     try {
       await api("POST", "/trades", { to: tradeTarget.code, giveCards, giveMt, wantUids: [...tbWant], wantMt });
       // Offered cards and regular MT leave this save now; they come back if the trade is declined or cancelled.
       // Infinite MT offers never reduce the sender's balance.
       removeCardsLocal(giveCards.map(c => c.uid));
-      if (giveMt && !giveInf && !state.infiniteMT) state.mt -= giveMt;
+      if (giveMt && !giveInfFinal && !state.infiniteMT) state.mt -= giveMt;
       saveState(); refreshAllViews();
       toast(`Offer sent to ${tradeTarget.nickname}!`, "good");
       closeTrade();
@@ -15466,8 +15471,7 @@
     document.getElementById('btnTbSend').addEventListener('click', sendTrade);
     document.getElementById('tbGiveFilter').addEventListener('input', renderTradeBuilder);
     document.getElementById('tbWantFilter').addEventListener('input', renderTradeBuilder);
-    document.getElementById('btnTbGiveInf').addEventListener('click', () => toggleTbInfiniteMt('give'));
-    document.getElementById('btnTbWantInf').addEventListener('click', () => toggleTbInfiniteMt('want'));
+
     document.getElementById('tbGiveMt').addEventListener('input', () => syncTbMtUi('give'));
     document.getElementById('tbWantMt').addEventListener('input', () => syncTbMtUi('want'));
     document.querySelector('.nav button[data-view="friends"]').addEventListener('click', () => refreshOnline(false));
