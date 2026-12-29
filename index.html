@@ -1389,6 +1389,32 @@
     .tier-sweetswish .card-stats, .tier-soulmateswish .card-stats { background:rgba(8,60,28,.32); }
     .tier-sweetswish .card-name, .tier-soulmateswish .card-name { color:#0b3b1c; }
     .tier-sweetswish .card-team-pos, .tier-soulmateswish .card-team-pos { color:rgba(11,59,28,.8); }
+    /* === I LOVE RANI: Ollie Forbes love-heart pack === */
+    .tier-iloverani { background: radial-gradient(circle at 78% 14%, rgba(255,255,255,.4), transparent 30%), linear-gradient(160deg, #a9f5c4 0%, #35c46b 38%, #149a46 72%, #0b5c2c 100%); box-shadow: 0 0 0 3px #ff1f4b, 0 0 22px rgba(255,31,75,.35), 0 16px 34px rgba(10,70,30,.45); border-color: #ff7a96; }
+    .iloverani-bg { position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden; border:3px solid #ff1f4b; box-shadow:inset 0 0 0 2px rgba(255,255,255,.3); }
+    .iloverani-bg::after { content:'\2665'; position:absolute; left:0; right:0; top:58px; text-align:center; font-size:118px; line-height:1; color:rgba(255,255,255,.2); text-shadow:0 2px 10px rgba(8,90,35,.18); }
+    .iloverani-bg .heart-side { position:absolute; top:0; bottom:0; writing-mode:vertical-rl; font-size:14px; line-height:1; color:#ff1f4b; letter-spacing:2px; display:flex; align-items:center; justify-content:center; text-shadow:0 1px 2px rgba(90,0,20,.5); }
+    .iloverani-bg .heart-side.left { left:2px; }
+    .iloverani-bg .heart-side.right { right:2px; }
+    .iloverani-bg .heart-row { position:absolute; left:0; right:0; text-align:center; font-size:14px; line-height:1; color:#ff1f4b; letter-spacing:1px; white-space:nowrap; text-shadow:0 1px 2px rgba(90,0,20,.5); }
+    .iloverani-bg .heart-row.top { top:1px; }
+    .iloverani-bg .heart-row.top2 { top:15px; }
+    .iloverani-bg .heart-row.bottom { bottom:1px; }
+    .iloverani-bg .heart-row.bottom2 { bottom:15px; }
+    .tier-iloverani .card-tier-badge { background:rgba(120,5,35,.85); border-color:#ff9ab0; color:#fff5f7; font-size:8px; letter-spacing:.8px; padding:5px 6px; }
+    .tier-iloverani .card-stats { background:rgba(8,60,28,.32); }
+    .tier-iloverani .card-name { color:#0b3b1c; }
+    .tier-iloverani .card-team { color:#0b3b1c; font-weight:800; }
+    .tier-iloverani .card-avatar { border-color:#ff2e55; box-shadow:0 0 0 3px rgba(255,255,255,.65), 0 6px 18px rgba(90,0,20,.25); }
+    .tier-iloverani .card-avatar .initials-fallback { color:#0b3b1c; font-weight:800; }
+    .ilr-love-badge { position:absolute; left:8px; top:76px; z-index:3; padding:2px 7px; border-radius:999px; background:linear-gradient(135deg,#ff1f4b,#ff6b8b); border:1px solid #fff; color:#fff; font-family:'Teko',sans-serif; font-size:15px; font-weight:700; letter-spacing:.8px; box-shadow:0 2px 8px rgba(0,0,0,.3); }
+    .iloverani-pack-art { position:absolute; inset:0; z-index:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; text-align:center; padding:8px 4px; pointer-events:none; }
+    .iloverani-pack-art ~ .pack-art-label { display:none; }
+    .ilr-pack-hearts { font-size:13px; line-height:1; color:#ff1f4b; letter-spacing:2px; text-shadow:0 1px 2px rgba(255,255,255,.65); }
+    .ilr-pack-title { font-family:'Teko',sans-serif; font-size:34px; font-weight:700; line-height:.95; color:#ffffff; text-shadow:0 2px 8px rgba(6,60,25,.7); letter-spacing:1px; }
+    .ilr-pack-title span { color:#ff1f4b; text-shadow:0 1px 2px rgba(255,255,255,.8); }
+    .ilr-pack-of { font-family:'Teko',sans-serif; font-size:18px; font-weight:700; line-height:1; padding:3px 10px; border-radius:999px; background:rgba(120,5,35,.88); border:1px solid #ff9ab0; color:#fff5f7; letter-spacing:.8px; }
+    .ilr-pack-ovr { font-size:10px; font-weight:800; color:#eafff0; letter-spacing:.5px; text-shadow:0 1px 3px rgba(0,40,15,.8); }
     .swish-hearts-art { inset:2px; border-width:3px; border-color:#ff1f4b; }
     .swish-hearts-art::before, .swish-hearts-art::after { display:none; }
     .swish-hearts-art .art-hearts { position:absolute; left:0; right:0; text-align:center; font-size:12px; line-height:1; color:#ff1f4b; letter-spacing:0; white-space:nowrap; text-shadow:0 1px 2px rgba(90,0,20,.55); }
@@ -2792,6 +2818,7 @@
           <option value="Ran I-See Hoops">Ran I-See Hoops</option>
           <option value="Sweet Swish">Sweet Swish</option>
           <option value="Soulmate Swish">Soulmate Swish</option>
+          <option value="I Love Rani">I Love Rani</option>
           <option value="Best Shoes">Best Shoes</option>
           <option value="New Years Eve">New Years Eve</option>
           <option value="Lebronto">Lebronto</option>
@@ -3958,6 +3985,7 @@
     "Ran I-See Hoops": { color: "#27ae60", class: "tier-raniseehoops", min: 92, max: 99, value: 3600 },
     "Sweet Swish": { color: "#22c55e", class: "tier-sweetswish", min: 92, max: 99, value: 3600 },
     "Soulmate Swish": { color: "#16a34a", class: "tier-soulmateswish", min: 94, max: 99, value: 3800 },
+    "I Love Rani": { color: "#22c55e", class: "tier-iloverani", min: 135, max: 135, value: 6500 },
     "Best Shoes": { color: "#ff6b35", class: "tier-bestshoes", min: 93, max: 99, value: 3800 },
     "New Years Eve": { color: "#ff2d2d", class: "tier-newyeareve", min: 95, max: 99, value: 4200 },
     "Lebronto": { color: "#ce1141", class: "tier-lebronto", min: 92, max: 99, value: 4200 },
@@ -3999,7 +4027,7 @@
     "Bench Mob":        { color: "#ffe08a", class: "tier-benchmob",   min: 84, max: 93, value: 1400 },
     "Flashback Friday": { color: "#ff5fd2", class: "tier-flashback",  min: 92, max: 100, value: 4000 }
   };
-  const TIER_ORDER = ["Betty","S.A.O","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","WNBA Champions","Rain","Ranial Rebounds","Ran I-See Hoops","Sweet Swish","Soulmate Swish","Best Shoes","New Years Eve","Lebronto","GSW Players","Leftys","Rightys","Most PPG","Loyalty","R.I.P","Traitors","Bucket Bros","Bucket Trios","75th","Food Name","Skyscraper","Ice Cold","Court Kings","Hall of Fame","Fourth Quarter","Duo","Single","Cupid\'s Fastbreak","Midnight Buzzer","Hardwood Royalty","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze","Nothing But Net"];
+  const TIER_ORDER = ["Betty","S.A.O","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","WNBA Champions","Rain","Ranial Rebounds","Ran I-See Hoops","Sweet Swish","Soulmate Swish","I Love Rani","Best Shoes","New Years Eve","Lebronto","GSW Players","Leftys","Rightys","Most PPG","Loyalty","R.I.P","Traitors","Bucket Bros","Bucket Trios","75th","Food Name","Skyscraper","Ice Cold","Court Kings","Hall of Fame","Fourth Quarter","Duo","Single","Cupid\'s Fastbreak","Midnight Buzzer","Hardwood Royalty","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze","Nothing But Net"];
 
   // Player headshots (Basketball-Reference). Used for card art.
     const PLAYER_PHOTOS = {
@@ -5483,6 +5511,9 @@
     ["Chris Paul","SAS","PG","Soulmate Swish",94],
     ["Blake Griffin","BKN","PF","Soulmate Swish",94],
     ["DeAndre Jordan","DEN","C","Soulmate Swish",93],
+
+    // === I LOVE RANI (only Ollie Forbes — the 135 OVR Leftys Ollie Forbes card on the I LOVE RANI background) ===
+    ["Ollie Forbes","LEFTY","PG","I Love Rani",135],
 
     // === CUPID'S FASTBREAK ===
     ["Vince Carter","ATL","SG","Cupid's Fastbreak",96],
@@ -7369,6 +7400,20 @@
       odds: { "Soulmate Swish": "100%" },
       weights: { "Soulmate Swish": 100 }
     },
+    {
+      id: "i_love_rani",
+      name: "I LOVE RANI",
+      tier: "I Love Rani",
+      color: "#ff1f4b",
+      artBg: "linear-gradient(160deg, #a9f5c4 0%, #35c46b 38%, #149a46 72%, #0b5c2c 100%)",
+      artOverlay: `<div class="iloverani-pack-art"><div class="ilr-pack-hearts">♥ ♥ ♥ ♥ ♥</div><div class="ilr-pack-title">I <span>♥</span><br>RANI</div><div class="ilr-pack-of">OLLIE FORBES</div><div class="ilr-pack-ovr">135 OVR · PG</div><div class="ilr-pack-hearts">♥ ♥ ♥ ♥ ♥</div></div>`,
+      artPlayer: "Ollie Forbes",
+      price: 35000,
+      cards: 5,
+      desc: "For Rani ♥ 5 cards of the 135 OVR Ollie Forbes (PG, LEFTY) — the Lefty Ollie Forbes card on a special green I LOVE RANI love-heart background. Only Ollie Forbes in this pack!",
+      odds: { "I Love Rani": "100%" },
+      weights: { "I Love Rani": 100 }
+    },
 
     {
       id: "cupids_fastbreak",
@@ -8327,7 +8372,7 @@
     const t = TIERS[tier];
     let ovr = base[4];
     // keep fixed special tiers stable
-    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Nothing But Net","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","Ran I-See Hoops","Sweet Swish","Soulmate Swish","Best Shoes","New Years Eve","Lebronto","GSW Players","Leftys","Rightys","Most PPG","Loyalty","R.I.P","Traitors","Bucket Bros","Bucket Trios","75th","Food Name","Skyscraper","Ice Cold","Court Kings","Hall of Fame","Fourth Quarter","Duo","Single","Cupid\'s Fastbreak","Midnight Buzzer","Hardwood Royalty","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","S.A.O"];
+    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Nothing But Net","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","Ran I-See Hoops","Sweet Swish","Soulmate Swish","I Love Rani","Best Shoes","New Years Eve","Lebronto","GSW Players","Leftys","Rightys","Most PPG","Loyalty","R.I.P","Traitors","Bucket Bros","Bucket Trios","75th","Food Name","Skyscraper","Ice Cold","Court Kings","Hall of Fame","Fourth Quarter","Duo","Single","Cupid\'s Fastbreak","Midnight Buzzer","Hardwood Royalty","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","S.A.O"];
     if (!fixedTiers.includes(tier)) {
       if (base[4] > t.max) {
         ovr = base[4]; // special high-OVR cards keep their exact rating
@@ -9258,6 +9303,8 @@
       ? `<div class="raniseehoops-bg"><span class="heart-side left">♥♥♥♥♥♥</span><span class="heart-side right">♥♥♥♥♥♥</span></div>`
       : (c.tier === 'Sweet Swish' || c.tier === 'Soulmate Swish')
       ? `<div class="swish-hearts-bg"><span class="heart-side left">♥♥♥♥♥♥♥♥♥♥♥♥</span><span class="heart-side right">♥♥♥♥♥♥♥♥♥♥♥♥</span><span class="heart-row top">♥♥♥♥♥♥♥♥♥♥♥♥</span><span class="heart-row top2">♥♥♥♥♥♥♥♥♥♥♥♥</span><span class="heart-row bottom">♥♥♥♥♥♥♥♥♥♥♥♥</span><span class="heart-row bottom2">♥♥♥♥♥♥♥♥♥♥♥♥</span></div>`
+      : c.tier === 'I Love Rani'
+      ? `<div class="iloverani-bg"><span class="heart-side left">♥♥♥♥♥♥♥♥</span><span class="heart-side right">♥♥♥♥♥♥♥♥</span><span class="heart-row top">♥♥♥♥♥♥♥♥♥♥</span><span class="heart-row top2">♥♥♥♥♥♥♥♥♥♥</span><span class="heart-row bottom">♥♥♥♥♥♥♥♥♥♥</span><span class="heart-row bottom2">♥♥♥♥♥♥♥♥♥♥</span></div>`
       : c.tier === "Cupid's Fastbreak"
       ? `<div class="cupidsfastbreak-bg"><span class="heart-side left">♥♥♥♥♥♥♥♥♥♥♥♥</span><span class="heart-side right">♥♥♥♥♥♥♥♥♥♥♥♥</span><span class="heart-row top">♥♥♥♥♥♥♥♥♥♥♥♥</span><span class="heart-row top2">♥♥♥♥♥♥♥♥♥♥♥♥</span><span class="heart-row bottom">♥♥♥♥♥♥♥♥♥♥♥♥</span><span class="heart-row bottom2">♥♥♥♥♥♥♥♥♥♥♥♥</span></div>`
       : c.tier === 'Midnight Buzzer'
@@ -9370,6 +9417,7 @@
         ${goatBg}
         ${lockBadge}
         ${c.tier === 'Most PPG' && MOST_PPG[c.name] ? `<div class="ppg-badge">${MOST_PPG[c.name]} PPG</div>` : ''}
+        ${c.tier === 'I Love Rani' ? `<div class="ilr-love-badge">I ♥ RANI</div>` : ''}
         <div class="card-top">
           <div>
             <div class="card-ovr">${c.ovr}</div>
