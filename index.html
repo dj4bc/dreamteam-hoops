@@ -3985,7 +3985,7 @@
     "Ran I-See Hoops": { color: "#27ae60", class: "tier-raniseehoops", min: 92, max: 99, value: 3600 },
     "Sweet Swish": { color: "#22c55e", class: "tier-sweetswish", min: 92, max: 99, value: 3600 },
     "Soulmate Swish": { color: "#16a34a", class: "tier-soulmateswish", min: 94, max: 99, value: 3800 },
-    "I Love Rani": { color: "#22c55e", class: "tier-iloverani", min: 135, max: 135, value: 6500 },
+    "I Love Rani": { color: "#22c55e", class: "tier-iloverani", min: 133, max: 135, value: 6500 },
     "Best Shoes": { color: "#ff6b35", class: "tier-bestshoes", min: 93, max: 99, value: 3800 },
     "New Years Eve": { color: "#ff2d2d", class: "tier-newyeareve", min: 95, max: 99, value: 4200 },
     "Lebronto": { color: "#ce1141", class: "tier-lebronto", min: 92, max: 99, value: 4200 },
@@ -4031,6 +4031,7 @@
 
   // Player headshots (Basketball-Reference). Used for card art.
     const PLAYER_PHOTOS = {
+    "Yaxel Lendeborg": "https://cdn.nba.com/headshots/nba/latest/1040x760/1642865.png",
     "LeBron James": "https://www.basketball-reference.com/req/202106291/images/headshots/jamesle01.jpg",
     "Michael Jordan": "https://www.basketball-reference.com/req/202106291/images/headshots/jordami01.jpg",
     "Kobe Bryant": "https://www.basketball-reference.com/req/202106291/images/headshots/bryanko01.jpg",
@@ -5512,8 +5513,10 @@
     ["Blake Griffin","BKN","PF","Soulmate Swish",94],
     ["DeAndre Jordan","DEN","C","Soulmate Swish",93],
 
-    // === I LOVE RANI (only Ollie Forbes — the 135 OVR Leftys Ollie Forbes card on the I LOVE RANI background) ===
+    // === I LOVE RANI (Ollie Forbes 135 Lefty card + Stephen Curry 133 + Yaxel Lendeborg 133 on the I LOVE RANI background) ===
     ["Ollie Forbes","LEFTY","PG","I Love Rani",135],
+    ["Stephen Curry","GSW","PG","I Love Rani",133],
+    ["Yaxel Lendeborg","GSW","SF","I Love Rani",133],
 
     // === CUPID'S FASTBREAK ===
     ["Vince Carter","ATL","SG","Cupid's Fastbreak",96],
@@ -7406,11 +7409,11 @@
       tier: "I Love Rani",
       color: "#ff1f4b",
       artBg: "linear-gradient(160deg, #a9f5c4 0%, #35c46b 38%, #149a46 72%, #0b5c2c 100%)",
-      artOverlay: `<div class="iloverani-pack-art"><div class="ilr-pack-hearts">♥ ♥ ♥ ♥ ♥</div><div class="ilr-pack-title">I <span>♥</span><br>RANI</div><div class="ilr-pack-of">OLLIE FORBES</div><div class="ilr-pack-ovr">135 OVR · PG</div><div class="ilr-pack-hearts">♥ ♥ ♥ ♥ ♥</div></div>`,
+      artOverlay: `<div class="iloverani-pack-art"><div class="ilr-pack-hearts">♥ ♥ ♥ ♥ ♥</div><div class="ilr-pack-title">I <span>♥</span><br>RANI</div><div class="ilr-pack-of">OLLIE FORBES</div><div class="ilr-pack-ovr">133–135 OVR</div><div class="ilr-pack-hearts">♥ ♥ ♥ ♥ ♥</div></div>`,
       artPlayer: "Ollie Forbes",
       price: 35000,
       cards: 5,
-      desc: "For Rani ♥ 5 cards of the 135 OVR Ollie Forbes (PG, LEFTY) — the Lefty Ollie Forbes card on a special green I LOVE RANI love-heart background. Only Ollie Forbes in this pack!",
+      desc: "For Rani ♥ 5 cards per pack — only Ollie Forbes (135 OVR, PG, LEFTY), Stephen Curry (133 OVR, GSW) and Yaxel Lendeborg (133 OVR, GSW) on the special green I LOVE RANI love-heart background!",
       odds: { "I Love Rani": "100%" },
       weights: { "I Love Rani": 100 }
     },
