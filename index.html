@@ -15395,17 +15395,18 @@
     const wantMtRaw = wantInf ? INF_MT_SENTINEL : parseTradeMtNum(document.getElementById('tbWantMt').value);
     if (isNaN(giveMtRaw) || giveMtRaw < 0) { errEl.textContent = "Enter a valid MT amount (or type ∞ / inf for Infinite MT)."; return; }
     if (isNaN(wantMtRaw) || wantMtRaw < 0) { errEl.textContent = "Enter a valid MT amount to ask for (or type ∞ / inf for Infinite MT)."; return; }
-    if (giveMtRaw === INF_MT_SENTINEL && !giveInf) { errEl.textContent = "Type ∞, inf, or a number above 50,000,000 to trade Infinite MT."; return; }
-    if (wantMtRaw === INF_MT_SENTINEL && !wantInf) { errEl.textContent = "Type ∞, inf, or a number above 50,000,000 to ask for Infinite MT."; return; }
-    if (!giveInf && giveMtRaw > MAX_TRADE_MT_UI) { errEl.textContent = "That MT amount is too large. Type ∞ or inf to trade Infinite MT."; return; }
-    if (!wantInf && wantMtRaw > MAX_TRADE_MT_UI) { errEl.textContent = "That MT amount is too large. Type ∞ or inf to ask for Infinite MT."; return; }
-    // Server supports numeric MT up to 50,000,000; amounts above that are sent as Infinite MT.
-    const giveMt = giveInf ? INF_MT_SENTINEL : (giveMtRaw > MAX_TRADE_MT_CLIENT ? INF_MT_SENTINEL : giveMtRaw);
-    const wantMt = wantInf ? INF_MT_SENTINEL : (wantMtRaw > MAX_TRADE_MT_CLIENT ? INF_MT_SENTINEL : wantMtRaw);
-    const giveInfFinal = giveInf || (!giveInf && giveMtRaw > MAX_TRADE_MT_CLIENT);
-    const wantInfFinal = wantInf || (!wantInf && wantMtRaw > MAX_TRADE_MT_CLIENT);
+    if (giveMtRaw === INF_MT_SENTINEL && !giveInf) { errEl.textContent = "Type ∞ or inf to trade Infinite MT."; return; }
+    if (wantMtRaw === INF_MT_SENTINEL && !wantInf) { errEl.textContent = "Type ∞ or inf to ask for Infinite MT."; return; }
+    const myMt = Math.max(0, Math.floor(Number(state.mt) || 0));
+    const maxGiveNumeric = state.infiniteMT ? MAX_TRADE_MT_CLIENT : Math.min(myMt, MAX_TRADE_MT_CLIENT);
+    if (!giveInf && giveMtRaw > MAX_TRADE_MT_CLIENT) { errEl.textContent = "Max numeric MT per trade is 50,000,000 (server limit). Type ∞ or inf for Infinite MT."; return; }
+    if (!wantInf && wantMtRaw > MAX_TRADE_MT_CLIENT) { errEl.textContent = "Max numeric MT per trade is 50,000,000 (server limit). Type ∞ or inf for Infinite MT."; return; }
+    const giveMt = giveInf ? INF_MT_SENTINEL : giveMtRaw;
+    const wantMt = wantInf ? INF_MT_SENTINEL : wantMtRaw;
+    const giveInfFinal = giveInf;
+    const wantInfFinal = wantInf;
     if (!giveCards.length && !giveMt) { errEl.textContent = "Pick at least one of your cards (or add MT / Infinite MT) to offer."; return; }
-    if (giveMt > 0 && !giveInfFinal && !state.infiniteMT && giveMtRaw <= MAX_TRADE_MT_CLIENT && giveMt > (Number(state.mt) || 0)) { errEl.textContent = "You don't have that much MT."; return; }
+    if (giveMt > 0 && !giveInfFinal && !state.infiniteMT && giveMt > maxGiveNumeric) { errEl.textContent = "You can trade up to " + fmt(maxGiveNumeric) + " MT (your balance" + (myMt > MAX_TRADE_MT_CLIENT ? ", 50,000,000 per-trade server limit" : "") + ")."; return; }
     const btn = document.getElementById('btnTbSend'); btn.disabled = true;
     try {
       await api("POST", "/trades", { to: tradeTarget.code, giveCards, giveMt, wantUids: [...tbWant], wantMt });
