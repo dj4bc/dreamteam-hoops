@@ -3567,6 +3567,16 @@
       </div>
       <div class="progress-grid" id="profileStatsGrid"></div>
       <div class="play-panel" style="margin-top:18px;">
+        <h3>Birthday <span style="color:var(--accent);">Reward</span></h3>
+        <div class="small-muted" id="birthdayStatus" style="margin-bottom:10px;">Add your birthday to get a birthday gift (age 8+).</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <input class="fr-input" id="profileBirthdayInput" type="date" style="max-width:220px;" />
+          <button class="btn btn-ghost" onclick="saveBirthdayFromProfile()">Save Birthday</button>
+          <button class="btn btn-primary" id="btnClaimBirthday" onclick="claimBirthdayGift()">Claim Birthday Gift</button>
+        </div>
+        <div class="small-muted" id="birthdayClaimNote" style="margin-top:10px;"></div>
+      </div>
+      <div class="play-panel" style="margin-top:18px;">
         <h3>Featured <span style="color:var(--accent);">Showcase</span></h3>
         <div id="profileFeaturedCards" class="reveal-cards"></div>
       </div>
@@ -3926,6 +3936,10 @@
       <h3>Pick a <span>Nickname</span></h3>
       <p id="nickModalText">This is the name your friends will see when you trade. Don't use your real full name.</p>
       <input class="fr-input" id="nickInput" maxlength="16" placeholder="e.g. HoopsKing23" autocomplete="off" />
+      <div style="margin-top:10px;">
+        <label class="small-muted" for="nickBirthday" style="display:block; margin-bottom:6px;">Birthday (must be 8+ to create an account)</label>
+        <input class="fr-input" id="nickBirthday" type="date" max="2099-12-31" />
+      </div>
       <div class="err" id="nickErr"></div>
       <div class="modal-actions">
         <button class="btn btn-ghost" id="btnNickLater">Maybe Later</button>
@@ -8490,6 +8504,9 @@
         if (!Array.isArray(state.suggestions)) state.suggestions = [];
         if (!Array.isArray(state.gameHistory)) state.gameHistory = [];
         if (typeof state.profileTitle !== 'string') state.profileTitle = 'Rookie GM';
+        if (typeof state.birthday !== 'string') state.birthday = '';
+        if (typeof state.birthdayPackReady !== 'boolean') state.birthdayPackReady = false;
+        if (!state.birthdayClaims || typeof state.birthdayClaims !== 'object') state.birthdayClaims = {};
         if (!state.unlockedBadges || typeof state.unlockedBadges !== 'object') state.unlockedBadges = {};
         if (!state.tokenShop || typeof state.tokenShop !== 'object') state.tokenShop = { day:null, bought:{}, offers:[] };
         if (!state.tokenShop.bought || typeof state.tokenShop.bought !== 'object') state.tokenShop.bought = {};
@@ -12532,8 +12549,15 @@
     } else if (source === 'season') {
       if (!id || !state.seasonPackReady[id]) return;
       delete state.seasonPackReady[id];
+    } else if (source === 'birthday') {
+      if (!state.birthdayPackReady) return;
+      state.birthdayPackReady = false;
     } else {
       return;
+    }
+    if (birthdayCardPickerMode) {
+      const rec = getBirthdayClaimRec();
+      if (rec) rec.packChosen = true;
     }
     closePackRewardModal();
     saveState();
@@ -12542,7 +12566,11 @@
     renderWheel();
     renderProgressViews();
     renderTop();
+    renderProfile();
     switchView('packs');
+    if (birthdayCardPickerMode) {
+      setTimeout(function(){ openBirthdayCardChooser(); }, 350);
+    }
   }
 
   function claimMiniRewardPack(packId) { claimRewardPack(packId); }
@@ -14798,6 +14826,163 @@
     }
   }
 
+
+  function getAgeFromBirthday(dateStr){
+    if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return null;
+    const parts = dateStr.split('-').map(function(n){ return parseInt(n,10); });
+    const y=parts[0], m=parts[1], d=parts[2];
+    const now = new Date();
+    let age = now.getFullYear() - y;
+    const mm = (now.getMonth()+1) - m;
+    if (mm < 0 || (mm === 0 && now.getDate() < d)) age--;
+    return age;
+  }
+  function isBirthdayToday(dateStr){
+    if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return false;
+    const parts = dateStr.split('-');
+    const now = new Date();
+    return String(now.getMonth()+1).padStart(2,'0') === parts[1] && String(now.getDate()).padStart(2,'0') === parts[2];
+  }
+  function birthdayYearKey(){
+    const now = new Date();
+    const b = String(state.birthday||'');
+    return now.getFullYear() + '-' + b;
+  }
+  function getBirthdayClaimRec(){
+    const key = birthdayYearKey();
+    if (!state.birthdayClaims || typeof state.birthdayClaims !== 'object') state.birthdayClaims = {};
+    return state.birthdayClaims[key] || null;
+  }
+  function saveBirthdayFromProfile(){
+    const el = document.getElementById('profileBirthdayInput');
+    const val = el ? String(el.value||'').trim() : '';
+    const age = getAgeFromBirthday(val);
+    if (!val || age === null) { toast('Enter a valid birthday.', 'bad'); return; }
+    if (age < 8) { toast('You must be 8 or over.', 'bad'); return; }
+    state.birthday = val;
+    saveState();
+    renderProfile();
+    toast('Birthday saved.', 'good');
+  }
+  function renderBirthdayUi(){
+    const status = document.getElementById('birthdayStatus');
+    const note = document.getElementById('birthdayClaimNote');
+    const input = document.getElementById('profileBirthdayInput');
+    const btn = document.getElementById('btnClaimBirthday');
+    if (input) input.value = state.birthday || '';
+    const age = getAgeFromBirthday(state.birthday);
+    const today = isBirthdayToday(state.birthday);
+    const rec = getBirthdayClaimRec();
+    const fullyClaimed = !!(rec && rec.cardChosen);
+    const inProgress = !!(rec && !rec.cardChosen);
+    if (status) {
+      if (!state.birthday) status.textContent = 'Add your birthday to get a birthday gift (age 8+).';
+      else if (age !== null && age < 8) status.textContent = 'Birthday saved, but you must be 8+ to receive birthday gifts.';
+      else if (today) status.textContent = 'It is your birthday today! Claim your gift: 1,000,000 MT + free pack of your choice + free card of your choice.';
+      else status.textContent = 'Birthday saved (' + esc(state.birthday) + '). Your gift unlocks on your birthday.';
+    }
+    if (btn) {
+      const canClaim = !!state.birthday && age >= 8 && today && !fullyClaimed;
+      btn.disabled = !canClaim;
+      btn.style.opacity = canClaim ? '1' : '0.55';
+      btn.textContent = fullyClaimed ? 'Birthday Gift Claimed ✓' : (inProgress ? 'Continue Birthday Gift' : 'Claim Birthday Gift');
+    }
+    if (note) {
+      if (fullyClaimed) note.textContent = 'You already claimed your birthday gift this year.';
+      else if (inProgress) note.textContent = 'Birthday gift in progress: ' + (!rec.packChosen ? 'choose your free pack next.' : 'choose your free card next.');
+      else if (today && age >= 8) note.textContent = 'Gift available now.';
+      else note.textContent = 'Gift includes: 1,000,000 MT, 1 free pack (your choice), 1 free card (your choice).';
+    }
+  }
+  let birthdayCardPickerMode = false;
+  function openBirthdayPackReward() {
+    if (!state.birthdayPackReady) {
+      toast('No birthday pack waiting.', 'bad');
+      return;
+    }
+    PACK_REWARD_SOURCE = 'birthday';
+    PACK_REWARD_ID = null;
+    showPackRewardModal();
+  }
+  function claimBirthdayGift(){
+    const age = getAgeFromBirthday(state.birthday);
+    const today = isBirthdayToday(state.birthday);
+    const key = birthdayYearKey();
+    const rec = getBirthdayClaimRec();
+    if (!state.birthday) { toast('Add your birthday first.', 'bad'); return; }
+    if (age === null || age < 8) { toast('Birthday gift is only for ages 8+.', 'bad'); return; }
+    if (!today) { toast('Your birthday gift unlocks on your birthday.', 'bad'); return; }
+    if (rec && rec.cardChosen) { toast('Birthday gift already claimed this year.', 'bad'); return; }
+    if (!rec) {
+      if (!state.infiniteMT) state.mt = (Number(state.mt)||0) + 1000000;
+      if (!state.birthdayClaims || typeof state.birthdayClaims !== 'object') state.birthdayClaims = {};
+      state.birthdayClaims[key] = { at: Date.now(), mt: 1000000, packChosen:false, cardChosen:false };
+      state.birthdayPackReady = true;
+      birthdayCardPickerMode = true;
+      saveState();
+      renderTop(); renderProfile(); renderWheel();
+      toast('Birthday gift: +1,000,000 MT! Now choose your free pack, then choose a free card.', 'good');
+      openBirthdayPackReward();
+      return;
+    }
+    // resume unfinished claim
+    if (!rec.packChosen) {
+      state.birthdayPackReady = true;
+      birthdayCardPickerMode = true;
+      saveState(); renderTop(); renderProfile(); renderWheel();
+      openBirthdayPackReward();
+      return;
+    }
+    if (!rec.cardChosen) {
+      birthdayCardPickerMode = true;
+      openBirthdayCardChooser();
+      return;
+    }
+  }
+  function openBirthdayCardChooser(){
+    birthdayCardPickerMode = true;
+    const modal = document.getElementById('vipChooserModal');
+    const title = document.getElementById('vipChooserTitle');
+    const search = document.getElementById('vipChooserSearch');
+    const list = document.getElementById('vipChooserList');
+    if (!modal || !title || !list) return;
+    title.textContent = 'Choose Your Birthday Card';
+    if (search) { search.value = ''; search.oninput = renderBirthdayCardChooser; }
+    renderBirthdayCardChooser();
+    modal.classList.add('open');
+  }
+  function renderBirthdayCardChooser(){
+    const list = document.getElementById('vipChooserList');
+    const search = document.getElementById('vipChooserSearch');
+    if (!list) return;
+    const q = String((search && search.value) || '').trim().toLowerCase();
+    const cards = playerIndexCards().filter(function(c){
+      if (!q) return true;
+      return (c.name+' '+c.team+' '+c.tier+' '+c.pos+' '+c.ovr).toLowerCase().indexOf(q) !== -1;
+    }).slice(0, 250);
+    list.innerHTML = cards.map(function(c){
+      const safe = encodeURIComponent(JSON.stringify({name:c.name,team:c.team,pos:c.pos,tier:c.tier,ovr:c.ovr}));
+      return '<div class="market-item" style="cursor:pointer;" onclick="claimBirthdayCard(\''+safe+'\')">'
+        + '<div class="market-item-name">'+esc(c.name)+' <span class="small-muted">'+c.ovr+' OVR</span></div>'
+        + '<div class="market-item-sub">'+esc(c.tier)+' · '+esc(c.pos)+' · '+esc(c.team)+'</div>'
+        + '</div>';
+    }).join('') || '<div class="fr-empty">No cards found.</div>';
+  }
+  function claimBirthdayCard(encoded){
+    if (!birthdayCardPickerMode) return;
+    let c = null;
+    try { c = JSON.parse(decodeURIComponent(encoded)); } catch(e) {}
+    if (!c) return;
+    state.collection.push({ uid: uid(), name:c.name, team:c.team, pos:c.pos, tier:c.tier, ovr:c.ovr, set:c.tier });
+    const rec = getBirthdayClaimRec();
+    if (rec) rec.cardChosen = true;
+    birthdayCardPickerMode = false;
+    const modal = document.getElementById('vipChooserModal');
+    if (modal) modal.classList.remove('open');
+    saveState();
+    renderTop(); renderCollection(); renderProfile(); renderBinder();
+    toast('Birthday card claimed: '+c.name+' ('+c.ovr+' '+c.tier+')!', 'good');
+  }
   function renderProfile() {
     evaluateBadges(false);
     const statsGrid = document.getElementById('profileStatsGrid');
@@ -14840,6 +15025,7 @@
 
     if (featuredEl) featuredEl.innerHTML = featured.length ? featured.map(function(c,i){ return cardHTML(c,{animate:false,delay:i*0.03,showSell:false,source:'collection'}); }).join('') : '<div class="reveal-empty"><div class="big">No Featured Cards</div><p>Open a card and use Feature, or feature from collection.</p></div>';
     if (bestEl) bestEl.innerHTML = best.length ? best.map(function(c,i){ return cardHTML(c,{animate:false,delay:i*0.03,showSell:false,source:'collection'}); }).join('') : '<div class="reveal-empty"><div class="big">No Cards Yet</div><p>Open packs to build your trophy case.</p></div>';
+    renderBirthdayUi();
   }
 
   // -----------------------------
@@ -15146,6 +15332,22 @@
     const fci = document.getElementById('friendChatInput');
     if (fci) fci.addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); if (typeof sendFriendChatMessage === 'function') sendFriendChatMessage(); } });
 
+    const vipClose = document.getElementById('btnVipChooserClose');
+    if (vipClose) vipClose.addEventListener('click', function(){
+      if (typeof birthdayCardPickerMode !== 'undefined') birthdayCardPickerMode = false;
+      const m = document.getElementById('vipChooserModal');
+      if (m) m.classList.remove('open');
+      if (typeof renderBirthdayUi === 'function') renderBirthdayUi();
+    });
+    const vipModal = document.getElementById('vipChooserModal');
+    if (vipModal) vipModal.addEventListener('click', function(e){
+      if (e.target === vipModal) {
+        if (typeof birthdayCardPickerMode !== 'undefined') birthdayCardPickerMode = false;
+        vipModal.classList.remove('open');
+        if (typeof renderBirthdayUi === 'function') renderBirthdayUi();
+      }
+    });
+
     // settings initial state
     const skip=document.getElementById('settingSkipPackOpen'); if(skip) skip.checked = !!(state.settings && state.settings.skipPackOpen);
     const sfx=document.getElementById('settingSfx'); if(sfx) sfx.checked = !!(state.settings && state.settings.sfx);
@@ -15301,10 +15503,12 @@
     m.dataset.mode = mode;
     document.getElementById('nickErr').textContent = "";
     document.getElementById('nickInput').value = mode === "change" && state.online ? state.online.nickname : "";
+    const b = document.getElementById('nickBirthday');
+    if (b) b.value = state.birthday || "";
     document.getElementById('btnNickLater').textContent = mode === "change" ? "Cancel" : "Maybe Later";
     document.getElementById('nickModalText').textContent = mode === "change"
       ? "Pick a new nickname. Your friend code stays the same."
-      : "Welcome to DreamTeam Hoops! Pick a nickname so friends can trade with you. Don't use your real full name.";
+      : "Welcome to DreamTeam Hoops! Pick a nickname and enter your birthday (8+ required) so friends can trade with you. Don't use your real full name.";
     m.classList.add('open');
     setTimeout(() => document.getElementById('nickInput').focus(), 50);
   }
@@ -15313,6 +15517,8 @@
   async function saveNickname() {
     const m = document.getElementById('nickModal');
     const nick = document.getElementById('nickInput').value.trim();
+    const bdayEl = document.getElementById('nickBirthday');
+    const birthday = bdayEl ? String(bdayEl.value || '').trim() : '';
     const errEl = document.getElementById('nickErr');
     const btn = document.getElementById('btnNickSave');
     errEl.textContent = ""; btn.disabled = true;
@@ -15320,16 +15526,27 @@
       if (m.dataset.mode === "change" && isOnline()) {
         const r = await api("PUT", "/me/nickname", { nickname: nick });
         state.online.nickname = r.nickname;
+        if (birthday) {
+          const age = getAgeFromBirthday(birthday);
+          if (age === null) { errEl.textContent = "Enter a valid birthday."; btn.disabled = false; return; }
+          if (age < 8) { errEl.textContent = "You must be 8 or over to use an account."; btn.disabled = false; return; }
+          state.birthday = birthday;
+        }
         toast("Nickname changed to " + r.nickname, "good");
       } else {
+        const age = getAgeFromBirthday(birthday);
+        if (!birthday || age === null) { errEl.textContent = "Please enter your birthday."; btn.disabled = false; return; }
+        if (age < 8) { errEl.textContent = "You must be 8 or over to create an account."; btn.disabled = false; return; }
         const r = await api("POST", "/register", { nickname: nick });
         state.online = { token: r.token, friendCode: r.friendCode, nickname: r.nickname };
+        state.birthday = birthday;
         toast("You're online! Your friend code is " + r.friendCode, "good");
       }
       saveState();
       closeNickModal();
       syncShowcase();
       refreshOnline();
+      renderProfile();
     } catch (e) {
       errEl.textContent = e.message;
     } finally {
