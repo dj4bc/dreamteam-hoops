@@ -34,108 +34,115 @@
     html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: 'Barlow', sans-serif; min-height: 100%; }
     body {
       background:
-        radial-gradient(1000px 500px at 15% -5%, rgba(220, 40, 60, 0.20), transparent 60%),
-        radial-gradient(900px 500px at 85% 10%, rgba(60, 200, 120, 0.14), transparent 60%),
-        radial-gradient(700px 300px at 50% 0%, rgba(255, 215, 120, 0.10), transparent 70%),
-        linear-gradient(180deg, #0b1210 0%, #101618 45%, #140f12 100%);
+        radial-gradient(1000px 500px at 15% -5%, rgba(255, 215, 90, 0.18), transparent 60%),
+        radial-gradient(900px 500px at 85% 10%, rgba(140, 90, 255, 0.18), transparent 60%),
+        radial-gradient(700px 300px at 50% 0%, rgba(255, 90, 180, 0.10), transparent 70%),
+        linear-gradient(180deg, #0a0916 0%, #12122a 45%, #180f1f 100%);
       overflow-x: hidden;
     }
-    /* festive glow rings */
+    /* new year glow rings */
     body::before {
       content: '';
       position: fixed;
       top: -10vh; right: -10vw;
       width: 55vw; height: 55vw;
-      border: 2px solid rgba(220, 60, 70, 0.10);
+      border: 2px solid rgba(255, 210, 90, 0.10);
       border-radius: 50%;
       pointer-events: none;
       z-index: 0;
-      box-shadow: 0 0 80px rgba(220,60,70,0.05);
+      box-shadow: 0 0 80px rgba(255,210,90,0.05);
     }
     body::after {
       content: '';
       position: fixed;
       bottom: -15vh; left: -10vw;
       width: 40vw; height: 40vw;
-      border: 2px solid rgba(70, 190, 120, 0.08);
+      border: 2px solid rgba(170, 100, 255, 0.10);
       border-radius: 50%;
       pointer-events: none;
       z-index: 0;
-      box-shadow: 0 0 80px rgba(70,190,120,0.04);
+      box-shadow: 0 0 80px rgba(170,100,255,0.05);
     }
-    /* snow overlay */
+    /* fireworks overlay */
     .snow-layer {
       position: fixed;
-      inset: -10% 0 0 0;
+      inset: 0;
       pointer-events: none;
       z-index: 2;
       background-image:
-        radial-gradient(2px 2px at 20px 30px, rgba(255,255,255,0.95) 50%, transparent 52%),
-        radial-gradient(2px 2px at 90px 120px, rgba(255,255,255,0.75) 50%, transparent 52%),
-        radial-gradient(1.5px 1.5px at 160px 60px, rgba(255,255,255,0.85) 50%, transparent 52%),
-        radial-gradient(2px 2px at 60px 180px, rgba(255,255,255,0.65) 50%, transparent 52%),
-        radial-gradient(1.5px 1.5px at 200px 150px, rgba(255,255,255,0.8) 50%, transparent 52%),
-        radial-gradient(2.5px 2.5px at 130px 220px, rgba(255,255,255,0.55) 50%, transparent 52%);
-      background-size: 240px 260px;
-      opacity: 0.55;
-      animation: snowFall 14s linear infinite;
+        radial-gradient(circle at 12% 18%, rgba(255,215,120,.95) 0 2px, transparent 3px),
+        radial-gradient(circle at 16% 14%, rgba(255,120,200,.8) 0 1.5px, transparent 3px),
+        radial-gradient(circle at 8% 22%, rgba(120,220,255,.8) 0 1.5px, transparent 3px),
+        radial-gradient(circle at 82% 16%, rgba(255,215,120,.95) 0 2px, transparent 3px),
+        radial-gradient(circle at 86% 12%, rgba(120,255,190,.8) 0 1.5px, transparent 3px),
+        radial-gradient(circle at 78% 20%, rgba(255,140,140,.8) 0 1.5px, transparent 3px),
+        radial-gradient(circle at 50% 8%, rgba(255,255,255,.5) 0 1px, transparent 2px);
+      opacity: 0.7;
+      animation: fireworkPop 2.8s ease-in-out infinite;
     }
     .snow-layer.layer2 {
-      background-size: 320px 340px;
-      background-position: 80px 40px;
-      opacity: 0.35;
-      animation-duration: 22s;
-      filter: blur(0.4px);
+      background-image:
+        radial-gradient(circle at 25% 28%, rgba(255,230,140,.0) 0 18px, rgba(255,230,140,.25) 19px, transparent 20px),
+        radial-gradient(circle at 75% 26%, rgba(160,130,255,.0) 0 18px, rgba(160,130,255,.22) 19px, transparent 20px),
+        radial-gradient(circle at 60% 72%, rgba(255,120,180,.0) 0 16px, rgba(255,120,180,.18) 17px, transparent 18px);
+      opacity: 0.55;
+      animation-duration: 3.6s;
+      filter: blur(0.2px);
     }
     .snow-layer.layer3 {
-      background-size: 180px 200px;
-      background-position: 40px 10px;
-      opacity: 0.25;
-      animation-duration: 10s;
+      background-image:
+        radial-gradient(circle at 30% 20%, rgba(255,215,120,.35) 0 1px, transparent 2px),
+        radial-gradient(circle at 72% 30%, rgba(140,220,255,.35) 0 1px, transparent 2px),
+        radial-gradient(circle at 18% 70%, rgba(255,170,220,.25) 0 1px, transparent 2px),
+        radial-gradient(circle at 85% 75%, rgba(255,235,170,.25) 0 1px, transparent 2px);
+      background-size: 260px 260px;
+      opacity: 0.35;
+      animation: sparkleDrift 18s linear infinite;
     }
-    @keyframes snowFall {
-      0% { transform: translateY(-10%); }
-      100% { transform: translateY(110%); }
+    @keyframes fireworkPop {
+      0%,100% { transform: scale(0.96); opacity: .35; filter: brightness(.9); }
+      50% { transform: scale(1.03); opacity: .85; filter: brightness(1.2); }
+    }
+    @keyframes sparkleDrift {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(40px); }
     }
 
-    /* Christmas lights border */
+    /* New Year border */
     .lights-border {
       position: fixed;
       pointer-events: none;
       z-index: 3;
     }
     .lights-border.top, .lights-border.bottom {
-      left: 10px; right: 10px; height: 18px;
+      left: 10px; right: 10px; height: 20px;
       display: flex; justify-content: space-around; align-items: center;
+      font-family: 'Teko', sans-serif;
+      font-size: 16px; letter-spacing: 2px; font-weight: 700;
+      color: #ffd76a;
+      text-shadow: 0 0 10px rgba(255,215,106,.45);
     }
     .lights-border.top { top: 6px; }
     .lights-border.bottom { bottom: 6px; }
     .lights-border.left, .lights-border.right {
-      top: 10px; bottom: 10px; width: 18px;
+      top: 10px; bottom: 10px; width: 20px;
       display: flex; flex-direction: column; justify-content: space-around; align-items: center;
+      font-size: 14px;
     }
     .lights-border.left { left: 6px; }
     .lights-border.right { right: 6px; }
     .lights-border span {
-      width: 10px; height: 14px; border-radius: 50% 50% 45% 45%;
       display: inline-block;
-      box-shadow: 0 0 10px currentColor, 0 0 20px currentColor;
-      animation: bulbBlink 1.6s ease-in-out infinite;
-      position: relative;
+      animation: bulbBlink 1.8s ease-in-out infinite;
+      filter: drop-shadow(0 0 6px rgba(255,215,106,.45));
     }
-    .lights-border span::before {
-      content: '';
-      position: absolute;
-      top: -3px; left: 2px; right: 2px; height: 3px;
-      background: #3a3a3a; border-radius: 2px;
-    }
-    .lights-border span:nth-child(4n+1){ color:#ff4d5e; background:#ff4d5e; }
-    .lights-border span:nth-child(4n+2){ color:#53e08a; background:#53e08a; animation-delay:.2s; }
-    .lights-border span:nth-child(4n+3){ color:#ffd76a; background:#ffd76a; animation-delay:.4s; }
-    .lights-border span:nth-child(4n+4){ color:#6fd3ff; background:#6fd3ff; animation-delay:.6s; }
+    .lights-border span:nth-child(4n+1){ color:#ffd76a; }
+    .lights-border span:nth-child(4n+2){ color:#ff8fd0; animation-delay:.2s; }
+    .lights-border span:nth-child(4n+3){ color:#8fd7ff; animation-delay:.4s; }
+    .lights-border span:nth-child(4n+4){ color:#b6ff9a; animation-delay:.6s; }
     @keyframes bulbBlink {
-      0%,100% { opacity:.35; filter: brightness(0.8); transform: scale(0.9); }
-      50% { opacity:1; filter: brightness(1.3); transform: scale(1.05); }
+      0%,100% { opacity:.45; transform: scale(0.9); }
+      50% { opacity:1; transform: scale(1.15); }
     }
     .app { position: relative; z-index: 1; max-width: 1480px; margin: 0 auto; padding: 24px 24px 60px; }
 
@@ -154,19 +161,19 @@
     }
     .brand .logo span { color: #e04a4a; text-shadow: 0 0 24px rgba(224,74,74,0.25); }
     .xmas-lights {
-      display:flex; gap:10px; align-items:center; margin-left:10px; padding-bottom:8px;
+      display:flex; gap:8px; align-items:center; margin-left:10px; padding-bottom:8px;
+      font-family:'Teko',sans-serif; font-size:20px; letter-spacing:1px; color:#ffd76a;
+      text-shadow:0 0 12px rgba(255,215,106,.35);
     }
     .xmas-lights i {
-      width:10px; height:10px; border-radius:50%; display:inline-block;
-      box-shadow: 0 0 10px currentColor;
+      font-style:normal; display:inline-block;
       animation: twinkle 1.8s ease-in-out infinite;
     }
-    .xmas-lights i:nth-child(1){ color:#ff5a6a; background:#ff5a6a; }
-    .xmas-lights i:nth-child(2){ color:#5ee38f; background:#5ee38f; animation-delay:.2s; }
-    .xmas-lights i:nth-child(3){ color:#ffd86a; background:#ffd86a; animation-delay:.4s; }
-    .xmas-lights i:nth-child(4){ color:#6fd3ff; background:#6fd3ff; animation-delay:.6s; }
-    .xmas-lights i:nth-child(5){ color:#ff5a6a; background:#ff5a6a; animation-delay:.8s; }
-    @keyframes twinkle { 0%,100%{ opacity:.35; transform:scale(.8);} 50%{ opacity:1; transform:scale(1.15);} }
+    .xmas-lights i:nth-child(2){ animation-delay:.2s; }
+    .xmas-lights i:nth-child(3){ animation-delay:.4s; }
+    .xmas-lights i:nth-child(4){ animation-delay:.6s; }
+    .xmas-lights i:nth-child(5){ animation-delay:.8s; }
+    @keyframes twinkle { 0%,100%{ opacity:.45; transform:scale(.9) translateY(0);} 50%{ opacity:1; transform:scale(1.15) translateY(-2px);} }
     .brand .tag {
       font-family: 'Teko', sans-serif;
       font-size: 22px; letter-spacing: 3px; color: var(--muted);
@@ -1840,6 +1847,23 @@
     .tier-friends .card-tier-badge { background:rgba(20,60,45,.72); border-color:#ffe6a3; color:#fff7d6; }
     .tier-friends .card-name { color:#fffaf0; text-shadow:0 2px 8px rgba(0,0,0,.35); }
     .tier-friends .card-team { color:#ffeebf; }
+
+    /* === HAPPY NEW YEAR 2027 === */
+    .tier-hny { background: linear-gradient(160deg, #0c1030 0%, #2b1a5a 30%, #8a3fd6 55%, #ffb84d 100%); box-shadow: 0 0 0 2px rgba(255,215,120,.45), 0 18px 36px rgba(40,10,80,.45); border-color:#ffd978; }
+    .hny-bg { position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden; background:
+      radial-gradient(circle at 20% 18%, rgba(255,230,140,.35) 0 2px, transparent 3px),
+      radial-gradient(circle at 24% 14%, rgba(255,120,200,.25) 0 1px, transparent 3px),
+      radial-gradient(circle at 16% 22%, rgba(120,220,255,.25) 0 1px, transparent 3px),
+      radial-gradient(circle at 78% 20%, rgba(255,230,140,.35) 0 2px, transparent 3px),
+      radial-gradient(circle at 82% 16%, rgba(120,255,190,.25) 0 1px, transparent 3px),
+      radial-gradient(circle at 74% 24%, rgba(255,140,140,.25) 0 1px, transparent 3px),
+      radial-gradient(circle at 50% 72%, rgba(255,215,120,.08), transparent 35%); }
+    .hny-bg::before { content:'2027'; position:absolute; right:8px; top:52px; font-family:'Teko',sans-serif; font-size:52px; font-weight:700; letter-spacing:2px; color:rgba(255,215,120,.18); transform:rotate(-12deg); }
+    .hny-bg::after { content:'🎆'; position:absolute; left:10px; bottom:82px; font-size:34px; opacity:.25; filter:drop-shadow(0 0 8px rgba(255,215,120,.35)); }
+    .tier-hny .card-tier-badge { background:rgba(20,12,50,.72); border-color:#ffd978; color:#fff0b8; font-size:7px; letter-spacing:.7px; }
+    .tier-hny .card-name { color:#fffaf0; text-shadow:0 2px 8px rgba(0,0,0,.35); }
+    .tier-hny .card-team { color:#ffe8a8; }
+    .hny-rank { position:absolute; top:10px; left:10px; z-index:3; font-family:'Teko',sans-serif; font-size:22px; line-height:1; padding:3px 8px 1px; border-radius:8px; background:rgba(10,8,30,.72); border:1px solid rgba(255,215,120,.7); color:#ffd978; box-shadow:0 0 12px rgba(255,215,120,.18); }
     .tier-single .card-avatar { border-color:#bae6fd; box-shadow:0 0 0 4px rgba(186,230,253,.2), 0 10px 26px rgba(0,0,0,.45); }
     .single-art { position:absolute; inset:3px; pointer-events:none; border:3px solid #bae6fd; background:linear-gradient(180deg,rgba(6,26,46,.05) 0%,rgba(11,79,124,.2) 55%,rgba(6,26,46,.78) 100%); }
     .single-art::before { content:'ONLY CHILD'; position:absolute; left:5px; top:5px; font-family:'Teko',sans-serif; font-size:13px; font-weight:700; letter-spacing:.6px; color:#061a2e; background:#bae6fd; padding:1px 6px; border-radius:4px; box-shadow:0 2px 6px rgba(0,0,0,.3); }
@@ -2511,23 +2535,23 @@
   <div class="snow-layer layer2"></div>
   <div class="snow-layer layer3"></div>
   <div class="lights-border top">
-    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    <span>🎆</span><span>2027</span><span>✨</span><span>🎇</span><span>2027</span><span>✨</span><span>🎆</span><span>2027</span><span>✨</span><span>🎇</span><span>2027</span><span>✨</span><span>🎆</span><span>2027</span><span>✨</span><span>🎇</span><span>2027</span><span>✨</span><span>🎆</span><span>2027</span>
   </div>
   <div class="lights-border bottom">
-    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    <span>🎇</span><span>2027</span><span>✨</span><span>🎆</span><span>2027</span><span>✨</span><span>🎇</span><span>2027</span><span>✨</span><span>🎆</span><span>2027</span><span>✨</span><span>🎇</span><span>2027</span><span>✨</span><span>🎆</span><span>2027</span><span>✨</span><span>🎇</span><span>2027</span>
   </div>
   <div class="lights-border left">
-    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    <span>🎆</span><span>2</span><span>0</span><span>2</span><span>7</span><span>✨</span><span>🎇</span><span>2</span><span>0</span><span>2</span><span>7</span><span>✨</span>
   </div>
   <div class="lights-border right">
-    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    <span>🎇</span><span>2</span><span>0</span><span>2</span><span>7</span><span>✨</span><span>🎆</span><span>2</span><span>0</span><span>2</span><span>7</span><span>✨</span>
   </div>
   <div class="app">
     <header>
       <div class="brand">
         <div class="logo">DREAM<span>TEAM</span> HOOPS</div>
         <div class="tag">Card Collection</div>
-        <div class="xmas-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="xmas-lights" aria-hidden="true"><i>🎆</i><i>2027</i><i>✨</i><i>🎇</i><i>2027</i></div>
       </div>
       <div class="top-stats">
         <div class="stat-pill">
@@ -2554,7 +2578,7 @@
       </div>
     </header>
 
-    <div class="xmas-banner">🎄 Merry Christmas! 🎅 <small id="xmasBannerText">Christmas Day bonus unlocked</small></div>
+    <div class="xmas-banner">🎆 Happy New Year 2027! 🎇 <small id="xmasBannerText">Welcome to 2027 — new year, new pulls!</small></div>
     <nav class="nav">
       <button class="active" data-view="packs">Pack Market</button>
       <button data-view="store">Daily Deals</button>
@@ -2864,6 +2888,7 @@
           <option value="Single">Single</option>
           <option value="ZURU NBA Ballers">ZURU NBA Ballers</option>
           <option value="Friends">Friends</option>
+          <option value="Happy New Year">Happy New Year</option>
           <option value="Cupid's Fastbreak">Cupid's Fastbreak</option>
           <option value="Midnight Buzzer">Midnight Buzzer</option>
           <option value="Hardwood Royalty">Hardwood Royalty</option>
@@ -4033,6 +4058,7 @@
     "Single": { color: "#38bdf8", class: "tier-single", min: 80, max: 99, value: 3800 },
     "ZURU NBA Ballers": { color: "#ff4fd8", class: "tier-zuruballers", min: 90, max: 99, value: 3200 },
     "Friends": { color: "#2f8f6b", class: "tier-friends", min: 136, max: 136, value: 5000 },
+    "Happy New Year": { color: "#ffd36a", class: "tier-hny", min: 130, max: 150, value: 6500 },
     "Cupid's Fastbreak": { color: "#ff6b9d", class: "tier-cupidsfastbreak", min: 92, max: 99, value: 3600 },
     "Midnight Buzzer": { color: "#6d28d9", class: "tier-midnightbuzzer", min: 94, max: 99, value: 3800 },
     "Hardwood Royalty": { color: "#b45309", class: "tier-hardwoodroyalty", min: 95, max: 99, value: 4000 },
@@ -4053,7 +4079,7 @@
     "Bench Mob":        { color: "#ffe08a", class: "tier-benchmob",   min: 84, max: 93, value: 1400 },
     "Flashback Friday": { color: "#ff5fd2", class: "tier-flashback",  min: 92, max: 100, value: 4000 }
   };
-  const TIER_ORDER = ["Betty","S.A.O","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","WNBA Champions","Rain","Ranial Rebounds","Ran I-See Hoops","Sweet Swish","Soulmate Swish","I Love Rani","Best Shoes","New Years Eve","Lebronto","GSW Players","Leftys","Rightys","Most PPG","Loyalty","R.I.P","Traitors","Bucket Bros","Bucket Trios","75th","Food Name","Skyscraper","Ice Cold","Court Kings","Hall of Fame","Fourth Quarter","Duo","Single","ZURU NBA Ballers","Friends","Cupid\'s Fastbreak","Midnight Buzzer","Hardwood Royalty","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze","Nothing But Net"];
+  const TIER_ORDER = ["Betty","S.A.O","GOD","GOAT","Invincible","Holiday","100 OVR","Neon Handles","Dark Matter","Galaxy Opal","Dunk Dynasty","Dunkin Donuts","King Courts","Alley Oopsies","Silent Swish","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","WNBA Champions","Rain","Ranial Rebounds","Ran I-See Hoops","Sweet Swish","Soulmate Swish","I Love Rani","Best Shoes","New Years Eve","Lebronto","GSW Players","Leftys","Rightys","Most PPG","Loyalty","R.I.P","Traitors","Bucket Bros","Bucket Trios","75th","Food Name","Skyscraper","Ice Cold","Court Kings","Hall of Fame","Fourth Quarter","Duo","Single","ZURU NBA Ballers","Friends","Happy New Year","Cupid\'s Fastbreak","Midnight Buzzer","Hardwood Royalty","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","Pink Diamond","Diamond","Amethyst","Gold","Silver","Bronze","Nothing But Net"];
 
   // Player headshots (Basketball-Reference). Used for card art.
     const PLAYER_PHOTOS = {
@@ -4589,7 +4615,40 @@
     "Kyrie Irving": "https://cdn.nba.com/headshots/nba/latest/1040x760/202681.png"
   };
 
-    function playerPhoto(name, card) {
+  
+  const HNY_RANKS = {
+    "Stephen Curry (HNY)": 1,
+    "Michael Jordan (HNY)": 2,
+    "Kobe Bryant (HNY)": 3,
+    "LeBron James (HNY)": 4,
+    "Magic Johnson (HNY)": 5,
+    "Kareem Abdul-Jabbar (HNY)": 6,
+    "Shaquille O'Neal (HNY)": 7,
+    "Tim Duncan (HNY)": 8,
+    "Larry Bird (HNY)": 9,
+    "Wilt Chamberlain (HNY)": 10,
+    "Bill Russell (HNY)": 11,
+    "Hakeem Olajuwon (HNY)": 12,
+    "Kevin Durant (HNY)": 13,
+    "Nikola Jokic (HNY)": 14,
+    "Giannis Antetokounmpo (HNY)": 15,
+    "Oscar Robertson (HNY)": 16,
+    "Jerry West (HNY)": 17,
+    "Moses Malone (HNY)": 18,
+    "Julius Erving (HNY)": 19,
+    "Dirk Nowitzki (HNY)": 20,
+    "Kevin Garnett (HNY)": 21,
+    "Dwyane Wade (HNY)": 22,
+    "Allen Iverson (HNY)": 23,
+    "Charles Barkley (HNY)": 24,
+    "Karl Malone (HNY)": 25,
+    "David Robinson (HNY)": 26,
+    "Chris Paul (HNY)": 27,
+    "Kawhi Leonard (HNY)": 28,
+    "Isiah Thomas (HNY)": 29,
+    "John Stockton (HNY)": 30
+  };
+  function playerPhoto(name, card) {
     if (PLAYER_PHOTOS[name]) return PLAYER_PHOTOS[name];
     const base = String(name || '').replace(/\s*\(.*\)\s*$/, '').trim();
     if (base && PLAYER_PHOTOS[base]) return PLAYER_PHOTOS[base];
@@ -6383,6 +6442,38 @@
     ["Bodhi Harris","FRD","PF","Friends",136],
     ["Charlie Webster-Payne","FRD","SG","Friends",136],
     ["Ollie Forbes","FRD","PG","Friends",136],
+
+    // === HAPPY NEW YEAR 2027 (Top 30 NBA Players of All Time) ===
+    ["Stephen Curry (HNY)","GSW","PG","Happy New Year",150],
+    ["Michael Jordan (HNY)","CHI","SG","Happy New Year",149],
+    ["Kobe Bryant (HNY)","LAL","SG","Happy New Year",148],
+    ["LeBron James (HNY)","LAL","SF","Happy New Year",147],
+    ["Magic Johnson (HNY)","LAL","PG","Happy New Year",146],
+    ["Kareem Abdul-Jabbar (HNY)","LAL","C","Happy New Year",146],
+    ["Shaquille O'Neal (HNY)","LAL","C","Happy New Year",145],
+    ["Tim Duncan (HNY)","SAS","PF","Happy New Year",145],
+    ["Larry Bird (HNY)","BOS","SF","Happy New Year",144],
+    ["Wilt Chamberlain (HNY)","LAL","C","Happy New Year",144],
+    ["Bill Russell (HNY)","BOS","C","Happy New Year",143],
+    ["Hakeem Olajuwon (HNY)","HOU","C","Happy New Year",143],
+    ["Kevin Durant (HNY)","PHX","SF","Happy New Year",142],
+    ["Nikola Jokic (HNY)","DEN","C","Happy New Year",142],
+    ["Giannis Antetokounmpo (HNY)","MIL","PF","Happy New Year",141],
+    ["Oscar Robertson (HNY)","MIL","PG","Happy New Year",141],
+    ["Jerry West (HNY)","LAL","PG","Happy New Year",140],
+    ["Moses Malone (HNY)","PHI","C","Happy New Year",140],
+    ["Julius Erving (HNY)","PHI","SF","Happy New Year",139],
+    ["Dirk Nowitzki (HNY)","DAL","PF","Happy New Year",139],
+    ["Kevin Garnett (HNY)","BOS","PF","Happy New Year",138],
+    ["Dwyane Wade (HNY)","MIA","SG","Happy New Year",138],
+    ["Allen Iverson (HNY)","PHI","PG","Happy New Year",137],
+    ["Charles Barkley (HNY)","PHX","PF","Happy New Year",137],
+    ["Karl Malone (HNY)","UTA","PF","Happy New Year",136],
+    ["David Robinson (HNY)","SAS","C","Happy New Year",136],
+    ["Chris Paul (HNY)","GSW","PG","Happy New Year",135],
+    ["Kawhi Leonard (HNY)","LAC","SF","Happy New Year",135],
+    ["Isiah Thomas (HNY)","DET","PG","Happy New Year",134],
+    ["John Stockton (HNY)","UTA","PG","Happy New Year",134],
   ];
 
   // 2026-27 NBA points per game leaders (ESPN, regular season)
@@ -7739,6 +7830,20 @@
       odds: { "Friends": "100%" },
       weights: { "Friends": 100 }
     },
+    {
+      id: "happy_new_year_2027",
+      name: "Happy New Year!!!!!! Pack",
+      tier: "Happy New Year",
+      color: "#ffd36a",
+      artBg: "linear-gradient(160deg, #0c1030 0%, #2b1a5a 30%, #8a3fd6 55%, #ffb84d 100%)",
+      artOverlay: `<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Teko',sans-serif;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.5);text-align:center;line-height:.85;"><div style="font-size:22px;letter-spacing:2px;color:#ffd978;">HAPPY NEW YEAR</div><div style="font-size:54px;color:#fff7cf;">2027</div><div style="font-size:18px;letter-spacing:2px;">🎆 TOP 30 ALL-TIME 🎆</div></div>`,
+      artPlayer: "Top 30 All-Time",
+      price: 2027,
+      cards: 5,
+      desc: "Happy New Year 2027! Pull the Top 30 NBA players of all time on fireworks/2027 cards. Each card shows their all-time rank — Steph #1, Kobe #3.",
+      odds: { "Happy New Year": "100%" },
+      weights: { "Happy New Year": 100 }
+    },
 
     {
       id: "bucket_bros",
@@ -8498,7 +8603,7 @@
     const t = TIERS[tier];
     let ovr = base[4];
     // keep fixed special tiers stable
-    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Nothing But Net","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","Ran I-See Hoops","Sweet Swish","Soulmate Swish","I Love Rani","Best Shoes","New Years Eve","Lebronto","GSW Players","Leftys","Rightys","Most PPG","Loyalty","R.I.P","Traitors","Bucket Bros","Bucket Trios","75th","Food Name","Skyscraper","Ice Cold","Court Kings","Hall of Fame","Fourth Quarter","Duo","Single","ZURU NBA Ballers","Friends","Cupid\'s Fastbreak","Midnight Buzzer","Hardwood Royalty","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","S.A.O"];
+    const fixedTiers = ["Dark Matter","100 OVR","Invincible","GOAT","Holiday","Dunk Dynasty","Silent Swish","Alley Oopsies","GOD","Neon Handles","Betty","Dunkin Donuts","King Courts","Shooting Stars","Tiny Titans","Steel Vipers","Net Rippers","Buzzer Beater","Lord of the Rims","Lottery","Steals","Nothing But Net","Aussie","Floor Generals","Ankle Breakers","Paint Beasts","No-Fly Zone","Two-Way Kings","Triple-Double Club","Transition Terrors","Midrange Masters","Logo Range","Poster Patrol","Sixth Man Sparks","Euro Buckets","Old School Hoops","Rookie Rising","Championship DNA","Iron Men","Underdog Gems","Wingspan Problems","Rolleys","Big Boys","Springy","Clutch City","Skywalkers","Icy Veins","Paint Protectors","Flashback Finals","Streetball Kings","Logo Lancers","Board Lords","Fastbreak Fury","Wizard Passers","Ran I-See Hoops","Sweet Swish","Soulmate Swish","I Love Rani","Best Shoes","New Years Eve","Lebronto","GSW Players","Leftys","Rightys","Most PPG","Loyalty","R.I.P","Traitors","Bucket Bros","Bucket Trios","75th","Food Name","Skyscraper","Ice Cold","Court Kings","Hall of Fame","Fourth Quarter","Duo","Single","ZURU NBA Ballers","Friends","Happy New Year","Cupid\'s Fastbreak","Midnight Buzzer","Hardwood Royalty","Sebring Fast Break","Sebring Dunks","Sebring Clutch","Sebring Three-Point","Rookie Class","International Stars","All-Time Defenders","Clutch Gene","Glass Cleaners","Sniper Scope","Rim Wreckers","Point Gods","Lockdown Lab","Vintage Vault","World Hoops","Bench Mob","Flashback Friday","Coach","S.A.O"];
     if (!fixedTiers.includes(tier)) {
       if (base[4] > t.max) {
         ovr = base[4]; // special high-OVR cards keep their exact rating
@@ -9483,6 +9588,8 @@
       ? `<div class="zuruballers-bg"></div>`
       : c.tier === 'Friends'
       ? `<div class="friends-bg"></div>`
+      : c.tier === 'Happy New Year'
+      ? `<div class=\"hny-bg\"></div>`
       : c.tier === 'Sebring Dunks'
       ? `<div class="sebringdunks-bg"></div>`
       : c.tier === 'Sebring Clutch'
@@ -9548,6 +9655,7 @@
         ${lockBadge}
         ${c.tier === 'Most PPG' && MOST_PPG[c.name] ? `<div class="ppg-badge">${MOST_PPG[c.name]} PPG</div>` : ''}
         ${c.tier === 'I Love Rani' ? `<div class="ilr-love-badge">I ♥ RANI</div>` : ''}
+        ${c.tier === 'Happy New Year' && HNY_RANKS[c.name] ? `<div class="hny-rank">#${HNY_RANKS[c.name]}</div>` : ''}
         <div class="card-top">
           <div>
             <div class="card-ovr">${c.ovr}</div>
