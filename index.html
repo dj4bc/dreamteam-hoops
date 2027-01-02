@@ -3799,6 +3799,20 @@
             <h3>Friends <span class="muted" id="friendCountLbl"></span></h3>
             <div id="friendsList"></div>
           </div>
+          <div class="fr-panel">
+            <h3>Friend <span style="color:var(--accent);">Chat</span></h3>
+            <div class="small-muted" style="margin-bottom:8px;">Pick a friend to chat with. Messages are saved on this device for this friend code.</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px;">
+              <select id="friendChatSelect" class="filter-select" style="min-width:220px; flex:1;"><option value="">Select a friend...</option></select>
+              <button class="btn btn-ghost" onclick="renderFriendChat()">Open</button>
+            </div>
+            <div id="friendChatLog" style="max-height:260px; overflow:auto; border:1px solid #263043; background:#10151f; padding:10px; margin-bottom:10px; min-height:90px;"></div>
+            <div style="display:flex; gap:8px;">
+              <input id="friendChatInput" class="fr-input" placeholder="Type a message..." maxlength="300" style="flex:1;" />
+              <button class="btn btn-primary" onclick="sendFriendChatMessage()" style="padding:8px 16px 6px; font-size:18px;">Send</button>
+            </div>
+            <div id="friendChatStatus" class="small-muted" style="margin-top:8px;"></div>
+          </div>
         </div>
         <div>
           <div class="fr-panel">
@@ -15127,6 +15141,11 @@
     const exchangeSearch = document.getElementById('exchangeSearch');
     if (exchangeSearch) exchangeSearch.addEventListener('input', renderExchange);
 
+    const fcs = document.getElementById('friendChatSelect');
+    if (fcs) fcs.addEventListener('change', function(){ if (typeof renderFriendChat === 'function') renderFriendChat(); });
+    const fci = document.getElementById('friendChatInput');
+    if (fci) fci.addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); if (typeof sendFriendChatMessage === 'function') sendFriendChatMessage(); } });
+
     // settings initial state
     const skip=document.getElementById('settingSkipPackOpen'); if(skip) skip.checked = !!(state.settings && state.settings.skipPackOpen);
     const sfx=document.getElementById('settingSfx'); if(sfx) sfx.checked = !!(state.settings && state.settings.sfx);
@@ -15537,6 +15556,71 @@
   }
 
   // ---------- render ----------
+  // ---------- friend chat (local on this device) ----------
+  function friendChatKey(code){
+    const me = (state.online && state.online.friendCode) ? String(state.online.friendCode).toUpperCase() : 'LOCAL';
+    return 'dt_friends_chat_v1_' + me + '_' + String(code||'').toUpperCase();
+  }
+  function loadFriendChat(code){
+    try { return JSON.parse(localStorage.getItem(friendChatKey(code)) || '[]'); } catch(e){ return []; }
+  }
+  function saveFriendChat(code, msgs){
+    try { localStorage.setItem(friendChatKey(code), JSON.stringify((msgs||[]).slice(-200))); } catch(e){}
+  }
+  function currentFriendChatCode(){
+    const sel = document.getElementById('friendChatSelect');
+    return sel ? sel.value : '';
+  }
+  function renderFriendChat(){
+    const sel = document.getElementById('friendChatSelect');
+    const log = document.getElementById('friendChatLog');
+    const status = document.getElementById('friendChatStatus');
+    if (!sel || !log) return;
+    const code = String(sel.value || '').toUpperCase();
+    if (!code) {
+      log.innerHTML = '<div class="fr-empty">Select a friend to start chatting.</div>';
+      if (status) status.textContent = '';
+      return;
+    }
+    const friend = (online && online.friends ? online.friends.find(function(f){ return String(f.code||'').toUpperCase()===code; }) : null);
+    const nick = friend ? friend.nickname : code;
+    const msgs = loadFriendChat(code);
+    log.innerHTML = msgs.length ? msgs.map(function(m){
+      const mine = m.from === 'me';
+      const who = mine ? 'You' : esc(nick);
+      const bg = mine ? 'rgba(245,166,35,.12)' : 'rgba(255,255,255,.04)';
+      const align = mine ? 'text-align:right;' : 'text-align:left;';
+      return '<div style="margin-bottom:8px; '+align+'"><div style="display:inline-block; max-width:90%; padding:8px 10px; border:1px solid #2a3348; background:'+bg+'; border-radius:8px;">'
+        + '<div style="font-size:11px; color:var(--muted); margin-bottom:2px;">'+who+' · '+esc(new Date(m.at||Date.now()).toLocaleTimeString())+'</div>'
+        + '<div style="font-size:13px; color:#fff; white-space:pre-wrap; word-break:break-word;">'+esc(m.text||'')+'</div></div></div>';
+    }).join('') : '<div class="fr-empty">No messages yet. Say hi to '+esc(nick)+'.</div>';
+    log.scrollTop = log.scrollHeight;
+    if (status) status.textContent = 'Chatting with ' + nick + ' (' + code + '). Saved on this device.';
+  }
+  function sendFriendChatMessage(){
+    const code = currentFriendChatCode();
+    const input = document.getElementById('friendChatInput');
+    if (!code) { toast('Select a friend to chat with.', 'bad'); return; }
+    if (!input) return;
+    const text = String(input.value || '').trim();
+    if (!text) return;
+    const msgs = loadFriendChat(code);
+    msgs.push({ from:'me', text:text, at:Date.now() });
+    saveFriendChat(code, msgs);
+    input.value = '';
+    renderFriendChat();
+  }
+  function syncFriendChatSelect(){
+    const sel = document.getElementById('friendChatSelect');
+    if (!sel) return;
+    const prev = sel.value;
+    const friends = (online && online.friends) ? online.friends.slice() : [];
+    sel.innerHTML = '<option value="">Select a friend...</option>' + friends.map(function(f){
+      return '<option value="'+esc(String(f.code||'').toUpperCase())+'">'+esc(f.nickname)+' ('+esc(f.code)+')</option>';
+    }).join('');
+    if (prev && friends.some(function(f){ return String(f.code||'').toUpperCase()===prev; })) sel.value = prev;
+  }
+
   function renderFriends() {
     const on = isOnline();
     document.getElementById('friendsOffline').style.display = on ? "none" : "block";
@@ -15551,6 +15635,9 @@
     document.getElementById('myFriendCode').textContent = state.online.friendCode;
     document.getElementById('myNickname').textContent = state.online.nickname;
     if (!online) return;
+
+    syncFriendChatSelect();
+    renderFriendChat();
 
     // friend requests
     const rq = online.requests;
