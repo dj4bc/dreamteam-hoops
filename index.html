@@ -2600,6 +2600,7 @@
       <button data-view="friends">Friends <span class="count" id="navFriends"></span></button>
       <button data-view="market">Trade Market</button>
       <button data-view="auction">Auction House</button>
+      <button data-view="auctionMarket">Auction Market</button>
       <button data-view="binder">Showcase Binder</button>
       <button data-view="index">Player Index</button>
       <button data-view="events">Events</button>
@@ -3451,6 +3452,32 @@
             <h4 style="margin:0 0 8px; font-family:'Teko',sans-serif; font-size:24px; text-transform:uppercase;">Recent <span style="color:var(--accent);">Sales</span></h4>
             <div id="auctionRecentSales" class="market-list"></div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REAL PLAYER AUCTION MARKET VIEW -->
+    <section class="view" id="view-auctionMarket">
+      <div class="section-head">
+        <div>
+          <h2>Auction <span>Market</span></h2>
+          <p>Real player market: list your cards for MT and buy cards listed by other players.</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-secondary" onclick="renderAuctionMarket()">Refresh</button>
+        </div>
+      </div>
+      <div class="market-layout">
+        <div class="market-panel">
+          <h3>Live <span style="color:var(--accent);">Listings</span></h3>
+          <div id="auctionMarketList" class="market-list"><div class="fr-empty">Real-player Auction Market needs a server update before listings can go live. (Local Auction House still works.)</div></div>
+        </div>
+        <div class="market-panel">
+          <h3>List <span style="color:var(--accent);">Your Card</span></h3>
+          <p style="color:var(--muted); font-size:13px; margin-top:0;">Choose a card and set an MT price. This real-player version will be enabled once the game server/worker is updated.</p>
+          <input id="auctionMarketPrice" class="search-input" placeholder="Price (MT)" type="number" min="1" style="width:100%; margin-bottom:10px;" />
+          <div id="auctionMarketMyCards" class="market-list"></div>
+          <div id="auctionMarketStatus" style="margin-top:10px; color:var(--muted); font-size:13px;"></div>
         </div>
       </div>
     </section>
@@ -12955,6 +12982,23 @@
     if (typeof trackEventsOnAuctionSell === 'function') trackEventsOnAuctionSell();
     saveState(); renderTop(); renderCollection(); renderLineup(); renderAuctionHouse(); renderBinder();
     toast('Sold '+card.name+' for '+fmt(offer)+' MT.', 'good');
+  }
+
+
+  // Real Player Auction Market (UI shell - requires server/worker support for live listings)
+  function renderAuctionMarket(){
+    const list = document.getElementById('auctionMarketMyCards');
+    const status = document.getElementById('auctionMarketStatus');
+    if (list) {
+      const owned = state.collection.slice().sort(function(a,b){ return b.ovr-a.ovr; }).slice(0,60);
+      list.innerHTML = owned.length ? owned.map(function(c){
+        return '<div class="auction-card"><div style="display:flex; justify-content:space-between; gap:10px; align-items:flex-start; flex-wrap:wrap;"><div>'
+          + '<div style="font-weight:700;">'+esc(c.name)+' <span style="color:var(--muted); font-weight:500;">'+c.ovr+' OVR</span></div>'
+          + '<div class="small-muted">'+esc(c.tier)+' · '+esc(c.pos)+' · '+esc(c.team)+'</div>'
+          + '</div><div><button class="btn btn-secondary" onclick="toast(\\'Real-player Auction Market needs server update before live listings.\\',\\'bad\\')">List Card</button></div></div></div>';
+      }).join('') : '<div class="fr-empty">No cards to list.</div>';
+    }
+    if (status) status.textContent = 'Separate from Auction House (local). Real-player listings need a Cloudflare worker + D1 update.';
   }
 
   // Binder / Showcase
